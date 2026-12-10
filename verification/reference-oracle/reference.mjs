@@ -2,7 +2,7 @@
  * Clear, spec-derived Pastafari reference oracle.
  *
  * Normative source: "לוח סוד הרוטב ושמות הימים"
- * SHA-256: d36b0c944b4685d1aa1d89bb20a8dd530ee3167c897dcdf85161a7ec0dde9c96
+ * SHA-256: 43bafabfdcf52161557708b6696086ecd05f6fdf42d1e6333c7f26d8c13932b9
  *
  * This module intentionally imports no project implementation, generated blob,
  * checkpoint table, fixture, or canonical-vector corpus.  It is deliberately
@@ -11,7 +11,7 @@
 
 export const SPEC = Object.freeze({
   title: "לוח סוד הרוטב ושמות הימים",
-  sha256: "d36b0c944b4685d1aa1d89bb20a8dd530ee3167c897dcdf85161a7ec0dde9c96",
+  sha256: "43bafabfdcf52161557708b6696086ecd05f6fdf42d1e6333c7f26d8c13932b9",
   canonicalId: "PASTAFARI-SCROLL-2026-08-16-D36B0C94",
 });
 

@@ -141,7 +141,7 @@ export function runDifferential(input) {
     input: { calculationJdn: BigInt(input.calculationJdn), targetJdn: BigInt(input.targetJdn) },
     authoritative,
     reference: {
-      source: referenceSauce ? { title: "לוח סוד הרוטב ושמות הימים", sha256: "d36b0c944b4685d1aa1d89bb20a8dd530ee3167c897dcdf85161a7ec0dde9c96" } : null,
+      source: referenceSauce ? { title: "לוח סוד הרוטב ושמות הימים", sha256: "43bafabfdcf52161557708b6696086ecd05f6fdf42d1e6333c7f26d8c13932b9" } : null,
       counters: referenceSauce.counters,
       sauce: referenceSauce,
       response: referenceResponse,

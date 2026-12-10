@@ -4,7 +4,7 @@ This directory contains the five previously accepted independent engines that
 have now been re-audited against the expanded task's **sole normative source**:
 
 **“מגילת העיתים — לוח סוד הרוטב ושמות הימים”**  
-SHA-256: `d36b0c944b4685d1aa1d89bb20a8dd530ee3167c897dcdf85161a7ec0dde9c96`
+SHA-256: `43bafabfdcf52161557708b6696086ecd05f6fdf42d1e6333c7f26d8c13932b9`
 
 Repository copy: [`../sources/מגילת העיתים.md`](../sources/מגילת העיתים.md)  
 Published source: <https://the-scroll-of-the-appointed-times.blogspot.com/2026/08/Megilat-HaItim.html>  
