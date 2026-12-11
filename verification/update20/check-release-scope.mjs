@@ -16,11 +16,11 @@ const NEW_VERSION = "1.4.1";
 const RELEASE_SCRIPT_SHA256 = "c805f84e803ac101a660cb6315a4d12c742a56937b2422515ad3dbea158f841c";
 const RELEASE_VERIFICATION_WORKFLOW_SHA256 = "cbd181462c0621c4ee5f8f18655582ddd2076f2ae8832b3c29f8efc5c79de07f";
 const EXPECTED_HASHES = Object.freeze({
-  scroll: ["sources/מגילת העיתים.md", "d36b0c944b4685d1aa1d89bb20a8dd530ee3167c897dcdf85161a7ec0dde9c96"],
-  reference: ["verification/reference-oracle/reference.mjs", "21c103d3540eb5481445a190cef98f2628de7eb90b7240879fede0d519cf4a95"],
+  scroll: ["sources/מגילת העיתים.md", "43bafabfdcf52161557708b6696086ecd05f6fdf42d1e6333c7f26d8c13932b9"],
+  reference: ["verification/reference-oracle/reference.mjs", "ac569fb6a1f5aad0520db1c9c1775c2cf67a6383334239ab7f6e2acc69cacdf4"],
   publicEntry: ["src/public-api.js", "ba1f123a85b7453cb1ad7d77f61a894880a588b60c1a2dd5863015dd29ef08ac"],
   authoritative: ["browser/pastafari-calendar-core.js", "e9ae270d05a6f0328ea9b814a48af2f0434e3e9a8f4c340f1ac6de1e1f5fced2"],
-  fast: ["browser/pastafari-calendar-fast.js", "9855be62ebe9e9e24d301f849dc010e8195fa8cf7857b45c492b60a2bb0c60ef"],
+  fast: ["browser/pastafari-calendar-fast.js", "899867892e259a7b2190fd45919fde2a1313ce1f63aabfff8a5fce51f767a660"],
 });
 const CANONICAL_JSON = Object.freeze([
   "coverage-report.json",

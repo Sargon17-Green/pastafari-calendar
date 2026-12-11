@@ -5,7 +5,7 @@
 The sole normative source for the expanded clean-room task is the user-supplied
 Hebrew text **“מגילת העיתים — לוח סוד הרוטב ושמות הימים”**, SHA-256:
 
-`d36b0c944b4685d1aa1d89bb20a8dd530ee3167c897dcdf85161a7ec0dde9c96`
+`43bafabfdcf52161557708b6696086ecd05f6fdf42d1e6333c7f26d8c13932b9`
 
 The exact repository copy used by this conformance record is
 [`../../sources/Megilat-HaItim.md`](../../sources/Megilat-HaItim.md); its digest is

@@ -34,11 +34,11 @@ async function assertDeclaredAssetsExist(assets) {
 test("Pages uses the audited canonical fast engine bytes without a divergent build", async () => {
   assert.equal(
     await sha256("browser/pastafari-calendar-fast.js"),
-    "9855be62ebe9e9e24d301f849dc010e8195fa8cf7857b45c492b60a2bb0c60ef",
+    "899867892e259a7b2190fd45919fde2a1313ce1f63aabfff8a5fce51f767a660",
   );
   assert.equal(
     await sha256("docs/engine/pastafari-calendar-fast.js"),
-    "9855be62ebe9e9e24d301f849dc010e8195fa8cf7857b45c492b60a2bb0c60ef",
+    "899867892e259a7b2190fd45919fde2a1313ce1f63aabfff8a5fce51f767a660",
   );
   assert.equal(
     await sha256("docs/engine/pastafari-calendar-fast.js"),

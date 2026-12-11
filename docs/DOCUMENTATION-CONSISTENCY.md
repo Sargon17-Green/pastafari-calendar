@@ -27,7 +27,7 @@ The block below is generated from repository sources of truth. Edit the surround
 - Registered locale resources: **73**. Support status: complete **3**, partial **70**, experimental **0**. These are registry policy/status facts, not a linguistic-quality certification.
 - Package entry points: `.`, `./reverse`, `./constraints`, `./browser/*`, `./package.json`.
 - Canonically accepted independent implementations: **5** (C++20, Python 3, C17, Java 17+, Ruby).
-- Normative source path: `../sources/מגילת העיתים.md`; declared SHA-256: `d36b0c944b4685d1aa1d89bb20a8dd530ee3167c897dcdf85161a7ec0dde9c96`.
+- Normative source path: `../sources/מגילת העיתים.md`; declared SHA-256: `43bafabfdcf52161557708b6696086ecd05f6fdf42d1e6333c7f26d8c13932b9`.
 <!-- END GENERATED: project-facts -->
 
 ## Sources of truth

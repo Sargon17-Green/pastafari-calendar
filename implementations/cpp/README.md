@@ -2,7 +2,7 @@
 
 This is the independent performance-oriented C++20 implementation. It uses OpenSSL BIGNUM for exact integer arithmetic, bounded caches and dynamic programming for month-weave unranking. It does not enumerate the astronomical weave space or call another language implementation.
 
-The sole normative source is **“מגילת העיתים — לוח סוד הרוטב ושמות הימים”**, 2026-08-16, SHA-256 `d36b0c944b4685d1aa1d89bb20a8dd530ee3167c897dcdf85161a7ec0dde9c96`.
+The sole normative source is **“מגילת העיתים — לוח סוד הרוטב ושמות הימים”**, 2026-08-16, SHA-256 `43bafabfdcf52161557708b6696086ecd05f6fdf42d1e6333c7f26d8c13932b9`.
 
 ## Dependencies
 

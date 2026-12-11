@@ -4,8 +4,8 @@
 > **Repository:** `Sargon17-Green/pastafari-calendar`  
 > **Base `main` head for this correction:** `d5cfe77ef7950a9a67ff0e6814833a3eedacae8a` (verified against GitHub and the uploaded archive checksums before applying this delta).  
 > **Uploaded-tree basis:** `pastafari-calendar-main(2).zip`; the archive has no `.git`, so the base-commit binding above was verified separately against GitHub and by matching checked-in SHA-256 entries for core files.  
-> **Normative Scroll:** `sources/מגילת העיתים.md`, SHA-256 `d36b0c944b4685d1aa1d89bb20a8dd530ee3167c897dcdf85161a7ec0dde9c96`.  
-> **Independent normative reference:** `verification/reference-oracle/reference.mjs`, SHA-256 `21c103d3540eb5481445a190cef98f2628de7eb90b7240879fede0d519cf4a95` (corrected saved-sum reference in this delta).  
+> **Normative Scroll:** `sources/מגילת העיתים.md`, SHA-256 `43bafabfdcf52161557708b6696086ecd05f6fdf42d1e6333c7f26d8c13932b9`.  
+> **Independent normative reference:** `verification/reference-oracle/reference.mjs`, SHA-256 `ac569fb6a1f5aad0520db1c9c1775c2cf67a6383334239ab7f6e2acc69cacdf4` (corrected saved-sum reference in this delta).  
 > **Purpose:** describe the authoritative implementation **as it executes in 1.4.0**, including its deliberately tangled compensating detours. The normative source of truth is the Scroll, not the authoritative engine itself.
 
 > **Superseded baseline:** the previous edition described `main` at `78cc29a12b8d16bf91fd54284851a0e6740aae36` (`2026-08-20T17:07:32Z`), after the now-superseded final-stir raw-`bowlSum` substitution but before the later remediation/hardening work. The 20-update series is now complete, so this edition incorporates those changes rather than retaining the temporary frozen-baseline disclaimer.
@@ -59,7 +59,7 @@ The corrected 1.4.0 tree in this delta binds the authoritative path to the follo
 | `browser/pastafari-calendar-fast.js` | adjacent fast implementation, not oracle | `9855be62ebe9e9e24d301f849dc010e8195fa8cf7857b45c492b60a2bb0c60ef` |
 | `browser/pastafari-authoritative-worker.js` | browser authoritative Worker transport | `02d7222dab128cc23b355f6048f4965368e1a74db4b2944a34e2401bdd434656` |
 | `docs/calendar-converters.js` | deterministic arithmetic/proleptic side-door converter | `0d25e6ddfd04ba0e8e691825ff7110fb463280114d2d5aaa381a20c9dc02b168` |
-| `verification/reference-oracle/reference.mjs` | independent Scroll-derived conformance reference; never a production runtime dependency | `21c103d3540eb5481445a190cef98f2628de7eb90b7240879fede0d519cf4a95` |
+| `verification/reference-oracle/reference.mjs` | independent Scroll-derived conformance reference; never a production runtime dependency | `ac569fb6a1f5aad0520db1c9c1775c2cf67a6383334239ab7f6e2acc69cacdf4` |
 
 The current package version is `1.4.0`. Update 20 is a release-closure/version-bump step: its manifest explicitly forbids a new semantic production change at that stage. The semantic corrections described here therefore come from the preceding remediation updates and are merely carried into 1.4.0.
 
@@ -3340,8 +3340,8 @@ The remediation series instead added `browser/generated/pastafari-gate-shadow.js
 ```text
 canonicalId               PASTAFARI-SCROLL-2026-08-16-D36B0C94
 format                    pastafari-gate-shadow-xor10-v1
-normative Scroll SHA-256  d36b0c944b4685d1aa1d89bb20a8dd530ee3167c897dcdf85161a7ec0dde9c96
-reference SHA-256         21c103d3540eb5481445a190cef98f2628de7eb90b7240879fede0d519cf4a95
+normative Scroll SHA-256  43bafabfdcf52161557708b6696086ecd05f6fdf42d1e6333c7f26d8c13932b9
+reference SHA-256         ac569fb6a1f5aad0520db1c9c1775c2cf67a6383334239ab7f6e2acc69cacdf4
 positiveEntryCount        40001
 positiveGapCount          40000
 foundationJdn             -13334246
@@ -4041,7 +4041,7 @@ filtering occurs before candidate cardinality and sauce-based selection
 same rule applies while moving to next or previous years
 ```
 
-The hidden 5781 code and 5782 poison mechanism remain architectural fossils/indirection. Update-18/19 differential evidence verifies the **effective** public result against the independent Scroll-derived reference rather than treating the poison mechanism itself as normative.
+The hidden M8 5781 code and 5782 poison mechanism remain implementation fossils only; the normative Scroll body was corrected by the 2026-12-10 erratum, and no year longer than 5778 is admitted. Update-18/19 differential evidence verifies the **effective** public result against the independent Scroll-derived reference rather than treating the poison mechanism itself as normative.
 
 ## 23. Cache-epoch fossil mask and conversion transactions
 
@@ -4052,10 +4052,10 @@ The hidden 5781 code and 5782 poison mechanism remain architectural fossils/indi
 The epoch is deliberately semantic rather than package-version based:
 
 ```text
-id = scroll-d36b0c94+sauce-savedsum+gate-shadow-d36b0c94+year-ceiling-5778
-Scroll SHA-256 = d36b0c944b4685d1aa1d89bb20a8dd530ee3167c897dcdf85161a7ec0dde9c96
+id = scroll-43bafabf+sauce-savedsum+gate-shadow-43bafabf+year-ceiling-5778
+Scroll SHA-256 = 43bafabfdcf52161557708b6696086ecd05f6fdf42d1e6333c7f26d8c13932b9
 Sauce marker = final-stir-u-uses-savedSum
-gate marker = pastafari-gate-shadow-v1:d36b0c94
+gate marker = pastafari-gate-shadow-v1:43bafabf
 year ceiling = 5778
 ```
 
@@ -4198,8 +4198,8 @@ Update 17 regenerated the canonical evidence corpus from the independent referen
 | M6 decoded body | 152,995 bytes; SHA-256 `3ae2870ea230fe21e207dc390ccbdd2b8c9c8f8d1b03c8a9a276d779e1205be0`; current final-stir compiled semantics differ |
 | raw M7 decoded forward gaps | 80,000 bytes / 40,000 uint16 values; SHA-256 `2321775cd22a1156751fe506320d4afc47b27f391092645921df4b54d9ab49bb`; historical fossil |
 | public regenerated positive-gap dataset | SHA-256 `3d78c120dffd62aac0ededd72ee6ae412a3e9ee21700dcd25f475c48263b93b3`; 40,000 current normative gaps |
-| Scroll | `sources/מגילת העיתים.md`; SHA-256 `d36b0c944b4685d1aa1d89bb20a8dd530ee3167c897dcdf85161a7ec0dde9c96` |
-| independent reference | `verification/reference-oracle/reference.mjs`; SHA-256 `21c103d3540eb5481445a190cef98f2628de7eb90b7240879fede0d519cf4a95` |
+| Scroll | `sources/מגילת העיתים.md`; SHA-256 `43bafabfdcf52161557708b6696086ecd05f6fdf42d1e6333c7f26d8c13932b9` |
+| independent reference | `verification/reference-oracle/reference.mjs`; SHA-256 `ac569fb6a1f5aad0520db1c9c1775c2cf67a6383334239ab7f6e2acc69cacdf4` |
 
 A decoded payload hash is not automatically a compiled-source hash. A sealed-carrier hash is not automatically a supported-public-behavior hash. Those distinctions are deliberate and must survive future audits.
 

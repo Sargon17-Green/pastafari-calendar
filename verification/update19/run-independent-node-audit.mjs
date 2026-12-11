@@ -127,7 +127,7 @@ const metadata = {
 };
 await writeFile(path.join(OUT_DIR, "metadata.json"), `${JSON.stringify(metadata, null, 2)}\n`);
 record("metadata-hash-binding", "repository-alignment",
-  metadata.hashes.scroll === "d36b0c944b4685d1aa1d89bb20a8dd530ee3167c897dcdf85161a7ec0dde9c96"
+  metadata.hashes.scroll === "43bafabfdcf52161557708b6696086ecd05f6fdf42d1e6333c7f26d8c13932b9"
   && metadata.hashes.reference === canonicalManifest.meta.referenceHash
   && packageJson.version === "1.3.0",
   metadata);
@@ -138,11 +138,13 @@ const scrollFacts = {
   tabletsContinuousIndex: scrollText.includes("$-278,522$"),
   max5778Proof: /5,?778/.test(scrollText) || scrollText.includes("5,778"),
   footnote13Binding: scrollText.includes("5778") || scrollText.includes("5,778"),
+  yearMaximumBody5778: scrollText.includes("שאורכה לא יהיה גדול משמונה ושבעים ושבע־מאות וחמשת אלפים ימים."),
+  former5781ExplicitlyMarkedAsTypo: scrollText.includes("נוסח הקודם של שורה זו נפלה טעות סופר ונכתב 5,781"),
   finalStir149: scrollText.includes("149") || scrollText.includes("מאה ותשעה וארבעים"),
   finalStirBowlSumPhrase: scrollText.includes("סכום") && scrollText.includes("קער"),
 };
 record("scroll-direct-facts", "scroll-traceability", Object.values(scrollFacts).every(Boolean), scrollFacts,
-  "The 5781 body fossil is separately classified; the binding footnote/proof remains 5778.");
+  "The former 5781 body wording is now explicitly marked as a transcription error; the corrected normative body and proof both bind 5778.");
 record("reference-foundation-constant", "constants", FOUNDATION_JDN === -13_334_246n, { FOUNDATION_JDN, expected: -13_334_246n });
 record("reference-year-ceiling-constant", "constants", MAX_YEAR_DAYS === 5_778n && MIN_YEAR_DAYS === 252n && MIN_YEAR_GAPS === 6,
   { MAX_YEAR_DAYS, MIN_YEAR_DAYS, MIN_YEAR_GAPS });
