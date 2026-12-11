@@ -164,13 +164,17 @@ test("About year limit honors Scroll footnote 13 and the month-space deduction",
   const about = await readFile(new URL("../docs/about/content/he.html", import.meta.url), "utf8");
   const note = scroll.match(/^\[\^13\]:[^\r\n]+/m)?.[0];
   assert.ok(note, "The binding year-limit footnote must exist");
-  assert.match(note, /במקום זה בלבד נכתב 5,781/);
+  assert.match(note, /בנוסח הקודם של שורה זו נפלה טעות סופר ונכתב 5,781\./);
+  assert.match(scroll, /שאורכה לא יהיה גדול משמונה ושבעים ושבע־מאות וחמשת אלפים ימים\.\[\^13\]/);
 
-  const upper = note.match(/הגבול המחייב הוא ([\d,]+) ימים/);
+  const upper = note.match(/הנוסח הנכון והמחייב הוא ([\d,]+) ימים/);
   const arithmetic = note.match(/([\d,]+)×([\d,]+)=([\d,]+)/);
   assert.ok(upper && arithmetic, "The corrected limit and its multiplication must be explicit");
   const integer = (value) => Number(value.replaceAll(",", ""));
   const limit = integer(upper[1]);
+  assert.equal(limit, 5778);
+  assert.equal(integer(arithmetic[1]), 6);
+  assert.equal(integer(arithmetic[2]), 963);
   assert.equal(integer(arithmetic[1]) * integer(arithmetic[2]), limit);
   assert.equal(integer(arithmetic[3]), limit);
 
@@ -182,6 +186,7 @@ test("About year limit honors Scroll footnote 13 and the month-space deduction",
 
   assert.match(scroll, /כל חודש יכיל לפחות ארבעה ימים ולא יותר משלושה ועשרים ומאה ימים/);
   const combinations = MONTHS.length * 123;
+  assert.equal(combinations, 5781);
   assert.equal(combinations - limit, 3, "The two different 5,7xx quantities must not be conflated");
   assert.ok(math.includes("<strong>" + combinations.toLocaleString("en-US") + "</strong>"));
   assert.match(math, /חסרים לפחות שלושה/);
