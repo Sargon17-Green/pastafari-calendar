@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const REVIEW_SCHEMA = "fa-release-editorial-audit-result/v1";
 const NOT_GRANTED = "NOT_GRANTED_BY_THIS_TOOL";
-const LOCKED_CONTENT_SNAPSHOT_SHA = "55c0f8a33114a7c6858a024cf5b75ca0cff89242";
+const LOCKED_CONTENT_SNAPSHOT_SHA = "bd4f44983bd02f2826c095f10712667914a307ee";
 // The v1 report field remains named candidateSha for compatibility; it identifies
 // this immutable linguistic content snapshot, never the live PR code HEAD.
 // The reference is intentionally independent of offline-reviewer.html.
@@ -16,12 +16,12 @@ const LOCKED_BLOBS = Object.freeze({
   "docs/about/content/he.html": "e664c64765c94168631cb176652886560d23d92b",
   "docs/about/content/fa.html": "4642e1a92b7915850c90048015e9aaae69260d12",
   "docs/about/monster/index.html": "fd36d1b6b8ceb215545e6d9a7610d8f19a679e2f",
-  "docs/about/monster/fa.html": "b5923f35ecb22aeed189b188fd521cdac0bf7eb9"
+  "docs/about/monster/fa.html": "447aa2f202cfc9acf1f8bd5d87f0c525fad05398"
 });
 const COUNTS = { A: 16, B: 64, M: 40, D: 21 };
 // Independent pin of the complete 141-unit source-locked review dataset.
 // Hash is SHA-256 of JSON.stringify(JSON.parse(the embedded JSON)) as UTF-8.
-const LOCKED_REVIEW_DATASET_SHA256 = "ee4fd52b8535b020a39d7ac6238b960295b64f6f7ca32380c7584d8a850faed4";
+const LOCKED_REVIEW_DATASET_SHA256 = "61a9125b268da6677ef3fc3f7f663552bda7e6f6e5fe77390a18919f3121dacb";
 const EXPECTED_UNITS = Object.entries(COUNTS).flatMap(([kind, count]) =>
   Array.from({ length: count }, (_, index) => ({
     kind,

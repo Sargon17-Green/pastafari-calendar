@@ -177,7 +177,7 @@ test("Persian About preserves all numeric constraints within each Hebrew source 
 test("reviewer matrix is not stale relative to the Hebrew and Persian sources", async () => {
   const { createHash } = await import("node:crypto");
   const matrix = await readFile(new URL("../verification/fa-release/reviewer-matrix.md", import.meta.url), "utf8");
-  const contentSnapshotSha = "55c0f8a33114a7c6858a024cf5b75ca0cff89242";
+  const contentSnapshotSha = "bd4f44983bd02f2826c095f10712667914a307ee";
   assert.ok(matrix.includes(`Pinned linguistic content snapshot (not current code HEAD): \`${contentSnapshotSha}\``));
   const aboutSourceRefs = [...matrix.matchAll(/\/blob\/([0-9a-f]{40})\//g)].map(match => match[1]);
   assert.ok(aboutSourceRefs.length > 0 && aboutSourceRefs.every(sha => sha === contentSnapshotSha),
@@ -202,7 +202,7 @@ test("reviewer matrix is not stale relative to the Hebrew and Persian sources", 
 test("Monster reviewer prose matrix spans the entire source and preserves section-scoped numbers", async () => {
   const { createHash } = await import("node:crypto");
   const packet = await readFile(new URL("../verification/fa-release/monster-prose-matrix.md", import.meta.url), "utf8");
-  const contentSnapshotSha = "55c0f8a33114a7c6858a024cf5b75ca0cff89242";
+  const contentSnapshotSha = "bd4f44983bd02f2826c095f10712667914a307ee";
   assert.ok(packet.includes(`Pinned linguistic content snapshot (not current code HEAD): \`${contentSnapshotSha}\``));
   const monsterSourceRefs = [...packet.matchAll(/\/blob\/([0-9a-f]{40})\//g)].map(match => match[1]);
   assert.ok(monsterSourceRefs.length > 0 && monsterSourceRefs.every(sha => sha === contentSnapshotSha),
@@ -283,7 +283,7 @@ test("offline Persian human-review dashboard is self-contained, complete and sou
   assert.ok(embedded, "embedded offline reviewer data");
   const d = JSON.parse(embedded[1]);
   assert.equal(d.schema, "fa-release-editorial-audit-v1");
-  assert.equal(d.candidateSha, "55c0f8a33114a7c6858a024cf5b75ca0cff89242");
+  assert.equal(d.candidateSha, "bd4f44983bd02f2826c095f10712667914a307ee");
   assert.deepEqual(d.counts, { A: 16, B: 64, M: 40, D: 21 });
   assert.equal(d.items.length, 141);
   assert.equal(new Set(d.items.map(x => x.id)).size, 141);
@@ -295,6 +295,20 @@ test("offline Persian human-review dashboard is self-contained, complete and sou
     assert.ok(e.he.trim() && e.fa.trim() && e.title.trim(),e.id);
     assert.match(e.heUrl,/^https:\/\/github\.com\/Sargon17-Green\/pastafari-calendar\/blob\/[a-f0-9]{40}\/docs\/about\//);
     assert.match(e.faUrl,/^https:\/\/github\.com\/Sargon17-Green\/pastafari-calendar\/blob\/[a-f0-9]{40}\/docs\/about\//);
+  }
+  for (const e of d.items) {
+    assert.equal(new URL(e.heUrl).pathname.split("/")[4], d.candidateSha, e.id + " Hebrew source link");
+    assert.equal(new URL(e.faUrl).pathname.split("/")[4], d.candidateSha, e.id + " Persian source link");
+  }
+  for (const id of ["M28", "D03"]) {
+    const unit = d.items.find(x => x.id === id);
+    assert.ok(unit.fa.includes("می‌شود از رابط یا واسطه هم استفاده کرد."), id);
+    assert.ok(!unit.fa.includes("می‌شود از رابط یا مترجم هم استفاده کرد."), id);
+  }
+  for (const id of ["M33", "D10"]) {
+    const unit = d.items.find(x => x.id === id);
+    assert.ok(unit.fa.includes("رژیمِ غذاییِ پنگوئن تعیین نمی‌کند آبگرمکنِ خورشیدی را"), id);
+    assert.ok(!unit.fa.includes("رژیمِ غذاییِ پنگوئن تعیین نمی‌کند آبگرمکن را"), id);
   }
   for(const [path,expected] of Object.entries(d.sourceBlobSha1)){
     const bytes=await readFile(new URL("../"+path,import.meta.url));
