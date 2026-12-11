@@ -1022,11 +1022,91 @@ async function main() {
       assert.equal(await page.locator('details.penguin-note').count(), 21);
       assert.equal(await page.locator('a[href="../?lang=fa"]').count(), 1);
       await assertNoGlobalHorizontalOverflow(page, "Persian Monster mobile collapsed");
-      await page.locator("details.penguin-appendix > summary").click();
-      await page.locator("details.penguin-note > summary").first().click();
-      assert.equal(await page.locator("details.penguin-note").first().evaluate(el => el.open), true);
+      const appendixSummary = page.locator("details.penguin-appendix > summary");
+      const notes = page.locator("details.penguin-note");
+      const summaries = page.locator("details.penguin-note > summary");
+      const expectedNames = Array.from({ length: 21 }, (_, i) =>
+        "یادداشت " + String(i + 1).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]));
+      assert.deepEqual(await summaries.allTextContents(), expectedNames, "exact visible note labels");
+      await appendixSummary.click();
+
+      // Read Chromium's computed AX names by backend DOM identity.
+      if (options.browser === "chromium") {
+        const cdp = await context.newCDPSession(page);
+        try {
+          await cdp.send("Accessibility.enable");
+          const { root } = await cdp.send("DOM.getDocument");
+          const { nodeIds } = await cdp.send("DOM.querySelectorAll", {
+            nodeId: root.nodeId, selector: "details.penguin-note > summary"
+          });
+          assert.equal(nodeIds.length, expectedNames.length);
+          const observed = [];
+          for (const nodeId of nodeIds) {
+            const { node } = await cdp.send("DOM.describeNode", { nodeId });
+            const { nodes: axNodes } = await cdp.send("Accessibility.getPartialAXTree", {
+              backendNodeId: node.backendNodeId, fetchRelatives: false
+            });
+            const target = axNodes.find(x => x.backendDOMNodeId === node.backendNodeId && !x.ignored);
+            assert.ok(target, "visible summary must have its own AX node");
+            assert.match(target.role?.value ?? "", /^(DisclosureTriangle|button)$/);
+            observed.push(target.name?.value);
+          }
+          assert.deepEqual(observed, expectedNames, "exact distinct computed Chromium AX names");
+          console.log("[fa-numbered-notes] Chromium computed AX names 21/21");
+        } finally {
+          await cdp.detach();
+        }
+      }
+
+      for (const [viewport, sizeName] of [[MOBILE, "mobile"], [DESKTOP, "desktop"]]) {
+        await page.setViewportSize(viewport);
+        for (let i = 0; i < expectedNames.length; i++) {
+          const note = notes.nth(i), summary = summaries.nth(i);
+          assert.equal(await summary.isVisible(), true);
+          assert.equal(await note.evaluate(el => el.open), false);
+          await summary.focus();
+          assert.equal(await summary.evaluate(el => el === document.activeElement), true);
+          await page.keyboard.press("Enter");
+          assert.equal(await note.evaluate(el => el.open), true, "Enter opens " + expectedNames[i]);
+          assert.equal(await summary.evaluate(el => el === document.activeElement), true);
+          await assertNoGlobalHorizontalOverflow(page, "Persian Monster " + sizeName + " note " + (i + 1));
+          await page.keyboard.press("Space");
+          assert.equal(await note.evaluate(el => el.open), false, "Space closes " + expectedNames[i]);
+          await page.keyboard.press("Space");
+          assert.equal(await note.evaluate(el => el.open), true, "Space opens " + expectedNames[i]);
+          await page.keyboard.press("Enter");
+          assert.equal(await note.evaluate(el => el.open), false, "Enter closes " + expectedNames[i]);
+          assert.equal(await summary.evaluate(el => el === document.activeElement), true);
+        }
+        await appendixSummary.focus();
+        const visited = [];
+        for (let step = 0; step < 200 && visited.length < 21; step++) {
+          await page.keyboard.press("Tab");
+          const index = await page.evaluate(() => Array.from(
+            document.querySelectorAll("details.penguin-note > summary")).indexOf(document.activeElement));
+          if (index >= 0) visited.push(index);
+        }
+        assert.deepEqual(visited, Array.from({ length: 21 }, (_, i) => i),
+          "keyboard Tab reaches all notes in source order at " + sizeName);
+        const backward = [];
+        for (let step = 0; step < 200 && backward.length < 20; step++) {
+          await page.keyboard.press("Shift+Tab");
+          const index = await page.evaluate(() => Array.from(
+            document.querySelectorAll("details.penguin-note > summary")).indexOf(document.activeElement));
+          if (index >= 0) backward.push(index);
+        }
+        assert.deepEqual(backward, Array.from({ length: 20 }, (_, i) => 19 - i),
+          "keyboard Shift+Tab traverses notes in reverse order at " + sizeName);
+        console.log("[fa-numbered-notes] " + sizeName + " 21/21 labels, keyboard and reflow; Tab forward and reverse PASS");
+      }
+      await page.setViewportSize(MOBILE);
+      await summaries.first().click();
+      assert.equal(await notes.first().evaluate(el => el.open), true);
       await assertNoGlobalHorizontalOverflow(page, "Persian Monster mobile expanded");
       await axeScan(page, report, "persian-monster-mobile", { locale: "fa" });
+      await page.setViewportSize(DESKTOP);
+      await assertNoGlobalHorizontalOverflow(page, "Persian Monster desktop expanded");
+      await axeScan(page, report, "persian-monster-desktop", { locale: "fa" });
     });
   } catch (error) {
     fatalSuiteError = error;

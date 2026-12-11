@@ -7,7 +7,7 @@ import { chromium } from "playwright";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const html = path.resolve(here, "../verification/fa-release/offline-reviewer.html");
-const expectedSource = "bd4f44983bd02f2826c095f10712667914a307ee";
+const expectedSource = "35604ed58c58bb246bc83585f677b52184dee400";
 const browser = await chromium.launch({ headless: true });
 const errors = [], networkRequests = [];
 let page;

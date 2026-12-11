@@ -65,6 +65,11 @@ test("Persian Monster content preserves 39 Hebrew anchors, all 21 notes and comp
   assert.deepEqual(ids(faBody), ids(heBody));
   assert.deepEqual(tags(faBody), tags(heBody));
   assert.equal((faBody.match(/<details class="penguin-note">/g) ?? []).length, 21);
+  const noteLabels = [...faBody.matchAll(/<details class="penguin-note"><summary>([^<]+)<\/summary>/g)].map(m => m[1]);
+  const expectedNoteLabels = Array.from({ length: 21 }, (_, i) =>
+    "یادداشت " + String(i + 1).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]));
+  assert.deepEqual(noteLabels, expectedNoteLabels);
+  assert.equal((heBody.match(/<details class="penguin-note"><summary>הערה<\/summary>/g) ?? []).length, 21);
   assert.equal((faBody.match(/<details class="penguin-appendix">/g) ?? []).length, 1);
   assert.match(persian, /<html lang="fa" dir="rtl">/);
   assert.match(persian, /href="\.\.\/\?lang=fa"/);
@@ -177,7 +182,7 @@ test("Persian About preserves all numeric constraints within each Hebrew source 
 test("reviewer matrix is not stale relative to the Hebrew and Persian sources", async () => {
   const { createHash } = await import("node:crypto");
   const matrix = await readFile(new URL("../verification/fa-release/reviewer-matrix.md", import.meta.url), "utf8");
-  const contentSnapshotSha = "bd4f44983bd02f2826c095f10712667914a307ee";
+  const contentSnapshotSha = "35604ed58c58bb246bc83585f677b52184dee400";
   assert.ok(matrix.includes(`Pinned linguistic content snapshot (not current code HEAD): \`${contentSnapshotSha}\``));
   const aboutSourceRefs = [...matrix.matchAll(/\/blob\/([0-9a-f]{40})\//g)].map(match => match[1]);
   assert.ok(aboutSourceRefs.length > 0 && aboutSourceRefs.every(sha => sha === contentSnapshotSha),
@@ -202,7 +207,7 @@ test("reviewer matrix is not stale relative to the Hebrew and Persian sources", 
 test("Monster reviewer prose matrix spans the entire source and preserves section-scoped numbers", async () => {
   const { createHash } = await import("node:crypto");
   const packet = await readFile(new URL("../verification/fa-release/monster-prose-matrix.md", import.meta.url), "utf8");
-  const contentSnapshotSha = "bd4f44983bd02f2826c095f10712667914a307ee";
+  const contentSnapshotSha = "35604ed58c58bb246bc83585f677b52184dee400";
   assert.ok(packet.includes(`Pinned linguistic content snapshot (not current code HEAD): \`${contentSnapshotSha}\``));
   const monsterSourceRefs = [...packet.matchAll(/\/blob\/([0-9a-f]{40})\//g)].map(match => match[1]);
   assert.ok(monsterSourceRefs.length > 0 && monsterSourceRefs.every(sha => sha === contentSnapshotSha),
@@ -223,7 +228,9 @@ test("Monster reviewer prose matrix spans the entire source and preserves sectio
     ];
   };
   const numbers = html => {
-    const visible = html.replace(/<[^>]+>/g, " ")
+    // Note ordinals are separately asserted UI labels, not source prose numbers.
+    const visible = html.replace(/(<details class="penguin-note"><summary>یادداشت) [۰-۹]+(<\/summary>)/g, "$1$2")
+      .replace(/<[^>]+>/g, " ")
       .replace(/[\u06f0-\u06f9\u0660-\u0669]/g, digit =>
         String(digit.codePointAt(0) - (digit.codePointAt(0) >= 0x6f0 ? 0x6f0 : 0x660)));
     return [...new Set([...visible.matchAll(/(?<![\w-])[-−]?\d+(?:[,.]\d+)?/g)]
@@ -283,7 +290,7 @@ test("offline Persian human-review dashboard is self-contained, complete and sou
   assert.ok(embedded, "embedded offline reviewer data");
   const d = JSON.parse(embedded[1]);
   assert.equal(d.schema, "fa-release-editorial-audit-v1");
-  assert.equal(d.candidateSha, "bd4f44983bd02f2826c095f10712667914a307ee");
+  assert.equal(d.candidateSha, "35604ed58c58bb246bc83585f677b52184dee400");
   assert.deepEqual(d.counts, { A: 16, B: 64, M: 40, D: 21 });
   assert.equal(d.items.length, 141);
   assert.equal(new Set(d.items.map(x => x.id)).size, 141);
@@ -300,6 +307,11 @@ test("offline Persian human-review dashboard is self-contained, complete and sou
     assert.equal(new URL(e.heUrl).pathname.split("/")[4], d.candidateSha, e.id + " Hebrew source link");
     assert.equal(new URL(e.faUrl).pathname.split("/")[4], d.candidateSha, e.id + " Persian source link");
   }
+  const expectedNoteLabels = Array.from({ length: 21 }, (_, i) =>
+    "یادداشت " + String(i + 1).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]));
+  assert.deepEqual(d.items.filter(x => x.kind === "D").map(x => x.fa.split("\n")[0]), expectedNoteLabels);
+  assert.deepEqual(d.items.filter(x => x.kind === "M").flatMap(x =>
+    x.fa.split("\n").filter(line => /^یادداشت(?: [۰-۹]+)?$/.test(line))), expectedNoteLabels);
   for (const id of ["M28", "D03"]) {
     const unit = d.items.find(x => x.id === id);
     assert.ok(unit.fa.includes("می‌شود از رابط یا واسطه هم استفاده کرد."), id);

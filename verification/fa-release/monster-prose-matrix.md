@@ -2,12 +2,12 @@
 
 > **Status: NOT HUMAN-APPROVED.** This is a machine-generated text comparison, not an independent native-Persian review. The content below retains the source section order, paragraph boundaries, and the 21 penguin editorial responses. Revisions require a new independent review.
 
-Pinned linguistic content snapshot (not current code HEAD): `bd4f44983bd02f2826c095f10712667914a307ee`. The source-file blob hashes below are checked against the live PR candidate by CI. For browser/device review, use the current code HEAD of PR #41, not this content-snapshot SHA.
+Pinned linguistic content snapshot (not current code HEAD): `35604ed58c58bb246bc83585f677b52184dee400`. The source-file blob hashes below are checked against the live PR candidate by CI. For browser/device review, use the current code HEAD of PR #41, not this content-snapshot SHA.
 
 | Source | Git blob SHA-1 |
 |---|---|
 | `docs/about/monster/index.html` | `fd36d1b6b8ceb215545e6d9a7610d8f19a679e2f` |
-| `docs/about/monster/fa.html` | `447aa2f202cfc9acf1f8bd5d87f0c525fad05398` |
+| `docs/about/monster/fa.html` | `adacf06715285a790f461383692bc3577cde9933` |
 
 ## Comparison instructions
 
@@ -17,7 +17,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 
 ### M00 — Introduction (`__introduction__`)
 
-[Hebrew line 88](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L88) · [Persian line 80](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L81)
+[Hebrew line 88](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L88) · [Persian line 80](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L81)
 
 **עברית — מקור**
 
@@ -38,7 +38,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 
 ### M01 — Section 01 (`זכר-נקבה-או-פחמימה`)
 
-[Hebrew line 96](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L96) · [Persian line 83](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L84)
+[Hebrew line 96](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L96) · [Persian line 83](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L84)
 
 **עברית — מקור**
 
@@ -63,7 +63,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 
 ### M02 — Section 02 (`איך-היא-נראית`)
 
-[Hebrew line 108](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L108) · [Persian line 89](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L90)
+[Hebrew line 108](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L108) · [Persian line 89](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L90)
 
 **עברית — מקור**
 
@@ -92,7 +92,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 
 ### M03 — Section 03 (`תחילת-הבריאה`)
 
-[Hebrew line 123](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L123) · [Persian line 96](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L97)
+[Hebrew line 123](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L123) · [Persian line 96](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L97)
 
 **עברית — מקור**
 
@@ -126,7 +126,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 
 ### M04 — Section 04 (`העולם-שנוצר`)
 
-[Hebrew line 141](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L141) · [Persian line 105](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L106)
+[Hebrew line 141](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L141) · [Persian line 105](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L106)
 
 **עברית — מקור**
 
@@ -159,7 +159,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 
 ### M05 — Section 05 (`כיצד-פועלת-הכבידה-בפועל`)
 
-[Hebrew line 159](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L159) · [Persian line 113](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L114)
+[Hebrew line 159](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L159) · [Persian line 113](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L114)
 
 **עברית — מקור**
 
@@ -190,7 +190,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 
 ### M06 — Section 06 (`גילו-של-העולם`)
 
-[Hebrew line 175](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L175) · [Persian line 121](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L122)
+[Hebrew line 175](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L175) · [Persian line 121](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L122)
 
 **עברית — מקור**
 
@@ -218,7 +218,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 
 ### M07 — Section 07 (`הפחמימות`)
 
-[Hebrew line 189](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L189) · [Persian line 128](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L129)
+[Hebrew line 189](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L189) · [Persian line 128](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L129)
 
 **עברית — מקור**
 
@@ -249,7 +249,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 
 ### M08 — Section 08 (`אנטיפסטי-והגיהנום`)
 
-[Hebrew line 205](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L205) · [Persian line 136](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L137)
+[Hebrew line 205](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L205) · [Persian line 136](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L137)
 
 **עברית — מקור**
 
@@ -289,7 +289,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 
 ### M09 — Section 09 (`למה-ארוחה-צריכה-להיות-ארוחה`)
 
-[Hebrew line 228](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L228) · [Persian line 146](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L147)
+[Hebrew line 228](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L228) · [Persian line 146](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L147)
 
 **עברית — מקור**
 
@@ -314,7 +314,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 
 ### M10 — Section 10 (`סימנים-שהמפלצת-משאירה`)
 
-[Hebrew line 239](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L239) · [Persian line 153](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L154)
+[Hebrew line 239](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L239) · [Persian line 153](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L154)
 
 **עברית — מקור**
 
@@ -344,7 +344,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 
 ### M11 — Section 11 (`תפילות-שנענו`)
 
-[Hebrew line 254](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L254) · [Persian line 161](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L162)
+[Hebrew line 254](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L254) · [Persian line 161](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L162)
 
 **עברית — מקור**
 
@@ -375,7 +375,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 
 ### M12 — Section 12 (`פיראטים`)
 
-[Hebrew line 269](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L269) · [Persian line 170](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L171)
+[Hebrew line 269](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L269) · [Persian line 170](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L171)
 
 **עברית — מקור**
 
@@ -406,7 +406,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 
 ### M13 — Section 13 (`בני-האדם`)
 
-[Hebrew line 285](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L285) · [Persian line 178](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L179)
+[Hebrew line 285](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L285) · [Persian line 178](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L179)
 
 **עברית — מקור**
 
@@ -431,7 +431,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 
 ### M14 — Section 14 (`עבודה-שכחה-ותיקונים`)
 
-[Hebrew line 296](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L296) · [Persian line 185](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L186)
+[Hebrew line 296](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L296) · [Persian line 185](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L186)
 
 **עברית — מקור**
 
@@ -456,7 +456,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 
 ### M15 — Section 15 (`המבול`)
 
-[Hebrew line 307](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L307) · [Persian line 192](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L193)
+[Hebrew line 307](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L307) · [Persian line 192](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L193)
 
 **עברית — מקור**
 
@@ -480,7 +480,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 
 ### M16 — Section 16 (`מה-אפשר-לדעת-מתוצאות`)
 
-[Hebrew line 317](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L317) · [Persian line 199](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L200)
+[Hebrew line 317](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L317) · [Persian line 199](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L200)
 
 **עברית — מקור**
 
@@ -506,7 +506,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 
 ### M17 — Section 17 (`צירופי-מקרים`)
 
-[Hebrew line 328](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L328) · [Persian line 207](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L208)
+[Hebrew line 328](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L328) · [Persian line 207](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L208)
 
 **עברית — מקור**
 
@@ -532,7 +532,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 
 ### M18 — Section 18 (`התערבות-בעולם`)
 
-[Hebrew line 340](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L340) · [Persian line 214](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L215)
+[Hebrew line 340](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L340) · [Persian line 214](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L215)
 
 **עברית — מקור**
 
@@ -554,7 +554,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 
 ### M19 — Section 19 (`תפילה`)
 
-[Hebrew line 349](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L349) · [Persian line 220](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L221)
+[Hebrew line 349](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L349) · [Persian line 220](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L221)
 
 **עברית — מקור**
 
@@ -579,7 +579,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 
 ### M20 — Section 20 (`פולחן`)
 
-[Hebrew line 360](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L360) · [Persian line 227](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L228)
+[Hebrew line 360](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L360) · [Persian line 227](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L228)
 
 **עברית — מקור**
 
@@ -605,7 +605,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 
 ### M21 — Section 21 (`אני-ממש-מעדיף-שלא`)
 
-[Hebrew line 371](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L371) · [Persian line 235](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L236)
+[Hebrew line 371](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L371) · [Persian line 235](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L236)
 
 **עברית — מקור**
 
@@ -630,7 +630,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 
 ### M22 — Section 22 (`אמונה-וספק`)
 
-[Hebrew line 382](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L382) · [Persian line 242](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L243)
+[Hebrew line 382](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L382) · [Persian line 242](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L243)
 
 **עברית — מקור**
 
@@ -652,7 +652,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 
 ### M23 — Section 23 (`האם-יש-ראיות-נגדיות`)
 
-[Hebrew line 390](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L390) · [Persian line 249](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L250)
+[Hebrew line 390](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L390) · [Persian line 249](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L250)
 
 **עברית — מקור**
 
@@ -677,7 +677,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 
 ### M24 — Section 24 (`מסורת-זיכרון-ודיוק`)
 
-[Hebrew line 400](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L400) · [Persian line 257](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L258)
+[Hebrew line 400](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L400) · [Persian line 257](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L258)
 
 **עברית — מקור**
 
@@ -703,7 +703,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 
 ### M25 — Section 25 (`כך-הדבר-עובד`)
 
-[Hebrew line 412](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L412) · [Persian line 264](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L265)
+[Hebrew line 412](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L412) · [Persian line 264](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L265)
 
 **עברית — מקור**
 
@@ -725,7 +725,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 
 ### M26 — Section 26 (`נספח-מדוע-אין-להפקיד-ביתחרושת-לדודישמש-בידי-פינגווינים`)
 
-[Hebrew line 420](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L420) · [Persian line 270](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L271)
+[Hebrew line 420](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L420) · [Persian line 270](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L271)
 
 **עברית — מקור**
 
@@ -750,7 +750,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 
 ### M27 — Section 27 (`מבנה-הגוף`)
 
-[Hebrew line 431](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L431) · [Persian line 276](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L277)
+[Hebrew line 431](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L431) · [Persian line 276](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L277)
 
 **עברית — מקור**
 
@@ -778,17 +778,17 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 > نخستین دشواری، مکانیکی است.
 > بال‌های پنگوئن‌ها به باله‌های نسبتاً سختی تبدیل شده‌اند که برای پیش‌راندنِ مؤثرِ بدن در آب مناسب‌اند. برای شنا راه‌حلِ فوق‌العاده‌ای است، اما برای کاری که گرفتنِ دقیقِ اشیا را می‌طلبد چندان مناسب نیست.
 > در کارخانهٔ آبگرمکنِ خورشیدی باید، از جمله، از صفحه‌کلید و صفحهٔ لمسی استفاده کرد، بسته‌ها را گشود، اسناد را بررسی کرد، قطعاتِ کوچک را به هم وصل کرد، ابزار به دست گرفت، پیچ‌ها را چرخاند و آزمایش‌های دقیق انجام داد. پنگوئن انگشتِ دست ندارد، چون اساساً دست ندارد.
-> یادداشت
+> یادداشت ۱
 > یک لحظه، هیولا! آخرین بار کی مدیرِ کارخانه‌ای را دیدی که کنارِ خطِ مونتاژ بایستد و خودش تک‌تکِ پیچ‌ها را ببندد؟ پنگوئنِ بی‌انگشت شاید مونتاژکارِ موفقی نباشد، اما این دلیلی برای ردکردنش به‌عنوانِ مدیر نیست. مگر این‌که در کارخانهٔ تو هر مدیرعاملی مسئولِ پیچ‌گوشتیِ برقی هم باشد.
 > البته می‌توان تجهیزاتی طراحی کرد که با منقار یا پا کار کنند، اما آن‌وقت دیگر پنگوئن را با کارخانه سازگار نمی‌کنیم؛ داریم کارخانه را با پنگوئن سازگار می‌کنیم. این کار از نظرِ مهندسی تا اندازه‌ای امکان‌پذیر است، اما پیچیدگی، هزینه و نقاطِ شکستِ بیشتری می‌آورد، بی‌آن‌که دشواری‌های دیگر را برطرف کند.
-> یادداشت
+> یادداشت ۲
 > پس چون منقار دارد، باید کلِ خطِ تولید را از نو طراحی کنیم؟ کارکنانِ انسانی می‌توانند مثلِ قبل دستگاه‌ها را راه بیندازند. فقط وسایلی که پنگوئن برای مدیریت استفاده می‌کند نیاز به سازگارسازی دارند. البته بازسازیِ کلِ کارخانه خیلی ترسناک‌تر به نظر می‌رسد.
 
 - [ ] Independently reviewed and approved; any changes documented in Issue #42
 
 ### M28 — Section 28 (`תקשורת`)
 
-[Hebrew line 448](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L448) · [Persian line 286](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L287)
+[Hebrew line 448](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L448) · [Persian line 286](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L287)
 
 **עברית — מקור**
 
@@ -814,7 +814,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 > کارخانهٔ صنعتی فقط مجموعه‌ای از ماشین‌ها نیست؛ یک سازمان است.
 > در آن باید دستورهای کار ابلاغ شوند، خرابی‌ها گزارش شوند، مشخصاتِ فنی به‌روز شوند، تولید و خرید و موجودی و کنترلِ کیفیت و نگهداری و فروش و توزیع با هم هماهنگ شوند، و به وضعیت‌هایی پاسخ داده شود که از قبل در دستورالعمل پیش‌بینی نشده‌اند.
 > پنگوئن‌ها با صداها، وضعیتِ بدن و نشانه‌های رفتاریِ دیگر با هم ارتباط برقرار می‌کنند. این دستگاه‌های ارتباطی برای نیازهای اجتماعی و زیستیِ خودشان مناسب‌اند. شواهدی نداریم که نشان دهد می‌توانند، مثلاً، تفاوتِ «باید پنجاه شیرِ یک‌طرفهٔ دیگر سفارش دهیم» با «محمولهٔ آخرِ کلکتورهای خورشیدی با مشخصاتِ فنی مطابقت ندارد» را بیان کنند.
-> یادداشت
+> یادداشت ۳
 > هیولا، تو فهمیدنِ یک دستور را با تواناییِ بیان‌کردنش به زبانِ فارسی قاطی کرده‌ای. شاید پنگوئنی که نمی‌تواند فریاد بزند «پنجاه شیرِ یک‌طرفه»، هنوز بفهمد چه چیزی سفارش داده‌اند و چه چیزی تحویل گرفته‌اند. می‌شود از رابط یا واسطه هم استفاده کرد. اصلاً بررسی کرده‌ای که چه می‌فهمد یا فقط دیده‌ای چه چیزهایی می‌تواند بگوید؟
 > این تفاوت مهم است.
 > حتی اگر بتوان پنگوئنی را آموزش داد که به علامتِ مشخصی واکنش نشان دهد، از این نمی‌توان نتیجه گرفت که با او می‌شود دربارهٔ کسریِ بودجهٔ سه‌ماهه گفت‌وگویی باز و مفصل داشت.
@@ -823,7 +823,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 
 ### M29 — Section 29 (`קריאה-כתיבה-וחישוב`)
 
-[Hebrew line 464](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L464) · [Persian line 296](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L297)
+[Hebrew line 464](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L464) · [Persian line 296](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L297)
 
 **עברית — מקור**
 
@@ -848,18 +848,18 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 > کارخانهٔ امروزی حجمِ بزرگی از اطلاعات تولید می‌کند.
 > شمارهٔ قطعات، تعداد، اندازه‌ها، فشارها، دماها، تاریخ‌ها، فاکتورها، سفارش‌ها، دستورهای ایمنی، نتایجِ آزمون‌ها، نقشه‌ها و سوابقِ تعمیر و نگهداری وجود دارند.
 > پنگوئن‌ها نمی‌توانند اسنادِ فنی را بخوانند. آن‌ها را هم نمی‌نویسند.
-> یادداشت
+> یادداشت ۴
 > مگر مدیر باید خودش تمامِ نقشه‌ها و گزارش‌ها را بخواند و بنویسد؟ کارکنانی هستند که متن را می‌خوانند، خلاصه می‌کنند و سند تهیه می‌کنند. پرسش این است که آیا پنگوئن محتوایی را که برایش توضیح می‌دهند می‌فهمد یا نه. حیف که این پرسش لابه‌لای کاغذهایت گم شد.
 > در حساب‌کردن هم دشواریِ مشابهی هست. مدیرِ کارخانه باید با مقدارها، هزینه‌ها، میزانِ تولید، درصدِ محصولاتِ مردود، زمان‌های تحویل و موجودی سروکار داشته باشد. لازم نیست هر مدیری محاسباتِ پیشرفته را شخصاً انجام دهد، ولی دست‌کم باید عددهایی را که جلویش می‌گذارند بفهمد.
 > پنگوئن ممکن است مدتِ درازی به یک صفحهٔ گسترده خیره بماند. این به‌تنهایی کافی نیست.
-> یادداشت
+> یادداشت ۵
 > خیره‌ماندن به جدول، فهمیدن را ثابت نمی‌کند؛ این‌جا حق با توست. اما نفهمیدن را هم ثابت نمی‌کند. بهتر است پیش از نمره‌دادن بر اساسِ مدتِ خیره‌شدن به اکسل، اطلاعات را جورِ دیگری به او نشان بدهی.
 
 - [ ] Independently reviewed and approved; any changes documented in Issue #42
 
 ### M30 — Section 30 (`בקרת-איכות`)
 
-[Hebrew line 478](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L478) · [Persian line 307](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L308)
+[Hebrew line 478](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L478) · [Persian line 307](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L308)
 
 **עברית — מקור**
 
@@ -882,14 +882,14 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 > آبگرمکنِ خورشیدی سامانه‌ای است که باید آب را در خود نگه دارد، فشار را تحمل کند، با تغییراتِ دما کنار بیاید و سال‌ها در فضای باز درست کار کند. عیب در جوش‌کاری، آب‌بندی، عایق‌کاری، پوشش یا اتصالات می‌تواند محصول را خراب یا خطرناک کند. به همین دلیل نظامِ منسجمِ کنترلِ کیفیت لازم است.
 > این‌جا هم مشکل پیش می‌آید. نمی‌شود به این دل خوش کرد که پنگوئن «متوجه می‌شود چیزی درست نیست». باید نتیجه را با مشخصاتِ معین مقایسه کرد، یافته‌ها را ثبت کرد و تصمیم گرفت قطعهٔ موردِ نظر شرایط را دارد یا نه.
 > پنگوئن می‌تواند اشیا را تشخیص دهد، در محیطِ پیچیده حرکت کند و جزئیاتِ مهم برای زندگیِ خودش را بشناسد. از این توانایی‌ها نمی‌توان نتیجه گرفت که صلاحیتِ تأییدِ یک درزِ جوش را دارد.
-> یادداشت
+> یادداشت ۶
 > خوشبختانه مدیرِ انسانی هم مجبور نیست خودش جوش بدهد یا تک‌تکِ درزهای جوشِ کارخانه را شخصاً تأیید کند. متخصصانِ کنترلِ کیفیت و سامانهٔ آزمون برای همین کارند. مدیر باید مراقب باشد آن‌ها درست کار می‌کنند، نه این‌که خودش دستگاهِ پرتوِ ایکسِ کراوات‌زده باشد.
 
 - [ ] Independently reviewed and approved; any changes documented in Issue #42
 
 ### M31 — Section 31 (`בטיחות`)
 
-[Hebrew line 491](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L491) · [Persian line 315](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L316)
+[Hebrew line 491](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L491) · [Persian line 315](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L316)
 
 **עברית — מקור**
 
@@ -915,10 +915,10 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 > در کارخانهٔ تولیدِ آبگرمکنِ خورشیدی ممکن است فلزاتِ سنگین، لبه‌های تیز، ماشین‌های برش و خم‌کاری، تجهیزاتِ بالابری، جوش‌کاری، برق، سطوحِ داغ و جابه‌جاییِ بار وجود داشته باشند.
 > این محیط معمولاً برای انسان‌هایی طراحی شده که تجهیزاتِ حفاظتیِ مناسب می‌پوشند.
 > کلاه ایمنیِ اندازهٔ سرِ پنگوئن مشکل را حل نمی‌کند.
-> یادداشت
+> یادداشت ۷
 > هیولای عزیز، چه کسی گفته مدیر باید تمامِ روز زیرِ بارهای معلق راه برود؟ می‌شود دفترش را بیرون از محدودهٔ خطرناک گذاشت. البته آن‌وقت استدلالِ درخشانِ تو دربارهٔ کلاه ایمنیِ پنگوئن از دست می‌رود.
 > کفشِ ایمنی هم راه‌حلِ ساده‌ای نیست، چون ساختمانِ پای پنگوئن با پای انسان فرق دارد. عینکِ محافظ مشکلِ باله‌ها را حل نمی‌کند و جلیقهٔ شبرنگ هم به‌خودیِ خود تواناییِ فهمِ علامت‌گذاریِ کفِ کارخانه یا دستورالعمل‌های قفل‌گذاری و برچسب‌گذاریِ ایمنی را به کسی نمی‌دهد.
-> یادداشت
+> یادداشت ۸
 > کاملاً درست است که جلیقه، فهمِ دستورالعمل‌ها را ایجاد نمی‌کند. برای انسان هم مهارتِ مدیریت به وجود نمی‌آورد. کارکنانِ تولید به تجهیزاتِ حفاظتیِ مناسب نیاز دارند؛ مدیر قرار نیست حتماً کنارِ آن‌ها در سالنِ تولید کار کند. هنوز نگفته‌ای چرا این موضوع مانعِ مدیریتِ آن‌ها می‌شود.
 > بنابراین خطرِ واقعی وجود دارد که پنگوئن از کارگری که محیطِ کارخانه برایش طراحی شده کمتر محافظت شود.
 
@@ -926,7 +926,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 
 ### M32 — Section 32 (`אקלים`)
 
-[Hebrew line 506](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L506) · [Persian line 326](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L327)
+[Hebrew line 506](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L506) · [Persian line 326](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L327)
 
 **עברית — מקור**
 
@@ -951,7 +951,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 > بعضی گونه‌های پنگوئن در سرزمین‌های بسیار سرد زندگی می‌کنند، اما همهٔ پنگوئن‌ها ساکنِ جنوبگان نیستند و نباید آن‌ها را موجوداتی دانست که همیشه به دمای زیرِ صفر نیاز دارند.
 > بااین‌حال، بدنِ آن‌ها تا حدِ زیادی برای نگه‌داشتنِ گرما سازگار شده است. لایهٔ چربی، پرهای انبوه و سازوکارهای فیزیولوژیکِ دیگر، اتلافِ گرما را کاهش می‌دهند.
 > بنابراین کارخانه‌ای گرم، به‌ویژه بخشی که در آن فلزکاری و جوش‌کاری انجام می‌شود، ممکن است برای بعضی گونه‌ها محیطِ نامناسبی باشد. سردکردنِ همهٔ کارخانه تا دمای راحت برای پنگوئن‌ها مصرفِ انرژی را بالا می‌برد و شاید محیط را برای کارگرانِ انسانیِ کنارِ آن‌ها ناخوشایندتر کند.
-> یادداشت
+> یادداشت ۹
 > خب دفترِ پنگوئن را خنک می‌کنیم، نه جوش‌کارها و کلِ کارخانه را. یک دستگاهِ تهویه در یک اتاق، راه‌حلی کمی کم‌هیاهوتر از یخ‌زدنِ یک کارخانه است. بله، بدونِ تبدیل‌کردنِ کارگرانِ انسانی به بستنیِ یخی هم می‌شود.
 > البته می‌توان بخش‌های جداگانهٔ دارای تهویهٔ مطبوع ایجاد کرد.
 > باز هم پرسش این است که چرا باید چنین کرد.
@@ -960,7 +960,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 
 ### M33 — Section 33 (`חומרי-גלם`)
 
-[Hebrew line 521](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L521) · [Persian line 336](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L337)
+[Hebrew line 521](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L521) · [Persian line 336](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L337)
 
 **עברית — מקור**
 
@@ -985,20 +985,20 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 > موادِ اولیه
 > پنگوئن‌ها بسته به گونه، عمدتاً جانورانِ دریایی مانند ماهی، کریل و ماهیِ مرکب می‌خورند.
 > هیچ‌کدام از این‌ها مادهٔ اولیهٔ اصلیِ ساختِ آبگرمکنِ خورشیدی نیستند.
-> یادداشت
+> یادداشت ۱۰
 > این استدلال تقریباً بی‌نقص است، فقط هیچ ربطی به مدیریت ندارد. مدیرِ انسانی هم برای صبحانه فولاد و شیشه نمی‌خورد. رژیمِ غذاییِ پنگوئن تعیین نمی‌کند آبگرمکنِ خورشیدی را از چه می‌سازند؛ چه خوب که تمامِ این بند را روی همین موضوع بنا کرده‌ای!
 > کارخانه به فلز، عایق، شیشه، لوله، اتصالات، پوشش‌ها و قطعاتِ دیگر نیاز دارد. پنگوئن در پیدا‌کردن، خریدن یا بررسیِ این مواد برتریِ خاصی ندارد.
-> یادداشت
+> یادداشت ۱۱
 > پنگوئن متخصصِ خرید نیست؟ چه خبرِ تکان‌دهنده‌ای! می‌توان مدیرِ تدارکات استخدام کرد، درست مثلِ یک کارخانهٔ واقعی. مدیری که در خریدنِ تک‌تکِ پیچ‌ها استعدادِ ویژه‌ای ندارد، هنوز می‌تواند کسی را که آن‌ها را می‌خرد مدیریت کند.
 > این‌که پنگوئن ماهرانه ماهیِ زیرِ آب را پیدا می‌کند، خودبه‌خود به تواناییِ پیدا‌کردنِ تأمین‌کنندهٔ ارزانِ فولاد تبدیل نمی‌شود.
-> یادداشت
+> یادداشت ۱۲
 > صبر کن ببینم، اصلاً چه کسی ادعا کرده شکارِ ماهی یک دورهٔ فشردهٔ شناساییِ فروشندهٔ فولاد است؟ ادعایی را که هیچ‌کس مطرح نکرده با جدیت رد کرده‌ای. حتی برای یک هیولای همه‌توان هم گاهی بهتر است حریفی واقعی پیدا کند.
 
 - [ ] Independently reviewed and approved; any changes documented in Issue #42
 
 ### M34 — Section 34 (`לוגיסטיקה`)
 
-[Hebrew line 535](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L535) · [Persian line 347](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L348)
+[Hebrew line 535](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L535) · [Persian line 347](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L348)
 
 **עברית — מקור**
 
@@ -1017,7 +1017,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 > لجستیک
 > محصولاتِ ساخته‌شده باید از کارخانه خارج شوند.
 > آبگرمکن‌های خورشیدی بزرگ‌تر و سنگین‌تر از آن‌اند که پنگوئن بتواند آن‌ها را با بدنِ خودش به‌شکلی کارآمد جابه‌جا کند. راندنِ لیفتراک هم مشکل را برطرف نمی‌کند؛ سامانه‌های کنترلِ لیفتراک‌های معمولی برای اپراتورِ انسانی ساخته شده‌اند.
-> یادداشت
+> یادداشت ۱۳
 > از کِی مدیرِ کارخانه هم رانندهٔ لیفتراک شد و هم باربر؟ کارگرانِ حمل‌ونقل و راننده‌های لیفتراک می‌توانند همان لیفتراک‌های معمولی را به کار ببرند. لازم نیست برای پنگوئن لیفتراک بسازیم؛ فقط باید یادمان بماند قرار است کسانی را که رانندگی می‌کنند مدیریت کند.
 > می‌توان لیفتراکِ ویژهٔ پنگوئن‌ها ساخت.
 > همچنین می‌توان چنین کاری نکرد.
@@ -1026,7 +1026,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 
 ### M35 — Section 35 (`משאבי-אנוש`)
 
-[Hebrew line 545](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L545) · [Persian line 356](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L357)
+[Hebrew line 545](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L545) · [Persian line 356](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L357)
 
 **עברית — מקור**
 
@@ -1053,18 +1053,18 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 > کارخانه‌ای که پنگوئن‌ها آن را اداره کنند هم احتمالاً ناچار است برای بخشِ بزرگی از کارهای پیش‌گفته، انسان استخدام کند.
 > از همین‌جا دشواریِ سازمانیِ دیگری پدید می‌آید: پنگوئن‌ها باید کارکنانِ انسانی را مدیریت کنند.
 > مدیر باید اولویت‌ها را تعیین کند، اختلاف‌ها را حل کند، عملکردها را بسنجد، تصمیم‌هایش را توضیح دهد، کارکنانِ تازه را بپذیرد و گاهی به کارمندی خبر بدهد که درخواستِ مرخصی‌اش رد شده است.
-> یادداشت
+> یادداشت ۱۴
 > استخدام، مرخصی، اختلاف‌ها، همه با یک باله؟ مدیرانِ تیم و واحدِ منابعِ انسانی برای همین کارها وجود دارند. اگر تصمیم‌هایی باقی می‌مانند که نمی‌شود واگذارشان کرد، نشان بده پنگوئن نمی‌تواند آن‌ها را بگیرد؛ یا حتی نمی‌تواند تصمیم بگیرد بقیهٔ کارها را به چه کسی بسپارد.
 > راهِ مطمئنی نیست که بدانیم فریادِ بلندِ یک پنگوئن در چنین موقعیتی یعنی «درخواست تأیید شد»، «درخواست رد شد» یا «در راهرو ماهی پیدا شده».
 > سامانهٔ مدیریتی‌ای که هر تصمیمش به مترجمِ انسانی نیاز داشته باشد، در عمل بخشِ بزرگی از مدیریت را دوباره به انسان‌ها برمی‌گرداند.
-> یادداشت
+> یادداشت ۱۵
 > مترجم فقط به این دلیل که تصمیم را با صدای بلند بیان می‌کند مدیر نمی‌شود. انسان‌ها هم از مترجم استفاده می‌کنند، بی‌آن‌که اختیارشان را به او بدهند. باید بررسی کرد پنگوئن اصلاً توانِ تصمیم‌گیری دارد یا نه و آیا واسطه قابلِ اعتماد است؛ نه این‌که فرض کنیم هر کس ترجمه می‌کند کارخانه را تصاحب کرده است.
 
 - [ ] Independently reviewed and approved; any changes documented in Issue #42
 
 ### M36 — Section 36 (`אחריות-משפטית`)
 
-[Hebrew line 561](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L561) · [Persian line 367](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L368)
+[Hebrew line 561](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L561) · [Persian line 367](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L368)
 
 **עברית — מקור**
 
@@ -1087,17 +1087,17 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 > کارخانه، نهادی است که در چارچوبِ نظامِ حقوقی و بازرگانی هم فعالیت می‌کند.
 > قرارداد، مسئولیتِ محصول، مقرراتِ ایمنی، مالیات، بیمه، روابطِ کار و گاهی پروانه‌ها و مجوزها هم در کارند.
 > پنگوئن نمی‌تواند در معنای متعارفِ حقوقی قرارداد امضا کند و نمی‌توان فرض کرد محتوای آن را می‌فهمد.
-> یادداشت
+> یادداشت ۱۶
 > این‌که نمی‌شود به او خودکار داد، به این معنی نیست که باید دفترش را هم از او گرفت. ادارهٔ فعالیت‌ها و داشتنِ حقِ امضای قرارداد دو نقشِ یکسان نیستند. می‌شود به انسانی اختیارِ امضا داد و اگر پنگوئن واقعاً تواناییِ مدیریت دارد، ادارهٔ حوزهٔ مسئولیتش را به او سپرد.
 > اثرِ پای پنگوئن در جوهر ممکن است خیلی هم رسمی به نظر برسد، اما مشکل را حل نمی‌کند.
-> یادداشت
+> یادداشت ۱۷
 > اثرِ پای جوهری فکرِ بامزه‌ای است، اما هیچ‌کس آن را راه‌حلِ حقوقی پیشنهاد نکرده بود. نمایندهٔ انسانیِ دارای اختیار می‌تواند امضا کند. تو این‌جا به‌جای پرسش از تواناییِ پنگوئن برای مدیریت، با بالشتکِ جوهر بحث می‌کنی.
 
 - [ ] Independently reviewed and approved; any changes documented in Issue #42
 
 ### M37 — Section 37 (`שאלת-הניסיון`)
 
-[Hebrew line 573](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L573) · [Persian line 377](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L378)
+[Hebrew line 573](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L573) · [Persian line 377](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L378)
 
 **עברית — מקור**
 
@@ -1121,17 +1121,17 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 > ممکن است کسی بگوید همهٔ این‌ها دشواری‌های آغازِ کارند و پنگوئن‌ها با آموزشِ مناسب تجربه کسب خواهند کرد.
 > این ادعا کافی نیست.
 > آموزش می‌تواند عملکردِ موجودی را در کاری که قابلیتِ یادگیری و انجامش را دارد بهتر کند، اما محدودیت‌های بنیادیِ کالبدی و شناختی را از بین نمی‌برد. هیچ تعدادِ معقولی دورهٔ آموزشِ مدیریتِ تولید وجود ندارد که پس از گذراندنشان روی باله‌های پنگوئن انگشت سبز شود.
-> یادداشت
+> یادداشت ۱۸
 > چه کشفِ شگفت‌آوری که دورهٔ مدیریت انگشت درنمی‌آورد! برای انسان هم بال درنمی‌آورد. هدف این است که برنامه‌ریزی، سنجیدن و مدیریت را یاد بگیرد، نه این‌که کالبدش عوض شود. البته شمردنِ انگشت‌ها در پایانِ دوره خیلی آسان‌تر است.
 > یادگیریِ اجتماعی از پنگوئن‌های باتجربه هم مشکل را حل نمی‌کند، اگر از اول هیچ پنگوئنِ باتجربه‌ای وجود نداشته باشد که کارخانهٔ آبگرمکنِ خورشیدی را اداره کرده باشد.
-> یادداشت
+> یادداشت ۱۹
 > یعنی اگر پنگوئنِ باتجربه‌ای وجود ندارد، هیچ پنگوئنِ تازه‌کاری نمی‌تواند یاد بگیرد؟ عالی است؛ با این منطق اصلاً نخستین مدیرِ تاریخ هم نمی‌بایست وجود داشته باشد. می‌شود از انسان‌ها، دوره‌های آموزشی و تجربهٔ عملی آموخت. نبودنِ سابقه ثابت نمی‌کند که نمی‌توان سابقه‌ای ایجاد کرد.
 
 - [ ] Independently reviewed and approved; any changes documented in Issue #42
 
 ### M38 — Section 38 (`יתרונות-אפשריים`)
 
-[Hebrew line 586](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L586) · [Persian line 387](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L388)
+[Hebrew line 586](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L586) · [Persian line 387](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L388)
 
 **עברית — מקור**
 
@@ -1154,14 +1154,14 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 > این‌ها ویژگی‌های ستودنی‌اند.
 > فقط ویژگی‌های تعیین‌کننده برای مدیریتِ کارخانهٔ آبگرمکنِ خورشیدی نیستند.
 > مهارتِ عالی در شنا هم در بخشِ حسابداری فایدهٔ چندانی ندارد.
-> یادداشت
+> یادداشت ۲۰
 > درست است، شنا در حسابداری کمک نمی‌کند؛ تنددویدن هم همین‌طور. فقط مدیر لزوماً حسابدار نیست و استعدادی که به کارِ شغل نمی‌آید، الزاماً نقطه‌ضعف نیست. چرا این استدلال را باید از خودِ پنگوئن هم عمیق‌تر زیرِ آب ببری؟
 
 - [ ] Independently reviewed and approved; any changes documented in Issue #42
 
 ### M39 — Section 39 (`מסקנה`)
 
-[Hebrew line 597](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/index.html#L597) · [Persian line 397](https://github.com/Sargon17-Green/pastafari-calendar/blob/bd4f44983bd02f2826c095f10712667914a307ee/docs/about/monster/fa.html#L398)
+[Hebrew line 597](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/index.html#L597) · [Persian line 397](https://github.com/Sargon17-Green/pastafari-calendar/blob/35604ed58c58bb246bc83585f677b52184dee400/docs/about/monster/fa.html#L398)
 
 **עברית — מקור**
 
@@ -1190,7 +1190,7 @@ Do not treat identical HTML structure, paragraph counts, or numeric parity as ev
 > پرسش این است که آیا مجموعهٔ مهارت‌هایشان برای مدیریتِ یک واحدِ صنعتی که سامانه‌های گرمایشیِ موردِ استفادهٔ انسان‌ها را تولید می‌کند مناسب است یا نه.
 > دلیلِ خوبی برای پاسخِ مثبت وجود ندارد.
 > برای آن‌که بتوانند این کار را انجام دهند، باید ماشین‌ها، رابط‌های کنترل، محیطِ کار، سامانه‌های ارتباطی، فرایندهای ایمنی و ساختارِ سازمانی را تغییر داد و در عینِ حال، بیشترِ کارهایی را که به زبان، ثبتِ اسناد، داوریِ مهندسی و مسئولیتِ حقوقی نیاز دارند به انسان‌ها سپرد.
-> یادداشت
+> یادداشت ۲۱
 > باز هم همان شعبدهٔ همیشگی‌ات، هیولا! همین‌که انسان‌ها کارِ تخصصی را انجام می‌دهند، اعلام می‌کنی دیگر چیزی برای مدیریت‌کردن به پنگوئن نمی‌رسد. حال آن‌که مدیران، متخصصان را هم مدیریت می‌کنند. آیا پنگوئن می‌تواند پیشنهادها را بسنجد و تصمیم بگیرد؟ این همان پرسشی است که باید آزمود، نه این‌که چون دیگری گزارش را نوشته، صورتِ مسئله را پاک کرد.
 > در این مرحله مزیتِ سپردنِ مدیریتِ کارخانه به پنگوئن‌ها روشن نیست.
 > بنابراین تا وقتی داده‌های تازه‌ای به دست نیامده، بهتر است مدیریتِ کارخانه‌های آبگرمکنِ خورشیدی در دستِ انسان‌ها باشد.
