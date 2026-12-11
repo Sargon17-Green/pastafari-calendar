@@ -17,7 +17,7 @@ def main() -> int:
         "canonicalId": spec.CANONICAL_ID,
         "normativeSourceSha256": spec.SOURCE_SHA256,
         "bindingMaxYearDays": spec.MAX_YEAR_DAYS,
-        "erroneousBodyValueNotBinding": 5781,
+        "formerErroneousSourceValueNotBinding": 5781,
         "vector": spec.vector(
             "binding_5778_same", calculation_jdn, target_jdn, expected,
             "spec-derived discriminator for binding MAX_YEAR_DAYS=5778, not 5781",

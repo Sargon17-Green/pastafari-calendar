@@ -29,7 +29,7 @@ import {
 const ROOT = path.resolve(import.meta.dirname, "..");
 const REFERENCE = path.join(ROOT, "verification/reference-oracle/reference.mjs");
 const FIXTURE = path.join(ROOT, "implementations/tests/spec-derived-canonical-vectors.json");
-const SPEC_SHA256 = "d36b0c944b4685d1aa1d89bb20a8dd530ee3167c897dcdf85161a7ec0dde9c96";
+const SPEC_SHA256 = "43bafabfdcf52161557708b6696086ecd05f6fdf42d1e6333c7f26d8c13932b9";
 
 
 

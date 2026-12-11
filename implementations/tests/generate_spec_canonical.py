@@ -22,7 +22,7 @@ from itertools import permutations
 from pathlib import Path
 from typing import Iterable
 
-SOURCE_SHA256 = "d36b0c944b4685d1aa1d89bb20a8dd530ee3167c897dcdf85161a7ec0dde9c96"
+SOURCE_SHA256 = "43bafabfdcf52161557708b6696086ecd05f6fdf42d1e6333c7f26d8c13932b9"
 CANONICAL_ID = "PASTAFARI-SCROLL-2026-08-16-D36B0C94"
 M = (1 << 127) - 1
 FOUNDATION_JDN = -13_334_246
@@ -1121,7 +1121,7 @@ def generate() -> dict[str, object]:
             "greatModulus": str(M),
             "foundationJdn": str(FOUNDATION_JDN),
             "maxYearDays": MAX_YEAR_DAYS,
-            "erroneousBodyValueNotBinding": 5781,
+            "formerErroneousSourceValueNotBinding": 5781,
             "sixMaximumGateGaps": 6 * 963,
         },
         "dayNumberBoundary": [

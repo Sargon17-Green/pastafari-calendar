@@ -11,7 +11,7 @@ import { FOUNDATION_JDN, ReferenceOracle } from "../verification/reference-oracl
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REFERENCE_PATH = path.join(ROOT, "verification/reference-oracle/reference.mjs");
-const SOURCE_SHA256 = "d36b0c944b4685d1aa1d89bb20a8dd530ee3167c897dcdf85161a7ec0dde9c96";
+const SOURCE_SHA256 = "43bafabfdcf52161557708b6696086ecd05f6fdf42d1e6333c7f26d8c13932b9";
 const CANONICAL_ID = "PASTAFARI-SCROLL-2026-08-16-D36B0C94";
 const FORMAT = "pastafari-gate-shadow-xor10-v1";
 const POSITIVE_COUNT = 40_000;

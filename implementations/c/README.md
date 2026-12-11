@@ -2,7 +2,7 @@
 
 This directory contains a complete independent C17 implementation. Its integer layer, calendar engine, headers and CLI live under `c/`; it does not call or link another language's calendar engine. The project-owned limb arithmetic handles sauce values, ranks and combinatorial counts without GMP.
 
-The sole normative source is **“מגילת העיתים — לוח סוד הרוטב ושמות הימים”**, 2026-08-16, SHA-256 `d36b0c944b4685d1aa1d89bb20a8dd530ee3167c897dcdf85161a7ec0dde9c96`.
+The sole normative source is **“מגילת העיתים — לוח סוד הרוטב ושמות הימים”**, 2026-08-16, SHA-256 `43bafabfdcf52161557708b6696086ecd05f6fdf42d1e6333c7f26d8c13932b9`.
 
 ```bash
 make

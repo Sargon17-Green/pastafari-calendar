@@ -37,7 +37,7 @@ audit.
 
 - canonical ID: `PASTAFARI-SCROLL-2026-08-16-D36B0C94`
 - normative source SHA-256:
-  `d36b0c944b4685d1aa1d89bb20a8dd530ee3167c897dcdf85161a7ec0dde9c96`
+  `43bafabfdcf52161557708b6696086ecd05f6fdf42d1e6333c7f26d8c13932b9`
 - compact six-vector fixture SHA-256:
   `7a427aa5dd49404a3ebf6e0d5a326cb0c658c553e4ae8c55c44e86882022f04d`
 - comprehensive source-derived fixture SHA-256:

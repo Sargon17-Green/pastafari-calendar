@@ -25,10 +25,10 @@ const RAW_SIZE = Object.getOwnPropertyDescriptor(Map.prototype, "size").get;
 // This is deliberately not package-version based.  It names the semantic
 // ingredients that make cached year/structure values normative in this tree.
 export const AUTHORITATIVE_CACHE_EPOCH = Object.freeze({
-  id: "scroll-d36b0c94+sauce-savedsum+gate-shadow-d36b0c94+year-ceiling-5778",
-  scrollSha256: "d36b0c944b4685d1aa1d89bb20a8dd530ee3167c897dcdf85161a7ec0dde9c96",
+  id: "scroll-43bafabf+sauce-savedsum+gate-shadow-43bafabf+year-ceiling-5778",
+  scrollSha256: "43bafabfdcf52161557708b6696086ecd05f6fdf42d1e6333c7f26d8c13932b9",
   sauceMarker: "final-stir-u-uses-savedSum",
-  gateMarker: "pastafari-gate-shadow-v1:d36b0c94",
+  gateMarker: "pastafari-gate-shadow-v1:43bafabf",
   yearCeiling: 5_778,
 });
 
