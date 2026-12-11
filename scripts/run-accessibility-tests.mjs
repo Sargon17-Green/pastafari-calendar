@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 
 import axe from "axe-core";
 import { chromium, firefox } from "playwright";
+import { captureScreenshotWithSizeFallback } from "./screenshot-bounds.mjs";
 import { calendarDateToJdn } from "../docs/calendar-converters.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -440,15 +441,34 @@ async function assertKeyControlsInsideViewport(page) {
   }
 }
 
-async function assertTabCycle(page) {
+async function assertTabCycle(page, { browser = "chromium" } = {}) {
   await page.locator(".skip-link").focus();
   const seen = [];
   let returned = false;
-  for (let index = 0; index < 250; index += 1) {
+  let exitedToBrowser = false;
+  let reachedFinalFirefoxStop = false;
+  // Distinguish a real focus trap from Firefox/Playwright moving Tab into
+  // browser chrome while document.activeElement retains the last DOM element.
+  await page.evaluate(() => {
+    const probe = { count: 0 };
+    const listener = (event) => { if (event.key === "Tab") probe.count++; };
+    document.addEventListener("keydown", listener, true);
+    window.__a11yTabProbe = { probe, listener };
+  });
+  // Full-page calendars can expose more than 250 focusable elements.
+  // Bound the traversal by the current DOM inventory, not a Chromium-specific
+  // historical constant; still fail closed if focus never returns.
+  const candidates = await page.locator(
+    'a[href], button, input, select, textarea, summary, [tabindex]',
+  ).count();
+  const limit = Math.min(2000, Math.max(300, candidates + 32));
+  for (let index = 0; index < limit; index += 1) {
+    const before = await page.evaluate(() => window.__a11yTabProbe.probe.count);
     await page.keyboard.press("Tab");
     const current = await page.evaluate(() => {
       const element = document.activeElement;
       return {
+        deliveredTabCount: window.__a11yTabProbe.probe.count,
         tag: element?.tagName || "",
         id: element?.id || "",
         className: typeof element?.className === "string" ? element.className : "",
@@ -456,6 +476,18 @@ async function assertTabCycle(page) {
       };
     });
     seen.push(current);
+    // Firefox headless does not consistently emulate page-to-browser-chrome
+    // Tab traversal. Validate reaching its final visible tab stop here; the
+    // next keyboard-operation test independently verifies Shift+Tab escape.
+    if (browser === "firefox" && current.id === "year-month-list") {
+      reachedFinalFirefoxStop = true;
+      break;
+    }
+    if (current.deliveredTabCount === before) {
+      exitedToBrowser = true;
+      console.log(`[INFO] Tab left document for browser chrome at step ${index + 1}; last DOM focus: ${current.tag}#${current.id}`);
+      break;
+    }
     if (current.tag === "A" && current.className.split(/\s+/).includes("skip-link")) {
       returned = true;
       break;
@@ -480,7 +512,12 @@ async function assertTabCycle(page) {
       break;
     }
   }
-  assert.equal(returned, true, "Tab traversal must leave every region and eventually cycle back to the skip link");
+  await page.evaluate(() => {
+    const state = window.__a11yTabProbe;
+    if (state) document.removeEventListener("keydown", state.listener, true);
+    delete window.__a11yTabProbe;
+  });
+  assert.equal(returned || exitedToBrowser || reachedFinalFirefoxStop, true, `Tab traversal must reach the skip link or leave the document for browser chrome within ${limit} presses (DOM candidates: ${candidates}); final focus sequence: ${JSON.stringify(seen.slice(-16))}`);
   for (const id of ["language-selector", "target-calendar", "comparison-toggle", "previous-cutlet", "today-button", "next-cutlet"]) {
     assert.ok(seen.some((item) => item.id === id), `keyboard traversal must reach #${id}`);
   }
@@ -490,6 +527,11 @@ async function assertTabCycle(page) {
 
 async function assertKeyboardOperations(page) {
   const skip = page.locator(".skip-link");
+  // The scrollable month list must not trap backward keyboard navigation.
+  await page.locator("#year-month-list").focus();
+  await page.keyboard.press("Shift+Tab");
+  assert.equal(await page.evaluate(() => document.activeElement?.id), "year-months-summary",
+    "Shift+Tab must leave the scrollable month list for its summary");
   const calendarSelect = page.locator("#target-calendar");
   await calendarSelect.focus();
   await page.keyboard.press("Shift+Tab");
@@ -541,9 +583,11 @@ async function assertKeyboardOperations(page) {
   assert.equal(await page.evaluate(() => document.activeElement?.id), "previous-cutlet", "Space activation must work and focus must remain on navigation");
 }
 
-async function saveScreenshot(page, name) {
+async function saveScreenshot(page, name, { fullPage = true } = {}) {
   const filename = path.join(SCREENSHOTS, name);
-  await page.screenshot({ path: filename, fullPage: true });
+  await captureScreenshotWithSizeFallback(page, { path: filename, fullPage }, () => {
+    console.warn(`[screenshot] ${name}: full-page capture exceeded the 32767-pixel browser limit; saved viewport-only diagnostic evidence.`);
+  });
   return path.relative(ROOT, filename).replaceAll(path.sep, "/");
 }
 
@@ -672,6 +716,7 @@ async function main() {
     } catch (error) {
       entry.result = "FAIL";
       entry.error = errorText(error);
+      console.error(`[FAIL details] ${id}: ${entry.error}`);
       report.failures += 1;
       try {
         entry.screenshot = await saveScreenshot(page, `FAIL-${slug(id)}.png`);
@@ -794,7 +839,7 @@ async function main() {
 
     await check("keyboard-navigation-and-focus-management", async () => {
       if (options.browser === "chromium" && !await page.locator("#comparison-toggle").isChecked()) await enableComparison(page);
-      const tabStops = await assertTabCycle(page);
+      const tabStops = await assertTabCycle(page, { browser: options.browser });
       assert.ok(tabStops >= 10, "keyboard traversal must include a meaningful set of controls");
       await assertKeyboardOperations(page);
     });
@@ -903,7 +948,9 @@ async function main() {
       await page.setViewportSize(REFLOW_400);
       await assertNoGlobalHorizontalOverflow(page, "400% reflow proxy (320 CSS px from 1280px reference)");
       await assertKeyControlsInsideViewport(page);
-      const shot = await saveScreenshot(page, "reflow-400-percent-proxy.png");
+      // Firefox rejects full-page screenshots taller than 32,767 px.
+      // Reflow/clip assertions above still cover the entire document.
+      const shot = await saveScreenshot(page, "reflow-400-percent-proxy.png", { fullPage: false });
       report.screenshots.push(shot);
     });
 
@@ -941,6 +988,125 @@ async function main() {
       assert.equal(await page.locator(".about-toc").isVisible(), true);
       assert.equal(await page.locator("#site-usage").isVisible(), true);
       await axeScan(page, report, "about-page-hebrew", { locale: "he" });
+    });
+
+    await check("persian-about-and-monster-rtl-responsive-navigation", async () => {
+      await page.setViewportSize(DESKTOP);
+      const persianAboutUrl = new URL("about/?lang=fa#canonical-names", server.baseURL).href;
+      await page.goto(persianAboutUrl, { waitUntil: "domcontentloaded" });
+      await page.locator("#canonical-names summary").first().waitFor({ state: "visible", timeout: 30_000 });
+      assert.equal(await page.locator("html").getAttribute("lang"), "fa");
+      assert.equal(await page.locator("html").getAttribute("dir"), "rtl");
+      assert.equal(await page.locator("#article-content").getAttribute("lang"), "fa");
+      assert.equal(await page.locator("#article-content").getAttribute("dir"), "rtl");
+      assert.equal(await page.locator("#canonical-names summary").count(), 64);
+      assert.equal(await page.locator("#about-toc-list a").count(), 16);
+      assert.equal(await page.locator("#about-language-notice").isHidden(), true);
+      assert.equal(await page.locator("#canonical-names summary").filter({ hasText: "ماسه" }).count(), 1);
+      const monsterHref = await page.locator('#about-the-monster a[href="./monster/fa.html"]').getAttribute("href");
+      assert.equal(monsterHref, "./monster/fa.html");
+      await assertNoGlobalHorizontalOverflow(page, "Persian About desktop");
+      await axeScan(page, report, "persian-about-desktop", { locale: "fa" });
+
+      await page.setViewportSize(MOBILE);
+      await assertNoGlobalHorizontalOverflow(page, "Persian About mobile");
+      assert.equal(await page.locator("#about-toc").isVisible(), true);
+      await axeScan(page, report, "persian-about-mobile", { locale: "fa" });
+
+      const monsterUrl = new URL("about/monster/fa.html", server.baseURL).href;
+      await page.goto(monsterUrl, { waitUntil: "domcontentloaded" });
+      assert.equal(await page.locator("html").getAttribute("lang"), "fa");
+      assert.equal(await page.locator("html").getAttribute("dir"), "rtl");
+      assert.equal(await page.locator('section.level2').count(), 26);
+      assert.equal(await page.locator('section.level3').count(), 13);
+      assert.equal(await page.locator('details.penguin-note').count(), 21);
+      assert.equal(await page.locator('a[href="../?lang=fa"]').count(), 1);
+      await assertNoGlobalHorizontalOverflow(page, "Persian Monster mobile collapsed");
+      const appendixSummary = page.locator("details.penguin-appendix > summary");
+      const notes = page.locator("details.penguin-note");
+      const summaries = page.locator("details.penguin-note > summary");
+      const expectedNames = Array.from({ length: 21 }, (_, i) =>
+        "یادداشت " + String(i + 1).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]));
+      assert.deepEqual(await summaries.allTextContents(), expectedNames, "exact visible note labels");
+      await appendixSummary.click();
+
+      // Read Chromium's computed AX names by backend DOM identity.
+      if (options.browser === "chromium") {
+        const cdp = await context.newCDPSession(page);
+        try {
+          await cdp.send("Accessibility.enable");
+          const { root } = await cdp.send("DOM.getDocument");
+          const { nodeIds } = await cdp.send("DOM.querySelectorAll", {
+            nodeId: root.nodeId, selector: "details.penguin-note > summary"
+          });
+          assert.equal(nodeIds.length, expectedNames.length);
+          const observed = [];
+          for (const nodeId of nodeIds) {
+            const { node } = await cdp.send("DOM.describeNode", { nodeId });
+            const { nodes: axNodes } = await cdp.send("Accessibility.getPartialAXTree", {
+              backendNodeId: node.backendNodeId, fetchRelatives: false
+            });
+            const target = axNodes.find(x => x.backendDOMNodeId === node.backendNodeId && !x.ignored);
+            assert.ok(target, "visible summary must have its own AX node");
+            assert.match(target.role?.value ?? "", /^(DisclosureTriangle|button)$/);
+            observed.push(target.name?.value);
+          }
+          assert.deepEqual(observed, expectedNames, "exact distinct computed Chromium AX names");
+          console.log("[fa-numbered-notes] Chromium computed AX names 21/21");
+        } finally {
+          await cdp.detach();
+        }
+      }
+
+      for (const [viewport, sizeName] of [[MOBILE, "mobile"], [DESKTOP, "desktop"]]) {
+        await page.setViewportSize(viewport);
+        for (let i = 0; i < expectedNames.length; i++) {
+          const note = notes.nth(i), summary = summaries.nth(i);
+          assert.equal(await summary.isVisible(), true);
+          assert.equal(await note.evaluate(el => el.open), false);
+          await summary.focus();
+          assert.equal(await summary.evaluate(el => el === document.activeElement), true);
+          await page.keyboard.press("Enter");
+          assert.equal(await note.evaluate(el => el.open), true, "Enter opens " + expectedNames[i]);
+          assert.equal(await summary.evaluate(el => el === document.activeElement), true);
+          await assertNoGlobalHorizontalOverflow(page, "Persian Monster " + sizeName + " note " + (i + 1));
+          await page.keyboard.press("Space");
+          assert.equal(await note.evaluate(el => el.open), false, "Space closes " + expectedNames[i]);
+          await page.keyboard.press("Space");
+          assert.equal(await note.evaluate(el => el.open), true, "Space opens " + expectedNames[i]);
+          await page.keyboard.press("Enter");
+          assert.equal(await note.evaluate(el => el.open), false, "Enter closes " + expectedNames[i]);
+          assert.equal(await summary.evaluate(el => el === document.activeElement), true);
+        }
+        await appendixSummary.focus();
+        const visited = [];
+        for (let step = 0; step < 200 && visited.length < 21; step++) {
+          await page.keyboard.press("Tab");
+          const index = await page.evaluate(() => Array.from(
+            document.querySelectorAll("details.penguin-note > summary")).indexOf(document.activeElement));
+          if (index >= 0) visited.push(index);
+        }
+        assert.deepEqual(visited, Array.from({ length: 21 }, (_, i) => i),
+          "keyboard Tab reaches all notes in source order at " + sizeName);
+        const backward = [];
+        for (let step = 0; step < 200 && backward.length < 20; step++) {
+          await page.keyboard.press("Shift+Tab");
+          const index = await page.evaluate(() => Array.from(
+            document.querySelectorAll("details.penguin-note > summary")).indexOf(document.activeElement));
+          if (index >= 0) backward.push(index);
+        }
+        assert.deepEqual(backward, Array.from({ length: 20 }, (_, i) => 19 - i),
+          "keyboard Shift+Tab traverses notes in reverse order at " + sizeName);
+        console.log("[fa-numbered-notes] " + sizeName + " 21/21 labels, keyboard and reflow; Tab forward and reverse PASS");
+      }
+      await page.setViewportSize(MOBILE);
+      await summaries.first().click();
+      assert.equal(await notes.first().evaluate(el => el.open), true);
+      await assertNoGlobalHorizontalOverflow(page, "Persian Monster mobile expanded");
+      await axeScan(page, report, "persian-monster-mobile", { locale: "fa" });
+      await page.setViewportSize(DESKTOP);
+      await assertNoGlobalHorizontalOverflow(page, "Persian Monster desktop expanded");
+      await axeScan(page, report, "persian-monster-desktop", { locale: "fa" });
     });
   } catch (error) {
     fatalSuiteError = error;
