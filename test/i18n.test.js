@@ -206,6 +206,23 @@ test("message templates support locale-specific word order", async () => {
   );
 });
 
+test("date lines and accessible names distinguish day numbers from names and year length", async () => {
+  // These translations put the named period first. Comparing sets of keys alone
+  // cannot detect a sentence that calls the month '76' and its day 'Storm'.
+  const date = { year: "5008", cutletName: "Bronze", dayInCutlet: "123", monthName: "Storm", dayInMonth: "76" };
+  for (const code of ["bn", "gu", "hi", "mr", "ne", "pa", "ta", "te", "ur"]) {
+    const locale = await loadLocale(code);
+    const cutlet = translate(locale, "date.cutletLine", date);
+    const month = translate(locale, "date.monthLine", date);
+    const aria = translate(locale, "date.aria", date);
+    assert.match(cutlet, /Bronze.*123/u, code);
+    assert.match(month, /Storm.*76/u, code);
+    assert.ok(aria.includes(cutlet) && aria.includes(month) && aria.includes(date.year), code);
+    const position = translate(locale, "year.targetPosition", { day: "137", length: "5138" });
+    assert.match(position, /5138.*137/u, code);
+  }
+});
+
 test("runtime notices and localized UI errors use the canonical message path", async () => {
   const en = await loadLocale("en");
   const he = await loadLocale("he");
