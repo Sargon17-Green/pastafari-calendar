@@ -574,8 +574,19 @@ async function captureAndCompare(page, target, state) {
     const expectedPath = path.join(EXPECTED, `${name}.png`);
     const diffPath = path.join(DIFF, `${name}.png`);
     await Promise.all([writeFile(actualPath, actual), copyFile(baselinePath, expectedPath), writeFile(diffPath, comparison.diffPng)]);
-    state.results.push({ name, result: "FAIL", ...comparison, allowedRatio: allowed });
-    throw new Error(`${name}: visual diff ${(comparison.ratio * 100).toFixed(4)}% exceeds allowed ${(allowed * 100).toFixed(4)}%${comparison.sameDimensions ? "" : " and image dimensions changed"}`);
+    // Keep collecting independent locale/viewport differences in this run. Assess
+    // repeatability for review, without ever granting more tolerance or writing baselines.
+    let observedMaxRatio = 0;
+    for (let i = 1; i < state.options.stabilityRuns; i += 1) {
+      await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      const repeat = comparePng(actual, await screenshotBytes(page, target));
+      observedMaxRatio = Math.max(observedMaxRatio, repeat.sameDimensions ? repeat.ratio : 1);
+    }
+    const { diffPng, ...metrics } = comparison;
+    const message = `${name}: visual diff ${(comparison.ratio * 100).toFixed(4)}% exceeds allowed ${(allowed * 100).toFixed(4)}%${comparison.sameDimensions ? "" : " and image dimensions changed"}`;
+    state.results.push({ name, result: "FAIL", ...metrics, allowedRatio: allowed, observedMaxRatio, stabilityRuns: state.options.stabilityRuns, message });
+    console.error(message);
+    return;
   }
   state.results.push({ name, result: "PASS", ratio: comparison.ratio, allowedRatio: allowed });
 }
@@ -592,10 +603,12 @@ async function withTracedContext(browser, viewport, label, fn, state, extras = {
   page.setDefaultNavigationTimeout(DEFAULT_TIMEOUT);
   const monitor = attachMonitoring(page);
   await context.tracing.start({ screenshots: true, snapshots: true, sources: true });
+  const firstResult = state.results.length;
   try {
     await fn(page, context, monitor);
     assertNoUnexpectedRuntimeErrors(monitor, allowMonitor);
-    await context.tracing.stop();
+    const hasDiff = state.results.slice(firstResult).some(({ result }) => result === "FAIL");
+    await context.tracing.stop(hasDiff ? { path: path.join(TRACES, label + ".zip") } : {});
   } catch (error) {
     const tracePath = path.join(TRACES, `${label}.zip`);
     await context.tracing.stop({ path: tracePath }).catch(() => {});
@@ -1079,6 +1092,8 @@ async function main() {
     await server.close();
   }
   if (failed) throw failed;
+  const differences = state.results.filter(({ result }) => result === "FAIL");
+  if (differences.length) throw new Error(differences.map(({ message }) => message).join("\n"));
   console.log(`Visual regression: PASS (${state.results.length} pixel checks, ${state.layoutChecks.length} layout checks)`);
   console.log(`Report: ${path.relative(ROOT, REPORT)}`);
 }
