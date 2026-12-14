@@ -68,7 +68,7 @@ English is the fallback baseline. Complete locales do not need English at runtim
 
 The loader retains the original local source internally. `auditLocaleResources()` and `npm run i18n:coverage` inspect that source, so a fallback value is not misreported as a local translation merely because the final runtime object contains a string.
 
-In the current 73-locale set, Hebrew, English and Kyrgyz are `complete`; the other 70 registered locales remain `partial`. The coverage audit is authoritative for the exact local/fallback key counts: current partial locales use the normal English fallback for some newly introduced messages. A locale with zero fallback and all required resources supplied locally satisfies the structural `complete` contract; that status does not by itself certify linguistic quality.
+The current 73-locale set has 73 `complete`, 0 `partial` and 0 `experimental` locales. Every registered interface loads with zero English resource fallback. Article publication is tracked separately in `docs/about/content/registry.js`. The About controls and the notice shown when the article is served in Hebrew are part of the interface contract.
 
 The existing locale-selection priority is unchanged:
 

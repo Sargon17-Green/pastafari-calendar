@@ -206,7 +206,41 @@ test("message templates support locale-specific word order", async () => {
   );
 });
 
-test("runtime notices and fallback-only UI errors use the canonical message path", async () => {
+test("date lines and accessible names distinguish day numbers from names and year length", async () => {
+  // A matching set of placeholders cannot detect e.g. a month called '76' with day 'Storm'.
+  const nameFirst = new Set(["az", "bn", "gu", "hi", "ja", "kk", "ko", "ky", "mr", "ne", "pa", "ta", "te", "tr", "ur", "uz", "zh"]);
+  const lengthFirst = new Set(["bn", "gu", "hi", "hy", "ja", "ka", "kk", "ko", "ky", "mr", "ne", "pa", "ta", "te", "ur", "uz", "zh"]);
+  const date = { year: "5008", cutletName: "Bronze", dayInCutlet: "123", monthName: "Storm", dayInMonth: "76" };
+  for (const locale of await loadAllLocales()) {
+    const { code, intlLocale } = locale;
+    const cutlet = translate(locale, "date.cutletLine", date);
+    const month = translate(locale, "date.monthLine", date);
+    const aria = translate(locale, "date.aria", date).toLocaleLowerCase(intlLocale);
+    assert.match(cutlet, nameFirst.has(code) ? /Bronze.*123/u : /123.*Bronze/u, code);
+    assert.match(month, nameFirst.has(code) ? /Storm.*76/u : /76.*Storm/u, code);
+    for (const line of [translate(locale, "date.yearLine", date), cutlet, month]) {
+      assert.ok(aria.includes(line.toLocaleLowerCase(intlLocale)), code + " spoken date omits " + line);
+    }
+    const position = translate(locale, "year.targetPosition", { day: "137", length: "5138" });
+    assert.match(position, lengthFirst.has(code) ? /5138.*137/u : /137.*5138/u, code);
+  }
+});
+
+test("guide instructions match the local controls and distinguish the two reset actions", async () => {
+  for (const { code, messages } of await loadAllLocales()) {
+    for (const [step, keys] of [
+      [2, ["search.heading", "search.submit"]],
+      [4, ["calendar.previous", "calendar.next", "calendar.today"]],
+      [5, ["settings.summary"]],
+    ]) {
+      const instructions = messages[`guide.${step}.body`];
+      for (const key of keys) assert.ok(instructions.includes(messages[key]), code + " missing control " + key);
+    }
+    assert.notEqual(messages["calendar.today"], messages["settings.reset"], code);
+  }
+});
+
+test("runtime notices and localized UI errors use the canonical message path", async () => {
   const en = await loadLocale("en");
   const he = await loadLocale("he");
   const af = await loadLocale("af");
@@ -216,7 +250,7 @@ test("runtime notices and fallback-only UI errors use the canonical message path
     translate(en, "day.staleWarning", { previousDate: "A", currentDate: "B" }),
     "The current day changed from A to B. Because the day of working was the current day, the displayed dates are no longer up to date. They will be recalculated after you dismiss this message.",
   );
-  assert.equal(translate(af, "reverse.error.limitPositive", { field: "maxSolutions" }), "maxSolutions must be positive.");
+  assert.equal(translate(af, "reverse.error.limitPositive", { field: "maxSolutions" }), "maxSolutions moet positief wees.");
 });
 
 test("engine results are locale-invariant across a large real cutlet view", async () => {

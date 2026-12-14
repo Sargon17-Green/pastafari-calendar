@@ -3,14 +3,14 @@
 import {
   loadLocale,
   translate,
-} from "../i18n/registry.js?v=19-about-page";
+} from "../i18n/registry.js?v=21-locales";
 import {
   applyDocumentLocale,
   persistLanguage,
   populateLanguageSelector,
   resolveBrowserLocale,
   urlWithLanguage,
-} from "../i18n/runtime.js?v=19-about-page";
+} from "../i18n/runtime.js?v=21-locales";
 import {
   ARTICLE_FALLBACK_LOCALE,
   resolveArticleLocale,
