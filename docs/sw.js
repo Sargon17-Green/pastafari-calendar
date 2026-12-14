@@ -1,6 +1,6 @@
 "use strict";
 
-const VERSION = "pastafari-static-pwa-about-fr-20261114";
+const VERSION = "pastafari-static-pwa-locales-20261214";
 const CORE_CACHE = `${VERSION}-core`;
 const RUNTIME_CACHE = "pastafari-runtime-assets";
 const CACHE_PREFIX = "pastafari-static-";
@@ -10,13 +10,13 @@ const CACHE_PREFIX = "pastafari-static-";
 const CORE_ASSETS = [
   "./index.html",
   "./about/index.html",
-  "./about/about.js?v=20261114-fr17",
+  "./about/about.js?v=20261214-locales",
   "./about/canonical-names.js?v=20261113-multilingual",
   "./about/content/registry.js?v=20261114-fr17",
   "./about/content/he.html?v=4-about-polish",
   "./styles.css?v=16-about-polish",
-  "./app.js?v=24-worker-recovery",
-  "./reverse-ui.js?v=20-about-page",
+  "./app.js?v=25-locales",
+  "./reverse-ui.js?v=21-locales",
   "./reverse-search-controller.js",
   "./calendar-input-conventions.js?v=9-calendar-input-conventions",
   "./calendar-converters.js?v=9-canonical-names",
@@ -34,13 +34,13 @@ const CORE_ASSETS = [
   "./engine/pastafari-constraints.js",
   "./engine/pastafari-reverse-worker.js",
   "./i18n/calendar-identifiers.js?v=9-canonical-names",
-  "./i18n/registry.js?v=19-about-page",
-  "./i18n/runtime.js?v=19-about-page",
-  "./i18n/locales/en.js?v=20-about-canonical-names"
+  "./i18n/registry.js?v=21-locales",
+  "./i18n/runtime.js?v=21-locales",
+  "./i18n/locales/en.js?v=21-locales"
 ];
 
 const OPTIONAL_ASSETS = Object.freeze([
-  "./manifest.webmanifest?v=10-kyrgyz",
+  "./manifest.webmanifest?v=11-locales",
   "./icons/icon.svg?v=9-canonical-names",
   "./icons/icon-192.png",
   "./icons/icon-512.png",

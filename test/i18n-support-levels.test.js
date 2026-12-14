@@ -49,8 +49,8 @@ test("registry is the single source of truth for explicit support levels", () =>
     assert(SUPPORT_LEVELS.includes(locale.support), `${locale.code} has no valid support status`);
     assert.equal(locale.experimental === true, locale.support === "experimental");
   }
-  assert.deepEqual(LOCALES.filter(({ support }) => support === "complete").map(({ code }) => code), ["he", "en", "ky"]);
-  assert.equal(LOCALES.filter(({ support }) => support === "partial").length, 70);
+  assert.equal(LOCALES.filter(({ support }) => support === "complete").length, 73);
+  assert.equal(LOCALES.filter(({ support }) => support === "partial").length, 0);
   assert.equal(LOCALES.filter(({ support }) => support === "experimental").length, 0);
 });
 
@@ -61,7 +61,7 @@ test("a complete locale fails when a required key is missing", () => {
 });
 
 test("a partial locale may omit a key and receives it from English fallback", () => {
-  const metadata = getLocale("af");
+  const metadata = { ...getLocale("af"), support: "partial" };
   const source = sourceFor(metadata, { messages: { a: "Afrikaans A" } });
   assert.equal(validateLocaleSourceContract(source, metadata, english), true);
   const resolved = materializeLocaleResources(source, metadata, english);
@@ -69,6 +69,7 @@ test("a partial locale may omit a key and receives it from English fallback", ()
   assert.equal(resolved.messages.b, "English B");
   assert.equal(Object.keys(resolved.calendar.cutlets).length, CUTLETS.length);
   assert.equal(Object.keys(resolved.calendar.months).length, MONTHS.length);
+  assert.equal(Object.hasOwn(source.messages, "b"), false, "the local source must keep its provenance");
 });
 
 test("a minimal experimental locale remains loadable through fallback", () => {
@@ -122,7 +123,7 @@ test("unknown keys are rejected even for experimental locales", () => {
 });
 
 test("empty, null and non-string overrides are rejected at every support level", () => {
-  const metadata = getLocale("af");
+  const metadata = { ...getLocale("af"), support: "partial" };
   for (const bad of ["", "   ", null, undefined, 123]) {
     const source = sourceFor(metadata, { messages: { a: bad } });
     assert.throws(() => validateLocaleSourceContract(source, metadata, english), /empty or invalid messages value for a/);
@@ -130,7 +131,7 @@ test("empty, null and non-string overrides are rejected at every support level",
 });
 
 test("message placeholder names must match the English source while order may differ", () => {
-  const metadata = getLocale("af");
+  const metadata = { ...getLocale("af"), support: "partial" };
   const englishWithPlaceholders = sourceFor(enMetadata, {
     messages: { a: "From {start} to {end}", b: "English B" },
   });
@@ -158,7 +159,7 @@ test("message placeholder names must match the English source while order may di
 });
 
 test("malformed resource-group types fail even when fallback is permitted", () => {
-  const metadata = getLocale("af");
+  const metadata = { ...getLocale("af"), support: "partial" };
   assert.throws(
     () => validateLocaleSourceContract(sourceFor(metadata, { terminology: null }), metadata, english),
     /invalid terminology resource group/,
@@ -170,7 +171,7 @@ test("malformed resource-group types fail even when fallback is permitted", () =
 });
 
 test("support metadata is not allowed inside a locale source module", () => {
-  const metadata = getLocale("af");
+  const metadata = { ...getLocale("af"), support: "partial" };
   const source = sourceFor(metadata, { support: "complete" });
   assert.throws(() => validateLocaleSourceContract(source, metadata, english), /must not declare support/);
 });
@@ -204,42 +205,38 @@ test("runtime notices are ordinary message resources in every current locale", a
   }
 });
 
-test("current partial locales preserve explicit fallback provenance while complete locales use no fallback", async () => {
+test("every registered locale has complete local coverage in every group", async () => {
   const report = auditLocaleResources(await loadAllLocaleSources());
   assert.equal(report.length, LOCALES.length);
-  const expectedMissingMessages = [
-    "about.back",
-    "about.hebrewOnly",
-    "about.intro",
-    "about.loadError",
-    "about.metaDescription",
-    "about.open",
-    "about.openShort",
-    "about.skip",
-    "about.title",
-    "about.toc",
-    "about.tocKicker",
-    "app.brand",
-    "reverse.error.absoluteDateField",
-    "reverse.error.limitPositive",
-    "reverse.error.limitSafeInteger",
-  ].sort();
-  const partial = report.filter(({ status }) => status === "partial");
-  assert.equal(partial.length, 70);
-  for (const locale of partial) {
-    assert.deepEqual(locale.resourceGroups.messages.missingKeys, expectedMissingMessages, `${locale.code} fallback set changed`);
-    assert.equal(locale.fallbackKeys, expectedMissingMessages.length);
-    assert.equal(locale.proposedStructuralStatus, "partial");
+  for (const locale of report) {
+    assert.equal(locale.status, "complete", locale.code);
+    assert.equal(locale.proposedStructuralStatus, "complete-candidate", locale.code);
+    assert.equal(locale.fallbackKeys, 0, locale.code);
+    assert.equal(locale.localKeys, locale.totalKeys, locale.code);
+    for (const [name, group] of Object.entries(locale.resourceGroups)) {
+      assert.deepEqual(group.missingKeys, [], `${locale.code} ${name}`);
+      assert.deepEqual(group.emptyKeys, [], `${locale.code} ${name}`);
+      assert.deepEqual(group.unknownKeys, [], `${locale.code} ${name}`);
+    }
   }
+});
 
-  const kyrgyz = report.find(({ code }) => code === "ky");
-  assert(kyrgyz && kyrgyz.status === "complete", "Kyrgyz locale must be registered as complete.");
-  assert.deepEqual(kyrgyz.resourceGroups.messages.missingKeys, []);
-  assert.equal(kyrgyz.fallbackKeys, 0);
-  assert.equal(kyrgyz.proposedStructuralStatus, "complete-candidate");
-
-  for (const locale of report.filter(({ status }) => status === "complete")) {
-    assert.equal(locale.fallbackKeys, 0, `${locale.code} complete locale must not use fallback`);
-    assert.equal(locale.proposedStructuralStatus, "complete-candidate");
+test("About and validation copy is localized, with the invariant brand and one field label per limit", async () => {
+  const sources = await loadAllLocaleSources();
+  const baseline = sources.find(({ code }) => code === "en").messages;
+  const keys = [
+    ...Object.keys(baseline).filter((key) => key.startsWith("about.")),
+    "manifest.defaultDescription", "reverse.error.absoluteDateField",
+    "reverse.error.limitPositive", "reverse.error.limitSafeInteger",
+  ];
+  for (const { code, messages } of sources) {
+    assert.equal(messages["app.brand"], "PASTAFARI", code);
+    for (const key of keys) {
+      const text = messages[key];
+      assert.ok(text?.trim(), `${code} ${key}`);
+      if (code !== "en") assert.notEqual(text, baseline[key], `${code} copied English ${key}`);
+      const fields = text.match(/\{field\}/g) ?? [];
+      assert.equal(fields.length, key.startsWith("reverse.error.limit") ? 1 : 0, `${code} ${key}`);
+    }
   }
 });

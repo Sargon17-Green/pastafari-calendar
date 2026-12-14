@@ -24,7 +24,7 @@ The block below is generated from repository sources of truth. Edit the surround
 <!-- BEGIN GENERATED: project-facts -->
 - Current package version: `1.4.1`.
 - Minimum Node.js requirement: `>=18`.
-- Registered locale resources: **73**. Support status: complete **3**, partial **70**, experimental **0**. These are registry policy/status facts, not a linguistic-quality certification.
+- Registered locale resources: **73**. Support status: complete **73**, partial **0**, experimental **0**. These are registry policy/status facts, not a linguistic-quality certification.
 - Package entry points: `.`, `./reverse`, `./constraints`, `./browser/*`, `./package.json`.
 - Canonically accepted independent implementations: **5** (C++20, Python 3, C17, Java 17+, Ruby).
 - Normative source path: `../sources/מגילת העיתים.md`; declared SHA-256: `43bafabfdcf52161557708b6696086ecd05f6fdf42d1e6333c7f26d8c13932b9`.

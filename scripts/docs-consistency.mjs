@@ -193,20 +193,20 @@ async function checkFactClaims(root, facts, issues) {
     checkNumericClaim({ file: "docs/README.md", source: docsReadme, pattern: /רשומים בו\s+(\d+)\s+משאבי\s*\n?locale/u, expected: facts.localeCount, label: "registered locale resource count", sourceOfTruth: "docs/i18n/registry.js (LOCALES)", issues });
   }
 
-  const i18n = await readOptional(root, "docs/I18N.md");
-  if (i18n !== null) {
-    checkNumericClaim({ file: "docs/I18N.md", source: i18n, pattern: /other\s+(\d+)\s+registered locales remain `partial`/u, expected: facts.localeSupportCounts.partial ?? 0, label: "partial locale count", sourceOfTruth: "docs/i18n/registry.js (LOCALES[].support)", issues });
-    const completePhrasePresent = /marks Hebrew, English and Kyrgyz as `complete`/u.test(i18n);
-    const expectedComplete = [...facts.completeLocaleCodes].sort().join(",");
-    if (!completePhrasePresent || expectedComplete !== "en,he,ky") {
-      issues.push(issue("docs/I18N.md", `documented complete-locale claim is Hebrew+English+Kyrgyz; registry complete locale codes are ${JSON.stringify([...facts.completeLocaleCodes].sort())}.`, "docs/i18n/registry.js (LOCALES[].support)"));
+  for (const file of ["docs/I18N.md", "docs/I18N-SUPPORT-LEVELS.md"]) {
+    const source = await readOptional(root, file);
+    if (source === null) continue;
+    checkNumericClaim({ file, source, pattern: /current\s+(\d+)-locale set/u, expected: facts.localeCount, label: "locale count", sourceOfTruth: "docs/i18n/registry.js (LOCALES)", issues });
+    for (const level of facts.supportLevels) {
+      checkNumericClaim({
+        file, source,
+        pattern: new RegExp("(\\d+) `" + level + "`", "u"),
+        expected: facts.localeSupportCounts[level] ?? 0,
+        label: level + " locale count",
+        sourceOfTruth: "docs/i18n/registry.js (LOCALES[].support)",
+        issues,
+      });
     }
-  }
-
-  const supportLevelsDoc = await readOptional(root, "docs/I18N-SUPPORT-LEVELS.md");
-  if (supportLevelsDoc !== null) {
-    checkNumericClaim({ file: "docs/I18N-SUPPORT-LEVELS.md", source: supportLevelsDoc, pattern: /current\s+(\d+)-locale set/u, expected: facts.localeCount, label: "support-policy locale count", sourceOfTruth: "docs/i18n/registry.js (LOCALES)", issues });
-    checkNumericClaim({ file: "docs/I18N-SUPPORT-LEVELS.md", source: supportLevelsDoc, pattern: /(?:The|the)\s+other\s+(\d+)\s+registered locales remain `partial`/u, expected: facts.localeSupportCounts.partial ?? 0, label: "support-policy partial locale count", sourceOfTruth: "docs/i18n/registry.js (LOCALES[].support)", issues });
   }
 
   const browserReadme = await readOptional(root, "browser/README.md");

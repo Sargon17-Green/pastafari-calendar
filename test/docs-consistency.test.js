@@ -52,8 +52,8 @@ export const LOCALES = Object.freeze([
   await put(root, "sources/source.md", "source\n");
   await put(root, "sources/SHA256SUMS.txt", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  ./source.md\n");
   await put(root, "docs/README.md", "רשומים בו 3 משאבי locale. כל 3 ה-locales.\n");
-  await put(root, "docs/I18N.md", "The current policy marks Hebrew, English and Kyrgyz as `complete`; the other 0 registered locales remain `partial`.\n");
-  await put(root, "docs/I18N-SUPPORT-LEVELS.md", "In the current 3-locale set, Hebrew, English and Kyrgyz are `complete`; the other 0 registered locales remain `partial`.\n");
+  await put(root, "docs/I18N.md", "The current 3-locale set has 3 `complete`, 0 `partial` and 0 `experimental` locales.\n");
+  await put(root, "docs/I18N-SUPPORT-LEVELS.md", "The current 3-locale set has 3 `complete`, 0 `partial` and 0 `experimental` locales.\n");
   await put(root, "browser/README.md", "לדוגמה `v1.3.0`\n`pastafari-date.js` and `pastafari-date.min.js`\n");
   await put(root, "implementations/docs/LANGUAGES.md", "contains **84 required targets\ncontributes **1/84 final-spec-certified\n| Python 3 | Yes |\n");
   await put(root, "docs/DOCUMENTATION-CONSISTENCY.md", `# Documentation consistency\n\n<!-- BEGIN GENERATED: project-facts -->\nstale\n<!-- END GENERATED: project-facts -->\n`);
@@ -143,9 +143,19 @@ test("package subpath import must exist in package.json exports", async () => {
 
 test("support-level count mismatch fails deterministically", async () => {
   await withFixture(async (root) => {
-    await put(root, "docs/I18N-SUPPORT-LEVELS.md", "In the current 3-locale set, Hebrew, English and Kyrgyz are `complete`; the other 99 registered locales remain `partial`.\n");
+    await put(root, "docs/I18N-SUPPORT-LEVELS.md", "The current 3-locale set has 3 `complete`, 99 `partial` and 0 `experimental` locales.\n");
     const result = await runDocumentationChecks({ root, currentDocs: [], historicalDocs: [] });
     assert.match(messages(result), /documented value 99; actual value 0/u);
+  });
+});
+
+test("both support documents reject incorrect complete counts", async () => {
+  await withFixture(async (root) => {
+    for (const name of ["I18N.md", "I18N-SUPPORT-LEVELS.md"]) {
+      await put(root, "docs/" + name, "The current 3-locale set has 2 `complete`, 0 `partial` and 0 `experimental` locales.");
+    }
+    const result = await runDocumentationChecks({ root, currentDocs: [], historicalDocs: [] });
+    assert.equal(result.issues.filter(({ message }) => /documented value 2; actual value 3/u.test(message)).length, 2);
   });
 });
 

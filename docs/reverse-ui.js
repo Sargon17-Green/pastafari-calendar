@@ -12,7 +12,7 @@ import {
   usesTextualCalendarNumeral,
 } from "./calendar-input-conventions.js?v=9-calendar-input-conventions";
 import { CUTLETS, MONTHS } from "./i18n/calendar-identifiers.js?v=9-canonical-names";
-import { calendarLabel, translate } from "./i18n/registry.js?v=19-about-page";
+import { calendarLabel, translate } from "./i18n/registry.js?v=21-locales";
 import {
   ReverseSearchController,
   advancedReverseProblem,
@@ -64,13 +64,13 @@ function localizedUiError(key, values = {}) {
   return error;
 }
 
-function positiveLimit(value, fieldName, { number = false } = {}) {
+function positiveLimit(value, fieldKey, { number = false } = {}) {
   const text = String(value ?? "").trim();
   if (!text) return null;
-  if (!/^\d+$/.test(text) || BigInt(text) < 1n) throw localizedUiError("reverse.error.limitPositive", { field: fieldName });
+  if (!/^\d+$/.test(text) || BigInt(text) < 1n) throw localizedUiError("reverse.error.limitPositive", { fieldKey });
   if (!number) return BigInt(text);
   const parsed = Number(text);
-  if (!Number.isSafeInteger(parsed)) throw localizedUiError("reverse.error.limitSafeInteger", { field: fieldName });
+  if (!Number.isSafeInteger(parsed)) throw localizedUiError("reverse.error.limitSafeInteger", { fieldKey });
   return parsed;
 }
 
@@ -170,7 +170,7 @@ class AbsoluteDateEditor {
       const normalized = normalizeCalendarInputValues(this.calendar.value, values);
       return calendarDateToJdn(this.calendar.value, normalized);
     } catch (error) {
-      this.error.textContent = this.services.rt("reverse.error.input");
+      this.error.textContent = this.services.rt(error?.translationKey ?? "reverse.error.input");
       this.error.hidden = false;
       throw error;
     }
@@ -621,9 +621,9 @@ class ReverseSearchUi {
       this.keyed("p", "", "reverse.intro"),
     );
     this.tabs = node("div", "reverse-mode-tabs");
-    this.basicTab = node("button", "reverse-mode-tab", this.rt("reverse.mode.basic"));
+    this.basicTab = this.keyed("button", "reverse-mode-tab", "reverse.mode.basic");
     this.basicTab.id = "reverse-basic-tab";
-    this.advancedTab = node("button", "reverse-mode-tab", this.rt("reverse.mode.advanced"));
+    this.advancedTab = this.keyed("button", "reverse-mode-tab", "reverse.mode.advanced");
     this.advancedTab.id = "reverse-advanced-tab";
     this.basicTab.type = this.advancedTab.type = "button";
     this.tabs.append(this.basicTab, this.advancedTab);
@@ -816,9 +816,9 @@ class ReverseSearchUi {
 
   parseLimits(limits) {
     const result = {};
-    const maxSolutions = positiveLimit(limits.maxSolutions.value, "maxSolutions", { number: true });
-    const maxScanned = positiveLimit(limits.maxScanned.value, "maxScanned");
-    const timeoutMs = positiveLimit(limits.timeoutMs.value, "timeoutMs", { number: true });
+    const maxSolutions = positiveLimit(limits.maxSolutions.value, "reverse.options.maxSolutions", { number: true });
+    const maxScanned = positiveLimit(limits.maxScanned.value, "reverse.options.maxScanned");
+    const timeoutMs = positiveLimit(limits.timeoutMs.value, "reverse.options.timeout", { number: true });
     if (maxSolutions !== null) result.maxSolutions = maxSolutions;
     if (maxScanned !== null) result.maxScanned = maxScanned;
     if (timeoutMs !== null) result.timeoutMs = timeoutMs;
@@ -1033,7 +1033,9 @@ class ReverseSearchUi {
 
   renderVisibleErrorMessage() {
     if (!this.visibleErrorMessage || this.error.hidden) return;
-    this.error.textContent = this.rt(this.visibleErrorMessage.key, this.visibleErrorMessage.values);
+    const { key, values } = this.visibleErrorMessage;
+    // Resolve the field label on every render, including a language change after validation.
+    this.error.textContent = this.rt(key, values.fieldKey ? { field: this.rt(values.fieldKey) } : values);
   }
 
   showInputError(error) {

@@ -8,7 +8,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 
-import { LOCALES } from "../docs/i18n/registry.js";
+import { resolveArticleLocale } from "../docs/about/content/registry.js";
+import { LOCALES, getLocale, loadLocale, translate } from "../docs/i18n/registry.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DOCS = path.join(ROOT, "docs");
@@ -27,7 +28,7 @@ async function startServer() {
   const server = createServer(async (request, response) => {
     try {
       let pathname = decodeURIComponent(new URL(request.url ?? "/", "http://127.0.0.1").pathname);
-      if (pathname === "/") pathname = "/index.html";
+      if (pathname === "/" || pathname === "/about/") pathname += "index.html";
       const resolved = path.resolve(DOCS, pathname.replace(/^\/+/, ""));
       const relative = path.relative(DOCS, resolved);
       if (relative.startsWith("..") || path.isAbsolute(relative)) return response.writeHead(403).end("Forbidden");
@@ -72,37 +73,98 @@ async function openLocale(page, baseUrl, metadata) {
   await waitForLocale(page, metadata);
 }
 
-function representative(status, dir = null) {
-  return LOCALES.find((locale) => locale.support === status && (dir === null || locale.dir === dir)) ?? null;
+// Compare actual DOM bindings to the local source, not to a fallback-merged dictionary.
+async function checkBindings(page, source) {
+  const mismatches = await page.evaluate((messages) => {
+    const errors = [];
+    for (const el of document.querySelectorAll("[data-i18n]")) {
+      if (el.textContent !== messages[el.dataset.i18n]) errors.push(el.dataset.i18n);
+    }
+    for (const el of document.querySelectorAll("[data-i18n-attr]")) {
+      for (const binding of el.dataset.i18nAttr.split(";").filter(Boolean)) {
+        const [attr, key] = binding.split(":").map((value) => value.trim());
+        if (el.getAttribute(attr) !== messages[key]) errors.push(key);
+      }
+    }
+    for (const link of document.querySelectorAll("[data-about-link], [data-back-to-calendar]")) {
+      if (new URL(link.href).searchParams.get("lang") !== document.documentElement.lang) errors.push(link.href);
+    }
+    return errors;
+  }, source.messages);
+  assert.deepEqual(mismatches, [], source.code + " DOM translation bindings on " + page.url());
 }
 
-const completeLtr = representative("complete", "ltr");
-const completeRtl = representative("complete", "rtl");
-const partial = representative("partial");
-const experimental = representative("experimental");
-const kyrgyz = LOCALES.find(({ code }) => code === "ky") ?? null;
-assert(completeLtr, "At least one complete LTR locale is required for the support-level smoke test.");
-assert(completeRtl, "At least one complete RTL locale is required for the support-level smoke test.");
-assert(partial, "At least one partial locale is required for the current support-level smoke test.");
-assert(kyrgyz && kyrgyz.support === "complete" && kyrgyz.dir === "ltr", "Kyrgyz must be registered as an LTR complete locale.");
+const outputError = ".reverse-output > .form-error";
+
+async function checkReverseErrors(page, source) {
+  await page.waitForSelector("#reverse-basic-solve", { timeout: TIMEOUT_MS });
+  const errors = await page.evaluate(() => {
+    const editor = document.querySelector('[data-reverse-editor="basic-pastafari"]');
+    editor.querySelector('[name="year"]').value = "5000";
+    editor.querySelector('[name="dayInMonth"]').value = "1";
+    editor.querySelector('[name="dayInCutlet"]').value = "1";
+    const limit = document.querySelector(".reverse-limit-grid input");
+    const solve = document.querySelector("#reverse-basic-solve");
+    const messages = [];
+    for (const value of ["0", "9007199254740992"]) {
+      limit.value = value;
+      solve.click();
+      messages.push(document.querySelector(".reverse-output > .form-error").textContent);
+    }
+    limit.value = "";
+    return messages;
+  });
+  const field = source.messages["reverse.options.maxSolutions"];
+  assert.deepEqual(errors, ["limitPositive", "limitSafeInteger"].map((key) =>
+    translate(source, "reverse.error." + key, { field })), source.code + " limit validation");
+  await page.selectOption("#reverse-basic-calculation-mode", "absolute");
+  await page.locator(".reverse-calculation-body .reverse-date-fields input[required]").first().fill("");
+  await page.locator("#reverse-basic-solve").click();
+  assert.equal(await page.locator(outputError).innerText(), source.messages["reverse.error.absoluteDateField"], source.code);
+}
+
+async function checkAbout(page, baseUrl, metadata, source) {
+  const article = resolveArticleLocale(metadata.code);
+  await page.goto(baseUrl + "about/?lang=" + metadata.code, { waitUntil: "domcontentloaded", timeout: TIMEOUT_MS });
+  await waitForLocale(page, metadata);
+  await page.waitForSelector('#article-content[aria-busy="false"]', { state: "attached", timeout: TIMEOUT_MS });
+  await checkBindings(page, source);
+  assert.equal(await page.locator("#article-content").getAttribute("lang"), article.code, metadata.code);
+  assert.equal(await page.locator("#article-content").getAttribute("dir"), article.dir, metadata.code);
+  assert.equal(await page.locator("#about-language-notice").isVisible(), article.code !== metadata.code, metadata.code);
+  assert.equal(await page.locator("#about-load-error").isVisible(), false, metadata.code);
+}
+
+async function checkLayout(page, code) {
+  for (const [width, height] of [[390, 844], [1440, 1000]]) {
+    await page.setViewportSize({ width, height });
+    const overflow = await page.evaluate(async () => {
+      await document.fonts.ready;
+      return document.documentElement.scrollWidth - document.documentElement.clientWidth;
+    });
+    assert(overflow <= 1, code + " horizontal overflow at " + width + "px on " + page.url() + " by " + overflow + "px");
+  }
+}
 
 const server = await startServer();
 const browser = await chromium.launch({ headless: true });
 try {
-  for (const metadata of [completeLtr, completeRtl, partial, kyrgyz, experimental].filter(Boolean)) {
+  for (const metadata of LOCALES) {
+    const { code, dir, support } = metadata;
+    const source = await metadata.loader().then((module) => module.default);
     const context = await browser.newContext({ serviceWorkers: "block", locale: "en-US" });
     const page = await context.newPage();
     const pageErrors = [];
-    const localeRequests = [];
+    const localeRequests = new Set();
     page.on("pageerror", (error) => pageErrors.push(String(error)));
     page.on("request", (request) => {
       const filename = localeFilename(request.url());
-      if (filename) localeRequests.push(filename);
+      if (filename) localeRequests.add(filename);
     });
     await openLocale(page, server.baseUrl, metadata);
-
+    await page.waitForSelector("#calendar-grid .day-card", { timeout: TIMEOUT_MS });
     const probe = await page.evaluate(async (code) => {
-      const i18n = await import("./i18n/registry.js?v=19-about-page");
+      const i18n = await import("./i18n/registry.js?v=21-locales");
       const locale = await i18n.loadLocale(code);
       return {
         support: i18n.getLocale(code).support,
@@ -111,45 +173,54 @@ try {
         runtimeNotice: i18n.translate(locale, "location.useDevice"),
         bodyHasUndefined: document.body.innerText.includes("undefined"),
       };
-    }, metadata.code);
-
-    assert.equal(probe.support, metadata.support);
-    assert.equal(typeof probe.message, "string"); assert(probe.message.trim());
-    assert.equal(typeof probe.cutlet, "string"); assert(probe.cutlet.trim());
-    assert.equal(typeof probe.runtimeNotice, "string"); assert(probe.runtimeNotice.trim());
-    assert.equal(probe.bodyHasUndefined, false);
-    if (metadata.code === "ky") {
+    }, code);
+    assert.equal(probe.support, support);
+    assert.equal(probe.bodyHasUndefined, false, code);
+    for (const value of [probe.message, probe.cutlet, probe.runtimeNotice]) assert(value?.trim(), code);
+    if (code === "ky") {
       assert.equal(probe.message, "Бүгүнкү күнгө кайтуу");
       assert.equal(probe.cutlet, "Коло");
       assert.equal(probe.runtimeNotice, "Түзмөктүн жайгашкан жерин колдонуу");
     }
-    assert.deepEqual(pageErrors, []);
-    assert(localeRequests.includes(`${metadata.code}.js`), `${metadata.code} locale module was not requested`);
-    if (metadata.support === "partial" || metadata.support === "experimental") {
-      assert(localeRequests.includes("en.js"), `${metadata.code} did not load its explicit English fallback`);
-    } else if (metadata.code !== "en") {
-      assert.equal(localeRequests.includes("en.js"), false, `complete locale ${metadata.code} unnecessarily loaded English`);
+    if (support === "complete") {
+      await checkBindings(page, source);
+      await checkLayout(page, code);
+      await checkReverseErrors(page, source);
+      await checkAbout(page, server.baseUrl, metadata, source);
+      await checkLayout(page, code);
     }
+    assert.deepEqual(pageErrors, [], code);
+    const expected = support === "complete" ? [code + ".js"] : [code + ".js", "en.js"];
+    assert.deepEqual([...localeRequests].sort(), expected.sort(), code + " locale modules");
     await context.close();
-    console.log(`[PASS] ${metadata.code}: ${metadata.support}, ${metadata.dir}, load/fallback/visible-text smoke`);
+    console.log("[PASS] " + code + " " + support + " " + dir + " locale loading and UI");
   }
 
-  // One real selector transition crosses all currently present support/direction classes.
-  {
-    const context = await browser.newContext({ serviceWorkers: "block", locale: "en-US" });
-    const page = await context.newPage();
-    await openLocale(page, server.baseUrl, completeLtr);
-    await page.selectOption("#language-selector", partial.code);
-    await waitForLocale(page, partial);
-    await page.selectOption("#language-selector", completeRtl.code);
-    await waitForLocale(page, completeRtl);
-    assert.equal(await page.evaluate(() => document.body.innerText.includes("undefined")), false);
-    await context.close();
-    console.log(`[PASS] selector transition: ${completeLtr.code} -> ${partial.code} -> ${completeRtl.code}`);
+  // Exercise a real LTR/RTL transition while validation feedback is visible.
+  const page = await browser.newPage({ serviceWorkers: "block" });
+  await openLocale(page, server.baseUrl, getLocale("af"));
+  await checkReverseErrors(page, await loadLocale("af"));
+  await page.selectOption("#reverse-basic-calculation-mode", "active");
+  await page.locator(".reverse-limits").first().locator("summary").click();
+  await page.locator(".reverse-limit-grid input").first().fill("0");
+  await page.locator("#reverse-basic-solve").click();
+  for (const code of ["ar", "he", "ky", "en"]) {
+    await page.selectOption("#language-selector", code);
+    await waitForLocale(page, getLocale(code));
+    const source = await loadLocale(code);
+    await checkBindings(page, source);
+    assert.equal(await page.locator("#reverse-basic-tab").innerText(), source.messages["reverse.mode.basic"]);
+    assert.equal(await page.locator("#reverse-advanced-tab").innerText(), source.messages["reverse.mode.advanced"]);
+    assert.equal(await page.locator(outputError).innerText(), translate(source, "reverse.error.limitPositive", {
+      field: source.messages["reverse.options.maxSolutions"],
+    }), code);
   }
-
-  if (!experimental) console.log("[SKIP] no experimental locale is currently registered; experimental fallback is covered by unit tests.");
-  console.log("[PASS] i18n support-level browser smoke complete");
+  // Deliberately unavailable article: the page must display its own translated error.
+  await page.route("**/about/content/fr.html*", (route) => route.fulfill({ status: 503, body: "" }));
+  await page.goto(server.baseUrl + "about/?lang=fr");
+  await page.waitForSelector("#about-load-error", { timeout: TIMEOUT_MS });
+  assert.equal(await page.locator("#about-load-error").innerText(), (await loadLocale("fr")).messages["about.loadError"]);
+  console.log("[PASS] All locales, selector transitions and article failure");
 } finally {
   await browser.close();
   await server.close();
