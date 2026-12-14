@@ -1,0 +1,569 @@
+<div class="about-section about-lead" id="about-calendar">
+  <p><strong>Pastafari Takvimi</strong> ilk bakışta sezilmesi güç, bilerek sıra dışı tasarlanmış bir takvimdir. Bir günün tarihi hem hangi günü tarif etmek istediğinize hem de hesaplamayı hangi günü esas alarak yaptığınıza bağlıdır.</p>
+  <p>Takvimde yıllar, köfteler ve aylar vardır. Ancak yılların uzunluğu sabit değildir, yılın köftelere bölünüşüyle aylara bölünüşü birbirinden farklıdır, aylar yıl içinde kaybolup yeniden ortaya çıkabilir ve kanonik hafta diye bir şey yoktur.</p>
+  <p>Bu sayfada takvimin ne olduğunu, bir tarihin nasıl okunduğunu ve takvimin yapısının uygulamada ne anlama geldiğini açıklıyoruz. Yazılımın matematiksel ve kriptografik ayrıntıları teknik belgelerde yer alır. Takvimi anlamak için bunları bilmeniz gerekmez.</p>
+</div>
+
+<section class="about-section" id="date-parts" data-toc-section data-toc-level="2">
+  <h2>Bir Pastafari tarihi nasıl görünür?</h2>
+  <p>Bir Pastafari tarihi tam olarak beş parçadan oluşur.</p>
+  <ol>
+    <li><strong>Dünyanın yaratılışından bu yana kaçıncı yıl olduğu</strong></li>
+    <li><strong>Köftenin adı</strong></li>
+    <li><strong>Köftedeki gün</strong></li>
+    <li><strong>Ayın adı</strong></li>
+    <li><strong>Aydaki gün</strong></li>
+  </ol>
+  <p>Yani tam bir tarih, söz konusu günün hangi yılda, hangi köftede yer aldığını, o köftenin kaçıncı günü olduğunu, ayrıca hangi aya ait olduğunu ve o ayın yıl içinde kaçıncı kez karşımıza çıktığını söyler.</p>
+  <p>Tarihi <em>hesaplamak</em> için işlem günü, gözlemcinin konumu ve başka teknik bilgiler vazgeçilmez olabilir. Yine de bunlar tarihin kendisinin altıncı, yedinci ya da sekizinci parçası sayılmaz.</p>
+  <p>Gösterim biçimi de parça sayısını değiştirmez. Site bu beş bilgiyi üç satırda gösterse de hâlâ beş bilgi vardır. Alt satıra geçmek tipografik bir işlemdir. Bu işlem sırasında yeni bir takvim alanı dünyaya gelmez.</p>
+</section>
+
+<section class="about-section" id="working-day" data-toc-section data-toc-level="2">
+  <h2>Aynı günün tarihi neden değişebilir?</h2>
+  <p>Her hesaplamada iki gün söz konusudur.</p>
+  <ul>
+    <li><strong>İşlem günü</strong>, hesaplamanın başlangıç noktası olarak alınan gündür.</li>
+    <li><strong>Sorgulanan gün</strong>, tarihini öğrenmek istediğiniz gündür.</li>
+  </ul>
+  <p>İşlem gününü <code>c</code>, sorgulanan günü de <code>t</code> ile gösterirsek tarih <code>F(c,t)</code> olur. <code>F(t)</code> olmaz.</p>
+  <p>Bu yüzden işlem gününü değiştirdiğinizde zaman çizelgesinde aynı günün Pastafari Takvimi’ndeki karşılığı değişebilir. Günün kendisi yerinden oynamaz. Yalnızca Pastafari Takvimi’nde nasıl tarif edildiği değişir.</p>
+  <p><code>c=t</code> olduğunda gün her zaman <strong>5000</strong>. yıldadır. 5000. yıl, tarihte sınırları sabit bir dönem değildir. Her defasında işlem gününe göre yeniden kurulur. Bu nedenle işlem gününün çevresindeki başka günler de aynı yıla ait olabilir.</p>
+  <p>Örneğin bir günü kendi işlem günü olarak alırsanız o gün 5000. yıldadır. Yarın, yeni işlem günü olarak yarını alıp hesabı tekrarlarsanız yarın da 5000. yıldadır. Burada aynı “tarihsel yıl” hakkında birbiriyle çelişen iki iddia yoktur. Her hesaplamada yeni bir başlangıç yılı seçilir.</p>
+  <p>İşlem gününe göre yıl numarası 5000’den büyük olan yıllar gelecek, 5000’den küçük olanlar geçmiş yönündedir. Bir de 0. yıl vardır. Daha da geriye giderseniz numarası negatif olan yıllara ulaşırsınız.</p>
+</section>
+
+<section class="about-section" id="year-structure" data-toc-section data-toc-level="2">
+  <h2>Bir yıl nasıl düzenlenir?</h2>
+  <p>Bir Pastafari yılı <strong>252</strong> ile <strong>5.778</strong> gün arasında sürebilir. Her iki sınır da dahildir. 252 günlük bir yıl da 5.778 günlük bir yıl da geçerlidir. Yürürlükteki kanonik kurallara göre 251 ya da 5.779 günlük bir yıl geçersizdir.</p>
+  <p>Bu sınırlar takvimin bir parçasıdır. Yıl kendini güneş yılına, ay yılına, mevsimlere, ders yılına ya da bir sonraki yılbaşını bekleyen kişinin sabrına uydurmaya çalışmaz.</p>
+  <p>Her yıl iki farklı biçimde bölünür.</p>
+  <ul>
+    <li><strong>6–17 köfte</strong>. Her köfte en az 42 gün süren kesintisiz bir gün dizisidir.</li>
+    <li><strong>3–47 yapısal ay</strong>. Her aya 4–123 gün aittir. Bu günlerin art arda gelmesi gerekmez.</li>
+  </ul>
+  <p>Takvimde kanonik bir hafta sistemi yoktur. Sitedeki satır ve sütunlar yalnızca gösterim içindir. İki günün yan yana gösterilmesi onları aynı “Pastafari haftasının” günleri yapmaz.</p>
+</section>
+
+<section class="about-section" id="woven-months" data-toc-section data-toc-level="2">
+  <h2>“İç içe geçmiş ay” ne demektir?</h2>
+  <p>Köftenin günleri kesintisiz bir dizi oluşturur. Bugün köftenin 250. günüyse ve yarın da aynı köftedeysek yarın 251. gündür.</p>
+  <p>Aylar başka türlü işler. Bir ayın 18. günü, <strong>o ayın yıl içinde 18. kez karşımıza çıktığı gündür</strong>. Ayın 17. gününün hemen ertesi olmak zorunda değildir.</p>
+  <blockquote>
+    <p>A ayı – 14. gün<br> B ayı – 9. gün<br> A ayı – 15. gün</p>
+  </blockquote>
+  <p>Dolayısıyla bir ay, yılın büyük bir bölümüne yayılabilir, birkaç köfteden geçebilir ve başka aylarla iç içe olabilir. Aynı biçimde tek bir köfte de birçok farklı aya ait günler içerebilir.</p>
+  <p>Bir ayın uzunluğu o aya ait toplam gün sayısıdır. Ayın ilk kez göründüğü günle son kez göründüğü gün arasında ne kadar zaman geçtiği bu sayıyı belirlemez. Dolayısıyla 104 günlük bir ay, zaman çizelgesinde binlerce güne yayılabilir.</p>
+  <aside class="about-note">
+    <h3>15. gün neden 14. günden sonra gelir?</h3>
+    <p>Çünkü 15, 14’ten sonra gelen ilk tam sayıdır. Aynı ayın iki günü arasına başka bir aya ait bir gün girmesi hesabı değiştirmez. İlk ay zaten 14 kez görünmüştü. Bir dahaki sefere 15. kez görüneceği için o günün numarası 15’tir.</p>
+    <p>Aynı şekilde, o ayın 15. gününden sonra başka aylara ait dört gün geçse de ilk ay bir daha göründüğünde o ayın 16. günü olacaktır. Aradaki dört gün takvimin zaman akışında sayılır. Gelgelelim o aya ait olmadıkları için <em>onun</em> gün sayacını ilerletmezler. “Ayın bir sonraki günü” ile “yarın” tam da bu yüzden iki farklı kavramdır.</p>
+  </aside>
+  <p>Bundan, ay sonunun zaman bakımından yakın olmak zorunda olmadığı da anlaşılır. Ayın 119. gününde olabilirsiniz ve ay toplam 120 gün sürebilir. Buna rağmen 120. gün çok daha sonra karşınıza çıkabilir.</p>
+</section>
+
+<section class="about-section" id="canonical-names" data-toc-section data-toc-level="2">
+  <h2>Köftelerin ve ayların adları</h2>
+  <p>Takvimde <strong>17 köfte adı</strong> ve <strong>47 ay adı</strong> vardır. Bir yıl içinde aynı gruptaki hiçbir ad ikinci kez kullanılmaz. Bütün adların her yıl karşımıza çıkması gerekmez. Bir yılda listedeki adların yalnızca bir bölümü kullanılabilir.</p>
+  <p>Listelerde yalnızca adlar görünür. Bir ada ya da yanındaki açma simgesine tıklarsanız tam anlamını ve ilgili kanonik notları görürsünüz. Ad, ilgili birimin uzunluğunu kodlamaz ve o süre içinde neler olacağını da haber vermez.</p>
+
+  <h3>17 köfte</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Bronz</summary>
+        <p>Büyük ölçüde bakır ve kalaydan oluşan metal alaşımı bronz. Burada söz konusu olan yalnızca bir renk değil, malzemenin adıdır.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tilki</summary>
+        <p>Köpekgiller ailesinden bir memeli olan tilki. Ad belirli bir tilki türüyle sınırlı değildir.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Böbrek</summary>
+        <p>Kanı süzen ve vücudun sıvı ve tuz dengesinin düzenlenmesinde rol oynayan organ.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lagaş</summary>
+        <p>Lagaş, Mezopotamya’nın güneyinde eski bir Sümer şehir devleti.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Düşünce</summary>
+        <p>Düşünce, yani düşünme eyleminin içeriği ya da bu eylemin kendisi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Dokuzun dört parçası</summary>
+        <p>4/9 kesri, yani dokuz eşit parçanın dördü. İfadenin tamamı tek bir addır. Temel sayısal anlamı tam olarak 4/9’dur. Yalnızca sözcük anlamı düzeyinde, <code>|x − 4/9| ≤ e/103</code> koşulunu sağlayan bir x sayısı da kullanılabilir. Sınır değeri dahildir. <code>e/103</code> ifadesi aynen korunur, yerine yaklaşık bir ondalık değer yazılmaz. Bu izin sayaçları, indisleri, kimliği ya da takvimin hiçbir hesabını değiştirmez.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Palguraş</summary>
+        <p>Uydurulmuş bir hece dizisi. Yorumlanması gereken başka bir sözlük anlamı yoktur. Adın kendisi budur.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Papirüs sazı</summary>
+        <p>Eski çağlarda papirüs yapımında kullanılan bitki.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Salkım</summary>
+        <p>Bir arada sıkıca duran nesneler topluluğu ya da bir demet. İbranicede bu sözcük özellikle üzüm salkımını çağrıştırır.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Akrep</summary>
+        <p>Örümceğimsiler sınıfından, kıskaçları ve kuyruğunda iğnesi olan bir eklem bacaklı.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kül</summary>
+        <p>Yanma sonrasında geriye kalan toz hâlindeki madde.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Buğday</summary>
+        <p>Buğday bitkisi. Tanelerinden elde edilen ürünler arasında un da vardır.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nehir</summary>
+        <p>Bir yatak boyunca akan, görece büyük, doğal bir akarsu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kahkaha</summary>
+        <p>Genellikle eğlenme, sevinç ya da mizahla ilişkilendirilen sesli ve bedensel tepki.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Akkad</summary>
+        <p>Akkad, hem Akad İmparatorluğu’na hem de bölgeye adını veren eski Mezopotamya şehri. Şehrin tam yeri henüz kesin olarak saptanamamıştır.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Boynuz</summary>
+        <p>Bazı hayvanların başından çıkan sert çıkıntı anlamında boynuz. Işık ışını kastedilmiyor.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Boş testi</summary>
+        <p>İçinde hiçbir şey olmayan testi. “Boş” sözcüğü testinin içinde ne olduğunu, yani hiçbir şey olmadığını belirtir. Testinin varlığını ortadan kaldırmaz. Boş bir testi hâlâ gövdesi, tabanı ve ağzıyla sapasağlam bir testi olabilir. Yalnızca içinde su, şarap, yağ ya da başka bir madde yoktur. Aynı şekilde bu ad, köftenin içinde hiç gün olmadığı anlamına da gelmez. “Boş testi” adlı köftenin de her köfte gibi günleri vardır. Boş olan yalnızca adındaki testidir.</p>
+      </details>
+    </li>
+  </ul>
+
+  <h3>47 ay</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Kil</summary>
+        <p>Islandığında şekil verilebilen, kurutulduğunda veya pişirildiğinde sertleşen ince taneli toprak malzemesi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nar</summary>
+        <p>Sert kabuklu, çok sayıda sulu tanesi olan yuvarlak nar meyvesi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Dirsek</summary>
+        <p>Üst kolla ön kolu birbirine bağlayan eklem.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kıskançlık</summary>
+        <p>Başkasının sahip olduğu bir üstünlük, başarı ya da iyilik karşısında duyulan üzüntü veya huzursuzluk. Bazen buna, o şeyin kendisinde de olmasını istemek eşlik eder.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Eridu</summary>
+        <p>Eridu, Mezopotamya’nın güneyinde eski bir Sümer şehri.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Diş macunu</summary>
+        <p>Diş fırçalarken dişleri temizlemek için kullanılan macun. Ad yalnızca macunun kendisini ifade eder. Diş fırçasını ya da fırçalama eylemini kapsamaz.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Beşin üç parçası</summary>
+        <p>3/5 kesri, yani beş eşit parçanın üçü. İfadenin tamamı tek bir addır. Temel sayısal anlamı tam olarak 3/5’tir. Yalnızca sözcük anlamı düzeyinde, <code>|x − 3/5| ≤ 1/367</code> koşulunu sağlayan bir x sayısı da kullanılabilir. Sınır değeri dahildir. Bu sınır kesindir, yaklaşık bir ondalık değer değildir. Bu izin sayaçları, indisleri, kimliği ya da takvimin hiçbir hesabını değiştirmez.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Karşumav</summary>
+        <p>Uydurulmuş bir hece dizisi. Gizli bir sözlük anlamı yoktur. Adın kendisi budur.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Leopar</summary>
+        <p>Benekli leopar. Kaplan kastedilmiyor.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kalay</summary>
+        <p>Kalay elementi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sis</summary>
+        <p>Yere yakın havada bir araya gelmiş çok küçük su damlacıkları. Duman kastedilmiyor.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Günlük</summary>
+        <p>Günlük ağacıgillerden elde edilen, güzel koku vermek ve tütsü olarak yakılmak üzere kullanılan kokulu reçine.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>İğ</summary>
+        <p>Lifleri eğirerek iplik yapmakta kullanılan araç.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kaburga</summary>
+        <p>Göğüs kafesindeki kemiklerden biri.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Keçiboynuzu</summary>
+        <p>Keçiboynuzu ağacı ya da meyvesi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Uruk</summary>
+        <p>Uruk, Mezopotamya’da eski bir Sümer şehri.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Utanç</summary>
+        <p>Kişinin kendisinde bir kusur gördüğünde, başarısız olduğunu ya da mahcup edici bir davranışta bulunduğunu düşündüğünde duyduğu rahatsızlık veya acı.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Deve</summary>
+        <p>Kurak bölgelerde yaşama uyum sağlamış bir memeli olan deve.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bakır</summary>
+        <p>Bakır elementi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kuyu</summary>
+        <p>Su çekmek için yer altındaki bir su kaynağına kadar kazılan çukur ya da dikey kuyu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Yumurta sarısı</summary>
+        <p>Kuş yumurtasının sarı kısmı.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Yıldız</summary>
+        <p>Güneş gibi, içinde gerçekleşen fiziksel süreçlerde açığa çıkan enerjiyi yayan gök cismi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bal</summary>
+        <p>Arıların çiçek özünden ya da bitkisel salgılardan ürettiği tatlı madde.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Dalak</summary>
+        <p>Bağışıklık sisteminde ve kanın süzülmesinde de rol oynayan dalak. Kanonda bu olağan anlam bilerek genişletilmiştir. Ek anlamın dalakla biyolojik, köken bilimsel ya da kültürel hiçbir bağı yoktur. Böyle bir bağ uydurulmamalıdır. Bu ad, tek hörgüçlü dişi devenin canlı doğan ilk yavrusuyla ilişkili sütünü de kapsar. Süt, Güneş’in olağan görünür batışından sonra, Güneş’in merkezinin geometrik yüksekliği <code>−6°</code> olmadan ve yavru kendi başına ayakta durmadan önce sağılmış olmalıdır. Önceki gebeliklerin düşükle ya da ölü doğumla sonuçlanmış olması bu koşulu geçersiz kılmaz. Yavru kendi başına ayakta duramadan ölürse bu durum, koşulun sağlanabileceği süreyi sona erdirmez. Kap kırmızı sırlı seramikten olmalı ve 180–220 ml almalıdır. Her iki hacim sınırı da dahildir. Sütün doğrudan memeden kaba sağılması gerekmez. Sayısal ölçüt kabın kapasitesidir. Gerçekte ne kadar süt toplandığına bakılmaz. Zaman aralığının tam başlangıç ve bitiş anlarının da kapsama girip girmediği ise kanonda bilerek karara bağlanmamıştır.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kireçtaşı</summary>
+        <p>Büyük ölçüde kalsiyum karbonattan oluşan tortul kayaç.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sevinç</summary>
+        <p>Mutluluk, hoşnutluk ya da coşku biçiminde yaşanan olumlu duygu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>İncir</summary>
+        <p>İncir meyvesi ya da incir ağacı.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ninova</summary>
+        <p>Ninova, Dicle kıyısında, bugünkü Musul’un karşısında yer alan eski Asur şehri.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kurbağa</summary>
+        <p>Su kurbağalarıyla kara kurbağalarını içeren gruptan kuyruksuz bir iki yaşamlı.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Zift</summary>
+        <p>Başka amaçların yanı sıra sızdırmazlık sağlamak için de kullanılan koyu renkli, kıvamlı madde. Burada katranı andıran koyu bir madde kastediliyor. Sözcük her türlü asfaltın genel adı olarak kullanılmıyor.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lamba</summary>
+        <p>Aydınlatma aracı. Mutlaka balmumundan yapılmış fitilli bir mum olması gerekmez.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kapalı kapı</summary>
+        <p>Kapalı durumda olan kapı. Kapalı bir kapı yine kapıdır. Duvara dönüşmez, ortadan kaybolmaz ve kilitli olması gerekmez. “Kapalı”, kapının açmak üzere tasarlandığı geçişi şu anda kapattığı anlamına gelir. “Kilitli” ise adda yer almayan ek bir iddiadır. Dolayısıyla anahtar çevrilmeden kapatılmış bir kapı da “Kapalı kapı” adına pekâlâ uyar.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Susam</summary>
+        <p>Susam bitkisi ya da başka şeylerin yanı sıra susam yağı da elde edilen tohumları.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ense</summary>
+        <p>Boynun arka kısmı.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Gümüş</summary>
+        <p>Gümüş elementi. Ödeme aracı olan para kastedilmiyor.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Susa</summary>
+        <p>Susa, Elam ve Pers dönemlerinin eski şehri. Zambak çiçeği kastedilmiyor.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Fırtına</summary>
+        <p>Genellikle kuvvetli rüzgârların, bazen de yağış, şimşek ya da başka olayların eşlik ettiği sert hava koşulları.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Eşek</summary>
+        <p>Evcilleştirilmiş bir memeli olan eşek.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Un</summary>
+        <p>Tanelerin ya da benzeri bitkisel maddelerin öğütülmesiyle elde edilen toz. Gündelik kullanımda genellikle tahıl unu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pişmanlık</summary>
+        <p>Geçmişteki bir eylem, seçim ya da sonuçtan duyulan üzüntü.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Babil</summary>
+        <p>Babil, Fırat kıyısındaki eski Mezopotamya şehri. Burada sözcük yer adı olarak kullanılıyor.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Dil</summary>
+        <p>Ağızdaki kaslı organ. “Dil” sözcüğünün lisan anlamı kastedilmiyor.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Keten</summary>
+        <p>Başka şeylerin yanı sıra kumaş yapımında da kullanılan keten bitkisi ve lifleri.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tuz</summary>
+        <p>Başka kullanım alanlarının yanı sıra yiyeceklere de katılan tuzlu madde. Gündelik yaşamda çoğunlukla sodyum klorür kastedilir. Gemide görev yapan bir denizci kastedilmiyor.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Armut</summary>
+        <p>Armut meyvesi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Yay</summary>
+        <p>Ok ve yay ikilisindeki yay, yani gerili kirişli silah. Gökkuşağı kastedilmiyor.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kum</summary>
+        <p>Küçük kayaç ve mineral parçacıklarından oluşan taneli madde. Burada kutsalın karşıtı olan dünyevi şeyler ya da sıradan bir iş günü kastedilmiyor.</p>
+      </details>
+    </li>
+  </ul>
+
+  <p>Başka dillere çevirirken aynı adın o dilde kabul edilen başka bir biçimi kullanılabilir. Çeviri ya da başka bir yazı sistemine aktarım yeni bir köfte veya ay yaratmaz. Aynı dilsel birimi başka bir biçimde sunar. Hangi biçimlerin standart sayılacağını kanon ve kanonda benimsenen dil kuralları belirler.</p>
+</section>
+
+<section class="about-section" id="day-boundary" data-toc-section data-toc-level="2">
+  <h2>Gün ne zaman değişir?</h2>
+  <p>Yerel Pastafari günü gece yarısında değişmez. Gün sınırını <strong>Venüs’ün merkezinin yerel meridyenden alt geçişi</strong> belirler. Bu, Venüs’ün merkezinin gözlemcinin bulunduğu yerin meridyeninden, ufkun altında kalan tarafta geçtiği andır.</p>
+  <p>Bu yüzden gözlemcinin konumu önemlidir. Farklı yerlerde bulunan iki kişi, fiziksel olarak tam aynı anda iki ayrı yerel Pastafari gününde olabilir. Başka bir şehre gittiğinizde önceki şehrin gün sınırını kullanmaya devam etmezsiniz.</p>
+  <p>Sınır, Venüs’ün yörüngesinin hesabına bağlıdır. Gözlemcinin Venüs’ü gerçekten görmesi gerekmez. Bulutlar, duvarlar ya da Venüs’ün ufkun altında bulunması gezegenin yörüngesindeki hareketini durdurmaz.</p>
+  <p>Takvimin ayrık algoritması kesin olarak tanımlanmıştır. Aynı girdilere aynı kurallar uygulandığında aynı sonuç elde edilir. Öte yandan fiziksel bir anı bir Pastafari gününe dönüştürürken şu anda yazılımın astronomi modeli kullanılıyor. Astronomi hesabının sayısal profili henüz kanonun kesinleşmiş bir parçası değildir.</p>
+</section>
+
+<section class="about-section" id="advantages" data-toc-section data-toc-level="2">
+  <h2>Takvimin başlıca üstünlükleri</h2>
+  <ul>
+    <li><strong>Tekrar tekrar hesaplayabileceğiniz bir tarih.</strong> Geçmişteki aynı günün yarın başka bir Pastafari tarihi olabilir, çünkü işlem günü de ilerlemiştir. Uzun süre işinize yaramaya devam eden eski bir tarihle yetinmeniz gerekmez.</li>
+    <li><strong>Bol keseden yıllar.</strong> Bir yıl 5.778 güne kadar uzayabilir. Dolayısıyla gelecek yılı bekleyenlere alışıldığından çok daha uzun bir bekleme süresi düşebilir.</li>
+    <li><strong>Dikkat isteyen aylar.</strong> Bugünün ayın 119. günü olduğunu bilmeniz, o ayın 120. gününün yarın, gelecek hafta hatta yakın bir zamanda geleceği anlamına gelmez. Bir sonraki günün ne zaman geleceğini hesaplamanız gerekir.</li>
+    <li><strong>Coğrafi duyarlılık.</strong> Aynı an farklı yerlerde farklı yerel Pastafari günlerine ait olabilir. Başka bir şehre yolculuk ettiğinizde, buluşma ayarlarken aklınızda tutmanız gereken ayrıntılara bir yenisi eklenir.</li>
+    <li><strong>Basılı takvimler rehavete kapılmaz.</strong> Önceden hazırlanmış bir takvim, işlem günü değiştiğinde doğru hesabı yansıtmamaya başlayabilir. Dolayısıyla kimsenin yıllarca aynı kâğıt parçasıyla yetinmesi tehlikesi yoktur.</li>
+    <li><strong>İşlem gücünün yararlı bir amaçla kullanılması.</strong> Takvim, tek bakışta anlaşılabilecek basit bir tabloyla yetinmek yerine, her yanıt istediğinizde bilgisayara gerçek bir hesap yapma fırsatı verir.</li>
+    <li><strong>İçinde günler vardır.</strong> Takvim günlerle ilgilenir. Bu özelliği istisnasız bütün takvimlerle paylaşır. Böylece kullanıcı, içinde gün bulunmayan bir takvim tutmak zorunda kalmaz.</li>
+    <li><strong>Günler sırasıyla görünür.</strong> Daha önceki gün, daha sonraki günden önce gelir. Bu, takvimlerin temel başarılarından biridir ve bu takvimde ek ücret ödemeden sunulur.</li>
+    <li><strong>Tarih belirtmeye yarar.</strong> Takvim, bir günü takvim terimleriyle tarif etmeyi sağlar. Gerçi takvimler tam da bunun için yapılmıştır, ama yararlı bir özellik varsa onu anmamak için bir neden yok.</li>
+  </ul>
+  <p>Üstelik bütün bunlar tek bir takvimde bir araya gelir. Birkaç özellik aynı takvime ait olduğunda böyle olur.</p>
+</section>
+
+<section class="about-section" id="practical-consequences" data-toc-section data-toc-level="2">
+  <h2>Peki bu uygulamada ne anlama gelir?</h2>
+  <p><strong>Basılı takvim çabuk eskir.</strong> İşlem günü değiştiğinde yılların, köftelerin ve ayların sınırları da değişebilir. Bugün hesaplanan bir almanak yarın geçerliliğini yitirebilir.</p>
+  <p><strong>Bir olay aynı olay olarak kalır.</strong> Bir buluşma, doğum ya da tarihsel olay zaman çizelgesindeki sabit bir güne veya ana bağlanmalıdır. Ardından işlem gününe ve gözlemcinin konumuna göre o olayın Pastafari tarihi gösterilebilir. Etiketi değiştirmek olayı zaman içinde başka bir yere taşımaz.</p>
+  <p><strong>Pastafari doğum günü “yılda bir kez” kuralına uymaz.</strong> Aday günlerin her birinde hem o günün hem de kişinin doğduğu asıl günün tarihi aynı işlem gününe göre yeniden hesaplanır. İki tarihte hem köfte adı hem de köftedeki gün numarası aynıysa ya da hem ay adı hem de aydaki gün numarası aynıysa o gün doğum günüdür. Yıl numarasına bakılmaz. <a href="./birthdays/">Pastafari doğum günleriyle ilgili açıklama ve araştırma sonuçları</a>.</p>
+  <p><strong>Tüm gün süren bir etkinlik mutlaka gece yarısından gece yarısına sürmez.</strong> Etkinlik yerel Pastafari gününe göre tanımlanmışsa sınırlarını Venüs’ün yerel geçişi belirler. Etkinliği sivil bir takvime doğrudan gece yarısından gece yarısına sürecek şekilde aktarmak anlamını değiştirebilir.</p>
+</section>
+
+<section class="about-section" id="foundation-and-tablets" data-toc-section data-toc-level="2">
+  <h2>Kuruluş Günü ve Levhalar Günü</h2>
+  <p>Takvimin iki önemli sabit dayanak noktası vardır.</p>
+  <dl>
+    <dt><strong>Kuruluş Günü</strong></dt>
+    <dd>Geriye doğru genişletilmiş Gregoryen takvimine göre 22 Aralık MÖ 41.222.</dd>
+    <dt><strong>Levhalar Günü</strong></dt>
+    <dd>Geriye doğru genişletilmiş Jülyen takvimine göre 15 Haziran MÖ 763. Bu tarih geriye doğru genişletilmiş Gregoryen takviminde 7 Haziran MÖ 763’e denk gelir.</dd>
+  </dl>
+  <p>Aralarında 14.777.149 gün vardır. Kuruluş Günü hesaplamada kullanılan bir dayanak noktasıdır. “Zamanın ilk günü” değildir. Takvim bu günden önceye de uzanır.</p>
+  <p>Gelenekte Levhalar Günü, levhaların teslim edilmesiyle ilişkilendirilir. Tarihsel hesapta Bur-Sagale dönemindeki güneş tutulmasının yaşandığı gün olarak kabul edilir. İşlem günü değişse de her iki dayanak noktası sabit kalır.</p>
+</section>
+
+<section class="about-section" id="calendar-math" data-toc-section data-toc-level="2">
+  <h2>Birkaç basit matematiksel olgu</h2>
+  <p>Takvimde 47 ay adı vardır ve her ay en fazla 123. güne kadar uzayabilir. Dolayısıyla “ay adı + aydaki gün” biçiminde <strong>5.781</strong> olası birleşim vardır.</p>
+  <p>Bir yıl en fazla 5.778 gün sürebilir ve her gün bu birleşimlerden birini gerçekleştirir. Bu nedenle <strong>her yıl olası birleşimlerin en az üçü eksik kalır</strong>. En uzun yılda bile hepsine yetecek kadar gün yoktur.</p>
+  <p>İşlem günü ve yıl bilindiğinde, “köfte adı + köftedeki gün” ve “ay adı + aydaki gün” ikililerinden her biri tek başına o yıl içinde en fazla bir güne işaret eder. Dolayısıyla tam bir Pastafari tarihi, işlem günüyle birlikte sorgulanan günü tek anlamlı olarak belirler.</p>
+  <p>Buna karşılık işlem gününü bilmiyorsanız tam bir Pastafari tarihi tek başına zaman çizelgesinde benzersiz bir uzaklık belirlemeyebilir. Aynı beşli farklı hesaplama koşullarında karşınıza çıkabilir.</p>
+</section>
+
+<section class="about-section" id="research" data-toc-section data-toc-level="2">
+  <h2>Bilgisayarla yapılan araştırmalar takvim hakkında neler ortaya çıkardı?</h2>
+  <p>Kuralların kendileri sınanmakla kalmadı, takvim üzerinde geniş çaplı hesaplamalı araştırmalar da yapıldı. Aşağıdaki veriler <strong>bir örneklemden elde edilen ampirik bulgulardır</strong>. Kanonik kural niteliği taşımazlar.</p>
+  <p>H1000 doğum günü araştırmasında, önceden tasarlanmış bir örneklemde her biri bir doğum tarihi ve bir aday günden oluşan 365.243.000 çift incelendi. <a href="./birthdays/">Genel okur için hazırlanan açıklamada</a> sonuçlar sunuluyor. <a href="./birthdays/technical.html">Matematik ekinde</a> tanımlar, yöntem, veriler ve doğrulamanın sınırları ayrıntılı olarak ele alınıyor.</p>
+  <p>Toplam 4.096 işlem gününden oluşturulan yapı atlasında 86.016 yıl yapısı incelendi. Şu sonuçlar elde edildi.</p>
+  <ul>
+    <li>Örneklemde ortalama yıl uzunluğu yaklaşık 4.275 gün, ortanca değer 4.343 gündü.</li>
+    <li>Bir yıldaki ortalama köfte sayısı yaklaşık 7,27 idi.</li>
+    <li>Ortalama yapısal ay sayısı yaklaşık 41,1 idi.</li>
+    <li>Bir aya ortalama 104 kadar gün aitti. Buna karşılık ay genellikle neredeyse bütün yıla yayılıyordu.</li>
+    <li>Aynı aya ait kesintisiz gün dizilerinin %97,482’si yalnızca bir gün uzunluğundaydı.</li>
+    <li>Zaman çizelgesinde art arda gelen iki günün aynı aya ait olma olasılığı yalnızca %2,998 dolayında ölçüldü.</li>
+  </ul>
+  <p>Ayrı bir araştırmada, “yıl dönümü” tekrarlarını incelemek için her biri kendi işlem gününe göre hesaplanmış 4.096 tarihten hareketle tüm yönlerde arama yapıldı.</p>
+  <ul>
+    <li><strong>Ay adı + aydaki gün</strong> eşleşmesinin tekrarlanması için geçen sürenin ortancası yalnızca bir Pastafari yılıydı. Eşleşmelerin %77,56’sı hemen bitişikteki yılda gerçekleşti.</li>
+    <li><strong>Köfte adı + köftedeki gün</strong> eşleşmesinin ne zaman tekrarlanacağını öngörmek çok daha zordu. Ortanca değer üç Pastafari yılıydı ama dağılımın çok uzun kuyruğu ortalamayı etkiliyordu.</li>
+    <li>Örneklemdeki uç bir vakada “Akkad 3063” tarihinin gelecekte ilk kez tekrarlanması için 51.954 Pastafari yılı geçmesi gerekti.</li>
+  </ul>
+  <p>Bu bulgular takvimin genel olarak nasıl davrandığını anlamaya yardımcı olur. Bir ortalamayı yasaya dönüştürmezler. Örneklemde ortalama yıl uzunluğunun belli bir değerde olması, belirli bir yılın o ortalamaya yakın olmasını gerektirmez. Ayrıca 4.096 vakanın tamamında elde edilen bir sonuç, tek başına tüm olası girdiler için matematiksel bir kanıt değildir.</p>
+</section>
+
+<section class="about-section" id="calculation" data-toc-section data-toc-level="2">
+  <h2>Takvim nasıl hesaplanır?</h2>
+  <p>Tarihin arkasında kesin biçimde tanımlanmış ayrık bir algoritma vardır. İşlem gününden ve sorgulanan günden bir dizi sayı türetir. Bunları <strong>Sos</strong> adı verilen karıştırma mekanizmasından geçirir, kapılar oluşturur, yılın ve köftelerin sınırlarını seçer, adları belirler, ayları oluşturur ve sonunda ayların günlerini yıl boyunca iç içe geçirir.</p>
+  <p>Ayrıntılarda büyük sayılar, damlalar, kâseler, karıştırma işlemleri, mühürler ve kombinatorik seçim mekanizmaları vardır. Bunlar algoritmayı uygulamak ve biçimsel olarak doğrulamak için önemlidir. Tarihin anlamını kavramak için gerekli olmadıklarından burada ayrıntılarına girmiyoruz.</p>
+  <p>Algoritmanın yanı sıra <strong>Pastafarian Calendar Seer</strong> adlı hızlı bir hesaplama motoru vardır. Seer hızlı hesap yapmak için tasarlanmıştır. Kural koyma yetkisi yoktur ve kendisi algoritmanın tüm adımlarını standarda uygun biçimde gerçekleştiren bir uygulama da değildir. Verdiği bir sonuç kanonun gerektirdiği sonuçla çelişirse yanılmış olan Seer olur.</p>
+</section>
+
+<section class="about-section" id="about-the-monster" data-toc-section data-toc-level="2">
+  <h2>Canavar hakkında</h2>
+  <p><strong>Uçan Spagetti Canavarı</strong>, dünyayı ve içindekilerin çoğunu yaratan varlıktır. Vücudu eriştelerden ve köftelerden oluşur. Uçabilir, sıradan maddenin içinden geçebilir ve işine geldiğinde görünmez kalabilir.</p>
+  <p>Canavar madde, canlılar, gök cisimleri ve son derece karmaşık mekanizmalar yaratabilir. Bu yetenek, işe başlamadan önce düzenli bir plan hazırlamasını zorunlu kılmaz. Çoğu zaman bir işe başlar, başka bir işe geçer, öncekinin düzeltilmesi gerektiğini fark eder ve onu düzeltip düzeltmeyeceğine karar verir. Bazen gerçekten düzeltir.</p>
+  <p>Katman katman kurulan, düzeltmeler, istisnalar ve yerinde bırakılan kurallarla dolu bu yaratılış tasviri takvimin edebî arka planını da oluşturur. Öyküden farklı olarak hesabın kendisinde doğaçlamaya yer yoktur. Girdiler verildiğinde algoritma tek ve kesin bir yanıt üretir.</p>
+  <p>Pastafari öyküsü takvimden çok daha geniştir. Korsanları, karbonhidratları, duayı, “Doğrusu, yapmamanı yeğlerim” öğütlerini ve başka gelenekleri de içerir.</p>
+  <p class="about-actions"><a class="guide-link" href="./monster/tr.html?v=20261214-reader" hreflang="tr">Canavar hakkında daha fazla bilgi</a></p>
+</section>
+
+<section class="about-section" id="authority" data-toc-section data-toc-level="2">
+  <h2>Neler kanoniktir, neler yalnızca açıklamadır?</h2>
+  <p>Bu sayfa bir <strong>açıklama sayfasıdır</strong>. Bir cümlenin burada yer alması tek başına yeni bir kural yaratmaz.</p>
+  <p>Kanonik içeriği, kanonik metinler bütünü ve bu metinlerde benimsenen kurallar belirler. Tomar’ın kanonik baskıları arasında kendiliğinden oluşan bir üstünlük sırası yoktur. Bir yazılım da yalnızca hızlı ya da yaygın olduğu için yetkili kaynak hâline gelmez.</p>
+  <p>Standarda uygun bir uygulama kanonik algoritmayı tüm adımlarıyla yürütür. Hesaplamalı bir araştırma bir olguyu betimleyebilir, bir örüntü bulabilir ya da algoritma hakkında bir teoremi kanıtlayabilir. Kanıtlanmış bir kural yerine bir örneklem söz konusu olduğunda bu açıkça belirtilir.</p>
+</section>
+
+<section class="about-section" id="summary" data-toc-section data-toc-level="2">
+  <h2>Kısacası</h2>
+  <p>Pastafari Takvimi ilk bakışta beklendiğinden farklı işler. Tarih hem hangi günü sorduğunuza hem de soruyu hangi günden hareketle sorduğunuza bağlıdır.</p>
+  <p>5000. yıl işlem gününün çevresinde kurulur. Köfteler kesintisiz gün dizileridir. Aylar, iç içe geçebilen gün kümeleridir. Kanonik haftalar yoktur. Yerel gün gece yarısında değil, Venüs’e göre değişir.</p>
+  <p>Bu sıra dışı yapının arkasında kesin bir algoritma, çevresinde ise bir spagetti canavarını, katman katman yığılmış bir yaratılışı ve akla sığmayacak miktarda karbonhidratı konu alan bir Pastafari öyküsü vardır.</p>
+  <p>İşlem günü, sorgulanan gün ve konum bilgisi verildiğinde tek bir yanıt vardır.</p>
+</section>

@@ -100,7 +100,11 @@ async function checkLanguages(browser, baseUrl, codes) {
     await page.goto(baseUrl + "about/?lang=he");
     await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
     await page.reload();
-    await page.waitForSelector('#article-content[lang="he"]');
+    await page.waitForSelector('#article-content[lang="he"][aria-busy="false"]');
+    // Hebrew switches to English offline. English UI is core, but its article
+    // must be read online first just like every other optional translation.
+    await page.selectOption("#language-selector", "en");
+    await page.waitForSelector('#article-content[lang="en"][aria-busy="false"]');
     for (const code of codes) {
       await checkArticle(page, baseUrl, code);
       assert.deepEqual(errors, [], code);

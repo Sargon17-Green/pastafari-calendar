@@ -8,7 +8,7 @@ The owner removed mandatory human approval on 14 December 2026. This applies to 
 
 The translation sources are the Hebrew [calendar article](https://github.com/Sargon17-Green/pastafari-calendar/blob/c2dbf4f3b125df32c1570590fd1b4493873d9803/docs/about/content/he.html) and [Monster page](https://github.com/Sargon17-Green/pastafari-calendar/blob/c2dbf4f3b125df32c1570590fd1b4493873d9803/docs/about/monster/index.html). The latter includes the 21 editorial responses in the penguin appendix. The older 28-section translations were excluded.
 
-New article pairs covered in this change — fa, fi, fil, fo, fy, gl, gu, ha, hi, hr, ht, hu, id, is, it, ja, jv, lb, mk, ms, nb, nl, nn, pt, ro, ru, sk, sr, zh.
+New article pairs covered in this change — fa, fi, fil, fo, fy, gl, gu, ha, hi, hr, ht, hu, id, is, it, ja, jv, lb, mk, ms, nb, nl, nn, pt, ro, ru, sk, sr, sv, tr, uk, ur, vi, zh.
 
 ## Earlier editions
 
@@ -48,6 +48,11 @@ Display labels come from website locale resources in the stable order of `docs/i
 | pt | [Object-Pascal+Português](https://github.com/Sargon17-Green/Pastafarian-Calendar/blob/d9e5399bf33aa47c57c3fd57eb9e523169e01638/src/SourceLanguageCatalog.pas) | 9 |
 | ro | [J+Română](https://github.com/Sargon17-Green/Pastafarian-Calendar/blob/7de1522b740991206181e2bb6a6baf3dfd13c945/src/source_language_catalog.ijs) | 7 |
 | sr | [Red+српски](https://github.com/Sargon17-Green/Pastafarian-Calendar/blob/944269d78153cbb786d1c96a0a60f1b636cbf594/src/source-language-catalog.red) | 64 |
+| sv | [Haxe+Svenska](https://github.com/Sargon17-Green/Pastafarian-Calendar/blob/bdc59d288da262e2745bd8d81102410dee95574a/src/pastafari/catalog/SourceLanguageCatalog.hx) | 2 |
+| tr | [Python+Türkçe](https://github.com/Sargon17-Green/Pastafarian-Calendar/blob/0e4e75886dea4f4c7e0b6e39cce79e1d66f046f4/src/pastafari_calendar/source_language_catalog.py) | 8 |
+| uk | [Chapel+Українська-мова](https://github.com/Sargon17-Green/Pastafarian-Calendar/blob/765503bcdc4d4d4194c410be8424ef55a45d362f/src/SourceLanguageCatalog.chpl) | 8 |
+| ur | [Smalltalk+اردو](https://github.com/Sargon17-Green/Pastafarian-Calendar/blob/9afa8dd9da048729ebfd9cbdc98a19695e0c3e37/src/PSTSourceLanguageCatalog.st) | 11 |
+| vi | [Elixir+tiếng-Việt](https://github.com/Sargon17-Green/Pastafarian-Calendar/blob/748319ac9b83e9c7fa6c0fc85372c858b5e76eb9/lib/pastafari_calendar_elixir_vietnamese/source_language_catalog.ex) | 9 |
 | zh | [COBOL+简体中文](https://github.com/Sargon17-Green/Pastafarian-Calendar/blob/b1b44fd41701df0c4d1a862ac30f14a44646003e/src/source_language_catalog.cob) | 9 |
 
 At cutlet 8 the Galician implementation says *cana de azucre* (sugar cane). The Hebrew explanation concerns papyrus. The site's *Papiro* and the translated explanation preserve that meaning. The Serbian catalogue is in Cyrillic while the website uses Latin script, accounting for the high number of differences. The Kyrgyz comparison was excluded because the catalogue did not match the digest in its lock file. No implementation catalogue or calendar algorithm has been changed.

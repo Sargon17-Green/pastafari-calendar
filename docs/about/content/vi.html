@@ -1,0 +1,569 @@
+<div class="about-section about-lead" id="about-calendar">
+  <p><strong>Lịch Pastafari</strong> được thiết kế có chủ ý với cấu trúc khác thường, khó đoán bằng trực giác. Cách ghi ngày tháng của một ngày phụ thuộc cả vào ngày ta muốn mô tả lẫn ngày ta lấy làm mốc để tính.</p>
+  <p>Lịch có năm, cốt-lết và tháng. Nhưng năm không có độ dài cố định, cốt-lết và tháng là hai cách chia năm khác nhau, các tháng có thể biến mất rồi xuất hiện trở lại trong năm, và chính điển không quy định tuần.</p>
+  <p>Trang này giải thích Lịch Pastafari là gì, cách đọc ngày tháng và ý nghĩa thực tế của cấu trúc ấy. Các chi tiết về toán học và mật mã học dùng để triển khai lịch có trong tài liệu kỹ thuật. Bạn không cần biết những chi tiết đó mới hiểu được lịch.</p>
+</div>
+
+<section class="about-section" id="date-parts" data-toc-section data-toc-level="2">
+  <h2>Ngày tháng theo lịch Pastafari trông như thế nào?</h2>
+  <p>Cách ghi ngày tháng theo lịch Pastafari có đúng năm thành phần.</p>
+  <ol>
+    <li><strong>Năm kể từ khi thế giới được tạo ra</strong></li>
+    <li><strong>Tên cốt-lết</strong></li>
+    <li><strong>Số thứ tự của ngày trong cốt-lết</strong></li>
+    <li><strong>Tên tháng</strong></li>
+    <li><strong>Số thứ tự của ngày trong tháng</strong></li>
+  </ol>
+  <p>Nói cách khác, cách ghi đầy đủ cho biết ngày đó nằm trong năm nào, thuộc cốt-lết nào và đứng thứ mấy trong cốt-lết, thuộc tháng nào và là lần xuất hiện thứ mấy của tháng đó trong năm.</p>
+  <p>Ngày tính toán, vị trí của người quan sát và các chi tiết kỹ thuật khác có thể rất cần thiết để <em>tính</em> ngày tháng, nhưng chúng không phải là thành phần thứ sáu, thứ bảy hay thứ tám của bản thân ngày tháng ấy.</p>
+  <p>Cách trình bày cũng không làm thay đổi số thành phần. Nếu trang web in năm thông tin trên ba dòng thì vẫn là năm thông tin. Xuống dòng là một thao tác dàn chữ. Nó không khai sinh thêm một trường dữ liệu cho lịch.</p>
+</section>
+
+<section class="about-section" id="working-day" data-toc-section data-toc-level="2">
+  <h2>Vì sao cùng một ngày lại có thể mang ngày tháng khác nhau?</h2>
+  <p>Mỗi phép tính đều dựa vào hai ngày.</p>
+  <ul>
+    <li><strong>Ngày tính toán</strong> – ngày được lấy làm mốc để tính.</li>
+    <li><strong>Ngày cần tìm</strong> – ngày ta muốn biết được ghi như thế nào trên lịch.</li>
+  </ul>
+  <p>Nếu ký hiệu ngày tính toán là <code>c</code> và ngày cần tìm là <code>t</code>, thì ngày tháng được biểu diễn bằng <code>F(c,t)</code>, chứ không phải <code>F(t)</code>.</p>
+  <p>Vì thế, khi đổi ngày tính toán, cùng một ngày trên dòng thời gian có thể được ghi khác đi trong lịch Pastafari. Bản thân ngày ấy không xê dịch. Chỉ có cách lịch Pastafari mô tả nó thay đổi.</p>
+  <p>Khi <code>c=t</code>, ngày đó luôn nằm trong năm <strong>5000</strong>. Năm 5000 không phải là một giai đoạn cố định trong lịch sử. Năm này được dựng lại theo ngày tính toán, nên những ngày khác xung quanh ngày tính toán cũng có thể thuộc năm này.</p>
+  <p>Chẳng hạn, nếu lấy một ngày làm ngày tính toán cho chính nó thì ngày ấy nằm trong năm 5000. Nếu hôm sau ta tính lại và lấy hôm sau làm ngày tính toán mới, hôm sau cũng nằm trong năm 5000. Không có hai phát biểu mâu thuẫn về cùng một “năm trong lịch sử” ở đây. Mỗi phép tính chọn một năm gốc mới.</p>
+  <p>Tính từ ngày tính toán, những năm mang số lớn hơn 5000 nằm về phía tương lai, còn những năm mang số nhỏ hơn 5000 nằm về phía quá khứ. Cũng có năm 0 và nếu tiếp tục đi ngược thời gian thì đến các năm mang số âm.</p>
+</section>
+
+<section class="about-section" id="year-structure" data-toc-section data-toc-level="2">
+  <h2>Một năm có cấu trúc ra sao?</h2>
+  <p>Một năm Pastafari có thể có từ <strong>252</strong> đến <strong>5.778</strong> ngày, tính cả hai đầu mút. Năm có 252 ngày hợp lệ, năm có 5.778 ngày cũng hợp lệ. Theo các quy tắc hiện hành của chính điển, năm có 251 hoặc 5.779 ngày không hợp lệ.</p>
+  <p>Những giới hạn này là một phần của lịch. Năm không cố khớp với năm mặt trời, năm mặt trăng, mùa, năm học hay sức kiên nhẫn của người đang đợi Tết năm sau.</p>
+  <p>Mỗi năm được chia theo hai hệ thống riêng biệt.</p>
+  <ul>
+    <li><strong>6–17 cốt-lết</strong>. Mỗi cốt-lết là một chuỗi ngày liên tiếp, dài ít nhất 42 ngày.</li>
+    <li><strong>3–47 tháng cấu thành năm</strong>. Mỗi tháng có 4–123 ngày thuộc về mình, nhưng các ngày ấy không nhất thiết phải liên tiếp.</li>
+  </ul>
+  <p>Chính điển của lịch không có hệ thống tuần. Hàng và cột trên trang web chỉ là cách bố trí để hiển thị. Hai ngày nằm cạnh nhau trên màn hình không vì thế mà thuộc cùng một “tuần Pastafari”.</p>
+</section>
+
+<section class="about-section" id="woven-months" data-toc-section data-toc-level="2">
+  <h2>“Tháng đan xen” nghĩa là gì?</h2>
+  <p>Các ngày trong cốt-lết nối tiếp nhau. Nếu hôm nay là ngày thứ 250 của một cốt-lết và ngày mai vẫn thuộc cốt-lết đó thì ngày mai là ngày thứ 251.</p>
+  <p>Tháng thì khác. Ngày 18 của một tháng là <strong>lần thứ 18 tháng đó xuất hiện trong năm</strong>. Nó không nhất thiết phải rơi vào ngày liền sau ngày 17.</p>
+  <blockquote>
+    <p>Tháng A – ngày 14<br> Tháng B – ngày 9<br> Tháng A – ngày 15</p>
+  </blockquote>
+  <p>Vì vậy, một tháng có thể trải dài qua phần lớn năm, đi qua nhiều cốt-lết và đan xen với các tháng khác. Tương tự, một cốt-lết có thể chứa các ngày thuộc nhiều tháng.</p>
+  <p>Độ dài của tháng là tổng số ngày thuộc tháng đó, không phải số ngày đã trôi qua từ lần xuất hiện đầu tiên đến lần cuối cùng. Do đó, một tháng có 104 ngày vẫn có thể trải dài hàng nghìn ngày trên dòng thời gian.</p>
+  <aside class="about-note">
+    <h3>Tại sao ngày 15 lại đến sau ngày 14?</h3>
+    <p>Vì 15 là số nguyên tiếp theo sau 14. Việc một ngày của tháng khác chen vào giữa hai lần xuất hiện của tháng này không làm thay đổi phép đếm. Tháng đầu tiên đã xuất hiện 14 lần. Lần kế tiếp là lần thứ 15, nên nó mang số 15.</p>
+    <p>Cũng vậy, nếu sau ngày 15 của tháng đó có bốn ngày thuộc các tháng khác, thì lần kế tiếp tháng ban đầu xuất hiện vẫn là ngày 16 của nó. Bốn ngày xen giữa được tính theo trình tự thời gian của lịch, nhưng không thuộc tháng đó nên không làm tăng số đếm ngày <em>của tháng ấy</em>. Đó chính là lý do “ngày tiếp theo trong tháng” và “ngày mai” là hai khái niệm khác nhau.</p>
+  </aside>
+  <p>Điều đó cũng có nghĩa là cuối tháng chưa chắc đã gần. Hôm nay có thể là ngày thứ 119 trong tổng số 120 ngày của một tháng, nhưng có thể còn rất lâu nữa mới đến ngày thứ 120.</p>
+</section>
+
+<section class="about-section" id="canonical-names" data-toc-section data-toc-level="2">
+  <h2>Tên cốt-lết và tên tháng</h2>
+  <p>Lịch có <strong>17 tên cốt-lết</strong> và <strong>47 tên tháng</strong>. Trong một năm, không tên nào lặp lại trong cùng một nhóm. Không nhất thiết năm nào cũng có đủ mọi tên. Một năm có thể chỉ dùng một phần danh mục.</p>
+  <p>Các danh sách chỉ hiển thị tên. Nhấn vào tên hoặc biểu tượng mở bên cạnh để xem nghĩa chính xác và các chú thích liên quan trong chính điển. Tên không mã hóa độ dài của đơn vị thời gian, cũng không dự báo chuyện sẽ xảy ra trong khoảng thời gian đó.</p>
+
+  <h3>17 cốt-lết</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Đồng thiếc</summary>
+        <p>Hợp kim đồng thiếc, thành phần chủ yếu là đồng và thiếc. Ở đây tên gọi chỉ vật liệu, không chỉ màu sắc.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Cáo</summary>
+        <p>Cáo, động vật có vú thuộc họ Chó. Tên gọi không chỉ riêng một loài cáo cụ thể nào.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Thận</summary>
+        <p>Cơ quan lọc máu và tham gia điều hòa cân bằng nước và muối trong cơ thể.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lagash</summary>
+        <p>Lagash, một thành bang cổ của người Sumer ở miền nam Lưỡng Hà.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ý nghĩ</summary>
+        <p>Nội dung của suy nghĩ hoặc chính hoạt động suy nghĩ.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bốn phần chín</summary>
+        <p>Phân số 4/9, tức bốn trong chín phần bằng nhau. Cả cụm từ là một tên duy nhất. Giá trị số cốt lõi chính xác là 4/9. Riêng ở cấp độ từ vựng, cũng chấp nhận giá trị số x thỏa mãn <code>|x − 4/9| ≤ e/103</code>, kể cả giá trị biên. Biểu thức <code>e/103</code> được giữ nguyên chính xác, không thay bằng số thập phân gần đúng. Sự cho phép này không làm thay đổi bộ đếm, chỉ số, danh tính hay bất kỳ phép tính nào của lịch.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Palgurash</summary>
+        <p>Một chuỗi âm tiết được đặt ra. Không có nghĩa từ điển nào khác cần giải thích. Bản thân chuỗi âm tiết ấy là tên gọi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Cói Papyrus</summary>
+        <p>Cây cói papyrus, nguyên liệu làm giấy papyrus thời cổ đại.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Chùm</summary>
+        <p>Một nhóm vật nằm sát nhau hoặc bó lại với nhau. Trong tiếng Do Thái, từ này đặc biệt gắn với chùm nho.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bọ cạp</summary>
+        <p>Bọ cạp, động vật chân khớp thuộc lớp Hình nhện, có đôi càng và ngòi chích ở đuôi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tro</summary>
+        <p>Phần bột còn lại sau khi cháy.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lúa mì</summary>
+        <p>Cây ngũ cốc cho hạt lúa mì, từ đó người ta làm ra bột mì cùng nhiều sản phẩm khác.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sông</summary>
+        <p>Dòng nước tự nhiên tương đối lớn chảy trong một lòng dẫn.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tiếng cười</summary>
+        <p>Phản ứng bằng âm thanh và cử động cơ thể, thường gắn với sự thích thú, vui vẻ hoặc hài hước.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Akkad</summary>
+        <p>Akkad, đô thị cổ ở Lưỡng Hà đã cho cả Đế quốc Akkad và vùng đất ấy mượn tên. Vị trí chính xác của thành phố vẫn chưa được xác định chắc chắn.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sừng</summary>
+        <p>Phần cứng nhô ra từ đầu một số loài vật. Ở đây từ tiếng Do Thái không mang nghĩa tia sáng.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Chiếc bình rỗng</summary>
+        <p>Một chiếc bình không có gì bên trong. “Rỗng” mô tả thứ ở trong bình, tức là không có gì cả. Điều đó không phủ nhận sự tồn tại của chiếc bình. Một chiếc bình rỗng vẫn có thể nguyên vẹn, có thành, có đáy, có miệng. Nó chỉ không chứa nước, rượu vang, dầu hay chất nào khác. Tương tự, tên này không có nghĩa là cốt-lết không có ngày nào. Cốt-lết “Chiếc bình rỗng” cũng có ngày như mọi cốt-lết khác. Chỉ có chiếc bình trong tên là rỗng.</p>
+      </details>
+    </li>
+  </ul>
+
+  <h3>47 tháng</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Đất sét</summary>
+        <p>Loại đất hạt mịn, dẻo khi ướt và cứng lại khi phơi khô hoặc nung.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lựu</summary>
+        <p>Quả lựu, một loại quả tròn, vỏ cứng, có nhiều hạt bọc trong lớp thịt mọng nước.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Khuỷu tay</summary>
+        <p>Khớp nối cánh tay với cẳng tay.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Đố kỵ</summary>
+        <p>Cảm giác buồn bực hoặc khó chịu trước lợi thế, thành tích hay điều tốt đẹp người khác có được, đôi khi kèm theo mong muốn mình cũng có được điều ấy.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Eridu</summary>
+        <p>Eridu, thành phố cổ của người Sumer ở miền nam Lưỡng Hà.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kem đánh răng</summary>
+        <p>Chất dạng kem dùng để làm sạch răng khi chải răng. Tên gọi chỉ chính chất kem ấy, không phải bàn chải hay động tác chải răng.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ba phần năm</summary>
+        <p>Phân số 3/5, tức ba trong năm phần bằng nhau. Cả cụm từ là một tên duy nhất. Giá trị số cốt lõi chính xác là 3/5. Riêng ở cấp độ từ vựng, cũng chấp nhận giá trị số x thỏa mãn <code>|x − 3/5| ≤ 1/367</code>, kể cả giá trị biên. Giá trị biên là giá trị chính xác, không phải số thập phân gần đúng. Sự cho phép này không làm thay đổi bộ đếm, chỉ số, danh tính hay bất kỳ phép tính nào của lịch.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Karshumav</summary>
+        <p>Một chuỗi âm tiết được đặt ra. Không có nghĩa từ điển nào ẩn bên trong. Bản thân chuỗi âm tiết ấy là tên gọi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Báo hoa mai</summary>
+        <p>Báo hoa mai với bộ lông đốm. Không phải hổ.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Thiếc</summary>
+        <p>Nguyên tố hóa học thiếc.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sương mù</summary>
+        <p>Tập hợp những giọt nước li ti trong không khí sát mặt đất. Không phải khói.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nhũ hương</summary>
+        <p>Nhựa thơm lấy từ các cây cùng họ với cây nhũ hương, dùng để tạo hương và làm hương đốt.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Con suốt</summary>
+        <p>Dụng cụ dùng để xe xơ thành sợi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Xương sườn</summary>
+        <p>Một trong các xương của lồng ngực.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Carob</summary>
+        <p>Cây carob hoặc quả của cây đó.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Uruk</summary>
+        <p>Uruk, thành phố cổ của người Sumer ở Lưỡng Hà.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Xấu hổ</summary>
+        <p>Cảm giác khó chịu hoặc đau đớn nảy sinh khi nhận thấy một khiếm khuyết, thất bại hay hành vi đáng ngượng.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lạc đà</summary>
+        <p>Lạc đà, động vật có vú thích nghi với cuộc sống ở vùng khô hạn.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Đồng</summary>
+        <p>Nguyên tố hóa học đồng.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Giếng</summary>
+        <p>Hố hoặc đường giếng đào sâu tới nguồn nước ngầm để lấy nước.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lòng đỏ trứng</summary>
+        <p>Phần màu vàng của trứng chim.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ngôi sao</summary>
+        <p>Thiên thể như Mặt Trời, phát ra năng lượng từ những quá trình vật lý diễn ra bên trong.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Mật ong</summary>
+        <p>Chất ngọt do ong tạo ra từ mật hoa hoặc dịch tiết của thực vật.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lá lách</summary>
+        <p>Lá lách là cơ quan có vai trò trong hệ miễn dịch và trong việc lọc máu, bên cạnh các chức năng khác. Ngoài nghĩa thông thường, chính điển còn cố ý mở rộng nghĩa của tên này. Nghĩa bổ sung không liên quan đến lá lách về mặt sinh học, từ nguyên hay văn hóa, và không được bịa ra mối liên hệ như vậy. Tên này còn bao gồm sữa của lạc đà cái một bướu gắn với lạc đà con đầu tiên của nó còn sống khi chào đời. Sữa phải được vắt sau lúc Mặt Trời lặn biểu kiến trong điều kiện bình thường, trước khi tâm Mặt Trời đạt độ cao hình học <code>−6°</code> và trước khi lạc đà con tự đứng được. Nếu những lần mang thai trước kết thúc bằng sẩy thai hoặc thai chết lưu thì điều kiện này vẫn được đáp ứng. Nếu lạc đà con chết trước khi tự đứng được, cái chết ấy không khép lại khoảng thời gian áp dụng điều kiện. Bình chứa phải bằng gốm, tráng men đỏ, dung tích 180–220 mL, tính cả hai đầu mút. Không bắt buộc phải vắt sữa trực tiếp từ bầu vú vào bình. Tiêu chí định lượng là dung tích của bình, không phải lượng sữa thực tế thu được. Chính điển cố ý để ngỏ việc có tính cả hai thời điểm đúng vào đầu và cuối khoảng thời gian ấy hay không.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Đá vôi</summary>
+        <p>Đá trầm tích có thành phần chủ yếu là canxi cacbonat.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Niềm vui</summary>
+        <p>Cảm xúc tích cực như hạnh phúc, mãn nguyện hoặc hân hoan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Quả sung</summary>
+        <p>Quả sung hoặc cây sung.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nineveh</summary>
+        <p>Nineveh, thành phố cổ của người Assyria bên bờ sông Tigris, đối diện thành phố Mosul ngày nay.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ếch</summary>
+        <p>Động vật lưỡng cư không đuôi thuộc nhóm gồm ếch và cóc.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Hắc ín</summary>
+        <p>Chất sẫm màu, sánh đặc, được dùng để trám kín cùng nhiều công dụng khác. Ở đây là chất dạng hắc ín đặc, không phải tên gọi chung cho mọi loại nhựa đường.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Đèn</summary>
+        <p>Dụng cụ chiếu sáng. Không nhất thiết phải là nến sáp có bấc.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Cánh cửa đóng</summary>
+        <p>Cánh cửa đang ở trạng thái đóng. Cánh cửa đóng vẫn là cánh cửa. Nó không biến thành bức tường, không biến mất và chưa chắc đã khóa. “Đóng” nghĩa là lối mà cánh cửa có nhiệm vụ mở ra hiện bị chính nó chắn lại. “Khóa” là một khẳng định bổ sung không có trong tên gọi. Vì thế, cánh cửa được đóng lại mà chẳng cần xoay chìa khóa cũng hoàn toàn xứng với tên “Cánh cửa đóng”.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Vừng</summary>
+        <p>Cây vừng hoặc hạt vừng, nguyên liệu để làm dầu vừng cùng nhiều sản phẩm khác.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Gáy</summary>
+        <p>Phần sau của cổ.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bạc</summary>
+        <p>Nguyên tố hóa học bạc. Từ tiếng Do Thái ở đây không có nghĩa là tiền dùng để thanh toán.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Susa</summary>
+        <p>Susa, thành phố cổ ở Elam và Ba Tư. Tên tiếng Do Thái ở đây không chỉ hoa huệ.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bão</summary>
+        <p>Tình trạng thời tiết dữ dội, thường có gió mạnh, đôi khi kèm mưa hoặc các dạng giáng thủy khác, sấm chớp hay những hiện tượng đi kèm.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lừa</summary>
+        <p>Lừa, động vật có vú đã được thuần hóa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bột mì</summary>
+        <p>Chất bột thu được khi nghiền hạt hoặc nguyên liệu thực vật tương tự. Thông thường là bột ngũ cốc.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Hối tiếc</summary>
+        <p>Nỗi buồn vì một hành động, lựa chọn hoặc kết quả trong quá khứ.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Babylon</summary>
+        <p>Babylon, thành phố cổ ở Lưỡng Hà bên bờ sông Euphrates. Đây là tên địa danh.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lưỡi</summary>
+        <p>Cơ quan cấu tạo bằng cơ nằm trong miệng. “Lưỡi” ở đây không mang nghĩa ngôn ngữ.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lanh</summary>
+        <p>Cây lanh và sợi của nó, được dùng để dệt vải cùng nhiều công dụng khác.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Muối</summary>
+        <p>Chất có vị mặn, được dùng trong thực phẩm và nhiều việc khác. Trong đời sống hằng ngày, chủ yếu là natri clorua. Không nên nhầm với từ gần giống trong tiếng Do Thái có nghĩa là thủy thủ, tức một thành viên của thủy thủ đoàn.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lê</summary>
+        <p>Quả lê.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Cung</summary>
+        <p>Cây cung có dây căng để bắn tên. Từ tiếng Do Thái ở đây không có nghĩa là cầu vồng.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Cát</summary>
+        <p>Vật liệu dạng hạt gồm những mảnh đá và khoáng vật nhỏ. Từ tiếng Do Thái ở đây không mang nghĩa “phàm tục” đối lập với “thiêng liêng”, cũng không chỉ một ngày làm việc bình thường.</p>
+      </details>
+    </li>
+  </ul>
+
+  <p>Khi dịch sang ngôn ngữ khác, có thể dùng một dạng chuẩn khác của cùng tên gọi. Dịch hoặc chuyển tự không tạo ra cốt-lết hay tháng mới mà chỉ trình bày cùng một đơn vị ngôn ngữ dưới hình thức khác. Các dạng chuẩn do chính điển và những quy tắc ngôn ngữ được chính điển chấp nhận ấn định.</p>
+</section>
+
+<section class="about-section" id="day-boundary" data-toc-section data-toc-level="2">
+  <h2>Khi nào chuyển sang ngày mới?</h2>
+  <p>Ngày Pastafari tại địa phương không đổi lúc nửa đêm. Ranh giới ngày được xác định theo <strong>lần tâm Sao Kim đi qua nửa dưới của kinh tuyến trời tại địa phương</strong>. Đó là thời điểm tâm Sao Kim đi qua kinh tuyến trời tại vị trí người quan sát, ở phía dưới đường chân trời.</p>
+  <p>Vì vậy vị trí của người quan sát rất quan trọng. Cùng một thời điểm vật lý, hai người ở hai nơi khác nhau có thể thuộc hai ngày Pastafari địa phương khác nhau. Khi chuyển sang thành phố khác, ta không tiếp tục dùng ranh giới ngày của thành phố cũ.</p>
+  <p>Ranh giới này phụ thuộc vào việc tính quỹ đạo Sao Kim, bất kể người quan sát có thực sự nhìn thấy hành tinh đó hay không. Mây, tường nhà hay việc Sao Kim ở dưới đường chân trời đều không ngăn nó tiếp tục đi trên quỹ đạo.</p>
+  <p>Thuật toán rời rạc của lịch được định nghĩa chính xác. Cùng dữ liệu đầu vào, khi áp dụng cùng quy tắc, sẽ cho cùng kết quả. Còn để xác định ngày Pastafari ứng với một thời điểm vật lý, hiện nay lịch dùng mô hình thiên văn của bản triển khai phần mềm. Chính điển vẫn chưa ấn định dứt khoát các thông số tính toán thiên văn.</p>
+</section>
+
+<section class="about-section" id="advantages" data-toc-section data-toc-level="2">
+  <h2>Những ưu điểm nổi bật của lịch</h2>
+  <ul>
+    <li><strong>Ngày tháng có thể tính đi tính lại.</strong> Ngày mai, cùng một ngày trong quá khứ có thể mang ngày tháng Pastafari khác, vì ngày tính toán cũng đã tiến thêm một ngày. Không cần phải bằng lòng với ngày tháng cũ cứ dùng được mãi.</li>
+    <li><strong>Những năm dư dả thời gian.</strong> Một năm có thể dài tới 5.778 ngày. Vì vậy, người chờ năm sau có thể được hưởng thời gian chờ lâu hơn thường lệ rất nhiều.</li>
+    <li><strong>Những tháng đòi hỏi phải chú ý.</strong> Biết hôm nay là ngày 119 trong tháng không có nghĩa là ngày thứ 120 của tháng ấy sẽ rơi vào ngày mai, tuần sau hay thậm chí trong tương lai gần. Muốn biết lần tới là khi nào thì phải tính.</li>
+    <li><strong>Nhạy cảm với vị trí địa lý.</strong> Cùng một thời điểm có thể thuộc các ngày Pastafari địa phương khác nhau tùy nơi. Vậy là đi sang thành phố khác, ta có thêm một chi tiết đáng nhớ khi hẹn lịch.</li>
+    <li><strong>Lịch in không có dịp chủ quan.</strong> Khi ngày tính toán thay đổi, một cuốn lịch làm sẵn có thể không còn phản ánh đúng kết quả tính toán. Nhờ vậy, không có nguy cơ ai đó bằng lòng dùng mãi một tờ giấy suốt nhiều năm.</li>
+    <li><strong>Tận dụng sức tính toán của máy tính.</strong> Thay vì bằng lòng với một bảng đơn giản nhìn qua là hiểu, lịch cho máy tính cơ hội thực sự tính toán mỗi khi có người muốn biết câu trả lời.</li>
+    <li><strong>Có ngày.</strong> Lịch này nói về các ngày. Đó là đặc điểm chung của mọi loại lịch trên đời, bảo đảm người dùng không phải quản lý một cuốn lịch chẳng có ngày nào.</li>
+    <li><strong>Các ngày xuất hiện đúng thứ tự.</strong> Ngày sớm hơn đứng trước ngày muộn hơn. Đây là một thành tựu căn bản của các loại lịch, và trong trường hợp này bạn được hưởng thành tựu ấy mà không phải trả thêm phí.</li>
+    <li><strong>Có thể dùng để ghi ngày tháng.</strong> Lịch cho phép gắn cho một ngày một cách mô tả theo lịch. Đúng là lịch được làm ra để làm chính việc đó, nhưng chẳng có lý do gì để bỏ qua một tính năng hữu ích khi nó có sẵn.</li>
+  </ul>
+  <p>Và tất cả những điều kể trên cùng có mặt trong một cuốn lịch, như vẫn thường xảy ra khi nhiều đặc điểm cùng thuộc về một cuốn lịch.</p>
+</section>
+
+<section class="about-section" id="practical-consequences" data-toc-section data-toc-level="2">
+  <h2>Trong thực tế, điều này có ý nghĩa gì?</h2>
+  <p><strong>Lịch in rất mau lỗi thời.</strong> Đổi ngày tính toán có thể làm thay đổi ranh giới của năm, cốt-lết và tháng. Niên lịch tính hôm nay chưa chắc đã là niên lịch đúng cho ngày mai.</p>
+  <p><strong>Sự kiện vẫn là sự kiện ấy.</strong> Một cuộc hẹn, một ca sinh hay một sự kiện lịch sử cần được gắn với một ngày hoặc thời điểm cố định trên dòng thời gian. Sau đó ta có thể hiển thị ngày tháng Pastafari tương ứng theo ngày tính toán và vị trí người quan sát. Đổi nhãn không làm sự kiện dịch chuyển trong thời gian.</p>
+  <p><strong>Sinh nhật Pastafari không theo quy tắc “mỗi năm một lần”.</strong> Với mỗi ngày có khả năng là sinh nhật, ta tính lại cả ngày tháng của ngày đó lẫn ngày tháng của ngày sinh ban đầu, dùng chung một ngày tính toán. Đó là sinh nhật nếu tên cốt-lết và số thứ tự của ngày trong cốt-lết cùng trùng khớp, hoặc tên tháng và số thứ tự của ngày trong tháng cùng trùng khớp. Không kiểm tra số năm. <a href="./birthdays/">Xem giải thích và kết quả nghiên cứu về sinh nhật Pastafari</a>.</p>
+  <p><strong>Sự kiện cả ngày chưa chắc kéo dài từ nửa đêm đến nửa đêm hôm sau.</strong> Nếu sự kiện được xác định theo ngày Pastafari địa phương thì ranh giới của nó là ranh giới ngày do Sao Kim xác định tại đó. Cứ thế xuất sự kiện sang lịch dân sự với thời gian từ nửa đêm đến nửa đêm hôm sau có thể làm thay đổi ý nghĩa của nó.</p>
+</section>
+
+<section class="about-section" id="foundation-and-tablets" data-toc-section data-toc-level="2">
+  <h2>Ngày Thành lập và Ngày Trao bảng</h2>
+  <p>Lịch có hai mốc cố định quan trọng.</p>
+  <dl>
+    <dt><strong>Ngày Thành lập</strong></dt>
+    <dd>Ngày 22 tháng 12 năm 41.222 trước Công nguyên theo lịch Gregory áp dụng ngược về quá khứ.</dd>
+    <dt><strong>Ngày Trao bảng</strong></dt>
+    <dd>Ngày 15 tháng 6 năm 763 trước Công nguyên theo lịch Julius áp dụng ngược về quá khứ, tương ứng với ngày 7 tháng 6 năm 763 trước Công nguyên theo lịch Gregory cũng áp dụng ngược về quá khứ.</dd>
+  </dl>
+  <p>Hai mốc cách nhau 14.777.149 ngày. Ngày Thành lập là mốc tính toán số học. Đây không phải là “ngày đầu tiên của thời gian”. Lịch còn trải ngược về trước đó.</p>
+  <p>Theo truyền thống, Ngày Trao bảng gắn với việc trao các tấm bảng. Theo tính toán lịch sử, đó là ngày xảy ra nhật thực vào thời Bur-Sagale. Cả hai mốc đều giữ nguyên ngay cả khi ngày tính toán thay đổi.</p>
+</section>
+
+<section class="about-section" id="calendar-math" data-toc-section data-toc-level="2">
+  <h2>Vài sự thật toán học đơn giản</h2>
+  <p>Có 47 tên tháng và ngày mang số lớn nhất trong một tháng là ngày 123. Vì vậy, có <strong>5.781</strong> tổ hợp có thể có dưới dạng “tên tháng + số thứ tự của ngày trong tháng”.</p>
+  <p>Một năm có nhiều nhất 5.778 ngày và mỗi ngày ứng với một tổ hợp như thế. Vì vậy, <strong>năm nào cũng thiếu ít nhất ba trong số các tổ hợp có thể có</strong>. Ngay cả năm dài nhất cũng không đủ ngày để có tất cả các tổ hợp.</p>
+  <p>Khi biết ngày tính toán và năm, một cặp đầy đủ “tên cốt-lết + số thứ tự của ngày trong cốt-lết” hoặc “tên tháng + số thứ tự của ngày trong tháng” chỉ đến nhiều nhất một ngày trong năm đó. Vì vậy, biết đầy đủ ngày tháng Pastafari cùng với ngày tính toán thì có thể xác định duy nhất ngày cần tìm.</p>
+  <p>Ngược lại, nếu không biết ngày tính toán, chỉ riêng ngày tháng Pastafari đầy đủ chưa chắc xác định được một khoảng cách duy nhất trên trục thời gian. Cùng một bộ năm giá trị có thể xuất hiện trong những bối cảnh tính toán khác nhau.</p>
+</section>
+
+<section class="about-section" id="research" data-toc-section data-toc-level="2">
+  <h2>Các nghiên cứu dùng máy tính đã phát hiện gì về lịch?</h2>
+  <p>Ngoài việc kiểm tra chính các quy tắc, người ta còn thực hiện những nghiên cứu quy mô lớn về lịch bằng máy tính. Các số liệu sau là <strong>kết quả thực nghiệm thu được từ một mẫu</strong>, không phải quy tắc của chính điển.</p>
+  <p>Nghiên cứu sinh nhật H1000 kiểm tra 365.243.000 cặp ngày sinh và ngày xét trong một mẫu được thiết kế từ trước. <a href="./birthdays/">Phần giải thích dành cho bạn đọc phổ thông</a> trình bày kết quả, còn <a href="./birthdays/technical.html">phụ lục toán học</a> nêu chi tiết các định nghĩa, phương pháp, dữ liệu và giới hạn của việc kiểm chứng.</p>
+  <p>Một bộ bản đồ cấu trúc được xây dựng từ 4.096 ngày tính toán. Việc xem xét 86.016 cấu trúc năm trong đó cho các kết quả sau.</p>
+  <ul>
+    <li>Độ dài trung bình của năm trong mẫu là khoảng 4.275 ngày, trung vị là 4.343 ngày.</li>
+    <li>Số cốt-lết trung bình mỗi năm là khoảng 7,27.</li>
+    <li>Số tháng cấu thành một năm trung bình là khoảng 41,1.</li>
+    <li>Một tháng có trung bình khoảng 104 ngày thuộc về nó, nhưng thường trải dài gần hết năm.</li>
+    <li>Trong số các đoạn gồm những ngày liên tiếp thuộc cùng một tháng, 97,482% chỉ dài một ngày.</li>
+    <li>Xác suất đo được để hai ngày liền kề trên dòng thời gian thuộc cùng một tháng chỉ vào khoảng 2,998%.</li>
+  </ul>
+  <p>Một nghiên cứu riêng về sự lặp lại của “ngày kỷ niệm” đã khảo sát theo mọi hướng 4.096 ngày tháng được tính bằng cách lấy chính ngày cần tìm làm ngày tính toán. Dưới đây là kết quả.</p>
+  <ul>
+    <li>Trung vị của khoảng thời gian chờ <strong>tên tháng + số thứ tự của ngày trong tháng</strong> trùng khớp trở lại chỉ là một năm Pastafari. Trong 77,56% trường hợp, sự trùng khớp xảy ra ngay trong năm liền kề.</li>
+    <li>Thời điểm <strong>tên cốt-lết + số thứ tự của ngày trong cốt-lết</strong> trùng khớp trở lại khó dự đoán hơn nhiều. Trung vị là ba năm Pastafari, nhưng giá trị trung bình chịu ảnh hưởng của phần đuôi rất dài của phân phối.</li>
+    <li>Trong mẫu có một trường hợp đặc biệt. Tính về phía tương lai, lần đầu “Akkad 3063” lặp lại là sau 51.954 năm Pastafari.</li>
+  </ul>
+  <p>Các kết quả này giúp ta hiểu lịch thường có xu hướng vận hành ra sao. Chúng không biến giá trị trung bình thành quy luật. Dù độ dài trung bình của năm trong mẫu là bao nhiêu, không có gì buộc một năm cụ thể phải có độ dài gần mức đó. Một kết quả xuất hiện trong cả 4.096 trường hợp tự nó cũng chưa phải là chứng minh toán học cho mọi đầu vào có thể có.</p>
+</section>
+
+<section class="about-section" id="calculation" data-toc-section data-toc-level="2">
+  <h2>Lịch được tính như thế nào?</h2>
+  <p>Đằng sau ngày tháng là một thuật toán rời rạc được định nghĩa chính xác. Từ ngày tính toán và ngày cần tìm, thuật toán tạo ra một dãy số rồi đưa chúng qua cơ chế trộn gọi là <strong>Nước xốt</strong>. Tiếp đó, thuật toán tạo các Cổng, chọn ranh giới của năm và các cốt-lết, chọn tên, tạo tháng và cuối cùng đan các ngày thuộc những tháng khác nhau vào nhau suốt cả năm.</p>
+  <p>Các chi tiết cụ thể bao gồm những số lớn, Giọt, Bát, những lần khuấy, dấu niêm và cơ chế lựa chọn dựa trên toán tổ hợp. Chúng quan trọng đối với việc triển khai và kiểm chứng hình thức, nhưng không cần thiết để hiểu ý nghĩa của ngày tháng nên không được trình bày chi tiết ở đây.</p>
+  <p>Bên cạnh thuật toán còn có một công cụ tính toán tốc độ cao mang tên <strong>Pastafarian Calendar Seer</strong>. Seer được thiết kế để tính nhanh. Nó không có thẩm quyền đặt ra quy tắc, và bản thân nó cũng không phải là bản triển khai chuẩn thực hiện đủ mọi bước của thuật toán. Nếu kết quả của Seer mâu thuẫn với kết quả mà chính điển đòi hỏi thì Seer sai.</p>
+</section>
+
+<section class="about-section" id="about-the-monster" data-toc-section data-toc-level="2">
+  <h2>Về Quái vật</h2>
+  <p><strong>Quái vật Mì Spaghetti Bay</strong> là thực thể đã tạo ra thế giới và hầu hết những gì có trong đó. Cơ thể Quái vật gồm những sợi mì và thịt viên. Ngài có thể bay, đi xuyên qua vật chất thông thường và tàng hình khi thấy tiện.</p>
+  <p>Quái vật có thể tạo ra vật chất, sinh vật, thiên thể và những cơ chế cực kỳ phức tạp. Khả năng ấy không buộc Ngài phải lập kế hoạch đâu ra đấy trước khi bắt tay vào việc. Ngài thường bắt đầu làm việc này, chuyển sang việc khác, phát hiện việc trước cần sửa rồi quyết định xem có sửa hay không. Đôi khi Ngài sửa thật.</p>
+  <p>Hình ảnh một công cuộc sáng thế chồng lớp lên nhau, với những lần sửa đổi, những ngoại lệ và những quy tắc vẫn nằm nguyên chỗ cũ, cũng là bối cảnh văn học của lịch. Khác với câu chuyện, bản thân phép tính không có chỗ cho ứng biến. Khi đã có dữ liệu đầu vào, thuật toán trả về một đáp án xác định.</p>
+  <p>Câu chuyện Pastafari rộng hơn lịch rất nhiều. Trong đó còn có cướp biển, carbohydrate, lời cầu nguyện, những điều “Ta thật sự muốn con đừng làm” và nhiều truyền thống khác.</p>
+  <p class="about-actions"><a class="guide-link" href="./monster/vi.html?v=20261214-reader" hreflang="vi">Tìm hiểu thêm về Quái vật</a></p>
+</section>
+
+<section class="about-section" id="authority" data-toc-section data-toc-level="2">
+  <h2>Đâu là chính điển, đâu chỉ là lời giải thích?</h2>
+  <p>Đây là <strong>trang giải thích</strong>. Một câu không trở thành quy tắc mới chỉ vì xuất hiện trên trang này.</p>
+  <p>Nội dung chính điển do tập hợp các văn bản được công nhận và các quy tắc được thông qua trong đó quy định. Không có ấn bản chính điển nào của Cuộn sách mặc nhiên đứng trên các ấn bản khác. Phần mềm triển khai thuật toán cũng không trở thành căn cứ có thẩm quyền chỉ vì chạy nhanh hoặc được dùng rộng rãi.</p>
+  <p>Bản triển khai chuẩn thực hiện đầy đủ các bước của thuật toán trong chính điển. Nghiên cứu dùng máy tính có thể mô tả hiện tượng, tìm ra quy luật lặp lại hoặc chứng minh một định lý về thuật toán. Nếu kết quả chỉ dựa trên mẫu chứ chưa phải quy tắc đã được chứng minh, điều đó sẽ được ghi rõ.</p>
+</section>
+
+<section class="about-section" id="summary" data-toc-section data-toc-level="2">
+  <h2>Tóm lại</h2>
+  <p>Lịch Pastafari là một loại lịch khó đoán bằng trực giác. Ngày tháng phụ thuộc cả vào ngày được hỏi đến lẫn ngày ta lấy làm mốc để hỏi.</p>
+  <p>Năm 5000 được dựng quanh ngày tính toán. Cốt-lết là các đoạn ngày liên tiếp. Tháng là những tập hợp ngày có thể đan xen với nhau. Chính điển không có tuần. Ngày địa phương đổi theo Sao Kim, không phải lúc nửa đêm.</p>
+  <p>Đằng sau cấu trúc khác thường ấy là một thuật toán chính xác. Bao quanh nó là câu chuyện Pastafari về một quái vật mì spaghetti, một thế giới được tạo ra từng lớp chồng lên nhau và một lượng carbohydrate nhiều đến vô lý.</p>
+  <p>Khi đã biết ngày tính toán, ngày cần tìm và các thông tin liên quan đến địa điểm thì chỉ có một đáp án.</p>
+</section>

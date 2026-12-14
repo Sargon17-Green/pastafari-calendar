@@ -6,7 +6,7 @@ export const ARTICLE_FALLBACK_LOCALE = "he";
 
 // These pairs share the same article layout, including all 21 appendix notes.
 export const ANNOTATED_TRANSLATIONS = Object.freeze(
-  "fa fi fil fo fy gl gu ha hi hr ht hu id is it ja jv lb mk ms nb nl nn pt ro ru sk sr zh".split(" "),
+  "fa fi fil fo fy gl gu ha hi hr ht hu id is it ja jv lb mk ms nb nl nn pt ro ru sk sr sv tr uk ur vi zh".split(" "),
 );
 
 export const ARTICLE_LOCALES = Object.freeze({
