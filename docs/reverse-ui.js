@@ -170,7 +170,8 @@ class AbsoluteDateEditor {
       const normalized = normalizeCalendarInputValues(this.calendar.value, values);
       return calendarDateToJdn(this.calendar.value, normalized);
     } catch (error) {
-      this.error.textContent = this.services.rt(error?.translationKey ?? "reverse.error.input");
+      this.error.dataset.reverseKey = error?.translationKey ?? "reverse.error.input";
+      this.error.textContent = this.services.rt(this.error.dataset.reverseKey);
       this.error.hidden = false;
       throw error;
     }
@@ -180,8 +181,13 @@ class AbsoluteDateEditor {
     const selected = this.calendar.value;
     const values = this.capture();
     this.calendarLabelText.textContent = this.services.rt(this.labelKey);
+    const showError = !this.error.hidden;
     this.populateCalendars(selected);
     this.renderFields({ values });
+    if (showError) {
+      this.error.textContent = this.services.rt(this.error.dataset.reverseKey);
+      this.error.hidden = false;
+    }
   }
 }
 
@@ -227,7 +233,7 @@ class PastafariEditor {
 
   read() {
     for (const input of Object.values(this.inputs)) {
-      if (!input.checkValidity()) throw new RangeError(this.services.rt("reverse.error.pastafari"));
+      if (!input.checkValidity()) throw localizedUiError("reverse.error.pastafari");
     }
     return {
       year: this.inputs.year.value,
@@ -273,7 +279,7 @@ class VariableCard {
     this.labelText = node("span", "", this.services.rt("reverse.variable.label"));
     this.label = document.createElement("input");
     this.label.type = "text";
-    this.label.value = this.services.rt("reverse.variable.defaultName", { index });
+    this.setGeneratedLabel("reverse.variable.defaultName", { index });
     this.labelField.append(this.labelText, this.label);
     this.domainField = node("label", "date-field");
     this.domainText = node("span", "", this.services.rt("reverse.variable.domain"));
@@ -286,8 +292,17 @@ class VariableCard {
     this.populateDomainOptions("unknown");
     this.renderDomain();
     this.domain.addEventListener("change", () => this.renderDomain());
-    this.label.addEventListener("input", () => owner.refreshConstraintVariableChoices());
+    this.label.addEventListener("input", () => {
+      // A user-entered name is data, even when it matches the old default.
+      this.generatedLabel = null;
+      owner.refreshConstraintVariableChoices();
+    });
     this.removeButton.addEventListener("click", () => owner.removeVariable(this));
+  }
+
+  setGeneratedLabel(key, values = {}) {
+    this.generatedLabel = { key, values };
+    this.label.value = this.services.rt(key, values);
   }
 
   populateDomainOptions(selected = this.domain.value || "unknown") {
@@ -309,9 +324,9 @@ class VariableCard {
     } else if (this.domain.value === "range") {
       const grid = node("div", "reverse-range-grid");
       const start = node("div", "reverse-range-part");
-      start.append(node("h5", "", this.services.rt("reverse.basic.rangeStart")));
+      start.append(this.owner.keyed("h5", "", "reverse.basic.rangeStart"));
       const end = node("div", "reverse-range-part");
-      end.append(node("h5", "", this.services.rt("reverse.basic.rangeEnd")));
+      end.append(this.owner.keyed("h5", "", "reverse.basic.rangeEnd"));
       grid.append(start, end);
       this.domainBody.append(grid);
       this.rangeStartEditor = new AbsoluteDateEditor(start, this.services, { initialJdn: this.services.getActiveCalculationJdn() });
@@ -320,18 +335,22 @@ class VariableCard {
   }
 
   read() {
-    const label = this.label.value.trim() || this.id;
+    const label = this.generatedLabel ?? (this.label.value.trim() || this.id);
     if (this.domain.value === "exact") return { id: this.id, label, spec: { jdn: this.exactEditor.read() } };
     if (this.domain.value === "range") {
       const start = this.rangeStartEditor.read();
       const end = this.rangeEndEditor.read();
-      if (end < start) throw new RangeError(this.services.rt("reverse.error.range"));
+      if (end < start) throw localizedUiError("reverse.error.range");
       return { id: this.id, label, spec: { range: [start, end] } };
     }
     return { id: this.id, label, spec: {} };
   }
 
   refreshLocale() {
+    if (this.generatedLabel) {
+      const { key, values } = this.generatedLabel;
+      this.label.value = this.services.rt(key, values);
+    }
     this.labelText.textContent = this.services.rt("reverse.variable.label");
     this.domainText.textContent = this.services.rt("reverse.variable.domain");
     this.removeButton.textContent = this.services.rt("reverse.action.remove");
@@ -438,7 +457,7 @@ class ConstraintCard {
     });
     updateCalculation();
     const pfWrap = node("div", "reverse-pastafari-block");
-    pfWrap.append(node("h5", "", this.services.rt("reverse.basic.dateHeading")));
+    pfWrap.append(this.owner.keyed("h5", "", "reverse.basic.dateHeading"));
     this.body.append(pfWrap);
     this.pastafariEditor = new PastafariEditor(pfWrap, this.services, preset?.date || {});
   }
@@ -712,7 +731,7 @@ class ReverseSearchUi {
       this.basicCalculationBody.append(
         this.keyed("p", "field-help", "reverse.basic.toAdvancedHelp"),
       );
-      this.basicAdvancedButton = node("button", "secondary-action", this.rt("reverse.basic.toAdvanced"));
+      this.basicAdvancedButton = this.keyed("button", "secondary-action", "reverse.basic.toAdvanced");
       this.basicAdvancedButton.type = "button";
       this.basicCalculationBody.append(this.basicAdvancedButton);
       this.basicAdvancedButton.addEventListener("click", () => this.prefillRecursiveFromBasic());
@@ -848,7 +867,7 @@ class ReverseSearchUi {
       } else {
         const start = this.basicRangeStart.read();
         const end = this.basicRangeEnd.read();
-        if (end < start) throw new RangeError(this.rt("reverse.error.range"));
+        if (end < start) throw localizedUiError("reverse.error.range");
         problem = sameTargetReverseProblem(date, [start, end]);
         calculationFor = (solution) => solution.target.jdn;
       }
@@ -868,8 +887,8 @@ class ReverseSearchUi {
     catch (error) { this.showInputError(error); return; }
     this.showMode("advanced");
     while (this.variables.length < 2) this.addVariable();
-    this.variables[0].label.value = this.rt("reverse.result.target");
-    this.variables[1].label.value = this.rt("reverse.result.calculation");
+    if (this.variables[0].generatedLabel) this.variables[0].setGeneratedLabel("reverse.result.target");
+    if (this.variables[1].generatedLabel) this.variables[1].setGeneratedLabel("reverse.result.calculation");
     this.constraints.forEach((constraint) => constraint.root.remove());
     this.constraints = [];
     this.addConstraint({ type: "pastafari", target: this.variables[0].id, calculationMode: "variable", calculation: this.variables[1].id, date });
@@ -934,6 +953,10 @@ class ReverseSearchUi {
     this.error.hidden = true;
     this.visibleErrorMessage = null;
     this.solutions.replaceChildren();
+    this.lastRun = null;
+    this.lastProgress = null;
+    delete this.status.dataset.stale;
+    delete this.status.dataset.complete;
     this.status.textContent = this.rt("reverse.status.running");
     this.progress.textContent = "";
     this.setRunning(true);
@@ -952,6 +975,7 @@ class ReverseSearchUi {
   }
 
   renderProgress(value) {
+    this.lastProgress = value;
     const phaseKey = value.phase === "verify" ? "reverse.progress.verify" : value.phase === "done" ? "reverse.progress.done" : "reverse.progress.reverse";
     this.progress.textContent = `${this.rt(phaseKey)} · ${this.rt("reverse.progress.scanned", { count: this.services.formatInteger(value.scanned) })}`;
   }
@@ -1004,11 +1028,15 @@ class ReverseSearchUi {
   }
 
   renderAdvancedSolution(solution, index, context) {
+    const labelFor = (id) => {
+      const label = context.labels[id] ?? id;
+      return typeof label === "string" ? label : this.rt(label.key, label.values);
+    };
     const card = node("article", "reverse-solution-card reverse-advanced-solution");
     card.dataset.solutionIndex = String(index);
     card.append(node("h4", "", this.rt("reverse.result.solution", { index: index + 1 })));
     const facts = node("dl", "reverse-solution-facts");
-    for (const [id, value] of Object.entries(solution)) this.appendFact(facts, context.labels[id] || id, value.jdn);
+    for (const [id, value] of Object.entries(solution)) this.appendFact(facts, labelFor(id), value.jdn);
     card.append(facts);
     const relations = node("div", "reverse-solution-relations");
     for (const source of context.sourceConstraints.filter(({ type }) => type === "pastafari")) {
@@ -1020,7 +1048,7 @@ class ReverseSearchUi {
           : solution[source.calculation]?.jdn;
       if (targetJdn === undefined || calculationJdn === undefined) continue;
       const row = node("div", "reverse-relation-row");
-      const text = node("span", "", `${context.labels[source.target] || source.target}: ${this.services.formatJdn(targetJdn)} · ${this.rt("reverse.result.calculation")}: ${this.services.formatJdn(calculationJdn)}`);
+      const text = node("span", "", `${labelFor(source.target)}: ${this.services.formatJdn(targetJdn)} · ${this.rt("reverse.result.calculation")}: ${this.services.formatJdn(calculationJdn)}`);
       const open = node("button", "secondary-action", this.rt("reverse.action.open"));
       open.type = "button";
       open.addEventListener("click", () => this.services.openPair(targetJdn, calculationJdn));
@@ -1063,6 +1091,7 @@ class ReverseSearchUi {
           : error?.name === "AbortError" || error?.code === "ERR_REVERSE_ABORTED"
             ? "reverse.status.cancelled"
             : "reverse.status.failed";
+    this.status.textContent = "";
     this.visibleErrorMessage = { key, values: {} };
     this.renderVisibleErrorMessage();
   }
@@ -1077,6 +1106,7 @@ class ReverseSearchUi {
   clearResults() {
     this.lastRun = null;
     this.output.hidden = true;
+    this.lastProgress = null;
     this.status.textContent = "";
     this.progress.textContent = "";
     this.error.hidden = true;
@@ -1132,7 +1162,13 @@ class ReverseSearchUi {
     for (const variable of this.variables) variable.refreshLocale();
     for (const constraint of this.constraints) constraint.refreshLocale();
     this.refreshConstraintVariableChoices();
-    if (this.lastRun) this.renderResult(this.lastRun.result, this.lastRun.context);
+    if (this.lastRun) {
+      this.renderResult(this.lastRun.result, this.lastRun.context);
+      if (this.status.dataset.stale === "true") this.status.textContent = this.rt("reverse.status.stale");
+    } else if (this.root.getAttribute("aria-busy") === "true") {
+      this.status.textContent = this.rt("reverse.status.running");
+    }
+    if (this.lastProgress) this.renderProgress(this.lastProgress);
     this.notifyActiveCalculationChanged({ markStale: false });
     this.renderVisibleErrorMessage();
   }

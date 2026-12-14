@@ -86,6 +86,18 @@ async function checkBindings(page, source) {
         if (el.getAttribute(attr) !== messages[key]) errors.push(key);
       }
     }
+    for (const el of document.querySelectorAll("[data-reverse-key]")) {
+      if (el.textContent !== messages[el.dataset.reverseKey]) errors.push(el.dataset.reverseKey);
+    }
+    for (const card of document.querySelectorAll("#calendar-grid .day-card")) {
+      const lang = document.documentElement.lang;
+      const aria = card.getAttribute("aria-label")?.toLocaleLowerCase(lang);
+      const lines = card.querySelectorAll(".day-line");
+      if (lines.length !== 3 || [...lines].some((line) => !aria?.includes(line.textContent.toLocaleLowerCase(lang)))) {
+        errors.push("date.aria on JDN " + card.dataset.jdn);
+        break;
+      }
+    }
     for (const link of document.querySelectorAll("[data-about-link], [data-back-to-calendar]")) {
       if (new URL(link.href).searchParams.get("lang") !== document.documentElement.lang) errors.push(link.href);
     }
@@ -100,27 +112,40 @@ async function checkReverseErrors(page, source) {
   await page.waitForSelector("#reverse-basic-solve", { timeout: TIMEOUT_MS });
   const errors = await page.evaluate(() => {
     const editor = document.querySelector('[data-reverse-editor="basic-pastafari"]');
+    const solve = document.querySelector("#reverse-basic-solve");
+    const messages = [];
+    const check = () => {
+      solve.click();
+      messages.push(document.querySelector(".reverse-output > .form-error").textContent);
+    };
+    editor.querySelector('[name="year"]').value = "";
+    check();
     editor.querySelector('[name="year"]').value = "5000";
     editor.querySelector('[name="dayInMonth"]').value = "1";
     editor.querySelector('[name="dayInCutlet"]').value = "1";
-    const limit = document.querySelector(".reverse-limit-grid input");
-    const solve = document.querySelector("#reverse-basic-solve");
-    const messages = [];
-    for (const value of ["0", "9007199254740992"]) {
-      limit.value = value;
-      solve.click();
-      messages.push(document.querySelector(".reverse-output > .form-error").textContent);
+    for (const [index, limit] of document.querySelector(".reverse-limit-grid").querySelectorAll("input").entries()) {
+      // The scan limit accepts bigint. The other two limits require safe integers.
+      for (const value of index === 1 ? ["0"] : ["0", "9007199254740992"]) {
+        limit.value = value;
+        check();
+      }
+      limit.value = "";
     }
-    limit.value = "";
     return messages;
   });
-  const field = source.messages["reverse.options.maxSolutions"];
-  assert.deepEqual(errors, ["limitPositive", "limitSafeInteger"].map((key) =>
-    translate(source, "reverse.error." + key, { field })), source.code + " limit validation");
+  const expected = [source.messages["reverse.error.pastafari"]];
+  for (const key of ["maxSolutions", "maxScanned", "timeout"]) {
+    const field = source.messages["reverse.options." + key];
+    expected.push(translate(source, "reverse.error.limitPositive", { field }));
+    if (key !== "maxScanned") expected.push(translate(source, "reverse.error.limitSafeInteger", { field }));
+  }
+  assert.deepEqual(errors, expected, source.code + " date and limit validation");
   await page.selectOption("#reverse-basic-calculation-mode", "absolute");
   await page.locator(".reverse-calculation-body .reverse-date-fields input[required]").first().fill("");
   await page.locator("#reverse-basic-solve").click();
   assert.equal(await page.locator(outputError).innerText(), source.messages["reverse.error.absoluteDateField"], source.code);
+  const inlineError = page.locator(".reverse-calculation-body .reverse-absolute-editor .form-error");
+  assert.equal(await inlineError.innerText(), source.messages["reverse.error.absoluteDateField"], source.code);
 }
 
 async function checkAbout(page, baseUrl, metadata, source) {
@@ -200,6 +225,11 @@ try {
   const page = await browser.newPage({ serviceWorkers: "block" });
   await openLocale(page, server.baseUrl, getLocale("af"));
   await checkReverseErrors(page, await loadLocale("af"));
+  await page.selectOption("#language-selector", "he");
+  await waitForLocale(page, getLocale("he"));
+  const hebrewDateError = (await loadLocale("he")).messages["reverse.error.absoluteDateField"];
+  assert.equal(await page.locator(outputError).innerText(), hebrewDateError);
+  assert.equal(await page.locator(".reverse-calculation-body .reverse-absolute-editor .form-error").innerText(), hebrewDateError);
   await page.selectOption("#reverse-basic-calculation-mode", "active");
   await page.locator(".reverse-limits").first().locator("summary").click();
   await page.locator(".reverse-limit-grid input").first().fill("0");
@@ -215,6 +245,10 @@ try {
       field: source.messages["reverse.options.maxSolutions"],
     }), code);
   }
+  await page.selectOption("#reverse-basic-calculation-mode", "pastafari");
+  await page.selectOption("#language-selector", "fr");
+  await waitForLocale(page, getLocale("fr"));
+  await checkBindings(page, await loadLocale("fr"));
   // Deliberately unavailable article: the page must display its own translated error.
   await page.route("**/about/content/fr.html*", (route) => route.fulfill({ status: 503, body: "" }));
   await page.goto(server.baseUrl + "about/?lang=fr");

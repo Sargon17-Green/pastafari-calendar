@@ -11,6 +11,7 @@ import {
   gregorianToJdn,
 } from "../docs/engine/pastafari-calendar-fast.js";
 import { jdnToGregorian } from "../docs/calendar-converters.js";
+import { loadLocale, translate } from "../docs/i18n/registry.js";
 import { CUTLETS, MONTHS } from "../docs/i18n/calendar-identifiers.js";
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -162,11 +163,28 @@ try {
   await c2.locator('select[data-reverse-role="calculation-mode"]').selectOption("variable");
   await c2.locator('select[data-reverse-role="calculation-variable"]').selectOption("D1");
   await fillPastafari(c2.locator(".reverse-pastafari-fields"), uiDate(B, A));
+  const customLabel = "My date Δ";
+  await page.locator('[data-variable-id="D2"] > label input[type="text"]').fill(customLabel);
   await page.locator("#reverse-advanced-solve").click();
   await waitForSolution(page, A);
   await waitForSolution(page, B);
   assert.match(await page.locator("#reverse-status").textContent(), /Search complete/i);
   console.log("[PASS] advanced UI solves a bounded two-variable Pastafari cycle");
+
+  for (const code of ["he", "ja", "en"]) {
+    await page.selectOption("#language-selector", code);
+    await page.waitForFunction((code) => document.documentElement.lang === code, code, { timeout: TIMEOUT });
+    const locale = await loadLocale(code);
+    const first = translate(locale, "reverse.variable.defaultName", { index: 1 });
+    assert.equal(await page.locator('[data-variable-id="D1"] > label input[type="text"]').inputValue(), first);
+    assert.equal(await page.locator('[data-variable-id="D2"] > label input[type="text"]').inputValue(), customLabel);
+    assert.equal(await c1.locator('[data-reverse-role="pastafari-target"] option:checked').textContent(), first + " (D1)");
+    assert.equal(await c1.locator(".reverse-pastafari-block h5").textContent(), locale.messages["reverse.basic.dateHeading"]);
+    assert.equal(await page.locator('[data-variable-id="D1"] .reverse-range-part h5').first().textContent(), locale.messages["reverse.basic.rangeStart"]);
+    const facts = await page.locator(".reverse-advanced-solution").first().locator("dt").allTextContents();
+    assert.deepEqual(facts.sort(), [first, customLabel].sort());
+  }
+  console.log("[PASS] advanced search updates labels and results while preserving user input");
 
   assert.deepEqual(pageErrors, [], `page errors: ${JSON.stringify(pageErrors)}`);
   console.log("[PASS] reverse UI smoke completed without page errors");

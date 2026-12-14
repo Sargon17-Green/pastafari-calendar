@@ -207,19 +207,36 @@ test("message templates support locale-specific word order", async () => {
 });
 
 test("date lines and accessible names distinguish day numbers from names and year length", async () => {
-  // These translations put the named period first. Comparing sets of keys alone
-  // cannot detect a sentence that calls the month '76' and its day 'Storm'.
+  // A matching set of placeholders cannot detect e.g. a month called '76' with day 'Storm'.
+  const nameFirst = new Set(["az", "bn", "gu", "hi", "ja", "kk", "ko", "ky", "mr", "ne", "pa", "ta", "te", "tr", "ur", "uz", "zh"]);
+  const lengthFirst = new Set(["bn", "gu", "hi", "hy", "ja", "ka", "kk", "ko", "ky", "mr", "ne", "pa", "ta", "te", "ur", "uz", "zh"]);
   const date = { year: "5008", cutletName: "Bronze", dayInCutlet: "123", monthName: "Storm", dayInMonth: "76" };
-  for (const code of ["bn", "gu", "hi", "mr", "ne", "pa", "ta", "te", "ur"]) {
-    const locale = await loadLocale(code);
+  for (const locale of await loadAllLocales()) {
+    const { code, intlLocale } = locale;
     const cutlet = translate(locale, "date.cutletLine", date);
     const month = translate(locale, "date.monthLine", date);
-    const aria = translate(locale, "date.aria", date);
-    assert.match(cutlet, /Bronze.*123/u, code);
-    assert.match(month, /Storm.*76/u, code);
-    assert.ok(aria.includes(cutlet) && aria.includes(month) && aria.includes(date.year), code);
+    const aria = translate(locale, "date.aria", date).toLocaleLowerCase(intlLocale);
+    assert.match(cutlet, nameFirst.has(code) ? /Bronze.*123/u : /123.*Bronze/u, code);
+    assert.match(month, nameFirst.has(code) ? /Storm.*76/u : /76.*Storm/u, code);
+    for (const line of [translate(locale, "date.yearLine", date), cutlet, month]) {
+      assert.ok(aria.includes(line.toLocaleLowerCase(intlLocale)), code + " spoken date omits " + line);
+    }
     const position = translate(locale, "year.targetPosition", { day: "137", length: "5138" });
-    assert.match(position, /5138.*137/u, code);
+    assert.match(position, lengthFirst.has(code) ? /5138.*137/u : /137.*5138/u, code);
+  }
+});
+
+test("guide instructions match the local controls and distinguish the two reset actions", async () => {
+  for (const { code, messages } of await loadAllLocales()) {
+    for (const [step, keys] of [
+      [2, ["search.heading", "search.submit"]],
+      [4, ["calendar.previous", "calendar.next", "calendar.today"]],
+      [5, ["settings.summary"]],
+    ]) {
+      const instructions = messages[`guide.${step}.body`];
+      for (const key of keys) assert.ok(instructions.includes(messages[key]), code + " missing control " + key);
+    }
+    assert.notEqual(messages["calendar.today"], messages["settings.reset"], code);
   }
 });
 
