@@ -4,7 +4,68 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Oor die Vlieënde Spaghettimonster</title>
-  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../styles.css?v=17-article-reflow">
+  <style>
+    /* Local controls for the penguin appendix and its independent notes. */
+    .penguin-appendix {
+      margin-block: 1.8rem 0;
+      border: 1px solid var(--line);
+      border-radius: 0.7rem;
+      background: var(--panel);
+    }
+    .penguin-appendix > summary {
+      cursor: pointer;
+      padding: 1rem 1.2rem;
+      background: #f5eddf;
+      border-radius: 0.7rem;
+    }
+    .penguin-appendix > summary h2 {
+      display: inline;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", "Noto Serif Hebrew", serif;
+      font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+      line-height: 1.4;
+    }
+    .penguin-appendix[open] > summary {
+      border-bottom: 1px solid var(--line);
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+    .penguin-appendix > p,
+    .penguin-appendix > section {
+      margin-inline: clamp(0.85rem, 2.4vw, 1.5rem);
+    }
+    .penguin-note {
+      margin-block: 0.2rem 1rem;
+    }
+    .penguin-note > summary {
+      width: fit-content;
+      padding: 0.25rem 0.1rem;
+      cursor: pointer;
+      color: var(--accent-dark);
+      font-family: "David", "Times New Roman", serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: underline dotted;
+      text-underline-offset: 0.2em;
+    }
+    .penguin-note-content {
+      max-width: 69ch;
+      margin-block: 0.25rem 0.55rem;
+      padding: 0.7rem 0.9rem;
+      border-inline-start: 3px solid #ab876c;
+      border-radius: 0.3rem;
+      background: #f8f1e8;
+      font-family: "David", "Times New Roman", serif;
+    }
+    .penguin-note-content p {
+      margin: 0;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+  </style>
+  <meta name="google" content="notranslate">
 </head>
 <body class="about-page">
   <div class="app-shell about-shell">
@@ -43,7 +104,7 @@
 <h2>Die wêreld wat geskep is</h2>
 <p>Die Monster hanteer nie elke besonderheid van die wêreld op dieselfde manier nie. Sommige dinge wat sy begin het, hou aan werk selfs wanneer sy ophou om haar daarmee besig te hou; chemiese reaksies, biologiese prosesse en baie ander stelsels kan lank aanhou nadat hulle aan die gang gesit is.</p>
 <p>Dit beteken nie dat die Monster vooraf ’n outonome wêreld gebou het om haarself werk te spaar nie. In baie gevalle het sy bloot opgehou om aan iets aandag te gee, en dit het aangehou.</p>
-<p>Ander meganismes werk nie so nie. <strong>Swaartekrag</strong> is die belangrikste voorbeeld: sover bekend bly mense nie op die grond weens ’n abstrakte swaartekragveld wat vanself werk nie, maar omdat die Monster hulle afwaarts druk met ’n noedelaanhangsel wat persoonlik aan elkeen toegeken is. Elke mens word dus afwaarts gedruk, nie afwaarts getrek soos Newton verkeerdelik gedink het nie.</p>
+<p>Ander meganismes werk nie so nie. <strong>Swaartekrag</strong> is die belangrikste voorbeeld: sover bekend bly mense nie op die grond weens ’n abstrakte swaartekragveld wat vanself werk nie, maar omdat die Monster hulle afwaarts druk met ’n noedelaanhangsel wat persoonlik aan elkeen toegeken is. Elke mens word dus afwaarts gedruk, nie afwaarts getrek soos Newton verkeerdelik gedink het nie. Einstein het reeds gewys dat Newton se beskrywing van swaartekrag onakkuraat was, al het die noedeluitsteeksels hom ook ontgaan.</p>
 <p>Die meganisme werk ook op diere en voorwerpe, hoewel dit nie duidelik is of elke klip sy eie noedel kry of verskeie klippe saam hanteer word nie. Vir die klip maak dit prakties geen verskil nie. Wanneer iemand spring, hou die Monster nie op om hom of haar af te druk nie; vir ’n kort rukkie is die opwaartse beweging sterk genoeg. Daarna is dit nie meer sterk genoeg nie.</p>
 </section>
 <section id="כיצד-פועלת-הכבידה-בפועל" class="level2">
@@ -149,6 +210,7 @@
 <h2>Aanbidding</h2>
 <p>Om pasta te eet is ’n algemene Pastafariese gebruik. Soms is dit deel van ’n ritueel en soms is dit aandete. Vrydag word as ’n heilige dag beskou en is besonder geskik vir rus.</p>
 <p>Seerowerdrag word as geskik vir godsdienstige bedrywighede beskou. Dit hou verband met die status van seerowers, nie met ’n praktiese behoefte om te gaan vaar nie.</p>
+<p>(Die Monster sal waarskynlik ook daarvan hou as iemand ’n eiervrug op die kole offer terwyl drakebloedwierook brand.)</p>
 <p>Dit is nie verpligtend om ’n bepaalde gebedsplek te bou sodat die Monster daar kan kom nie, want sy beweeg deur mure. ’n Mens kan nietemin ’n gemaklike plek bou om te sit, en dit is verkieslik dat daar ’n kombuis is.</p>
 </section>
 <section id="אני-ממש-מעדיף-שלא" class="level2">
@@ -184,7 +246,7 @@
 </section>
 <section id="נספח-מדוע-אין-להפקיד-ביתחרושת-לדודישמש-בידי-פינגווינים"
 class="level2">
-<h2>Aanhangsel: Waarom ’n fabriek vir sonwaterverwarmers nie aan pikkewyne toevertrou moet word nie</h2>
+<details class="penguin-appendix"><summary><h2>Aanhangsel: Waarom ’n fabriek vir sonwaterverwarmers nie aan pikkewyne toevertrou moet word nie</h2></summary>
 <p>In die lig van alles hierbo is dit ook gepas om ’n praktiese vraag te behandel wat soms opduik: behoort pikkewyne toegelaat te word om ’n fabriek vir sonwaterverwarmers te bestuur?</p>
 <p>Die antwoord is nee.</p>
 <p>Dit is belangrik om duidelik te maak dat dit nie ’n bewering teen pikkewyne is nie. Pikkewyne is goed aangepas vir ’n groot aantal bedrywighede, waaronder swem, duik, die vang van mariene prooi, beweging op ys, broei in moeilike toestande en, by sekere spesies, baie lank in koue en wind staan. Die bestuur van ’n fabriek vir sonwaterverwarmers is eenvoudig nie een van die spesialiteite waarvoor hul liggame, gedrag en vermoëns aangepas is nie.</p>
@@ -193,13 +255,16 @@ class="level2">
 <p>Die eerste probleem is meganies.</p>
 <p>Pikkewyne se vlerke het tot stywe vinne ontwikkel wat geskik is vir doeltreffende voortbeweging in water. Dit is ’n uitstekende oplossing vir swem, maar ’n redelik swak oplossing vir werk wat presiese greep vereis.</p>
 <p>In ’n fabriek vir sonwaterverwarmers is dit onder meer nodig om sleutelborde en raakskerms te gebruik, verpakking oop te maak, dokumente na te gaan, klein onderdele te verbind, gereedskap te gebruik, skroewe te draai en presiese toetse uit te voer. ’n Pikkewyn het nie vingers aan sy hande nie, want hy het nie hande nie.</p>
+<details class="penguin-note"><summary>Nota 1</summary><div class="penguin-note-content"><p>Wag ’n bietjie, Monster. Wanneer laas het jy ’n fabrieksbestuurder langs die monteerbaan sien staan en self elke skroef vasdraai? Sonder vingers deug die pikkewyn dalk nie vir monteerwerk nie, maar hoekom hom as bestuurder afskryf? Pas elke uitvoerende hoof by jou ook die elektriese skroewedraaier op?</p></div></details>
 <p>Dit is wel moontlik om toerusting te ontwerp wat met die snawel of voete bedien word, maar dan gaan dit nie meer daaroor om die pikkewyn by die fabriek aan te pas nie, maar om die fabriek by die pikkewyn aan te pas. Dit is ingenieursgewys tot ’n mate moontlik, maar dit voeg kompleksiteit, koste en foutpunte by sonder om die ander probleme op te los.</p>
+<details class="penguin-note"><summary>Nota 2</summary><div class="penguin-note-content"><p>Nou moet die hele produksielyn oorontwerp word oor sy snawel? Die mense kan die masjiene bly bedien. Pas net die toerusting aan wat die pikkewyn vir sy bestuurstake gebruik. Maar natuurlik klink die verbouing van ’n hele fabriek veel skrikwekkender.</p></div></details>
 </section>
 <section id="תקשורת" class="level3">
 <h3>Kommunikasie</h3>
 <p>’n Nywerheidsfabriek is nie net ’n versameling masjiene nie. Dit is ’n organisasie.</p>
 <p>Werkopdragte moet oorgedra word, foute moet aangemeld word, spesifikasies moet bygewerk word, produksie, aankope, voorraad, gehaltebeheer, instandhouding, verkope en verspreiding moet gekoördineer word, en daar moet op situasies gereageer word wat nie vooraf in ’n prosedure voorkom nie.</p>
 <p>Pikkewyne kommunikeer met mekaar deur geluide, houdings en ander gedragstekens. Hierdie stelsels pas by hul sosiale en biologiese behoeftes. Daar is geen bewys dat hul kommunikasiestelsel hulle byvoorbeeld in staat stel om te onderskei tussen “nog vyftig terugslagkleppe moet bestel word” en “die jongste besending sonkollektors voldoen nie aan die spesifikasie nie”.</p>
+<details class="penguin-note"><summary>Nota 3</summary><div class="penguin-note-content"><p>Monster, jy verwar die vermoë om ’n opdrag te verstaan met die vermoë om dit in Hebreeus te sê. ’n Pikkewyn wat nie “vyftig kleppe” kan skree nie, verstaan dalk nog wat bestel en wat afgelewer is. ’n Mens kan ook ’n koppelvlak of ’n tussenganger gebruik. Het jy getoets wat hy verstaan of net wat hy kan sê?</p></div></details>
 <p>Hierdie verskil is belangrik.</p>
 <p>Selfs as ’n pikkewyn opgelei kan word om op ’n bepaalde sein te reageer, volg dit nie dat ’n mens daarmee ’n oop bespreking oor ’n oorskryding van die kwartaallikse begroting kan voer nie.</p>
 </section>
@@ -208,21 +273,26 @@ class="level2">
 <p>’n Moderne fabriek lewer groot hoeveelhede inligting op.</p>
 <p>Daar is onderdeelnommers, hoeveelhede, afmetings, drukke, temperature, datums, fakture, bestellings, veiligheidsinstruksies, toetsuitslae, tekeninge en instandhoudingsrekords.</p>
 <p>Pikkewyne kan nie tegniese dokumente lees nie. Hulle skryf dit ook nie.</p>
+<details class="penguin-note"><summary>Nota 4</summary><div class="penguin-note-content"><p>Wat, moet die bestuurder elke tekening en verslag self lees en opstel? Daar is werknemers wat voorlees, opsom en dokumente voorberei. Die vraag is of die pikkewyn die inhoud verstaan as iemand dit verduidelik. Jammer die vraag het tussen die papiere weggeraak.</p></div></details>
 <p>’n Soortgelyke probleem bestaan met berekening. ’n Fabrieksbestuurder moet hoeveelhede, koste, uitsette, afkeurkoerse, afleweringstye en voorraad hanteer. Nie elke bestuurder hoef self gevorderde berekeninge te doen nie, maar hy of sy moet ten minste die syfers verstaan wat aangebied word.</p>
 <p>’n Pikkewyn wat na ’n sigblad kyk, kan lank daarna kyk. Dit is nie genoeg nie.</p>
+<details class="penguin-note"><summary>Nota 5</summary><div class="penguin-note-content"><p>Jy is reg, om lank na ’n sigblad te staar bewys geen begrip nie. Dit bewys ook nie die teendeel nie. Probeer die syfers anders aan hom voorlê voordat jy punte gee vir hoe lank hy na Excel staar.</p></div></details>
 </section>
 <section id="בקרת-איכות" class="level3">
 <h3>Gehaltebeheer</h3>
 <p>’n Sonwaterverwarmer is ’n stelsel wat water moet hou, druk moet weerstaan, temperatuurveranderinge moet hanteer en jare lank in buitetoestande behoorlik moet bly werk. Foute in sweiswerk, verseëling, isolasie, bedekking of verbindings kan ’n gebrekkige of gevaarlike produk tot gevolg hê. Daarom is ’n konsekwente gehaltebeheerstelsel nodig.</p>
 <p>Ook hier ontstaan ’n probleem. ’n Mens kan nie daarop staatmaak dat die pikkewyn “sal sien dat iets verkeerd is” nie. Vergelyking met ’n omskrewe spesifikasie, dokumentasie van resultate en ’n besluit oor of ’n bepaalde onderdeel aan die vereistes voldoen, is nodig.</p>
 <p>’n Pikkewyn kan voorwerpe onderskei, deur ’n ingewikkelde omgewing beweeg en besonderhede herken wat vir sy lewe belangrik is. Daaruit volg nie dat hy die gehalte van ’n sweisnaat kan goedkeur nie.</p>
+<details class="penguin-note"><summary>Nota 6</summary><div class="penguin-note-content"><p>Gelukkig hoef ’n menslike bestuurder nie elke sweisnaat in die fabriek self te sweis en goed te keur nie. Daarvoor is daar gekwalifiseerde gehaltebeheerpersoneel en ’n toetsstelsel. Die bestuurder moet sorg dat hulle behoorlik werk. Hy hoef nie self ’n X-straalmasjien met ’n das te wees nie.</p></div></details>
 </section>
 <section id="בטיחות" class="level3">
 <h3>Veiligheid</h3>
 <p>’n Fabriek vir die vervaardiging van sonwaterverwarmers kan swaar metale, skerp rande, sny- en buigmasjiene, hystoerusting, sweiswerk, elektrisiteit, warm oppervlaktes en bewegende vragte insluit.</p>
 <p>Die omgewing word gewoonlik ontwerp vir mense wat gepaste beskermende toerusting dra.</p>
 <p>’n Helm in pikkewyngrootte los nie die probleem op nie.</p>
+<details class="penguin-note"><summary>Nota 7</summary><div class="penguin-note-content"><p>Liewe Monster, wie sê die bestuurder moet heeldag onder hangende vragte rondloop? Gee hom ’n kantoor buite die gevaarsone. Maar dan is dit seker neusie verby met daardie wonderlike argument oor die pikkewyn se veiligheidshelm.</p></div></details>
 <p>Veiligheidskoene is ook nie ’n eenvoudige oplossing nie, omdat ’n pikkewyn se voet anders as ’n mens se voet gebou is. Veiligheidsbrille los nie die probleem van die vinne op nie, en die byvoeging van ’n weerkaatsbaadjie gee op sigself geen begrip van vloermarkings of uitsluit-en-etiketteerprosedures nie.</p>
+<details class="penguin-note"><summary>Nota 8</summary><div class="penguin-note-content"><p>Die baadjie leer jou geen prosedures nie, inderdaad. Dit gee ’n mens ook geen bestuursvernuf nie. Die produksiewerkers het geskikte beskermende toerusting nodig. Die bestuurder hoef nie langs hulle op die fabrieksvloer te werk nie. Jy het nog nie verduidelik waarom hy hulle dan nie kan bestuur nie.</p></div></details>
 <p>Daar is dus ’n werklike risiko dat die pikkewyn minder beskerm sal wees as die werker vir wie die werksomgewing ontwerp is.</p>
 </section>
 <section id="אקלים" class="level3">
@@ -230,6 +300,7 @@ class="level2">
 <p>Sommige pikkewynspesies leef in baie koue streke, maar nie alle pikkewyne is Antarkties nie, en hulle moet dus nie beskryf word as wesens wat altyd vriespunttemperature nodig het nie.</p>
 <p>Hul liggame is nietemin in groot mate aangepas om hitte te behou. ’n Vetlaag, digte vere en ander fisiologiese meganismes verminder hitteverlies.</p>
 <p>’n Warm fabriek, en veral ’n gebied waar metaalwerk en sweiswerk gedoen word, kan dus vir sommige spesies ’n problematiese omgewing wees. Om die fabriek tot ’n vlak af te koel wat vir pikkewyne gemaklik is, sal energieverbruik verhoog en kan die werksomgewing minder gemaklik maak vir die mense wat saam met hulle werk.</p>
+<details class="penguin-note"><summary>Nota 9</summary><div class="penguin-note-content"><p>Verkoel dan die pikkewyn se kantoor en laat die sweisers en die res van die fabriek uit. Lugversorging in een vertrek is effens minder dramaties as ’n bevrore fabriek. Ja, dit kan selfs gedoen word sonder om die mense in yslollies te verander.</p></div></details>
 <p>Afsonderlike geklimatiseerde gebiede kan natuurlik gebou word.</p>
 <p>Ook hier ontstaan die vraag waarom.</p>
 </section>
@@ -237,13 +308,17 @@ class="level2">
 <h3>Grondstowwe</h3>
 <p>Pikkewyne eet hoofsaaklik seediere soos vis, kril en pylinkvis, afhangend van die spesie.</p>
 <p>Nie een van hierdie bestanddele is ’n belangrike grondstof in die vervaardiging van ’n sonwaterverwarmer nie.</p>
+<details class="penguin-note"><summary>Nota 10</summary><div class="penguin-note-content"><p>Byna ’n volmaakte argument, behalwe dat dit niks met bestuur te doen het nie. ’n Menslike bestuurder eet ook nie staal en glas vir ontbyt nie. ’n Pikkewyn se dieet bepaal nie waarvan ’n mens sonwaterverwarmers maak nie. Hoe gerieflik dat jou hele paragraaf juis daarop berus.</p></div></details>
 <p>Die fabriek benodig metaal, isolasiemateriaal, glas, pype, verbindings, bedekkings en ander komponente. ’n Pikkewyn het geen besondere voordeel by die opsporing, aankoop of inspeksie daarvan nie.</p>
+<details class="penguin-note"><summary>Nota 11</summary><div class="penguin-note-content"><p>Die pikkewyn is nie ’n aankoopsdeskundige nie? Asemrowende nuus! Stel ’n aankoopbestuurder aan, soos by ’n regte fabriek. Al het ’n bestuurder geen besondere slag met die aankoop van elke skroef nie, kan hy steeds die persoon bestuur wat dit koop.</p></div></details>
 <p>Die feit dat hy baie goed is om ’n vis onder water op te spoor, help hom nie outomaties om ’n goedkoop staalverskaffer op te spoor nie.</p>
+<details class="penguin-note"><summary>Nota 12</summary><div class="penguin-note-content"><p>Net ’n oomblik. Wie het nou gesê visvang is ’n blitskursus in die opspoor van staalverskaffers? Jy het ’n bewering wat niemand gemaak het nie met groot ywer weerlê. Selfs ’n almagtige Monster kan gerus af en toe ’n werklike teenstander soek.</p></div></details>
 </section>
 <section id="לוגיסטיקה" class="level3">
 <h3>Logistiek</h3>
 <p>Voltooide produkte moet die fabriek verlaat.</p>
 <p>Sonwaterverwarmers is te groot en swaar vir ’n pikkewyn om hulle op ’n nuttige manier met sy liggaam te vervoer. Die bestuur van ’n vurkhyser los die probleem ook nie op nie, omdat die beheerstelsels van gewone vurkhysers vir ’n menslike operateur gebou is.</p>
+<details class="penguin-note"><summary>Nota 13</summary><div class="penguin-note-content"><p>Wanneer het die fabriek se bestuurder ’n vurkhyseroperateur en ’n kragman geword? Daar is werkers wat vragte verskuif en operateurs wat doodgewone vurkhysers bestuur. Niemand hoef vir die pikkewyn ’n vurkhyser te bou nie. Onthou net dat hy die bestuurder daarvan moet lei.</p></div></details>
 <p>’n Spesiale vurkhyser vir pikkewyne kan gebou word.</p>
 <p>Dit hoef ook nie gedoen te word nie.</p>
 </section>
@@ -252,22 +327,28 @@ class="level2">
 <p>Selfs ’n fabriek wat deur pikkewyne bestuur word, sal waarskynlik mense moet aanstel om ’n groot deel van die werk wat hierbo beskryf is, te doen.</p>
 <p>Daaruit ontstaan nog ’n organisatoriese probleem: die pikkewyne sal menslike werknemers moet bestuur.</p>
 <p>’n Bestuurder moet prioriteite bepaal, geskille oplos, prestasie beoordeel, besluite verduidelik, nuwe werknemers inwerk en soms vir ’n werknemer sê dat sy of haar verlofversoek afgekeur is.</p>
+<details class="penguin-note"><summary>Nota 14</summary><div class="penguin-note-content"><p>Nuwe werknemers inwerk, verlof, geskille, alles op een swemvin? Daar is spanleiers en ’n personeelafdeling. As daar besluite oorbly wat nie gedelegeer kan word nie, wys dan dat die pikkewyn hulle nie kan neem of selfs besluit aan wie om die ander oor te laat nie.</p></div></details>
 <p>Daar is geen betroubare manier om te weet of ’n harde pikkewynroep in so ’n geval beteken “die versoek is goedgekeur”, “die versoek is afgekeur” of “daar is ’n vis in die gang” nie.</p>
 <p>’n Bestuurstelsel waarin elke besluit ’n menslike tolk vereis, gee in die praktyk ’n groot deel van die bestuur weer aan mense terug.</p>
+<details class="penguin-note"><summary>Nota 15</summary><div class="penguin-note-content"><p>’n Tolk word nie die bestuurder bloot deur die besluit hardop uit te spreek nie. Mense gebruik ook tolke sonder om hulle gesag af te staan. Toets of die pikkewyn kan besluit en of die tussenganger betroubaar is voordat jy aanvaar dat elkeen wat tolk reeds die fabriek oorgeneem het.</p></div></details>
 </section>
 <section id="אחריות-משפטית" class="level3">
 <h3>Regsaanspreeklikheid</h3>
 <p>’n Fabriek is ook ’n entiteit wat binne ’n regs- en handelstelsel funksioneer.</p>
 <p>Daar is kontrakte, produkaanspreeklikheid, veiligheidsregulasies, belastings, versekering, arbeidsverhoudinge en soms ook lisensies en goedkeurings.</p>
 <p>’n Pikkewyn kan nie in die gewone regsbetekenis ’n kontrak onderteken nie, en ’n mens kan nie aanneem dat hy die inhoud daarvan verstaan nie.</p>
+<details class="penguin-note"><summary>Nota 16</summary><div class="penguin-note-content"><p>Omdat jy nie vir hom ’n pen kan gee nie, hoef jy nie sy kantoor weg te neem nie. Die bestuur van bedrywighede en tekenbevoegdheid vir kontrakte is twee verskillende sake. Magtig ’n mens om te teken en laat die pikkewyn sy deel bestuur, as hy dit regtig kan doen.</p></div></details>
 <p>’n Voetafdruk in ink kan taamlik amptelik lyk, maar dit los nie die probleem op nie.</p>
+<details class="penguin-note"><summary>Nota 17</summary><div class="penguin-note-content"><p>’n Pootafdruk in ink is ’n snaakse gedagte, maar niemand het dit as ’n regsoplossing voorgestel nie. ’n Gemagtigde menslike verteenwoordiger kan teken. Hier stry jy met ’n stempelkussing in plaas daarvan om te vra of die pikkewyn kan bestuur.</p></div></details>
 </section>
 <section id="שאלת-הניסיון" class="level3">
 <h3>Die ervaringsvraag</h3>
 <p>Daar kan aangevoer word dat al hierdie dinge bloot aanloopprobleme is en dat die pikkewyne met gepaste opleiding ervaring sal opdoen.</p>
 <p>Die argument is nie voldoende nie.</p>
 <p>Opleiding kan prestasie verbeter by take wat die wese kan aanleer en uitvoer. Dit kanselleer nie basiese anatomiese en kognitiewe beperkings nie. Daar is geen redelike aantal kursusse in produksiebestuur wat ’n pikkewyn vingers sal laat groei nie.</p>
+<details class="penguin-note"><summary>Nota 18</summary><div class="penguin-note-content"><p>Wat ’n verrassing dat ’n bestuurskursus nie vingers laat uitgroei nie. Mense kry ook nie vlerke daarvan nie. Die doel is om te leer beplan, oorweeg en bestuur. Die anatomie bly soos dit is. Maar dis baie makliker om aan die einde van die kursus vingers te tel.</p></div></details>
 <p>Sosiale leer by ervare pikkewyne los dit ook nie op as daar in die eerste plek geen ervare pikkewyn is wat al ’n fabriek vir sonwaterverwarmers bestuur het nie.</p>
+<details class="penguin-note"><summary>Nota 19</summary><div class="penguin-note-content"><p>Kan geen nuwe pikkewyn leer as daar nie ’n ervare een is nie? Mooi so. Volgens dié redenasie kon die eerste bestuurder in die geskiedenis ook nie bestaan het nie. ’n Mens kan by mense, deur opleiding en uit praktiese ervaring leer. Die gebrek aan ’n presedent bewys nie dat daar nie een geskep kan word nie.</p></div></details>
 </section>
 <section id="יתרונות-אפשריים" class="level3">
 <h3>Moontlike voordele</h3>
@@ -276,6 +357,7 @@ class="level2">
 <p>Dit is eienskappe wat waardering verdien.</p>
 <p>Dit is net nie die beslissende eienskappe by die bestuur van ’n fabriek vir sonwaterverwarmers nie.</p>
 <p>Uitstekende swemvermoë is ook nie besonder nuttig in die rekeningkundige afdeling nie.</p>
+<details class="penguin-note"><summary>Nota 20</summary><div class="penguin-note-content"><p>Swem help nie met boekhou nie, dis waar. Vinnig hardloop ook nie. Maar die bestuurder hoef nie die boekhouer te wees nie en ’n talent wat vir ’n pos van geen nut is nie, is nie noodwendig ’n nadeel nie. Waarom dié argument dieper laat duik as die pikkewyn?</p></div></details>
 </section>
 <section id="מסקנה" class="level3">
 <h3>Gevolgtrekking</h3>
@@ -283,10 +365,12 @@ class="level2">
 <p>Die vraag is of hul stel vaardighede geskik is vir die bestuur van ’n nywerheidsaanleg wat termiese stelsels vir menslike gebruik vervaardig.</p>
 <p>Daar is geen goeie rede om so te dink nie.</p>
 <p>Om hulle in staat te stel om die rol te vervul, sal die masjiene, beheerkoppelvlakke, werksomgewing, kommunikasiestelsels, veiligheidsprosesse en organisatoriese struktuur verander moet word, terwyl die meeste take wat taal, dokumentasie, ingenieursoordeel en regsaanspreeklikheid vereis, steeds aan mense oorgelaat word.</p>
+<details class="penguin-note"><summary>Nota 21</summary><div class="penguin-note-content"><p>Daar doen jy dit weer, Monster. Sodra mense die gespesialiseerde werk doen, kondig jy aan dat daar niks vir die pikkewyn oorbly om te bestuur nie. Bestuurders bestuur ook deskundiges. Kan hy aanbevelings oorweeg en besluite neem? Dít is die vraag wat ondersoek moet word. Moet dit nie skrap omdat iemand anders die verslag geskryf het nie.</p></div></details>
 <p>Op daardie stadium is die voordeel daarvan om die pikkewyne aan die hoof van die fabriek te plaas, onduidelik.</p>
 <p>Gevolglik word aanbeveel dat fabrieke vir sonwaterverwarmers, totdat nuwe gegewens beskikbaar word, deur mense bestuur word.</p>
 <p>Die pikkewyne kan beter in rolle bly waarin die feit dat hulle pikkewyne is, ’n voordeel is.</p>
 </section>
+</details>
 </section>
 
       </article>

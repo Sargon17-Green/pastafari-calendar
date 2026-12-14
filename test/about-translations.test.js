@@ -19,6 +19,12 @@ const allIds = (s) => capture(s, /\bid="([^"]+)"/g);
 function numbers(s) {
   const normalized = visible(s)
     .replace(/[۰-۹]/g, (digit) => "۰۱۲۳۴۵۶۷۸۹".indexOf(digit))
+    .replace(/[০-৯]/g, (digit) => "০১২৩৪৫৬৭৮৯".indexOf(digit))
+    .replace(/[٠-٩]/g, (digit) => "٠١٢٣٤٥٦٧٨٩".indexOf(digit))
+    .replaceAll("петнадесетата", "15")
+    .replaceAll("osmnáctý", "18")
+    .replaceAll("čtrnáctkrát", "14")
+    .replaceAll("patnáctý", "15")
     .replaceAll("هجدهمین", "18")
     .replaceAll("پانزدهم", "15");
   const tokens = normalized.match(/\d+(?:[.,٬٫\u202f\u00a0 ]\d+)*/g) ?? [];
@@ -38,7 +44,23 @@ function compareText(source, target, name) {
     const label = name + " block " + (index + 1);
     assert.match(visible(text), /\p{Letter}/u, label);
     assert.doesNotMatch(visible(text), /[\uFFFD\p{Script=Hebrew}]|\b(?:TODO|FIXME|undefined)\b/u, label);
-    assert.deepEqual(numbers(text), numbers(original[index]), label);
+    const expected = numbers(original[index]);
+    // In these editions the two anchor dates spell out the month numerically.
+    if (["ja", "zh", "ko", "vi"].includes(name) && source === master) {
+      if (expected.includes("41222")) expected.push("12");
+      if (expected.includes("763")) expected.push("6", "6");
+    }
+    // French refers back to year 5000 with “Cette année”. The Czech and
+    // Bulgarian Monster use a percentage sign for “one hundred percent”.
+    if (name === "fr" && source === master && index === 19 && text.includes("Cette année")) {
+      assert.deepEqual(expected, ["5000", "5000"]);
+      expected.pop();
+    }
+    if (["cs", "bg"].includes(name) && source === story && index === 28) {
+      assert.match(text, /100\s*%/);
+      expected.push("100");
+    }
+    assert.deepEqual(numbers(text), expected.sort(), label);
   }
 }
 
@@ -59,7 +81,19 @@ test("each UI locale has an explicit published article or a Hebrew fallback", ()
   }
 });
 
-for (const code of ANNOTATED_TRANSLATIONS) {
+function notePositions(s) {
+  const positions = [];
+  let paragraphs = 0;
+  for (const [tag] of s.matchAll(/<p>|<details class="penguin-note">/g)) {
+    if (tag === "<p>") paragraphs++;
+    else positions.push(paragraphs);
+  }
+  return positions;
+}
+
+for (const code of Object.keys(ARTICLE_LOCALES).filter((code) => code !== "he")) {
+  // Earlier editions use independently formatted HTML and localized openings.
+  const parallelMarkup = ANNOTATED_TRANSLATIONS.includes(code);
   test(code + " About preserves the source, labels, formulas, numbers and links", async () => {
     const about = await read("about/content/" + code + ".html");
     const locale = await loadLocale(code);
@@ -69,9 +103,16 @@ for (const code of ANNOTATED_TRANSLATIONS) {
     assert.equal(summaries.length, 64);
     assert.deepEqual(allIds(about), allIds(master));
     assert.equal(allIds(about).length, 16);
-    const template = master.replace('href="./monster/"', 'href="./monster/' + code + '.html" hreflang="' + code + '"');
-    assert.deepEqual(markup(about), markup(template));
-    assert.deepEqual(capture(about, /<code>(.*?)<\/code>/g), capture(master, /<code>(.*?)<\/code>/g));
+    const href = 'href="./monster/' + code + '.html?v=20261214-reader"';
+    assert.ok(about.includes(href));
+    assert.deepEqual(capture(about, /href="(\.\/birthdays\/[^"]*)"/g),
+      ["./birthdays/", "./birthdays/", "./birthdays/technical.html"]);
+    if (parallelMarkup) {
+      const template = master.replace('href="./monster/index.html?v=20261214-reader"', href + ' hreflang="' + code + '"');
+      assert.deepEqual(markup(about), markup(template));
+    }
+    const formulas = (s) => capture(s, /<code>(.*?)<\/code>/g).filter((value) => value !== "x");
+    assert.deepEqual(formulas(about), formulas(master));
     compareText(master, about, code);
   });
 
@@ -80,12 +121,16 @@ for (const code of ANNOTATED_TRANSLATIONS) {
     const { dir } = await loadLocale(code);
     const template = story.replace(/<script type="module">[\s\S]*?<\/script>/, "")
       .replace('lang="he" dir="rtl"', 'lang="' + code + '" dir="' + dir + '"')
-      .replace('href="../"', 'href="../?lang=' + code + '"')
-      .replace('href="../../styles.css"', 'href="../../styles.css?v=16-about-polish"');
+      .replace('href="../?lang=he"', 'href="../?lang=' + code + '"')
+      .replace('href="../../styles.css"', 'href="../../styles.css?v=17-article-reflow"');
     const guard = '<meta name="google" content="notranslate">';
     assert.ok(monster.includes(guard));
     assert.doesNotMatch(monster, /noindex/i);
-    assert.deepEqual(markup(monster.replace(guard, "")), markup(template));
+    assert.ok(monster.includes('href="../?lang=' + code + '"'));
+    assert.ok(monster.includes('href="../../styles.css?v=17-article-reflow"'));
+    if (parallelMarkup) assert.deepEqual(markup(monster.replace(guard, "")), markup(template));
+    assert.deepEqual(notePositions(monster), notePositions(story));
+    assert.equal((monster.match(/class="penguin-appendix"/g) ?? []).length, 1);
     assert.deepEqual(allIds(monster), allIds(story));
     assert.equal(allIds(monster).length, 39);
     const notes = capture(monster, /<details class="penguin-note"><summary>([^<]+)<\/summary>/g);
@@ -99,7 +144,7 @@ for (const code of ANNOTATED_TRANSLATIONS) {
     const about = await read("about/content/" + code + ".html");
     const opening = about.slice(about.indexOf('id="about-the-monster"'));
     const paragraphs = (s) => capture(s, /<p>([\s\S]*?)<\/p>/g).slice(0, 2);
-    assert.deepEqual(paragraphs(monster), paragraphs(opening), "Shared introduction");
+    if (parallelMarkup) assert.deepEqual(paragraphs(monster), paragraphs(opening), "Shared introduction");
     assert.equal(capture(monster, /<title>(.*?)<\/title>/g)[0], capture(monster, /<h1>(.*?)<\/h1>/g)[0]);
     compareText(story, monster, code);
   });

@@ -4,7 +4,68 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>About the Flying Spaghetti Monster</title>
-  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../styles.css?v=17-article-reflow">
+  <style>
+    /* Local controls for the penguin appendix and its independent notes. */
+    .penguin-appendix {
+      margin-block: 1.8rem 0;
+      border: 1px solid var(--line);
+      border-radius: 0.7rem;
+      background: var(--panel);
+    }
+    .penguin-appendix > summary {
+      cursor: pointer;
+      padding: 1rem 1.2rem;
+      background: #f5eddf;
+      border-radius: 0.7rem;
+    }
+    .penguin-appendix > summary h2 {
+      display: inline;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", "Noto Serif Hebrew", serif;
+      font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+      line-height: 1.4;
+    }
+    .penguin-appendix[open] > summary {
+      border-bottom: 1px solid var(--line);
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+    .penguin-appendix > p,
+    .penguin-appendix > section {
+      margin-inline: clamp(0.85rem, 2.4vw, 1.5rem);
+    }
+    .penguin-note {
+      margin-block: 0.2rem 1rem;
+    }
+    .penguin-note > summary {
+      width: fit-content;
+      padding: 0.25rem 0.1rem;
+      cursor: pointer;
+      color: var(--accent-dark);
+      font-family: "David", "Times New Roman", serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: underline dotted;
+      text-underline-offset: 0.2em;
+    }
+    .penguin-note-content {
+      max-width: 69ch;
+      margin-block: 0.25rem 0.55rem;
+      padding: 0.7rem 0.9rem;
+      border-inline-start: 3px solid #ab876c;
+      border-radius: 0.3rem;
+      background: #f8f1e8;
+      font-family: "David", "Times New Roman", serif;
+    }
+    .penguin-note-content p {
+      margin: 0;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+  </style>
+  <meta name="google" content="notranslate">
 </head>
 <body class="about-page">
   <div class="app-shell about-shell">
@@ -88,7 +149,7 @@ going.</p>
 example: as far as is known, people do not remain on the ground because of an abstract
 gravitational field operating by itself, but because the Monster pushes them downward with
 an additional noodly appendage assigned to each person individually. Every person therefore
-has a downward push, not a downward pull as Newton mistakenly thought.</p>
+has a downward push, not a downward pull as Newton mistakenly thought. Einstein had already shown that Newton’s account of gravity was inaccurate, though he too failed to spot the noodly appendages.</p>
 <p>The mechanism also works on animals and objects, although it is unclear whether each rock
 has a separate noodle assigned to it or whether several rocks are handled together. From
 the rock’s point of view, there is no practical difference. When a person jumps, the Monster
@@ -311,6 +372,7 @@ sometimes it is dinner. Friday is regarded as a holy day and is particularly sui
 rest.</p>
 <p>Pirate clothing is considered appropriate for religious activity. This is connected to
 the status of pirates, not to any practical need to sail.</p>
+<p>(The Monster would probably also enjoy the sacrifice of an eggplant over hot coals, accompanied by dragon’s blood incense.)</p>
 <p>There is no obligation to build a particular place of prayer so that the Monster can
 reach it, because he passes through walls. One may nevertheless build a comfortable place
 to sit, preferably with a kitchen.</p>
@@ -370,7 +432,7 @@ and left systems that worked well enough.</p>
 </section>
 <section id="נספח-מדוע-אין-להפקיד-ביתחרושת-לדודישמש-בידי-פינגווינים"
 class="level2">
-<h2>Appendix: Why a solar water heater factory should not be entrusted to penguins</h2>
+<details class="penguin-appendix"><summary><h2>Appendix: Why a solar water heater factory should not be entrusted to penguins</h2></summary>
 <p>In light of all the above, it is appropriate to address another practical question that
 occasionally arises: whether it is advisable to let penguins run a solar water heater factory.</p>
 <p>The answer is no.</p>
@@ -389,10 +451,12 @@ grip.</p>
 and touchscreens, open packages, review documents, connect small parts, use tools, turn screws,
 and perform precise inspections. A penguin has no fingers on its hands because it has no
 hands.</p>
+<details class="penguin-note"><summary>Note 1</summary><div class="penguin-note-content"><p>Hold on, Monster. When did you last see a plant manager on the assembly line tightening every screw in person? Without fingers a penguin might make a poor assembler, but why rule it out as a manager? Does every CEO in your world have to look after the power screwdriver too?</p></div></details>
 <p>Equipment could, of course, be designed to be operated by beak or feet, but at that point it
 is no longer the penguin being adapted to the factory; the factory is being adapted to the penguin.
 This is possible to some extent from an engineering standpoint, but it adds complexity, cost,
 and failure points without solving the other problems.</p>
+<details class="penguin-note"><summary>Note 2</summary><div class="penguin-note-content"><p>So the beak means we have to redesign the entire production line? The people can keep running the machines. All we need to adapt is the equipment the penguin actually uses to manage the place. Granted, refitting the whole factory sounds much scarier.</p></div></details>
 </section>
 <section id="תקשורת" class="level3">
 <h3>Communication</h3>
@@ -404,6 +468,7 @@ and distribution, and situations not covered in advance by existing procedures m
 Those systems suit their social and biological needs. There is no evidence that their
 communication system can distinguish, for example, between “we need to order another fifty
 check valves” and “the latest shipment of solar collectors does not meet the specification.”</p>
+<details class="penguin-note"><summary>Note 3</summary><div class="penguin-note-content"><p>Monster, you’re confusing understanding an instruction with being able to say it in Hebrew. A penguin that can’t shout “fifty valves” may still know what was ordered and what arrived. An interface or an intermediary might help. Did you test what it understands or just what it can say?</p></div></details>
 <p>This difference matters.</p>
 <p>Even if a penguin can be trained to respond to a particular signal, it does not follow that
 an open discussion about a quarterly budget overrun can be conducted through that signaling system.</p>
@@ -414,11 +479,13 @@ an open discussion about a quarterly budget overrun can be conducted through tha
 <p>There are part numbers, quantities, dimensions, pressures, temperatures, dates, invoices,
 orders, safety instructions, test results, drawings, and maintenance records.</p>
 <p>Penguins do not know how to read technical documents. They do not write them either.</p>
+<details class="penguin-note"><summary>Note 4</summary><div class="penguin-note-content"><p>What, the manager has to read and write every drawing and report personally? There are people who read things aloud, summarize them and prepare documents. Does the penguin understand the content when someone explains it? Pity you lost that question somewhere in the paperwork.</p></div></details>
 <p>A similar difficulty exists with calculation. A factory manager must deal with quantities,
 costs, outputs, reject rates, delivery times, and inventory. Not every manager has to perform
 advanced calculations personally, but a manager must at least understand the numbers being
 presented.</p>
 <p>A penguin looking at a spreadsheet may look at it for a long time. That is not enough.</p>
+<details class="penguin-note"><summary>Note 5</summary><div class="penguin-note-content"><p>You’re right that staring at a spreadsheet for a long time proves no understanding. It doesn’t prove a lack of understanding either. Try presenting the figures differently before you start grading by time spent staring at Excel.</p></div></details>
 </section>
 <section id="בקרת-איכות" class="level3">
 <h3>Quality control</h3>
@@ -432,6 +499,7 @@ and a decision must be made about whether a particular part meets the requiremen
 <p>A penguin can distinguish objects, move through a complex environment, and recognize
 details important to its life. It does not follow that it can certify the integrity of a
 weld seam.</p>
+<details class="penguin-note"><summary>Note 6</summary><div class="penguin-note-content"><p>How fortunate that human managers don’t have to weld and approve every seam themselves. That’s what qualified quality inspectors and a testing system are for. The manager has to see that they work properly. Nobody asked for an X-ray machine in a tie.</p></div></details>
 </section>
 <section id="בטיחות" class="level3">
 <h3>Safety</h3>
@@ -440,9 +508,11 @@ machines, lifting equipment, welding, electricity, hot surfaces, and moving load
 <p>The environment is generally designed for human beings wearing suitable protective
 equipment.</p>
 <p>A penguin-sized hard hat does not solve the problem.</p>
+<details class="penguin-note"><summary>Note 7</summary><div class="penguin-note-content"><p>Dear Monster, who said the manager has to wander around under suspended loads all day? Give the penguin an office outside the danger zone. There goes that wonderful argument about the penguin’s hard hat, though.</p></div></details>
 <p>Safety shoes are not a simple solution either, because a penguin’s foot is built differently
 from a human foot. Safety glasses do not solve the flipper problem, and adding a high-visibility
 vest does not by itself provide an understanding of floor markings or lockout/tagout procedures.</p>
+<details class="penguin-note"><summary>Note 8</summary><div class="penguin-note-content"><p>A vest won’t teach you procedures, certainly. It won’t give a human management skills either. Production staff need suitable protective gear. The manager needn’t work on the shop floor alongside them. You still haven’t explained why that rules out managing them.</p></div></details>
 <p>There is therefore a real risk that the penguin will be less protected than the worker for
 whom the workplace was designed.</p>
 </section>
@@ -456,6 +526,7 @@ of fat, dense feathers, and additional physiological mechanisms reduce heat loss
 be a problematic environment for some species. Cooling the factory to a level comfortable
 for penguins would increase energy use and could make the workplace less comfortable for the
 humans working alongside them.</p>
+<details class="penguin-note"><summary>Note 9</summary><div class="penguin-note-content"><p>Cool the penguin’s office, then. Leave the welders and the rest of the factory alone. Air conditioning in one room is a little less dramatic than a frozen plant. Yes, we can even manage it without turning the human staff into ice pops.</p></div></details>
 <p>Separate climate-controlled areas could of course be built.</p>
 <p>Here too the question is why.</p>
 </section>
@@ -464,10 +535,13 @@ humans working alongside them.</p>
 <p>Penguins mainly eat marine animals such as fish, krill, and squid, depending on the species.</p>
 <p>None of these ingredients is a major raw material in the manufacture of a solar water
 heater.</p>
+<details class="penguin-note"><summary>Note 10</summary><div class="penguin-note-content"><p>An almost perfect argument, except it has nothing to do with management. Human managers don’t eat steel and glass for breakfast either. A penguin’s diet doesn’t determine what goes into a solar water heater. How convenient that your entire paragraph rests on it.</p></div></details>
 <p>The factory needs metal, insulation materials, glass, pipes, fittings, coatings, and other
 components. A penguin has no special advantage in locating, purchasing, or inspecting them.</p>
+<details class="penguin-note"><summary>Note 11</summary><div class="penguin-note-content"><p>A penguin isn’t a procurement specialist? Breaking news! Hire a purchasing manager, as real factories do. A manager with no special knack for buying every last screw can still manage the person who buys them.</p></div></details>
 <p>Being very good at finding a fish underwater does not transfer automatically to finding
 a cheap steel supplier.</p>
+<details class="penguin-note"><summary>Note 12</summary><div class="penguin-note-content"><p>Just a second. Who claimed that catching fish was a crash course in finding steel suppliers? You’ve vigorously refuted an argument nobody made. Even an almighty Monster might occasionally want to find a real opponent.</p></div></details>
 </section>
 <section id="לוגיסטיקה" class="level3">
 <h3>Logistics</h3>
@@ -475,6 +549,7 @@ a cheap steel supplier.</p>
 <p>Solar water heaters are too large and heavy for a penguin to move effectively using its body alone.
 Operating a forklift does not solve the difficulty either, because the controls of ordinary
 forklifts were built for a human operator.</p>
+<details class="penguin-note"><summary>Note 13</summary><div class="penguin-note-content"><p>When did the plant manager’s job turn into driving a forklift and hauling loads? There are material handlers and forklift drivers who use perfectly ordinary forklifts. Nobody has to build a forklift for the penguin. Just remember it’s supposed to manage the driver.</p></div></details>
 <p>A special forklift could be built for penguins.</p>
 <p>It could also not be built.</p>
 </section>
@@ -487,10 +562,12 @@ employees.</p>
 <p>A manager must set priorities, resolve disputes, evaluate performance, explain decisions,
 onboard new employees, and sometimes tell an employee that their vacation request has been
 denied.</p>
+<details class="penguin-note"><summary>Note 14</summary><div class="penguin-note-content"><p>Onboarding, vacations, disputes, all on one flipper? There are team leaders and a human resources department. If some decisions can’t be delegated, show that the penguin can’t make them or even decide who should handle the rest.</p></div></details>
 <p>There is no reliable way to know whether a loud penguin call in such a situation means
 “the request is approved,” “the request is denied,” or “there is a fish in the hallway.”</p>
 <p>A management system in which every decision requires a human interpreter effectively
 returns a large part of the management to humans.</p>
+<details class="penguin-note"><summary>Note 15</summary><div class="penguin-note-content"><p>An interpreter doesn’t become the manager by announcing a decision out loud. Humans use interpreters without handing over their authority. Find out whether the penguin can decide and whether the intermediary is trustworthy before assuming anyone who interprets has already taken over the factory.</p></div></details>
 </section>
 <section id="אחריות-משפטית" class="level3">
 <h3>Legal responsibility</h3>
@@ -499,7 +576,9 @@ returns a large part of the management to humans.</p>
 relations, and sometimes licenses and permits.</p>
 <p>A penguin cannot sign a contract in the ordinary legal sense, and it cannot be assumed to
 understand its contents.</p>
+<details class="penguin-note"><summary>Note 16</summary><div class="penguin-note-content"><p>Just because you can’t hand it a pen doesn’t mean you have to take away its office. Running operations and having authority to sign contracts are separate responsibilities. Authorize a human to sign and let the penguin run its part of the business, if it really can.</p></div></details>
 <p>An inked footprint can look quite official, but it does not solve the problem.</p>
+<details class="penguin-note"><summary>Note 17</summary><div class="penguin-note-content"><p>An inky footprint is an amusing idea, but nobody proposed it as a legal solution. An authorized human representative can sign. You’re arguing with an ink pad here and ignoring the question of whether a penguin can manage.</p></div></details>
 </section>
 <section id="שאלת-הניסיון" class="level3">
 <h3>The question of experience</h3>
@@ -509,8 +588,10 @@ training, the penguins would gain experience.</p>
 <p>Training can improve a creature’s performance in an activity it is capable of learning and carrying
 out. It does not erase basic anatomical and cognitive limitations. There is no reasonable
 number of production-management training courses after which a penguin will grow fingers.</p>
+<details class="penguin-note"><summary>Note 18</summary><div class="penguin-note-content"><p>What a surprise that a management course doesn’t make fingers grow. It doesn’t give people wings either. The idea is to learn to plan, weigh options and manage. Anatomy stays as it is. Counting fingers at graduation is much easier, of course.</p></div></details>
 <p>Social learning from veteran penguins does not solve the problem either if there is no
 veteran penguin who has managed a solar water heater factory in the first place.</p>
+<details class="penguin-note"><summary>Note 19</summary><div class="penguin-note-content"><p>No veteran penguin, so no new penguin can learn? By that logic the first manager in history couldn’t have existed. One can learn from humans, training and hands-on experience. A lack of precedent doesn’t prove you can’t set one.</p></div></details>
 </section>
 <section id="יתרונות-אפשריים" class="level3">
 <h3>Possible advantages</h3>
@@ -521,6 +602,7 @@ also capable of functioning in very difficult environmental conditions.</p>
 <p>These are admirable qualities.</p>
 <p>They simply are not the decisive qualities for running a solar water heater factory.</p>
 <p>Excellent swimming ability is not especially useful in the accounting department either.</p>
+<details class="penguin-note"><summary>Note 20</summary><div class="penguin-note-content"><p>Swimming doesn’t help with bookkeeping, true. Neither does running fast. But the manager needn’t be the bookkeeper, and an irrelevant talent isn’t necessarily a disadvantage. Why let this argument dive deeper than the penguin?</p></div></details>
 </section>
 <section id="מסקנה" class="level3">
 <h3>Conclusion</h3>
@@ -533,11 +615,13 @@ facility that manufactures thermal systems for human use.</p>
 interfaces, work environment, communication systems, safety procedures, and organizational
 structure, while still leaving humans with most of the activities that require language,
 documentation, engineering judgment, and legal responsibility.</p>
+<details class="penguin-note"><summary>Note 21</summary><div class="penguin-note-content"><p>There’s that trick of yours again, Monster. The moment people do the specialist work, you announce that the penguin has nothing left to manage. Managers manage specialists too. Can it weigh recommendations and make decisions? That’s the question to investigate. Don’t cross it off just because someone else wrote the report.</p></div></details>
 <p>At that point, the advantage of placing penguins in charge of the factory is unclear.</p>
 <p>Therefore, until new data become available, it is recommended that solar water heater factories
 be managed by human beings.</p>
 <p>Penguins are better left in roles where the fact that they are penguins is an advantage.</p>
 </section>
+</details>
 </section>
 
       </article>

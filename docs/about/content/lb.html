@@ -1,0 +1,569 @@
+<div class="about-section about-lead" id="about-calendar">
+  <p><strong>De pastafaresche Kalenner</strong> ass mat Absicht anescht opgebaut, wéi een et sech spontan géif virstellen. Den Datum vun engem Dag hänkt souwuel vum Dag of, deen ee beschreiwe wëll, wéi och vum Dag, vun deem aus ee rechent.</p>
+  <p>Et gëtt Joren, Koteletten a Méint. D’Jore sinn awer net ëmmer gläich laang, d’Andeelung a Koteletten ass eng aner wéi déi a Méint, d’Méint kënnen am Laf vum Joer verschwannen an nees opdauchen, a kanonesch Woche gëtt et keng.</p>
+  <p>Op dëser Säit liest Dir, wat dat fir e Kalenner ass, wéi een en Datum liest a wat den Opbau vum Kalenner an der Praxis bedeit. Déi mathematesch a kryptografesch Detailer vun der Ëmsetzung stinn an der technescher Dokumentatioun. Fir de Kalenner ze verstoen, brauch een déi net ze kennen.</p>
+</div>
+
+<section class="about-section" id="date-parts" data-toc-section data-toc-level="2">
+  <h2>Wéi gesäit e pastafareschen Datum aus?</h2>
+  <p>E pastafareschen Datum besteet aus genee fënnef Deeler.</p>
+  <ol>
+    <li><strong>D’Joer zënter der Erschafung vun der Welt</strong></li>
+    <li><strong>Den Numm vun der Kotelett</strong></li>
+    <li><strong>Den Dag an der Kotelett</strong></li>
+    <li><strong>Den Numm vum Mount</strong></li>
+    <li><strong>Den Dag am Mount</strong></li>
+  </ol>
+  <p>Un engem kompletten Datum gesitt Dir also, a wéi engem Joer an a wéi enger Kotelett den Dag läit a wéi eng Plaz en an där Kotelett anhëlt. Dir gesitt och, zu wéi engem Mount e gehéiert a déi wéivillte Kéier dee Mount dann am Joer virkënnt.</p>
+  <p>De Berechnungsdag, de Standuert vum Observateur an aner technesch Donnéeë kënnen onbedéngt néideg sinn, fir den Datum ze <em>berechnen</em>. Domat si se awer nach kee sechsten, siwenten oder aachten Deel vum Datum selwer.</p>
+  <p>Och d’Aart a Weis, wéi den Datum ugewise gëtt, ännert näischt un der Zuel vun den Deeler. Wann de Site déi fënnef Donnéeën op dräi Zeile setzt, sinn et der nach ëmmer fënnef. Eng nei Zeil unzefänken ass en typografesche Virgank. Dobäi kënnt kee neit Kalennerfeld op d’Welt.</p>
+</section>
+
+<section class="about-section" id="working-day" data-toc-section data-toc-level="2">
+  <h2>Firwat kann dee selwechten Dag en aneren Datum kréien?</h2>
+  <p>Bei all Berechnung spillen zwee Deeg eng Roll.</p>
+  <ul>
+    <li><strong>De Berechnungsdag</strong> ass den Dag, vun deem aus ee rechent.</li>
+    <li><strong>De gefroten Dag</strong> ass den Dag, vun deem een den Datum wësse wëll.</li>
+  </ul>
+  <p>Wa mer de Berechnungsdag mat <code>c</code> an de gefroten Dag mat <code>t</code> bezeechnen, dann ass den Datum <code>F(c,t)</code> an net <code>F(t)</code>.</p>
+  <p>Dofir kann ee fir genee dee selwechten Dag op der Zäitachs en anere pastafareschen Datum kréien, wann een de Berechnungsdag ännert. Den Dag selwer bleift op senger Plaz. Nëmme seng pastafaresch Beschreiwung ännert sech.</p>
+  <p>Wa <code>c=t</code> ass, läit den Dag ëmmer am Joer <strong>5000</strong>. D’Joer 5000 ass keng fest Period an der Geschicht. Et gëtt all Kéier ronderëm de Berechnungsdag nei opgebaut. Dofir kënnen och aner Deeg an der Géigend vum Berechnungsdag an dat Joer falen.</p>
+  <p>Huele mer zum Beispill en Dag, dee säin eegene Berechnungsdag ass. Dee läit am Joer 5000. Wa mer muer nach eng Kéier rechnen an dobäi den Dag vu muer als neie Berechnungsdag huelen, da läit och muer am Joer 5000. Dat si keng zwou widderspréchlech Aussoen iwwer dat selwecht „historescht Joer“. Bei all Berechnung gëtt en neit Basisjoer gewielt.</p>
+  <p>Vum Berechnungsdag aus gesinn, leien d’Jore mat enger Nummer iwwer 5000 an der Zukunft an déi mat enger Nummer ënner 5000 an der Vergaangenheet. Et gëtt och e Joer 0. Geet een nach méi wäit zeréck, da kënnt een an d’Jore mat enger negativer Nummer.</p>
+</section>
+
+<section class="about-section" id="year-structure" data-toc-section data-toc-level="2">
+  <h2>Wéi ass e Joer opgebaut?</h2>
+  <p>E pastafarescht Joer kann tëschent <strong>252</strong> a <strong>5.778</strong> Deeg hunn. Déi zwou Grenze sinn abegraff. E Joer mat 252 Deeg ass erlaabt an eent mat 5.778 Deeg och. E Joer mat 251 oder 5.779 Deeg ass no den aktuelle kanonesche Reegelen net erlaabt.</p>
+  <p>Dës Grenze gehéieren zum Kalenner. D’Joer probéiert net, sech un e Sonnejoer, e Moundjoer, eng Joreszäit, e Schouljoer oder d’Gedold vun deem unzepassen, deen op den nächsten Neijoerschdag waart.</p>
+  <p>All Joer gëtt op zwou verschidde Manéieren agedeelt.</p>
+  <ul>
+    <li><strong>6–17 Koteletten</strong>. All Kotelett ass eng zesummenhängend Rei vun op d’mannst 42 Deeg.</li>
+    <li><strong>3–47 strukturell Méint</strong>. Zu all Mount gehéiere 4–123 Deeg, déi awer net direkt openee follege mussen.</li>
+  </ul>
+  <p>Et gëtt am Kalenner keng kanonesch Andeelung a Wochen. D’Zeilen an d’Kolonnen um Site déngen nëmmen der Duerstellung. Datt zwee Deeg nieftenee stinn, mécht se nach net zu Deeg vun där selwechter „pastafarescher Woch“.</p>
+</section>
+
+<section class="about-section" id="woven-months" data-toc-section data-toc-level="2">
+  <h2>Wat ass e „verflechte Mount“?</h2>
+  <p>D’Deeg vun enger Kotelett kommen een nom aneren. Ass haut den 250. Dag vun enger Kotelett a läit muer nach an där selwechter Kotelett, da gëtt et muer den 251. Dag.</p>
+  <p>Bei engem Mount ass dat anescht. Den Dag 18 vun engem bestëmmte Mount ass <strong>déi 18. Kéier, wou dee Mount am Laf vum Joer virkënnt</strong>. Et muss net den Dag direkt nom Dag 17 sinn.</p>
+  <blockquote>
+    <p>Mount A – Dag 14<br> Mount B – Dag 9<br> Mount A – Dag 15</p>
+  </blockquote>
+  <p>Sou kann e Mount sech iwwer e groussen Deel vum Joer zéien, duerch méi Kotelette lafen a mat anere Méint verflecht sinn. An enger eenzeger Kotelett kënnen ëmgedréint Deeg vu ville verschiddene Méint leien.</p>
+  <p>D’Längt vun engem Mount ass d’Gesamtzuel vun den Deeg, déi zu him gehéieren. Wéi vill Deeg tëschent sengem éischten a sengem leschten Optriede vergaange sinn, spillt dobäi keng Roll. E Mount mat 104 Deeg kann sech op der Zäitachs also iwwer Dausende vun Deeg zéien.</p>
+  <aside class="about-note">
+    <h3>Firwat kënnt den Dag 15 nom Dag 14?</h3>
+    <p>Well 15 déi nächst ganz Zuel no 14 ass. Datt sech tëschent zwou Kéieren, wou de Mount virkënnt, en Dag vun engem anere Mount ageschalt huet, ännert näischt un der Rechnung. Den éischte Mount koum scho 14 Mol vir. Déi nächst Kéier ass déi 15. Kéier a kritt dofir d’Nummer 15.</p>
+    <p>Wa nom Dag 15 vun deem selwechte Mount véier Deeg vun anere Méint kommen, ass deen nächsten Dag vum urspréngleche Mount nach ëmmer säin Dag 16. Déi véier Deeg dertëschent ginn op der Zäitachs vum Kalenner matgezielt. Si gehéieren awer net zu deem Mount a setzen dofir den Zieler vun <em>deem</em> Mount net erop. Genee dofir sinn „deen nächsten Dag am Mount“ a „muer“ zwee verschidde Begrëffer.</p>
+  </aside>
+  <p>Doraus ergëtt sech och, datt d’Enn vum Mount nach laang net no muss sinn. Et kann een um Dag 119 vun 120 sinn, an dach kann et nach ganz laang daueren, bis den 120. Dag vun deem Mount virkënnt.</p>
+</section>
+
+<section class="about-section" id="canonical-names" data-toc-section data-toc-level="2">
+  <h2>D’Nimm vun de Koteletten a vun de Méint</h2>
+  <p>De Kalenner huet <strong>17 Nimm fir Koteletten</strong> a <strong>47 Nimm fir Méint</strong>. An all Grupp kënnt en Numm am selwechte Joer héchstens eng Kéier vir. Net all Numm muss all Joer optrieden. E Joer ka mat engem Deel vum Katalog auskommen.</p>
+  <p>An de Lëschte stinn nëmmen d’Nimm. Klickt op en Numm oder op d’Symbol niewendrun, fir déi genee Bedeitung an déi kanonesch Bemierkungen dozou ze gesinn. Den Numm ass kee Code fir d’Längt vun der Eenheet a seet och net viraus, wat an där Zäit geschéie wäert.</p>
+
+  <h3>Déi 17 Koteletten</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Bronze</summary>
+        <p>D’Metalllegierung Bronze, déi haaptsächlech aus Koffer an Zënn besteet. Hei ass et den Numm vum Material an net nëmmen eng Faarf.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Fuuss</summary>
+        <p>De Fuuss, e Mamendéier aus der Famill vun den Hondsaartegen. Den Numm bezeechent keng bestëmmt Fuussenaart.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nier</summary>
+        <p>D’Nier, dat Organ, dat d’Blutt filtert a mat dofir suergt, datt de Waasser- a Salzhaushalt am Kierper am Gläichgewiicht bleift.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lagash</summary>
+        <p>Lagash, en ale sumeresche Stadstaat am Süde vu Mesopotamien.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Gedanken</summary>
+        <p>E Gedanken, also dat, wat ee sech denkt, oder d’Denke selwer.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Véier Deeler vun néng</summary>
+        <p>De Broch 4/9, véier vun néng gläichen Deeler. De ganzen Ausdrock ass een eenzegen Numm. Den zentrale Wäert ass genee 4/9. Nëmmen um Niveau vun der Wuertbedeitung ass och en Zuelewäert x erlaabt, fir deen <code>|x − 4/9| ≤ e/103</code> gëllt, de Grenzwäert abegraff. Den Ausdrock <code>e/103</code> bleift genee esou stoen a gëtt net duerch en ongeféiere Wäert an Dezimalschreifweis ersat. Dëst ännert näischt un den Zieler, den Indexen, der Identitéit oder un iergendenger Berechnung vum Kalenner.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Palgurash</summary>
+        <p>Eng erfonnt Folleg vu Silben. Et gëtt keng weider Bedeitung am Dictionnaire, déi een nach erkläre misst. Dat ass den Numm selwer.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Papyrusplanz</summary>
+        <p>D’Papyrusplanz, aus där an der Antiquitéit Papyrus gemaach gouf.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Koup</summary>
+        <p>Eng dicht Grupp oder e Koup Saachen, déi no beienee sinn. Am Hebräeschen denkt ee bei dësem Wuert besonnesch un eng Rëtsch Drauwen.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Skorpion</summary>
+        <p>E Skorpion, e Glidderféissler aus der Klass vun de Spannenaartegen, mat Schéieren an engem Stachel um Schwanz.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Äschen</summary>
+        <p>De puderege Rescht, deen no enger Verbrennung iwwreg bleift.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Weess</summary>
+        <p>Weess, eng Zort Getreide. Aus de Käre gëtt ënner anerem Miel gemaach.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Floss</summary>
+        <p>E relativ groussen natierleche Waasserlaf, deen duerch e Flossbett leeft.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Laachen</summary>
+        <p>Eng kierperlech a stëmmlech Reaktioun, déi ee meeschtens mat Amusement, Freed oder Humor a Verbindung bréngt.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Akkad</summary>
+        <p>Akkad, déi al mesopotamesch Stad, no där och d’akkadescht Räich an d’Regioun genannt goufen. Wou d’Stad genee louch, ass nach net mat Sécherheet festgestallt ginn.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Har</summary>
+        <p>Dat haart Gebild, dat bei verschiddenen Déieren um Kapp erauswiisst. Hei ass kee Liichtstral gemengt.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Den eidele Krug</summary>
+        <p>E Krug, an deem näischt ass. „Eidel“ beschreift, wat am Krug ass, nämlech näischt, a stellt d’Existenz vum Krug net a Fro. En eidele Krug kann nach ëmmer e ganze Krug sinn, mat Wänn, engem Buedem an enger Ëffnung. Et ass einfach kee Waasser, kee Wäin, keen Ueleg a keng aner Substanz dran. Geneesou wéineg seet den Numm, datt an der Kotelett keng Deeg wieren. D’Kotelett „Den eidele Krug“ huet Deeg wéi all aner Kotelett. Nëmmen de Krug am Numm ass eidel.</p>
+      </details>
+    </li>
+  </ul>
+
+  <h3>Déi 47 Méint</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Leem</summary>
+        <p>E feinkärege Buedem, dee sech forme léisst, wann en naass ass, a beim Dréchnen oder Brennen haart gëtt.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Granatapel</summary>
+        <p>De Granatapel, eng ronn Fruucht mat enger haarder Schuel a ville saftege Kären.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ielebou</summary>
+        <p>D’Gelenk tëschent dem Uewer- an dem Ënneraarm.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Näid</summary>
+        <p>Trauregkeet oder Onzefriddenheet iwwer e Virdeel, en Erfolleg oder eppes Guddes, wat een aneren huet, heiansdo mam Wonsch, et och selwer ze hunn.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Eridu</summary>
+        <p>Eridu, eng al sumeresch Stad am Süde vu Mesopotamien.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Zännpasta</summary>
+        <p>D’Pasta, mat där een d’Zänn beim Botze propper mécht. Den Numm bezitt sech op d’Pasta selwer, weder op d’Zännbiischt nach op d’Botzen.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Dräi Deeler vu fënnef</summary>
+        <p>De Broch 3/5, dräi vu fënnef gläichen Deeler. De ganzen Ausdrock ass een eenzegen Numm. Den zentrale Wäert ass genee 3/5. Nëmmen um Niveau vun der Wuertbedeitung ass och en Zuelewäert x erlaabt, fir deen <code>|x − 3/5| ≤ 1/367</code> gëllt, de Grenzwäert abegraff. D’Grenz ass en exakte Wäert a keng dezimal Approximatioun. Dëst ännert näischt un den Zieler, den Indexen, der Identitéit oder un iergendenger Berechnung vum Kalenner.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Karshumav</summary>
+        <p>Eng erfonnt Folleg vu Silben. Et verstoppt sech keng weider Wuertbedeitung dohannert. Dat ass den Numm selwer.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Leopard</summary>
+        <p>De Leopard mat senge Flecken. Hei ass keen Tiger gemengt.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Zënn</summary>
+        <p>Dat cheemescht Element Zënn.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Niwwel</summary>
+        <p>Eng Usammlung vu ganz klenge Waasserdrëpsen an der Loft no beim Buedem. Den Damp vun engem Feier ass domat net gemengt.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Wäiraach</summary>
+        <p>Den aromateschen Harz vu Beem aus der Famill vun de Wäiraachbeem. E gëtt fir Parfum an als Räicherwierk benotzt.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Spëndel</summary>
+        <p>E Geschier, fir aus Faseren e Fuedem ze spannen.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Rëpp</summary>
+        <p>Ee vun de Schanken aus dem Broschtkuerf.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Johannisbrout</summary>
+        <p>De Johannisbroutbam oder seng Fruucht.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Uruk</summary>
+        <p>Uruk, eng al sumeresch Stad a Mesopotamien.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Schimmt</summary>
+        <p>E Gefill vun Onbehagen oder Péng, wann ee mengt, e Feeler ze hunn, versot ze hunn oder sech penibel beholl ze hunn.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kaméil</summary>
+        <p>D’Kaméil, e Mamendéier, dat un d’Liewen an dréchene Géigenden ugepasst ass.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Koffer</summary>
+        <p>Dat cheemescht Element Koffer.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Buer</summary>
+        <p>E Lach oder e Schacht, dee bis bei eng ënnerierdesch Waasserquell gegruewe gouf, fir Waasser erauszehuelen.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Eegiel</summary>
+        <p>De gielen Deel vun engem Vullenee.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Stär</summary>
+        <p>En Himmelskierper wéi d’Sonn, deen Energie ausstralt, déi duerch physikalesch Virgäng a sengem Banneschten entsteet.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Hunneg</summary>
+        <p>Déi séiss Substanz, déi d’Beien aus Nektar oder aus Ausscheedunge vu Planze maachen.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Mëlz</summary>
+        <p>D’Mëlz, en Organ, dat ënner anerem zur Immunofwier bäidréit an d’Blutt mat filtert. Nieft dëser gewéinlecher Bedeitung huet de Kanon den Numm mat Absicht nach ëm eng weider Bedeitung erweidert. Si huet biologesch, etymologesch a kulturell näischt mat der Mëlz ze dinn. Et däerf een och keen esou Zesummenhang erfannen. Den Numm ëmfaasst och d’Mëllech vun engem weiblechen Dromedar am Zesummenhang mat sengem éischte lieweg gebuerene Jonken. Et muss nom normale siichtbare Sonnenënnergang gemëllkt ginn, éier de Mëttelpunkt vun der Sonn eng geometresch Héicht vu <code>−6°</code> erreecht. Dat Jonkt däerf och nach net aus eegener Kraaft gestanen hunn. Wa fréier Schwangerschaften op eng Feelgebuert oder eng Doutgebuert erausgelaf sinn, kann d’Bedéngung trotzdeem erfëllt sinn. Stierft dat Jonkt, éier et aus eegener Kraaft gestanen huet, da geet d’Zäit, an där dës Bedéngung erfëllt ka ginn, doduerch net op en Enn. D’Gefääss muss aus Keramik sinn, eng rout Glasur hunn an 180–220 ml faassen, déi zwee Grenzwäerter mat abegraff. Et muss net direkt vum Euter an d’Gefääss gemëllkt ginn. Fir d’Zuele gëllt, wéi vill an d’Gefääss erageet, onofhängeg dovun, wéi vill Mëllech wierklech dra gesammelt gouf. Ob déi zwee Grenzmomenter vum Zäitfënster selwer och matzielen, léisst de Kanon mat Absicht op.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kalleksteen</summary>
+        <p>E Sedimentgestengs, dat zum gréissten Deel aus Kalziumkarbonat besteet.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Freed</summary>
+        <p>E positiivt Gefill vu Gléck, Zefriddenheet oder grousser Freed.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Fig</summary>
+        <p>D’Fruucht vum Figebam oder de Bam selwer.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ninive</summary>
+        <p>Ninive, déi al assyresch Stad, déi um Tigris louch, vis-à-vis vum haitege Mossul.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Fräsch</summary>
+        <p>Eng Amphibie ouni Schwanz aus dem Grupp, zu deem d’Fräschen an d’Mouke gehéieren.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pech</summary>
+        <p>Eng däischter, déckflësseg Substanz, déi ënner anerem zum Ofdichte benotzt gëtt. Gemengt ass en déckt Material, dat dem Teer gläicht. Den Numm ass kee Sammelbegrëff fir all Zort Asphalt.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Luucht</summary>
+        <p>E Géigestand, dee Liicht gëtt. Et muss net onbedéngt eng Käerz aus Wuess mat engem Docht sinn.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Déi zouen Dier</summary>
+        <p>Eng Dier, déi zou ass. Eng zouen Dier bleift eng Dier. Si gëtt net zu enger Mauer, si verschwënnt net a si muss och net gespaart sinn. „Zou“ heescht, datt d’Dier am Moment de Passage verspäert, deen ee mat hir opmaache kann. „Gespaart“ wier eng zousätzlech Ausso, déi net am Numm stécht. Eng Dier, déi een zougemaach huet, ouni de Schlëssel ëmzedréien, entsprécht deemno ganz gutt dem Numm „Déi zouen Dier“.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sesam</summary>
+        <p>D’Sesamplanz oder hir Somkären, aus deenen ënner anerem Sesamueleg gewonne gëtt.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Genéck</summary>
+        <p>Den hënneschten Deel vum Hals.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sëlwer</summary>
+        <p>Dat cheemescht Element Sëlwer. Hei si keng Suen als Bezuelmëttel gemengt.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Susa</summary>
+        <p>Susa, déi al Stad am Elam a Persien. D’Blumm, d’Lilie, ass domat net gemengt.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Stuerm</summary>
+        <p>Stiermescht Wieder, meeschtens mat staarkem Wand an heiansdo mat Nidderschléi, Blëtzer oder anere Begleeterscheinungen.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Iesel</summary>
+        <p>Den Iesel, en domestizéiert Mamendéier.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Miel</summary>
+        <p>De Pudder, deen duerch d’Muele vu Kären oder änlechem Planzematerial entsteet. Am gewéinleche Sënn ass Miel aus Getreide gemengt.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bedaueren</summary>
+        <p>Trauregkeet iwwer eng Handlung, eng Entscheedung oder e Resultat aus der Vergaangenheet.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Babylon</summary>
+        <p>Babylon, déi al mesopotamesch Stad um Euphrat. Hei ass et den Uertsnumm.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Zong</summary>
+        <p>Dat muskuläert Organ am Mond. „Zong“ am Sënn vu Sprooch ass hei net gemengt.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Fluess</summary>
+        <p>D’Fluessplanz an hir Faseren, aus deenen ënner anerem Stoff gemaach gëtt.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Salz</summary>
+        <p>Déi salzeg Substanz, déi ënner anerem am Iesse benotzt gëtt. Am Alldag ass domat virun allem Natriumchlorid gemengt. E Séimann, also e Member vun enger Schëffsbesatzung, ass net gemengt.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bir</summary>
+        <p>D’Fruucht vum Birebam.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bou</summary>
+        <p>De Bou vu „Feil a Bou“, d’Waff mat enger gespaante Sehn. Hei ass kee Reebou gemengt.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sand</summary>
+        <p>E käregt Material aus klenge Partikele vu Gestengs a Mineralien. Hei ass weder dat Profant am Géigesaz zum Hellege gemengt nach e Wierkdag.</p>
+      </details>
+    </li>
+  </ul>
+
+  <p>An enger anerer Sprooch kann een eng aner Standardform vum selwechten Numm benotzen. Duerch eng Iwwersetzung oder eng Ëmschrëft entsteet keng nei Kotelett a keen neie Mount. Déi selwecht sproochlech Eenheet kritt eng aner Form. De Kanon an déi sproochlech Reegelen, déi doran ugeholl goufen, leeë fest, wéi eng Formen als Standard gëllen.</p>
+</section>
+
+<section class="about-section" id="day-boundary" data-toc-section data-toc-level="2">
+  <h2>Wéini wiesselt den Dag?</h2>
+  <p>De lokale pastafareschen Dag wiesselt net ëm Mëtternuecht. D’Grenz vum Dag gëtt duerch <strong>den ënneschten Duerchgang vum Mëttelpunkt vun der Venus duerch de lokale Meridian</strong> bestëmmt. Dat ass dee Moment, wou de Mëttelpunkt vun der Venus um Standuert vum Observateur duerch deen Deel vum Meridian geet, deen ënner dem Horizont läit.</p>
+  <p>Dofir ass de Standuert vum Observateur wichteg. Fir zwou Persounen op zwou verschiddene Plaze kann et genee am selwechte Moment op der enger Plaz en anere pastafareschen Dag si wéi op där anerer. Wann Dir an eng aner Stad fuert, benotzt Dir do net weider d’Grenz vum Dag aus der Stad, wou Dir virdru waart.</p>
+  <p>D’Grenz hänkt vun der berechenter Bunn vun der Venus of, egal ob den Observateur de Planéit wierklech gesäit. Wolleken, Maueren oder d’Tatsaach, datt d’Venus ënner dem Horizont steet, halen de Planéit op senger Bunn net op.</p>
+  <p>Den diskreten Algorithmus vum Kalenner ass genee definéiert. Déi selwecht Donnéeë liwweren no deene selwechte Reegelen ëmmer dat selwecht Resultat. Fir e physikaleschen Zäitpunkt engem pastafareschen Dag zouzeuerdnen, gëtt den Ament den astronomesche Modell vun der Implementatioun benotzt. Den numeresche Profil vun den astronomesche Berechnunge selwer ass am Kanon nach net definitiv festgeluecht.</p>
+</section>
+
+<section class="about-section" id="advantages" data-toc-section data-toc-level="2">
+  <h2>Déi opfällegst Virdeeler vum Kalenner</h2>
+  <ul>
+    <li><strong>En Datum, deen een ëmmer erëm berechne kann.</strong> Dee selwechten Dag aus der Vergaangenheet ka muer en anere pastafareschen Datum kréien, well och de Berechnungsdag weidergeréckelt ass. Et brauch ee sech also net mat engem alen Datum zefriddenzeginn, dee jorelaang brauchbar bleift.</li>
+    <li><strong>Grousszügeg bemiesse Joren.</strong> E Joer ka bis zu 5.778 Deeg daueren. Wie sech op dat nächst Joer freet, kritt also ënner Ëmstänn däitlech méi Zäit fir ze waarden, wéi soss üblech ass.</li>
+    <li><strong>Méint, bei deenen een oppasse muss.</strong> Wann Dir wësst, datt haut den Dag 119 vun engem Mount ass, heescht dat nach laang net, datt säin Dag 120 muer, d’nächst Woch oder iwwerhaapt geschwënn ass. Wéini de Mount nees virkënnt, muss ee berechnen.</li>
+    <li><strong>Gespier fir Geografie.</strong> Dee selwechte Moment kann op verschiddene Plazen a verschidde lokal pastafaresch Deeg falen. Wann Dir an eng aner Stad fuert, hutt Dir also nees eng Saach méi, un déi Dir denke sollt, wann Dir e Rendez-vous ausmaacht.</li>
+    <li><strong>Gedréckte Kalennere kënne sech net op hire Lorbeeren ausrouen.</strong> Wann de Berechnungsdag wiesselt, kann et sinn, datt e Kalenner, dee virbereet gouf, déi richteg Berechnung net méi erëmgëtt. Et besteet also keng Gefor, datt ee sech jorelaang mat deem selwechte Blat Pabeier zefriddegëtt.</li>
+    <li><strong>En nëtzlechen Asaz vu Recheleeschtung.</strong> De Kalenner gëtt sech net mat enger einfacher Tabell zefridden, déi een op ee Bléck versteet. All Kéier, wann een eng Äntwert wëllt, kritt de Computer d’Geleeënheet, wierklech eppes auszerechnen.</li>
+    <li><strong>Et sinn Deeg dran.</strong> Am Kalenner geet et ëm Deeg. Dat huet e mat all anerem Kalenner gemeinsam. Sou ass séchergestallt, datt de Benotzer kee Kalenner féiere muss, an deem keng Deeg sinn.</li>
+    <li><strong>D’Deeg stinn an der richteger Reiefolleg.</strong> E méi fréien Dag steet virun engem méi spéiden. Dat ass eng grondleeënd Leeschtung vu Kalenneren, an an dësem Fall kritt een se ouni Oppräis.</li>
+    <li><strong>Et kann een Datumer domat uginn.</strong> Mam Kalenner kann een engem Dag e Kalennerdatum ginn. Grad dofir sinn d’Kalenneren zwar do, mee firwat sollt een eng nëtzlech Eegenschaft net ernimmen, wann et se gëtt?</li>
+  </ul>
+  <p>An dat alles kritt een zesummen an engem eenzege Kalenner, wéi dat de Fall ass, wa méi Eegenschaften zum selwechte Kalenner gehéieren.</p>
+</section>
+
+<section class="about-section" id="practical-consequences" data-toc-section data-toc-level="2">
+  <h2>Wat heescht dat an der Praxis?</h2>
+  <p><strong>E gedréckte Kalenner ass séier iwwerholl.</strong> Wann de Berechnungsdag ännert, kënnen och d’Grenze vun de Joren, de Koteletten an de Méint änneren. En Almanach, deen haut berechent gouf, muss muer net méi stëmmen.</p>
+  <p><strong>En Evenement bleift dat selwecht Evenement.</strong> E Rendez-vous, eng Gebuert oder en historescht Evenement muss un en Dag oder en Zäitpunkt mat enger fester Plaz op der Zäitachs gebonne sinn. Duerno kann een de pastafareschen Datum jee no Berechnungsdag a Standuert vum Observateur weisen. Duerch en aneren Etikett verréckelt sech d’Evenement net an der Zäit.</p>
+  <p><strong>Fir e pastafaresche Gebuertsdag gëllt keng Reegel „eemol am Joer“.</strong> Fir all Dag, deen a Fro kënnt, berechent ee souwuel den Datum vun deem Dag wéi och den Datum vum urspréngleche Gebuertsdag nei, mat deem selwechte Berechnungsdag. Et huet een da Gebuertsdag, wann den Numm vun der Kotelett an d’Nummer vum Dag an där Kotelett iwwereneestëmmen, oder wann den Numm vum Mount an d’Nummer vum Dag an deem Mount iwwereneestëmmen. D’Joreszuel gëtt net gepréift. <a href="./birthdays/">Zur Erklärung an zu de Resultater vun der Etüd iwwer pastafaresch Gebuertsdeeg</a>.</p>
+  <p><strong>En Evenement, dat de ganzen Dag dauert, geet net onbedéngt vu Mëtternuecht bis Mëtternuecht.</strong> Wann et no engem lokale pastafareschen Dag definéiert ass, gëllt déi lokal Dagesgrenz vun der Venus. Wann een et ouni Weideres als Evenement vu Mëtternuecht bis Mëtternuecht an e biergerlechen Agenda exportéiert, kann dat seng Bedeitung änneren.</p>
+</section>
+
+<section class="about-section" id="foundation-and-tablets" data-toc-section data-toc-level="2">
+  <h2>De Grënnungsdag an den Dag vun den Tafelen</h2>
+  <p>De Kalenner huet zwee wichteg fest Bezuchspunkten.</p>
+  <dl>
+    <dt><strong>De Grënnungsdag</strong></dt>
+    <dd>Den 22. Dezember 41.222 v. Chr. no deem an d’Vergaangenheet zeréckgerechente gregorianesche Kalenner.</dd>
+    <dt><strong>Den Dag vun den Tafelen</strong></dt>
+    <dd>De 15. Juni 763 v. Chr. nom zeréckgerechente julianesche Kalenner. Dat ass de 7. Juni 763 v. Chr. nom zeréckgerechente gregorianesche Kalenner.</dd>
+  </dl>
+  <p>Dertëschent leie 14.777.149 Deeg. De Grënnungsdag ass e Bezuchspunkt fir d’Berechnung. Et ass net „den éischten Dag vun der Zäit“. De Kalenner geet och virun deem Dag weider.</p>
+  <p>An der Iwwerliwwerung gëtt den Dag vun den Tafele mat der Iwwerreechung vun den Tafelen a Verbindung bruecht. An der historescher Berechnung ass et den Dag vun der Sonnendäischtert zur Zäit vum Bur-Sagale. Déi zwee Bezuchspunkte bleiwe fest, och wann de Berechnungsdag ännert.</p>
+</section>
+
+<section class="about-section" id="calendar-math" data-toc-section data-toc-level="2">
+  <h2>E puer einfach mathematesch Fakten</h2>
+  <p>Et gëtt 47 Nimm fir Méint a kee Mount geet iwwer den Dag 123 eraus. Dat ergëtt <strong>5.781</strong> méiglech Kombinatioune vun der Form „Numm vum Mount + Dag am Mount“.</p>
+  <p>E Joer huet héchstens 5.778 Deeg an op all Dag trëtt eng vun dëse Kombinatiounen op. Dofir <strong>feelen an all Joer op d’mannst dräi vun de méigleche Kombinatiounen</strong>. Esouguer dat längste Joer huet net genuch Deeg, fir se all ënnerzebréngen.</p>
+  <p>Wann de Berechnungsdag an d’Joer bekannt sinn, da bezeechent déi komplett Koppel „Numm vun der Kotelett + Dag an der Kotelett“ oder „Numm vum Mount + Dag am Mount“ héchstens een Dag an deem Joer. Mat engem komplette pastafareschen Datum an dem Berechnungsdag zesumme kann een de gefroten Dag also eendeiteg bestëmmen.</p>
+  <p>Wann een de Berechnungsdag net kennt, muss e komplette pastafareschen Datum eleng awer net onbedéngt engem eenzegen Ofstand op der Zäitachs entspriechen. Déi selwecht fënnef Donnéeë kënnen a verschiddene Berechnungskontexter virkommen.</p>
+</section>
+
+<section class="about-section" id="research" data-toc-section data-toc-level="2">
+  <h2>Wat hunn d’Etüde mam Computer iwwer de Kalenner erausfonnt?</h2>
+  <p>Nieft der Iwwerpréiwung vun de Reegele selwer goufen och grouss Etüde mam Computer iwwer de Kalenner gemaach. Déi folgend Zuele sinn <strong>empiresch Resultater aus enger Stéchprouf</strong>. Si gëllen net als kanonesch Reegelen.</p>
+  <p>An der Etüd H1000 iwwer Gebuertsdeeg goufen 365.243.000 Koppelen an enger am Viraus geplangter Stéchprouf ënnersicht. All Koppel huet aus engem Gebuertsdag an engem ze iwwerpréiwenden Dag bestanen. D’Resultater stinn an der <a href="./birthdays/">Erklärung fir de grousse Public</a>. De <a href="./birthdays/technical.html">mathemateschen Unhang</a> geet am Detail op d’Definitiounen, d’Method, d’Donnéeën an d’Grenze vun der Iwwerpréiwung an.</p>
+  <p>Fir en Atlas vun de Joresstrukture goufen op der Basis vu 4.096 Berechnungsdeeg 86.016 Joresstrukturen ënnersicht. Dobäi ass Follgendes erauskomm.</p>
+  <ul>
+    <li>E Joer hat an der Stéchprouf am Duerchschnëtt ronn 4.275 Deeg. De Median louch bei 4.343 Deeg.</li>
+    <li>Duerchschnëttlech hat e Joer ronn 7,27 Koteletten.</li>
+    <li>Duerchschnëttlech gouf et ronn 41,1 strukturell Méint.</li>
+    <li>Zu engem Mount hunn am Duerchschnëtt ronn 104 Deeg gehéiert. De Mount huet sech awer an der Reegel bal iwwer dat ganzt Joer gezunn.</li>
+    <li>97,482 % vun den zesummenhängenden Ofschnëtter vun engem Mount waren nëmmen een Dag laang.</li>
+    <li>Déi gemoosse Warscheinlechkeet, datt zwee Deeg, déi op der Zäitachs direkt hannertenee leien, zum selwechte Mount gehéieren, louch bei nëmme ronn 2,998 %.</li>
+  </ul>
+  <p>An enger separater Etüd iwwer d’Widderhuele vu „Joresdeeg“ goufe 4.096 Datumer an alle Richtungen ënnersicht. Dobäi war de gefroten Dag all Kéier säin eegene Berechnungsdag.</p>
+  <ul>
+    <li>Bei der Kombinatioun <strong>Numm vum Mount + Dag am Mount</strong> louch de Median fir eng Widderhuelung bei just engem pastafaresche Joer. 77,56 % vun de Widderhuelunge louchen am Nopeschjoer.</li>
+    <li>Et war vill méi schwéier virauszesoen, wéini d’Kombinatioun <strong>Numm vun der Kotelett + Dag an der Kotelett</strong> nees géif virkommen. De Median louch bei dräi pastafaresche Joren, mee dee ganz laange Schwanz vun der Verdeelung hat en Afloss op den Duerchschnëtt.</li>
+    <li>An engem extreme Fall an der Stéchprouf ass „Akkad 3063“ an der Zukunft eréischt no 51.954 pastafaresche Joren nees virkomm.</li>
+  </ul>
+  <p>Dës Resultater hëllefen ze verstoen, wéi de Kalenner sech an der Reegel verhält. Si maachen aus engem Duerchschnëtt awer kee Gesetz. Datt d’Joren an der Stéchprouf eng gewëssen Duerchschnëttslängt haten, heescht net, datt d’Längt vun engem bestëmmte Joer no bei deem Duerchschnëtt leie muss. An e Resultat, dat an alle 4.096 Fäll virkoum, ass fir sech eleng kee mathematesche Beweis fir all méiglech Donnéeën, déi een agi kann.</p>
+</section>
+
+<section class="about-section" id="calculation" data-toc-section data-toc-level="2">
+  <h2>Wéi gëtt de Kalenner berechent?</h2>
+  <p>Hannert dem Datum steet e genee definéierten diskreten Algorithmus. Vum Berechnungsdag a vum gefroten Dag leet en eng Rei Zuelen of. Déi ginn duerch e Mëschmechanismus, deen <strong>d’Zooss</strong> heescht. Den Algorithmus mécht Paarten, wielt d’Grenze vum Joer a vun de Koteletten, sicht Nimm eraus, mécht Méint a verflicht zum Schluss d’Deeg vun de Méint iwwer dat ganzt Joer.</p>
+  <p>Am Detail geet et ënner anerem ëm grouss Zuelen, Drëpsen, Schosselen, d’Ëmréieren, Sigelen a kombinatoresch Auswielmechanismen. Dës Eenzelheete si wichteg fir d’Ëmsetzung an déi formell Iwwerpréiwung. Fir d’Bedeitung vum Datum ze verstoen, brauch een se net. Dofir gi se hei net am Detail erkläert.</p>
+  <p>Nieft dem Algorithmus gëtt et e séiere Recheprogramm mam Numm <strong>Pastafarian Calendar Seer</strong>. De Seer ass do, fir séier ze rechnen. En huet net d’Autoritéit, d’Reegelen ze bestëmmen, an ass selwer keng Ëmsetzung, déi all Schrëtt vum Algorithmus no der Norm ausféiert. Wann e Resultat vum Seer deem widdersprécht, wat de Kanon virschreift, dann huet de Seer sech geiert.</p>
+</section>
+
+<section class="about-section" id="about-the-monster" data-toc-section data-toc-level="2">
+  <h2>Iwwer d’Monster</h2>
+  <p><strong>Dat Fléiend Spaghettimonster</strong> ass dat Wiesen, dat d’Welt an dat Meescht vun deem, wat dran ass, erschaf huet. Säi Kierper besteet aus Nuddelen a Fleeschbällercher. Et ka fléien, duerch gewéinlech Matière goen an onsichtbar bleiwen, wann et him esou passt.</p>
+  <p>D’Monster ka Matière, Liewewiesen, Himmelskierper a ganz komplizéiert Mechanismen erschafen. Dat verflicht et net dozou, fir d’éischt e propper ausgeschaffte Plang ze maachen an eréischt dann un d’Aarbecht ze goen. Dacks fänkt et mat enger Saach un, geet bei déi nächst iwwer, stellt fest, datt un där éischter eppes ze flécken ass, an decidéiert, ob et dat mécht. Heiansdo fléckt et se tatsächlech.</p>
+  <p>Dëst Bild vun enger Schafung, déi Schicht fir Schicht opgebaut gëtt, mat Verbesserungen, Ausnamen a Reegelen, déi op hirer Plaz bleiwen, ass och de literareschen Hannergrond vum Kalenner. Bei der Berechnung selwer gëtt, anescht wéi an der Geschicht, net improviséiert. Wann d’Donnéeë feststinn, liwwert den Algorithmus eng eenzeg, genee definéiert Äntwert.</p>
+  <p>Déi pastafaresch Geschicht geet wäit iwwer de Kalenner eraus. Et geet ënner anerem ëm Piraten, Kuelenhydrater, d’Gebiet, „Ech hätt wierklech léiwer, du géifs net…“ an aner Traditiounen.</p>
+  <p class="about-actions"><a class="guide-link" href="./monster/lb.html?v=20261214-reader" hreflang="lb">Liest méi iwwer d’Monster</a></p>
+</section>
+
+<section class="about-section" id="authority" data-toc-section data-toc-level="2">
+  <h2>Wat ass kanonesch a wat ass nëmmen eng Erklärung?</h2>
+  <p>Dës Säit ass <strong>eng Säit mat Erklärungen</strong>. Aus engem Saz gëtt net schonn eng nei Reegel, nëmme well en hei steet.</p>
+  <p>Déi kanonesch Texter an d’Reegelen, déi doran ugeholl goufen, bestëmmen, wat kanonesch ass. Tëschent de kanoneschen Ausgabe vun der Schrëftrull gëtt et keng automatesch Rangfolleg. Och eng Software kritt net eleng doduerch, datt se séier oder wäit verbreet ass, d’Autoritéit, d’Reegelen ze bestëmmen.</p>
+  <p>Eng Ëmsetzung no der Norm féiert all Schrëtt vum kanoneschen Algorithmus aus. Eng Etüd mam Computer kann e Phenomeen beschreiwen, e Muster fannen oder e mathematesche Saz iwwer den Algorithmus beweisen. Wann eng Ausso op enger Stéchprouf berout a keng bewisen allgemeng Reegel ass, gëtt dat ausdrécklech gesot.</p>
+</section>
+
+<section class="about-section" id="summary" data-toc-section data-toc-level="2">
+  <h2>Kuerz gesot</h2>
+  <p>De pastafaresche Kalenner funktionéiert anescht, wéi een et sech spontan géif virstellen. Den Datum hänkt souwuel vum Dag of, no deem ee freet, wéi och vum Dag, vun deem aus ee freet.</p>
+  <p>D’Joer 5000 gëtt ronderëm de Berechnungsdag opgebaut. D’Kotelette sinn zesummenhängend Ofschnëtter. D’Méint si Gruppe vun Deeg, déi matenee verflecht kënne sinn. Et gëtt keng kanonesch Wochen. De lokalen Dag wiesselt no der Venus an net ëm Mëtternuecht.</p>
+  <p>Hannert deem ongewéinlechen Opbau steet e prezisen Algorithmus. Ronderëm gëtt et eng pastafaresch Geschicht iwwer e Spaghettimonster, eng Schafung, déi Schicht op Schicht opgetiermt gouf, an eng onverstänneg grouss Quantitéit u Kuelenhydrater.</p>
+  <p>Wann de Berechnungsdag, de gefroten Dag an de Standuert vum Observateur bekannt sinn, gëtt et eng eenzeg Äntwert.</p>
+</section>

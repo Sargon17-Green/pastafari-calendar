@@ -5,7 +5,68 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>Sobre el Monstre d'Espagueti Volador</title>
-<link href="../../styles.css" rel="stylesheet"/>
+<link href="../../styles.css?v=17-article-reflow" rel="stylesheet"/>
+  <style>
+    /* Local controls for the penguin appendix and its independent notes. */
+    .penguin-appendix {
+      margin-block: 1.8rem 0;
+      border: 1px solid var(--line);
+      border-radius: 0.7rem;
+      background: var(--panel);
+    }
+    .penguin-appendix > summary {
+      cursor: pointer;
+      padding: 1rem 1.2rem;
+      background: #f5eddf;
+      border-radius: 0.7rem;
+    }
+    .penguin-appendix > summary h2 {
+      display: inline;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", "Noto Serif Hebrew", serif;
+      font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+      line-height: 1.4;
+    }
+    .penguin-appendix[open] > summary {
+      border-bottom: 1px solid var(--line);
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+    .penguin-appendix > p,
+    .penguin-appendix > section {
+      margin-inline: clamp(0.85rem, 2.4vw, 1.5rem);
+    }
+    .penguin-note {
+      margin-block: 0.2rem 1rem;
+    }
+    .penguin-note > summary {
+      width: fit-content;
+      padding: 0.25rem 0.1rem;
+      cursor: pointer;
+      color: var(--accent-dark);
+      font-family: "David", "Times New Roman", serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: underline dotted;
+      text-underline-offset: 0.2em;
+    }
+    .penguin-note-content {
+      max-width: 69ch;
+      margin-block: 0.25rem 0.55rem;
+      padding: 0.7rem 0.9rem;
+      border-inline-start: 3px solid #ab876c;
+      border-radius: 0.3rem;
+      background: #f8f1e8;
+      font-family: "David", "Times New Roman", serif;
+    }
+    .penguin-note-content p {
+      margin: 0;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+  </style>
+  <meta name="google" content="notranslate">
 </head>
 <body class="about-page">
 <div class="app-shell about-shell">
@@ -44,7 +105,7 @@
 <h2>El món creat</h2>
 <p>El Monstre no fa funcionar de la mateixa manera tots els detalls del món. Algunes de les coses que ha posat en marxa continuen funcionant quan deixa d'ocupar-se'n; les reaccions químiques, els processos biològics i molts altres sistemes poden continuar força temps després d'haver-se iniciat.</p>
 <p>Això no vol dir que el Monstre construís per endavant un món autònom per estalviar-se feina. Moltes vegades, simplement va deixar de prestar atenció a una cosa i aquesta va continuar funcionant.</p>
-<p>Altres mecanismes no funcionen així. La <strong>gravetat</strong> n'és l'exemple principal: pel que sabem, les persones no es mantenen a terra per l'acció d'un camp gravitatori abstracte que funciona tot sol, sinó perquè el Monstre les empeny cap avall amb un apèndix de fideu assignat personalment a cadascuna. Per tant, cada persona rep una empenta cap avall, no una atracció cap avall, com Newton va creure equivocadament.</p>
+<p>Altres mecanismes no funcionen així. La <strong>gravetat</strong> n'és l'exemple principal: pel que sabem, les persones no es mantenen a terra per l'acció d'un camp gravitatori abstracte que funciona tot sol, sinó perquè el Monstre les empeny cap avall amb un apèndix de fideu assignat personalment a cadascuna. Per tant, cada persona rep una empenta cap avall, no una atracció cap avall, com Newton va creure equivocadament. Einstein ja va demostrar que la descripció de la gravetat de Newton era inexacta, tot i que a ell també li van passar per alt els apèndixs de pasta.</p>
 <p>El mecanisme també actua sobre els animals i els objectes, tot i que no és clar si cada pedra té assignat un fideu diferent o si diverses pedres es gestionen juntes. Per a la pedra, no hi ha cap diferència pràctica. Quan algú salta, el Monstre no deixa d'empènyer-lo; durant una estona, el moviment cap amunt és prou fort. Després ja no.</p>
 </section>
 <section class="level2" id="כיצד-פועלת-הכבידה-בפועל">
@@ -150,6 +211,7 @@
 <h2>El culte</h2>
 <p>Menjar pasta és un costum pastafari habitual. De vegades forma part d'un ritual i, de vegades, és simplement el sopar. El divendres es considera un dia sagrat, especialment adequat per descansar.</p>
 <p>La indumentària pirata es considera apropiada per a l'activitat religiosa. Això té a veure amb la importància dels pirates, no amb cap necessitat pràctica de fer-se a la mar.</p>
+<p>(Probablement el Monstre també gaudiria del sacrifici d’una albergínia a la brasa amb encens de sang de drac.)</p>
 <p>No és obligatori construir cap lloc de culte específic perquè el Monstre hi pugui arribar, ja que travessa les parets. Tot i això, se'n pot construir un que sigui còmode per seure-hi i, preferiblement, que tingui cuina.</p>
 </section>
 <section class="level2" id="אני-ממש-מעדיף-שלא">
@@ -184,7 +246,7 @@
 <p>La gravetat, per exemple, encara necessita molts fideus.</p>
 </section>
 <section class="level2" id="נספח-מדוע-אין-להפקיד-ביתחרושת-לדודישמש-בידי-פינגווינים">
-<h2>Apèndix: per què no s'ha de confiar una fàbrica d'escalfadors solars d'aigua als pingüins</h2>
+<details class="penguin-appendix"><summary><h2>Apèndix: per què no s'ha de confiar una fàbrica d'escalfadors solars d'aigua als pingüins</h2></summary>
 <p>A la vista de tot això, convé abordar també una qüestió pràctica que sorgeix de tant en tant: és bona idea encarregar als pingüins la gestió d'una fàbrica d'escalfadors solars d'aigua?</p>
 <p>La resposta és no.</p>
 <p>Cal aclarir que això no és cap acusació contra els pingüins. Són animals molt ben adaptats a nombroses activitats, com ara nedar, capbussar-se, capturar preses marines, desplaçar-se sobre el gel, covar ous en condicions difícils i, en algunes espècies, resistir durant períodes molt llargs el fred i el vent. Gestionar una fàbrica d'escalfadors solars d'aigua senzillament no és una de les especialitats per a les quals estan adaptats el seu cos, el seu comportament i les seves capacitats.</p>
@@ -193,13 +255,16 @@
 <p>La primera dificultat és mecànica.</p>
 <p>Les ales dels pingüins han evolucionat fins a convertir-se en aletes rígides, adequades per propulsar-se eficaçment dins l'aigua. És una solució excel·lent per nedar, però força dolenta per a una feina que exigeix agafar coses amb precisió.</p>
 <p>En una fàbrica d'escalfadors solars d'aigua cal, entre altres tasques, fer servir teclats i pantalles tàctils, obrir embalatges, consultar documents, unir peces petites, manipular eines, cargolar cargols i dur a terme comprovacions precises. Un pingüí no té dits a les mans, perquè no té mans.</p>
+<details class="penguin-note"><summary>Nota 1</summary><div class="penguin-note-content"><p>Un moment, Monstre. Quan has vist el director d’una fàbrica al costat de la cadena de muntatge collant ell mateix cada cargol? Sense dits, potser el pingüí seria un mal muntador, però per què descartar-lo com a director? O a casa teva tots els directors generals s’ocupen també del tornavís elèctric?</p></div></details>
 <p>Es poden dissenyar equips que es facin funcionar amb el bec o els peus, però llavors ja no estem adaptant el pingüí a la fàbrica, sinó adaptant la fàbrica al pingüí. És tècnicament possible fins a cert punt, però afegeix complexitat, costos i punts on es poden produir avaries sense resoldre la resta de problemes.</p>
+<details class="penguin-note"><summary>Nota 2</summary><div class="penguin-note-content"><p>Així doncs, pel bec se li ha de redissenyar tota la cadena de producció? Els operaris humans poden continuar fent anar les màquines. Al pingüí només cal adaptar-li l’equip que fa servir per dirigir. És clar que refer tota la fàbrica fa molta més por.</p></div></details>
 </section>
 <section class="level3" id="תקשורת">
 <h3>Comunicació</h3>
 <p>Una fàbrica no és només un conjunt de màquines. És una organització.</p>
 <p>Cal transmetre instruccions de treball, comunicar avaries, actualitzar especificacions, coordinar la producció, les compres, l'inventari, el control de qualitat, el manteniment, les vendes i la distribució, i reaccionar a situacions no previstes en cap procediment.</p>
 <p>Els pingüins es comuniquen entre ells mitjançant vocalitzacions, postures i altres senyals de conducta. Aquests sistemes satisfan les seves necessitats socials i biològiques. No hi ha proves que el seu sistema de comunicació permeti distingir, per exemple, entre «Cal encarregar cinquanta vàlvules antiretorn més» i «L'última remesa de captadors solars no compleix les especificacions».</p>
+<details class="penguin-note"><summary>Nota 3</summary><div class="penguin-note-content"><p>Monstre, confons entendre una instrucció amb saber-la dir en hebreu. Un pingüí incapaç de cridar «cinquanta vàlvules» potser entén què s’ha demanat i què ha arribat. També es pot fer servir una interfície o un intermediari. Has comprovat què entén o tan sols què sap dir?</p></div></details>
 <p>Aquesta diferència és important.</p>
 <p>Encara que es pugui ensinistrar un pingüí perquè respongui a un senyal determinat, no se'n desprèn que se'l pugui fer participar en un debat obert sobre una desviació del pressupost trimestral.</p>
 </section>
@@ -208,21 +273,26 @@
 <p>Una fàbrica moderna genera grans quantitats d'informació.</p>
 <p>Hi ha referències de peces, quantitats, mides, pressions, temperatures, dates, factures, comandes, instruccions de seguretat, resultats de proves, plànols i registres de manteniment.</p>
 <p>Els pingüins no saben llegir documents tècnics. Tampoc no els escriuen.</p>
+<details class="penguin-note"><summary>Nota 4</summary><div class="penguin-note-content"><p>Què vols dir, que el director ha de llegir i preparar tot sol cada plànol i cada informe? Hi ha qui llegeix en veu alta, fa resums i redacta documents. La qüestió és si el pingüí entén allò que li expliquen. Llàstima que la pregunta se t’hagi perdut entre els papers.</p></div></details>
 <p>Amb el càlcul passa una cosa semblant. Qui dirigeix una fàbrica ha de gestionar quantitats, costos, rendiments, índexs de peces rebutjades, terminis de lliurament i existències. No cal que tots els directius facin personalment càlculs avançats, però almenys han d'entendre les xifres que els presenten.</p>
 <p>Un pingüí pot quedar-se mirant un full de càlcul durant molta estona. No n'hi ha prou.</p>
+<details class="penguin-note"><summary>Nota 5</summary><div class="penguin-note-content"><p>Mirar fixament un full de càlcul durant molta estona no demostra que l’entengui, tens raó. Tampoc no demostra que no l’entengui. Prova de presentar-li les dades d’una altra manera abans de posar-li nota segons el temps que passa mirant l’Excel.</p></div></details>
 </section>
 <section class="level3" id="בקרת-איכות">
 <h3>Control de qualitat</h3>
 <p>Un escalfador solar d'aigua és un sistema que ha de contenir aigua, suportar pressió, resistir canvis de temperatura i mantenir-se en bon estat durant anys a l'exterior. Els defectes de soldadura, estanquitat, aïllament, revestiment o connexions poden donar lloc a un producte defectuós o perillós. Per això cal un sistema coherent de control de qualitat.</p>
 <p>Aquí també apareix un problema. No n'hi ha prou de confiar que un pingüí «veurà que alguna cosa no va bé». Cal contrastar el producte amb unes especificacions definides, documentar els resultats i decidir si una peça determinada compleix els requisits.</p>
 <p>Un pingüí pot distingir objectes, moure's per entorns complexos i identificar detalls importants per a la seva vida. Això no implica que pugui certificar que un cordó de soldadura és correcte.</p>
+<details class="penguin-note"><summary>Nota 6</summary><div class="penguin-note-content"><p>Sort que un director humà no ha de soldar i aprovar personalment cada unió de la fàbrica. Per això hi ha personal qualificat de control de qualitat i un sistema de proves. El director ha de vetllar perquè tot rutlli. No li cal ser un aparell de raigs X amb corbata.</p></div></details>
 </section>
 <section class="level3" id="בטיחות">
 <h3>Seguretat</h3>
 <p>Una fàbrica d'escalfadors solars d'aigua pot tenir metalls pesants, vores esmolades, màquines de tall i plegatge, equips d'elevació, soldadura, electricitat, superfícies calentes i càrregues en moviment.</p>
 <p>En general, l'entorn està dissenyat per a persones que porten equips de protecció adequats.</p>
 <p>Un casc de la mida d'un pingüí no resol el problema.</p>
+<details class="penguin-note"><summary>Nota 7</summary><div class="penguin-note-content"><p>Benvolgut Monstre, qui diu que el director s’ha de passar el dia voltant sota càrregues suspeses? Se li pot donar un despatx fora de la zona de perill. Però llavors perdem aquell argument magnífic del casc del pingüí.</p></div></details>
 <p>El calçat de seguretat tampoc no és una solució senzilla, perquè els peus d'un pingüí tenen una estructura diferent de la dels peus humans. Les ulleres de protecció no resolen el problema de les aletes i afegir una armilla reflectant no proporciona, per si mateix, la capacitat d'entendre els senyals del terra o els procediments de bloqueig i etiquetatge.</p>
+<details class="penguin-note"><summary>Nota 8</summary><div class="penguin-note-content"><p>L’armilla no ensenya els procediments, cert. Tampoc no dona dots de direcció a una persona. Els treballadors de producció necessiten protecció adequada. El director no ha de treballar al seu costat a la nau. Encara no has explicat per què això li impedeix dirigir-los.</p></div></details>
 <p>Hi ha, doncs, un risc real que el pingüí estigui menys protegit que el treballador per al qual s'ha dissenyat l'entorn laboral.</p>
 </section>
 <section class="level3" id="אקלים">
@@ -230,6 +300,7 @@
 <p>Algunes espècies de pingüins viuen en regions molt fredes, però no tots els pingüins són antàrtics i, per tant, no s'han de descriure com a animals que necessiten sempre temperatures sota zero.</p>
 <p>Tot i això, el seu cos està molt adaptat a conservar la calor. Una capa de greix, plomes denses i altres mecanismes fisiològics redueixen la pèrdua de calor.</p>
 <p>Una fàbrica calorosa, especialment una zona on es treballi amb metalls i soldadures, pot ser un entorn problemàtic per a algunes espècies. Refrigerar la fàbrica fins a una temperatura còmoda per als pingüins augmentaria el consum energètic i podria fer l'entorn menys còmode per als humans que hi treballessin al costat.</p>
+<details class="penguin-note"><summary>Nota 9</summary><div class="penguin-note-content"><p>Doncs refredem el despatx del pingüí i deixem tranquils els soldadors i la resta de la fàbrica. L’aire condicionat en una sola habitació és una mica menys espectacular que una fàbrica congelada. Sí, fins i tot ens podem estalviar convertir els treballadors en gelats de pal.</p></div></details>
 <p>És clar que es poden construir zones climatitzades separades.</p>
 <p>També aquí cal preguntar-se per què.</p>
 </section>
@@ -237,13 +308,17 @@
 <h3>Matèries primeres</h3>
 <p>Els pingüins mengen principalment animals marins, com ara peixos, krill i calamars, segons l'espècie.</p>
 <p>Cap d'aquests ingredients no és una matèria primera principal en la fabricació d'escalfadors solars d'aigua.</p>
+<details class="penguin-note"><summary>Nota 10</summary><div class="penguin-note-content"><p>L’argument és gairebé perfecte, tret que no té res a veure amb la direcció. Un director humà tampoc no esmorza acer i vidre. La dieta del pingüí no determina amb què es fabriquen els escalfadors solars d’aigua. Quina sort que hi hagis basat tot el paràgraf.</p></div></details>
 <p>La fàbrica necessita metall, aïllants, vidre, tubs, connectors, recobriments i altres components. Un pingüí no té cap avantatge especial a l'hora de localitzar-los, comprar-los o inspeccionar-los.</p>
+<details class="penguin-note"><summary>Nota 11</summary><div class="penguin-note-content"><p>El pingüí no és cap expert en compres? Quina notícia! Es pot contractar un cap de compres, com en una fàbrica de debò. Un director sense cap traça especial a comprar cada cargol pot dirigir la persona que els compra.</p></div></details>
 <p>Ser molt hàbil trobant peixos sota l'aigua no vol dir ser igual d'hàbil a l'hora de trobar un proveïdor d'acer a bon preu.</p>
+<details class="penguin-note"><summary>Nota 12</summary><div class="penguin-note-content"><p>Espera. Qui ha dit que pescar fos un curset intensiu per trobar proveïdors d’acer? Has refutat amb entusiasme una tesi que ningú no defensava. Fins i tot a un Monstre totpoderós li convindria trobar de tant en tant un adversari real.</p></div></details>
 </section>
 <section class="level3" id="לוגיסטיקה">
 <h3>Logística</h3>
 <p>Els productes acabats han de sortir de la fàbrica.</p>
 <p>Els escalfadors solars d'aigua són massa grans i pesants perquè un pingüí els pugui transportar d'una manera útil amb el seu cos. Fer servir un carretó elevador tampoc no resol la dificultat, perquè els sistemes de comandament dels carretons habituals estan dissenyats per a un operador humà.</p>
+<details class="penguin-note"><summary>Nota 13</summary><div class="penguin-note-content"><p>Quan s’ha convertit el director de la fàbrica en carretoner i mosso de càrrega? Hi ha personal de transport i carretoners que condueixen carretons elevadors ben normals. No cal construir-ne cap per al pingüí. Només cal recordar que ha de dirigir qui el condueix.</p></div></details>
 <p>Es pot construir un carretó elevador especial per a pingüins.</p>
 <p>També es pot optar per no fer-ho.</p>
 </section>
@@ -252,22 +327,28 @@
 <p>Fins i tot una fàbrica dirigida per pingüins probablement hauria de contractar persones per fer bona part de les feines descrites abans.</p>
 <p>Això crea un altre problema organitzatiu: els pingüins haurien de dirigir treballadors humans.</p>
 <p>Qui dirigeix ha d'establir prioritats, resoldre conflictes, avaluar el rendiment, explicar decisions, incorporar treballadors nous i, de vegades, comunicar a algú que li han denegat la sol·licitud de vacances.</p>
+<details class="penguin-note"><summary>Nota 14</summary><div class="penguin-note-content"><p>Acollir la gent nova, gestionar vacances i resoldre conflictes, tot amb una sola aleta? Hi ha caps d’equip i un departament de recursos humans. Si queden decisions indelegables, demostra que el pingüí no les pot prendre o que ni tan sols pot decidir a qui delegar la resta.</p></div></details>
 <p>No hi ha cap manera fiable de saber si, en aquesta situació, un crit fort d'un pingüí vol dir «Sol·licitud aprovada», «Sol·licitud denegada» o «Hi ha un peix al passadís».</p>
 <p>Un sistema de gestió en què cada decisió exigeixi un intèrpret humà acaba retornant, de fet, bona part de la gestió als humans.</p>
+<details class="penguin-note"><summary>Nota 15</summary><div class="penguin-note-content"><p>Un intèrpret no esdevé director pel fet de dir la decisió en veu alta. Les persones també fan servir intèrprets sense cedir-los l’autoritat. Comprova si el pingüí sap decidir i si l’intermediari és de fiar abans de donar per fet que tothom qui tradueix ja s’ha emparat de la fàbrica.</p></div></details>
 </section>
 <section class="level3" id="אחריות-משפטית">
 <h3>Responsabilitat jurídica</h3>
 <p>Una fàbrica també és una entitat que opera dins d'un sistema jurídic i comercial.</p>
 <p>Hi ha contractes, responsabilitat pels productes, normes de seguretat, impostos, assegurances, relacions laborals i, de vegades, llicències i autoritzacions.</p>
 <p>Un pingüí no pot signar un contracte en el sentit jurídic habitual, i no es pot pressuposar que en comprengui el contingut.</p>
+<details class="penguin-note"><summary>Nota 16</summary><div class="penguin-note-content"><p>Que no li puguis donar un bolígraf no t’obliga a prendre-li el despatx. Dirigir l’activitat i tenir poders per signar contractes són dues funcions diferents. Es pot autoritzar una persona a signar i deixar que el pingüí dirigeixi el seu àmbit, si realment en sap.</p></div></details>
 <p>Una petjada entintada pot semblar força oficial, però no resol el problema.</p>
+<details class="penguin-note"><summary>Nota 17</summary><div class="penguin-note-content"><p>Una petjada amb tinta fa gràcia, però ningú no l’ha proposada com a solució jurídica. Pot signar un representant humà autoritzat. Aquí discuteixes amb un coixinet de tinta en comptes de preguntar-te si el pingüí sap dirigir.</p></div></details>
 </section>
 <section class="level3" id="שאלת-הניסיון">
 <h3>La qüestió de l'experiència</h3>
 <p>Es podria argumentar que totes aquestes dificultats són pròpies dels inicis i que, amb una formació adequada, els pingüins adquiririen experiència.</p>
 <p>L'argument no és suficient.</p>
 <p>La formació pot millorar el rendiment en una activitat que un ésser és capaç d'aprendre i dur a terme. No elimina les limitacions anatòmiques i cognitives fonamentals. No hi ha cap quantitat raonable de cursos de gestió de la producció al final dels quals a un pingüí li creixin dits.</p>
+<details class="penguin-note"><summary>Nota 18</summary><div class="penguin-note-content"><p>Quina sorpresa que un curs de direcció no faci créixer dits! Tampoc no fa sortir ales a les persones. Es tracta d’aprendre a planificar, sospesar opcions i dirigir, sense canviar l’anatomia. És clar que comptar dits quan s’acaba el curs és molt més fàcil.</p></div></details>
 <p>L'aprenentatge social a partir de pingüins veterans tampoc no soluciona el problema si, d'entrada, no existeix cap pingüí veterà que hagi dirigit una fàbrica d'escalfadors solars d'aigua.</p>
+<details class="penguin-note"><summary>Nota 19</summary><div class="penguin-note-content"><p>Si no hi ha cap pingüí veterà, cap de nou no pot aprendre’n? Fantàstic. Segons aquesta lògica, no hauria pogut existir el primer director de la història. Es pot aprendre de les persones, de la formació i de la pràctica. Que no hi hagi precedents no demostra que no se’n pugui crear un.</p></div></details>
 </section>
 <section class="level3" id="יתרונות-אפשריים">
 <h3>Possibles avantatges</h3>
@@ -276,6 +357,7 @@
 <p>Són qualitats dignes d'admiració.</p>
 <p>Simplement no són les qualitats decisives per dirigir una fàbrica d'escalfadors solars d'aigua.</p>
 <p>Tampoc no ajuda gaire saber nedar excepcionalment bé al departament de comptabilitat.</p>
+<details class="penguin-note"><summary>Nota 20</summary><div class="penguin-note-content"><p>Nedar no ajuda a portar els comptes, d’acord. Córrer de pressa tampoc. Però el director no ha de ser el comptable, i un talent inútil per al càrrec no és necessàriament un inconvenient. Per què deixar que aquest argument se submergeixi més que el pingüí?</p></div></details>
 </section>
 <section class="level3" id="מסקנה">
 <h3>Conclusió</h3>
@@ -283,10 +365,12 @@
 <p>La qüestió és si el conjunt de les seves habilitats és adequat per gestionar una instal·lació industrial que fabrica sistemes tèrmics destinats a l'ús humà.</p>
 <p>No hi ha cap bona raó per pensar que sí.</p>
 <p>Perquè poguessin exercir aquesta funció, caldria modificar les màquines, les interfícies de control, l'entorn laboral, els sistemes de comunicació, els procediments de seguretat i l'estructura organitzativa i, alhora, deixar en mans humanes la majoria d'operacions que requereixen llenguatge, documentació, criteri tècnic i responsabilitat jurídica.</p>
+<details class="penguin-note"><summary>Nota 21</summary><div class="penguin-note-content"><p>Ja hi tornem, Monstre. Tan bon punt els humans fan la feina especialitzada, anuncies que al pingüí no li queda res per dirigir. Els directors també dirigeixen especialistes. Pot valorar recomanacions i prendre decisions? Això és el que cal esbrinar. No esborris la pregunta perquè l’informe l’ha escrit algú altre.</p></div></details>
 <p>Arribats aquí, no és clar quin avantatge tindria posar els pingüins al capdavant de la fàbrica.</p>
 <p>Per tant, mentre no disposem de dades noves, és recomanable que les fàbriques d'escalfadors solars d'aigua continuïn dirigides per persones.</p>
 <p>És preferible reservar als pingüins les funcions en què ser pingüins sigui un avantatge.</p>
 </section>
+</details>
 </section>
 </article>
 </main>

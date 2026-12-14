@@ -5,7 +5,68 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>Pri la Fluganta Spageta Monstro</title>
-<link href="../../styles.css" rel="stylesheet"/>
+<link href="../../styles.css?v=17-article-reflow" rel="stylesheet"/>
+  <style>
+    /* Local controls for the penguin appendix and its independent notes. */
+    .penguin-appendix {
+      margin-block: 1.8rem 0;
+      border: 1px solid var(--line);
+      border-radius: 0.7rem;
+      background: var(--panel);
+    }
+    .penguin-appendix > summary {
+      cursor: pointer;
+      padding: 1rem 1.2rem;
+      background: #f5eddf;
+      border-radius: 0.7rem;
+    }
+    .penguin-appendix > summary h2 {
+      display: inline;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", "Noto Serif Hebrew", serif;
+      font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+      line-height: 1.4;
+    }
+    .penguin-appendix[open] > summary {
+      border-bottom: 1px solid var(--line);
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+    .penguin-appendix > p,
+    .penguin-appendix > section {
+      margin-inline: clamp(0.85rem, 2.4vw, 1.5rem);
+    }
+    .penguin-note {
+      margin-block: 0.2rem 1rem;
+    }
+    .penguin-note > summary {
+      width: fit-content;
+      padding: 0.25rem 0.1rem;
+      cursor: pointer;
+      color: var(--accent-dark);
+      font-family: "David", "Times New Roman", serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: underline dotted;
+      text-underline-offset: 0.2em;
+    }
+    .penguin-note-content {
+      max-width: 69ch;
+      margin-block: 0.25rem 0.55rem;
+      padding: 0.7rem 0.9rem;
+      border-inline-start: 3px solid #ab876c;
+      border-radius: 0.3rem;
+      background: #f8f1e8;
+      font-family: "David", "Times New Roman", serif;
+    }
+    .penguin-note-content p {
+      margin: 0;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+  </style>
+  <meta name="google" content="notranslate">
 </head>
 <body class="about-page">
 <div class="app-shell about-shell">
@@ -44,7 +105,7 @@
 <h2>La kreita mondo</h2>
 <p>La Monstro ne funkciigas ĉiujn detalojn de la mondo sammaniere. Kelkaj el la aferoj, kiujn ĝi ekfunkciigis, daŭre funkcias eĉ kiam ĝi ĉesas okupiĝi pri ili; kemiaj reakcioj, biologiaj procezoj kaj multaj aliaj sistemoj povas plu funkcii longe post sia ekfunkciigo.</p>
 <p>Tio ne signifas, ke la Monstro antaŭe konstruis aŭtonoman mondon por ŝpari al si laboron. Multfoje ĝi simple ĉesis prizorgi ion, kaj tiu afero plu funkciis.</p>
-<p>Aliaj mekanismoj ne funkcias tiel. <strong>Gravito</strong> estas la plej grava ekzemplo: laŭ tio, kion oni scias, homoj ne restas sur la grundo pro abstrakta gravita kampo aganta memstare, sed ĉar la Monstro puŝas ilin malsupren per nudela aldonaĵo persone asignita al ĉiu. Ĉiu homo do ricevas malsuprenpuŝon, ne malsuprentiron, kiel Neŭtono erare supozis.</p>
+<p>Aliaj mekanismoj ne funkcias tiel. <strong>Gravito</strong> estas la plej grava ekzemplo: laŭ tio, kion oni scias, homoj ne restas sur la grundo pro abstrakta gravita kampo aganta memstare, sed ĉar la Monstro puŝas ilin malsupren per nudela aldonaĵo persone asignita al ĉiu. Ĉiu homo do ricevas malsuprenpuŝon, ne malsuprentiron, kiel Neŭtono erare supozis. Jam Ejnŝtejno montris, ke Neŭtono malprecize priskribis graviton, kvankam ankaŭ li ne rimarkis la nudelajn alpendaĵojn.</p>
 <p>La mekanismo efikas ankaŭ sur bestoj kaj objektoj, kvankam ne klaras, ĉu ĉiu ŝtono ricevas apartan nudelon aŭ pluraj ŝtonoj estas prizorgataj kune. Por la ŝtono ne ekzistas praktika diferenco. Kiam homo saltas, la Monstro ne ĉesas puŝi lin; dum mallonga tempo la suprena moviĝo estas sufiĉe forta. Poste ĝi ne plu estas.</p>
 </section>
 <section class="level2" id="כיצד-פועלת-הכבידה-בפועל">
@@ -150,6 +211,7 @@
 <h2>Religia praktikado</h2>
 <p>Manĝado de pasto estas kutima Pastafaria praktiko. Foje ĝi estas parto de rito kaj foje vespermanĝo. Vendredo estas konsiderata sankta tago, aparte taŭga por ripozo.</p>
 <p>Pirata vesto estas konsiderata taŭga por religia agado. Tio rilatas al la statuso de piratoj, ne al praktika bezono navigi.</p>
+<p>(Verŝajne la Monstro ĝuus ankaŭ oferadon de melongeno sur arda braĝo kun incenso el drakosango.)</p>
 <p>Ne estas devo konstrui specialan preĝejon por ke la Monstro povu atingi ĝin, ĉar ĝi trapasas murojn. Oni tamen povas konstrui komfortan lokon por sidi, prefere kun kuirejo.</p>
 </section>
 <section class="level2" id="אני-ממש-מעדיף-שלא">
@@ -184,7 +246,7 @@
 <p>La gravito, ekzemple, ankoraŭ postulas multe da nudeloj.</p>
 </section>
 <section class="level2" id="נספח-מדוע-אין-להפקיד-ביתחרושת-לדודישמש-בידי-פינגווינים">
-<h2>Aldonaĵo: kial oni ne konfidu fabrikon de sunaj akvovarmigiloj al pingvenoj</h2>
+<details class="penguin-appendix"><summary><h2>Aldonaĵo: kial oni ne konfidu fabrikon de sunaj akvovarmigiloj al pingvenoj</h2></summary>
 <p>Konsiderante ĉion supre diritan, indas trakti ankaŭ praktikan demandon, kiu foje leviĝas: ĉu estas konsilinde lasi pingvenojn administri fabrikon de sunaj akvovarmigiloj?</p>
 <p>La respondo estas nea.</p>
 <p>Gravas klarigi, ke tio ne estas aserto kontraŭ pingvenoj. Pingvenoj estas bone adaptitaj al multaj agadoj, inkluzive de naĝado, plonĝado, kaptado de mara predo, moviĝado sur glacio, kovado en malfacilaj kondiĉoj kaj, ĉe iuj specioj, ankaŭ tre longdaŭra starado en malvarmo kaj vento. Administrado de fabriko de sunaj akvovarmigiloj simple ne estas unu el la fakoj, por kiuj iliaj korpoj, kondutoj kaj kapabloj estas adaptitaj.</p>
@@ -193,13 +255,16 @@
 <p>La unua malfacilaĵo estas mekanika.</p>
 <p>La flugiloj de pingvenoj evoluis en rigidajn naĝilojn taŭgajn por efika moviĝo en akvo. Tio estas bonega solvo por naĝado, sed sufiĉe malbona solvo por laboro postulanta precizan tenadon.</p>
 <p>En fabriko de sunaj akvovarmigiloj necesas interalie uzi klavarojn kaj tuŝekranojn, malfermi pakaĵojn, konsulti dokumentojn, kunigi malgrandajn partojn, uzi laborilojn, turni ŝraŭbojn kaj fari precizajn kontrolojn. Pingveno ne havas fingrojn sur la manoj, ĉar ĝi ne havas manojn.</p>
+<details class="penguin-note"><summary>Noto 1</summary><div class="penguin-note-content"><p>Momenton, Monstro, kiam vi vidis fabrikdirektoron stari ĉe la muntoĉeno kaj mem streĉi ĉiun ŝraŭbon? Sen fingroj la pingveno eble ne estus lerta muntisto, sed tio ne estas kialo rifuzi ĝin kiel direktoron. Krom se ĉe vi ĉiu ĝenerala direktoro respondecas ankaŭ pri la elektra ŝraŭbturnilo.</p></div></details>
 <p>Oni ja povas projekti ekipaĵon funkciigatan per beko aŭ piedoj, sed tiam ne plu temas pri adapti la pingvenon al la fabriko, sed pri adapti la fabrikon al la pingveno. Tio estas iugrade inĝenierie ebla, sed aldonas kompleksecon, koston kaj punktojn kun risko de paneo sen solvi la aliajn problemojn.</p>
+<details class="penguin-note"><summary>Noto 2</summary><div class="penguin-note-content"><p>Do pro ĝia beko oni devas refari la planon de la tuta produktadlinio? La homaj laboristoj povas plu funkciigi la maŝinojn. Por la pingveno oni bezonas adapti nur la ekipaĵon, kiun ĝi uzas por direkti. Sed kompreneble, renovigo de tuta fabriko sonas multe pli timige.</p></div></details>
 </section>
 <section class="level3" id="תקשורת">
 <h3>Komunikado</h3>
 <p>Industria fabriko ne estas nur kolekto de maŝinoj. Ĝi estas organizaĵo.</p>
 <p>En ĝi necesas transdoni laborinstrukciojn, raporti paneojn, ĝisdatigi specifojn, kunordigi produktadon, aĉetadon, stokon, kvalitkontrolon, prizorgadon, vendadon kaj distribuadon, kaj reagi al situacioj ne antaŭe menciitaj en la proceduro.</p>
 <p>Pingvenoj komunikas inter si per sonoj, korpopozoj kaj aliaj kondutaj signaloj. Tiuj sistemoj konvenas al iliaj sociaj kaj biologiaj bezonoj. Ne ekzistas atesto, ke ilia komunikada sistemo permesas distingi, ekzemple, inter «Necesas mendi ankoraŭ kvindek kontraŭfluajn valvojn» kaj «La lasta sendaĵo de sunkolektiloj ne konformas al la specifo».</p>
+<details class="penguin-note"><summary>Noto 3</summary><div class="penguin-note-content"><p>Monstro, vi konfuzas komprenon de instrukcio kun la kapablo eldiri ĝin hebree. Pingveno, kiu ne sukcesas krii «kvindek valvoj», eble tamen komprenas, kion oni mendis kaj kio alvenis. Ankaŭ interfaco aŭ peranto povus helpi. Ĉu vi kontrolis, kion ĝi komprenas, aŭ nur kion ĝi kapablas diri?</p></div></details>
 <p>Tiu diferenco gravas.</p>
 <p>Eĉ se eblas dresi pingvenon reagi al difinita signo, el tio ne sekvas, ke eblas kun ĝi havi malferman diskuton pri supero de la kvaronjara buĝeto.</p>
 </section>
@@ -208,21 +273,26 @@
 <p>Moderna fabriko produktas grandajn kvantojn da informoj.</p>
 <p>Estas partnumeroj, kvantoj, dimensioj, premoj, temperaturoj, datoj, fakturoj, mendoj, sekurecaj instrukcioj, testrezultoj, desegnaĵoj kaj prizorgadaj registroj.</p>
 <p>Pingvenoj ne scipovas legi teknikajn dokumentojn. Ili ankaŭ ne skribas ilin.</p>
+<details class="penguin-note"><summary>Noto 4</summary><div class="penguin-note-content"><p>Ĉu direktoro devas mem legi kaj ellabori ĉiun desegnon kaj raporton? Estas dungitoj, kiuj voĉlegas, resumas kaj preparas dokumentojn. La demando estas, ĉu la pingveno komprenas la enhavon, kiun oni klarigas al ĝi. Domaĝe, ke tiu demando perdiĝis ĉe vi inter la paperoj.</p></div></details>
 <p>Simila malfacilaĵo ekzistas pri kalkulado. Fabrikestro devas trakti kvantojn, kostojn, produktokvantojn, procentojn de forĵetaĵoj, liverotempojn kaj stokojn. Ne ĉiu estro devas mem fari progresintajn kalkulojn, sed li devas almenaŭ kompreni la nombrojn prezentatajn al li.</p>
 <p>Pingveno rigardanta kalkultabelon povas rigardi ĝin dum longa tempo. Tio ne sufiĉas.</p>
+<details class="penguin-note"><summary>Noto 5</summary><div class="penguin-note-content"><p>Longa rigardado al kalkultabelo ne pruvas komprenon, pri tio vi pravas. Sed ĝi ankaŭ ne pruvas mankon de kompreno. Provu alimaniere prezenti la datumojn al ĝi, antaŭ ol vi donas poentojn laŭ la daŭro de la gapado al Excel.</p></div></details>
 </section>
 <section class="level3" id="בקרת-איכות">
 <h3>Kvalitkontrolo</h3>
 <p>Suna akvovarmigilo estas sistemo, kiu devas enteni akvon, elteni premon, trakti temperaturŝanĝojn kaj resti funkcianta dum jaroj subĉiele. Difektoj ĉe veldoj, hermetikigo, izolaĵo, tegaĵo aŭ konektoj povas rezultigi difektan aŭ danĝeran produkton. Pro tio necesas konsekvenca sistemo de kvalitkontrolo.</p>
 <p>Ankaŭ ĉi tie aperas problemo. Oni ne povas fidi, ke la pingveno «vidos, ke io estas malĝusta». Necesas kompari kun difinita specifo, dokumenti rezultojn kaj decidi, ĉu certa parto plenumas la postulojn.</p>
 <p>Pingveno povas percepti objektojn, moviĝi en kompleksa medio kaj rekoni detalojn gravajn por sia vivo. El tio ne sekvas, ke ĝi povas atesti la bonan staton de velda junto.</p>
+<details class="penguin-note"><summary>Noto 6</summary><div class="penguin-note-content"><p>Feliĉe homa direktoro ne devas mem veldi kaj aprobi ĉiun veldkudron en la fabriko. Por tio ekzistas kvalifikitaj kontrolistoj de kvalito kaj sistemo de provoj. La direktoro devas zorgi, ke ĉio funkciu kiel decas. Li ne bezonas mem esti rentgenaparato kun kravato.</p></div></details>
 </section>
 <section class="level3" id="בטיחות">
 <h3>Sekureco</h3>
 <p>Fabriko produktanta sunajn akvovarmigilojn povas enhavi pezajn metalojn, akrajn randojn, tranĉajn kaj fleksajn maŝinojn, levilojn, veldadon, elektron, varmajn surfacojn kaj moviĝantajn ŝarĝojn.</p>
 <p>La medio estas kutime projektita por homoj portantaj taŭgan protektan ekipaĵon.</p>
 <p>Kasko de pingvena grando ne solvas la problemon.</p>
+<details class="penguin-note"><summary>Noto 7</summary><div class="penguin-note-content"><p>Kara Monstro, kiu diris, ke la direktoro devas la tutan tagon rondiri sub pendantaj ŝarĝoj? Oni povas doni al ĝi oficejon ekster la danĝera zono. Sed tiam perdiĝas la belega argumento pri la pingvena kasko.</p></div></details>
 <p>Ankaŭ sekurecaj ŝuoj ne estas simpla solvo, ĉar la piedo de pingveno havas alian strukturon ol homa piedo. Protektaj okulvitroj ne solvas la problemon de la naĝiloj, kaj aldono de reflekta veŝto ne per si mem donas komprenon pri plankaj markoj aŭ proceduroj de ŝlosado kaj etikedado.</p>
+<details class="penguin-note"><summary>Noto 8</summary><div class="penguin-note-content"><p>Veŝto ne donas komprenon de proceduroj, certe. Ankaŭ al homo ĝi ne donas direktokapablon. La produktantoj bezonas taŭgajn protektilojn kaj la direktoro ne devas labori apud ili en la laborejo. Vi ankoraŭ ne klarigis, kial tio malhelpas ĝin direkti ilin.</p></div></details>
 <p>Ekzistas do reala risko, ke la pingveno estus malpli protektita ol la laboristo, por kiu la laborejo estis projektita.</p>
 </section>
 <section class="level3" id="אקלים">
@@ -230,6 +300,7 @@
 <p>Ekzistas pingvenaj specioj vivantaj en tre malvarmaj regionoj, sed ne ĉiuj pingvenoj estas antarktaj, kaj tial oni ne priskribu ilin kiel estaĵojn, kiuj ĉiam bezonas frostajn temperaturojn.</p>
 <p>Tamen iliaj korpoj estas grandparte adaptitaj al varmokonservado. Grasa tavolo, densaj plumoj kaj aliaj fiziologiaj mekanismoj malpliigas varmoperdon.</p>
 <p>Varma fabriko, precipe areo, en kiu okazas metallaboroj kaj veldado, povas do esti problema medio por iuj specioj. Malvarmigi la fabrikon ĝis nivelo komforta por pingvenoj pliigus energikonsumon kaj povus igi la laborejon malpli komforta por la homoj laborantaj apud ili.</p>
+<details class="penguin-note"><summary>Noto 9</summary><div class="penguin-note-content"><p>Ni do malvarmigu la oficejon de la pingveno kaj lasu la veldistojn kaj la reston de la fabriko en paco. Klimatizilo en unu ĉambro estas iom malpli drama solvo ol frostiĝinta fabriko. Jes, eblas ankaŭ sen transformi la homajn laboristojn en glaciaĵojn sur bastonetoj.</p></div></details>
 <p>Kompreneble eblas starigi apartajn klimatizitajn areojn.</p>
 <p>Ankaŭ ĉi tie leviĝas la demando: kial?</p>
 </section>
@@ -237,13 +308,17 @@
 <h3>Krudmaterialoj</h3>
 <p>Pingvenoj manĝas ĉefe marajn bestojn kiel fiŝojn, krilon kaj kalmarojn, depende de la specio.</p>
 <p>Neniu el tiuj ingrediencoj estas ĉefa krudmaterialo en la produktado de suna akvovarmigilo.</p>
+<details class="penguin-note"><summary>Noto 10</summary><div class="penguin-note-content"><p>La argumento estas preskaŭ perfekta, nur ke ĝi tute ne rilatas al direktado. Ankaŭ homa direktoro ne matenmanĝas ŝtalon kaj vitron. La dieto de la pingveno ne determinas, el kio oni faras sunenergiajn akvovarmigilojn. Kiel oportune, ke ĝuste sur tio baziĝis la tuta alineo!</p></div></details>
 <p>Fabriko bezonas metalon, izolmaterialojn, vitron, tubojn, konektilojn, tegaĵojn kaj aliajn komponantojn. Pingveno ne havas apartan avantaĝon por trovi, aĉeti aŭ kontroli ilin.</p>
+<details class="penguin-note"><summary>Noto 11</summary><div class="penguin-note-content"><p>La pingveno ne estas fakulo pri aĉetado? Kia sensacio! Oni povas dungi estron de la aĉetsekcio, kiel en vera fabriko. Direktoro sen aparta avantaĝo ĉe la aĉeto de ĉiu unuopa ŝraŭbo tamen povas direkti tiun, kiu ĝin aĉetas.</p></div></details>
 <p>La kapablo tre bone trovi fiŝon subakve ne aŭtomate transdoneblas al la serĉado de malmultekosta ŝtalprovizanto.</p>
+<details class="penguin-note"><summary>Noto 12</summary><div class="penguin-note-content"><p>Unu momenton, kiu entute asertis, ke fiŝkaptado estas intensiva kurso pri trovado de ŝtalliverantoj? Vi prenis aserton, kiun neniu faris, kaj energie refutis ĝin. Eĉ al ĉiopova Monstro foje utilas trovi veran kontraŭulon.</p></div></details>
 </section>
 <section class="level3" id="לוגיסטיקה">
 <h3>Loĝistiko</h3>
 <p>Finitaj produktoj devas eliri el la fabriko.</p>
 <p>Sunaj akvovarmigiloj estas tro grandaj kaj pezaj por ke pingveno povu utile transporti ilin uzante sian korpon. Ankaŭ funkciigado de forklevilo ne solvas la malfacilaĵon, ĉar la regiloj de ordinaraj forkleviloj estis konstruitaj por homa funkciigisto.</p>
+<details class="penguin-note"><summary>Noto 13</summary><div class="penguin-note-content"><p>Ekde kiam la fabrikdirektoro estas ŝoforo de forkoĉaro kaj ŝarĝoportisto? Estas laboristoj, kiuj transportas varojn, kaj ŝoforoj, kiuj stiras tute ordinarajn forkoĉarojn. Oni ne bezonas konstrui forkoĉaron por la pingveno. Sufiĉas memori, ke ĝia tasko estas direkti la stiranton.</p></div></details>
 <p>Oni povas konstrui specialan forklevilon por pingvenoj.</p>
 <p>Oni povas ankaŭ ne fari tion.</p>
 </section>
@@ -252,22 +327,28 @@
 <p>Ankaŭ fabriko administrata de pingvenoj verŝajne devos dungi homojn por plenumi konsiderindan parton de la supre priskribitaj laboroj.</p>
 <p>El tio estiĝas plia organiza problemo: la pingvenoj devos administri homajn laboristojn.</p>
 <p>Estro devas difini prioritatojn, solvi disputojn, taksi laborrezultojn, klarigi decidojn, akcepti novajn dungitojn kaj foje sciigi al laboristo, ke lia peto pri libertempo estis malakceptita.</p>
+<details class="penguin-note"><summary>Noto 14</summary><div class="penguin-note-content"><p>Enkonduko de novaj dungitoj en la laboron, ferioj, disputoj, ĉio sur unu naĝilo? Estas teamestroj kaj personara fako. Se restas decidoj, kiujn oni ne rajtas delegi, montru, ke la pingveno ne kapablas fari ilin aŭ eĉ decidi, al kiu konfidi la ceteron.</p></div></details>
 <p>Ne ekzistas fidinda maniero scii, ĉu laŭta pingvena krio en tia kazo signifas «La peto estas aprobita», «La peto estas malakceptita» aŭ «Estas fiŝo en la koridoro».</p>
 <p>Administra sistemo, en kiu ĉiu decido bezonas homan interpretiston, efektive redonas grandan parton de la administrado al homoj.</p>
+<details class="penguin-note"><summary>Noto 15</summary><div class="penguin-note-content"><p>Interpretisto ne fariĝas direktoro nur pro tio, ke li laŭte eldiras decidon. Ankaŭ homoj uzas interpretistojn sen transdoni al ili sian aŭtoritaton. Kontrolu, ĉu la pingveno entute povas decidi kaj ĉu la peranto estas fidinda. Kial supozi, ke ĉiu interpretanto jam ekregis la fabrikon?</p></div></details>
 </section>
 <section class="level3" id="אחריות-משפטית">
 <h3>Jura respondeco</h3>
 <p>Fabriko estas ankaŭ ento funkcianta ene de jura kaj komerca sistemo.</p>
 <p>Ekzistas kontraktoj, respondeco pri produktoj, sekurecaj regularoj, impostoj, asekuro, laborrilatoj kaj foje ankaŭ permesiloj kaj aproboj.</p>
 <p>Pingveno ne povas subskribi kontrakton en la ordinara jura senco, kaj oni ne povas supozi, ke ĝi komprenas la enhavon.</p>
+<details class="penguin-note"><summary>Noto 16</summary><div class="penguin-note-content"><p>La fakto, ke vi ne povas doni al ĝi plumon, ne signifas, ke vi devas forpreni ĝian oficejon. Direkti la laboron kaj rajti subskribi kontraktojn estas malsamaj aferoj. Oni povas rajtigi homon subskribi kaj lasi la pingvenon direkti tion, pri kio ĝi respondecas, se ĝi vere scias tion fari.</p></div></details>
 <p>Inka piedspuro povas aspekti sufiĉe oficiala, sed ne solvas la problemon.</p>
+<details class="penguin-note"><summary>Noto 17</summary><div class="penguin-note-content"><p>Piedsigno per inko estas amuza ideo, sed neniu proponis ĝin kiel juran solvon. Rajtigita homa reprezentanto povas subskribi. Ĉi tie vi disputas kun inkkuseneto kaj flankenmetas la demandon, ĉu la pingveno kapablas direkti.</p></div></details>
 </section>
 <section class="level3" id="שאלת-הניסיון">
 <h3>La demando pri sperto</h3>
 <p>Oni povas argumenti, ke ĉiuj ĉi tiuj estas komencaj malfacilaĵoj kaj ke kun taŭga instruado la pingvenoj akiros sperton.</p>
 <p>La argumento ne sufiĉas.</p>
 <p>Instruado povas plibonigi la plenumadon de taskoj en kampo, kiun la estaĵo kapablas lerni kaj plenumi. Ĝi ne forigas fundamentajn anatomiajn kaj kognajn limigojn. Ne ekzistas racia nombro da trejnkursoj pri produktadministrado, post kiuj al pingveno kreskus fingroj.</p>
+<details class="penguin-note"><summary>Noto 18</summary><div class="penguin-note-content"><p>Kia surprizo, post kurso pri direktado ne elkreskas fingroj! Al homoj ankaŭ ne elkreskas flugiloj. La celo estas lerni plani, pripensi kaj direkti. La anatomio restu senŝanĝa. Sed estas multe pli facile kalkuli fingrojn fine de la kurso.</p></div></details>
 <p>Ankaŭ socia lernado de spertaj pingvenoj ne solvas tion, se dekomence ne ekzistas sperta pingveno, kiu administris fabrikon de sunaj akvovarmigiloj.</p>
+<details class="penguin-note"><summary>Noto 19</summary><div class="penguin-note-content"><p>Se ne estas sperta pingveno, ĉu neniu nova pingveno povas lerni? Bonege, laŭ tiu logiko eĉ la unua direktoro en la historio ne devus esti ekzistinta. Oni povas lerni de homoj, per trejnado kaj per praktika sperto. Manko de precedenco ne pruvas, ke oni ne povas krei tian.</p></div></details>
 </section>
 <section class="level3" id="יתרונות-אפשריים">
 <h3>Eblaj avantaĝoj</h3>
@@ -276,6 +357,7 @@
 <p>Tiuj estas estimindaj ecoj.</p>
 <p>Ili simple ne estas la decidaj ecoj por administrado de fabriko de sunaj akvovarmigiloj.</p>
 <p>Ankaŭ bonega naĝkapablo ne estas aparte utila en la kontada fako.</p>
+<details class="penguin-note"><summary>Noto 20</summary><div class="penguin-note-content"><p>Naĝado ne helpas pri librotenado, ĝuste. Rapida kurado ankaŭ ne. Sed la direktoro ne devas esti la librotenisto kaj talento senutila por la posteno ne nepre estas malavantaĝo. Kial lasi tiun argumenton plonĝi pli profunden ol la pingveno?</p></div></details>
 </section>
 <section class="level3" id="מסקנה">
 <h3>Konkludo</h3>
@@ -283,14 +365,15 @@
 <p>La demando estas, ĉu la tuto de iliaj kapabloj taŭgas por administri industrian instalaĵon produktantan termikajn sistemojn por homa uzo.</p>
 <p>Ne ekzistas bona kialo pensi, ke jes.</p>
 <p>Por ebligi al ili plenumi tiun rolon, necesus modifi la maŝinojn, la reginterfacojn, la labormedion, la komunikadsistemojn, la sekurecajn procedurojn kaj la organizan strukturon, samtempe lasante al homoj la plej multajn taskojn postulantajn lingvon, dokumentadon, inĝenieran juĝon kaj juran respondecon.</p>
+<details class="penguin-note"><summary>Noto 21</summary><div class="penguin-note-content"><p>Jen denove via magio, Monstro. Tuj kiam homoj faras la fakan laboron, vi anoncas, ke al la pingveno jam restas nenio por direkti. Sed direktoroj direktas ankaŭ fakulojn. Ĉu ĝi kapablas pesi rekomendojn kaj fari decidojn? Jen kion oni devas kontroli. Ne forstreku la demandon nur pro tio, ke iu alia verkis la raporton.</p></div></details>
 <p>Ĉi-faze la avantaĝo de tio, ke pingvenoj estru la fabrikon, estas neklara.</p>
 <p>Sekve, ĝis oni ricevos novajn datumojn, estas rekomendinde, ke fabrikojn de sunaj akvovarmigiloj administru homoj.</p>
 <p>La pingvenojn estas preferinde lasi en roloj, en kiuj la fakto, ke ili estas pingvenoj, estas avantaĝo.</p>
 </section>
+</details>
 </section>
 </article>
 </main>
 </div>
 </body>
 </html>
-

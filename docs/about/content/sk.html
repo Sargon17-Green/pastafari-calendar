@@ -1,0 +1,569 @@
+<div class="about-section about-lead" id="about-calendar">
+  <p><strong>Pastafariánsky kalendár</strong> je neintuitívny kalendár so zámerne nezvyčajnou štruktúrou. Dátum dňa závisí tak od dňa, ktorý chceme opísať, ako aj od dňa, z ktorého pri výpočte vychádzame.</p>
+  <p>Má roky, rezne a mesiace. Roky však nemajú pevnú dĺžku, rezne a mesiace sú dve rôzne členenia roka, mesiace môžu v priebehu roka zmiznúť a znova sa objaviť a týždne v kánone vôbec nie sú.</p>
+  <p>Táto stránka vysvetľuje, čo je to za kalendár, ako sa číta dátum a aké praktické dôsledky má štruktúra kalendára. Matematické a kryptografické podrobnosti implementácie nájdete v technickej dokumentácii, no na pochopenie kalendára ich nepotrebujete.</p>
+</div>
+
+<section class="about-section" id="date-parts" data-toc-section data-toc-level="2">
+  <h2>Ako vyzerá pastafariánsky dátum?</h2>
+  <p>Pastafariánsky dátum má presne päť častí.</p>
+  <ol>
+    <li><strong>Rok od Stvorenia sveta</strong></li>
+    <li><strong>Názov rezňa</strong></li>
+    <li><strong>Deň v rezni</strong></li>
+    <li><strong>Názov mesiaca</strong></li>
+    <li><strong>Deň v mesiaci</strong></li>
+  </ol>
+  <p>Úplný dátum teda udáva, do ktorého roka deň spadá, v ktorom je rezni a aké miesto v ňom zaujíma, do ktorého mesiaca patrí a o koľký výskyt tohto mesiaca ide.</p>
+  <p>Deň činnosti, poloha pozorovateľa a ďalšie technické údaje môžu byť nevyhnutné na <em>výpočet</em> dátumu, ale netvoria šiestu, siedmu ani ôsmu časť samotného dátumu.</p>
+  <p>Počet častí sa nemení ani spôsobom zobrazenia. Ak stránka zobrazí päť údajov v troch riadkoch, stále je to päť údajov. Zalomenie riadka je typografický úkon a nerodí sa pri ňom nové kalendárne pole.</p>
+</section>
+
+<section class="about-section" id="working-day" data-toc-section data-toc-level="2">
+  <h2>Prečo môže ten istý deň dostať iný dátum?</h2>
+  <p>V každom výpočte vystupujú dva dni.</p>
+  <ul>
+    <li><strong>Deň činnosti</strong> je deň, z ktorého pri výpočte vychádzame.</li>
+    <li><strong>Hľadaný deň</strong> je deň, ktorého dátum chceme poznať.</li>
+  </ul>
+  <p>Ak deň činnosti označíme ako <code>c</code> a hľadaný deň ako <code>t</code>, dátum je <code>F(c,t)</code>, a nie <code>F(t)</code>.</p>
+  <p>Preto môže mať ten istý deň na časovej osi po zmene dňa činnosti iné pastafariánske vyjadrenie. Samotný deň sa nikam neposúva. Mení sa iba jeho pastafariánsky opis.</p>
+  <p>Keď <code>c=t</code>, deň vždy patrí do roka <strong>5000</strong>. Rok 5000 nie je pevne dané historické obdobie. Vždy sa zostavuje nanovo vzhľadom na deň činnosti, takže doň môžu patriť aj ďalšie dni v jeho okolí.</p>
+  <p>Ak je napríklad určitý deň sám sebe dňom činnosti, patrí do roka 5000. Ak zajtra výpočet zopakujeme a za nový deň činnosti zvolíme zajtrajšok, aj zajtrajšok patrí do roka 5000. Nejde o dve protichodné tvrdenia o tom istom „historickom roku“. Pri každom výpočte sa volí nový východiskový rok.</p>
+  <p>Roky s číslom väčším ako 5000 ležia vzhľadom na deň činnosti smerom do budúcnosti a roky s číslom menším ako 5000 smerom do minulosti. Existuje aj rok 0 a za ním smerom do minulosti roky so zápornými číslami.</p>
+</section>
+
+<section class="about-section" id="year-structure" data-toc-section data-toc-level="2">
+  <h2>Ako je usporiadaný rok?</h2>
+  <p>Pastafariánsky rok môže mať od <strong>252</strong> do <strong>5 778</strong> dní vrátane oboch krajných hodnôt. Platný je rok s 252 dňami aj rok s 5 778 dňami. Rok s 251 alebo 5 779 dňami je podľa súčasných pravidiel kánonu neplatný.</p>
+  <p>Tieto hranice sú súčasťou kalendára. Rok sa nesnaží prispôsobiť slnečnému roku, lunárnemu roku, ročnému obdobiu, školskému roku ani trpezlivosti toho, kto čaká na ďalší Nový rok.</p>
+  <p>Každý rok sa člení dvoma rôznymi spôsobmi.</p>
+  <ul>
+    <li><strong>6 až 17 rezňov</strong>. Každý rezeň je súvislý úsek s dĺžkou najmenej 42 dní.</li>
+    <li><strong>3 až 47 štruktúrnych mesiacov</strong>. Do každého mesiaca patrí 4 až 123 dní, ktoré však nemusia nasledovať bezprostredne po sebe.</li>
+  </ul>
+  <p>Kánon kalendára nepozná systém týždňov. Riadky a stĺpce na stránke slúžia iba na zobrazenie. To, že sú dva dni vedľa seba, z nich ešte nerobí príslušníkov toho istého „pastafariánskeho týždňa“.</p>
+</section>
+
+<section class="about-section" id="woven-months" data-toc-section data-toc-level="2">
+  <h2>Čo znamená „prepletený mesiac“?</h2>
+  <p>Rezeň je neprerušená postupnosť dní. Ak je dnes 250. deň v rezni a zajtra sme stále v tom istom rezni, zajtra je 251. deň.</p>
+  <p>Mesiac funguje inak. Deň číslo 18 v určitom mesiaci je <strong>18. výskyt tohto mesiaca v priebehu roka</strong>. Nemusí pripadnúť hneď na deň po 17. dni.</p>
+  <blockquote>
+    <p>Mesiac A – deň 14<br> Mesiac B – deň 9<br> Mesiac A – deň 15</p>
+  </blockquote>
+  <p>Mesiac sa teda môže rozprestierať cez veľkú časť roka, prechádzať viacerými rezňami a prepletať sa s inými mesiacmi. Rovnako môže jediný rezeň obsahovať dni patriace do mnohých mesiacov.</p>
+  <p>Dĺžka mesiaca je celkový počet dní, ktoré doň patria, bez ohľadu na to, koľko dní uplynulo medzi jeho prvým a posledným výskytom. Mesiac so 104 dňami sa teda môže na časovej osi rozprestierať cez tisíce dní.</p>
+  <aside class="about-note">
+    <h3>Prečo je 15. deň po 14. dni?</h3>
+    <p>Pretože 15 je celé číslo, ktoré nasleduje hneď po čísle 14. Na počítaní sa nič nemení tým, že sa medzi dva výskyty mesiaca vtesnal deň iného mesiaca. Prvý mesiac sa už vyskytol 14 ráz. Jeho ďalší výskyt je 15. v poradí, a preto má číslo 15.</p>
+    <p>Ak po 15. dni toho istého mesiaca prídu štyri dni iných mesiacov, najbližší výskyt pôvodného mesiaca bude stále jeho 16. dňom. Štyri dni medzitým sa započítavajú do chronologického poradia v kalendári, ale do daného mesiaca nepatria, a preto nezvyšujú <em>jeho</em> počítadlo dní. Práve preto sú „ďalší deň v mesiaci“ a „zajtra“ dva rôzne pojmy.</p>
+  </aside>
+  <p>Z toho tiež vyplýva, že koniec mesiaca nemusí byť blízko. Môžeme byť na 119. dni zo 120 a 120. deň daného mesiaca sa aj tak môže objaviť až oveľa neskôr.</p>
+</section>
+
+<section class="about-section" id="canonical-names" data-toc-section data-toc-level="2">
+  <h2>Názvy rezňov a mesiacov</h2>
+  <p>Kalendár má <strong>17 názvov rezňov</strong> a <strong>47 názvov mesiacov</strong>. V rámci jedného roka sa žiadny názov v tej istej skupine neopakuje. Každý rok nemusí použiť všetky názvy. Môže si vystačiť len s časťou katalógu.</p>
+  <p>V zoznamoch sú iba názvy. Kliknutím na názov alebo na symbol rozbalenia vedľa neho zobrazíte presný význam a príslušné poznámky z kánonu. Názov nekóduje dĺžku jednotky ani nepredpovedá, čo sa počas nej stane.</p>
+
+  <h3>Všetkých 17 rezňov</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Bronz</summary>
+        <p>Bronz, kovová zliatina zložená najmä z medi a cínu. Tu ide o názov materiálu, nielen o farbu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Líška</summary>
+        <p>Líška, cicavec z čeľade psovitých. Názov neoznačuje konkrétny druh líšky.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Oblička</summary>
+        <p>Oblička, orgán, ktorý filtruje krv a podieľa sa na regulácii rovnováhy tekutín a solí v tele.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lagaš</summary>
+        <p>Lagaš, staroveký sumerský mestský štát na juhu Mezopotámie.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Myšlienka</summary>
+        <p>Myšlienka, teda obsah myslenia alebo samotný akt myslenia.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Štyri časti z deviatich</summary>
+        <p>Zlomok 4/9, štyri rovnaké časti z deviatich. Celý výraz tvorí jeden názov. Základný číselný význam je presne 4/9. Výlučne na lexikálnej úrovni sa pripúšťa aj číselná hodnota x spĺňajúca podmienku <code>|x − 4/9| ≤ e/103</code> vrátane hraničnej hodnoty. Výraz <code>e/103</code> sa zachováva v presnom tvare a nenahrádza sa desatinnou aproximáciou. Táto výnimka nemení počítadlá, indexy, totožnosť ani nijaký výpočet kalendára.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Palgurash</summary>
+        <p>Vymyslený sled slabík. Netreba v ňom hľadať ďalší slovníkový význam. Je to samotný názov.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Papyrusová ostrica</summary>
+        <p>Papyrus, rastlina, z ktorej sa v staroveku vyrábal papyrus.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Strapec</summary>
+        <p>Tesné zoskupenie alebo zväzok predmetov. V hebrejčine sa slovo spája najmä so strapcom hrozna.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Škorpión</summary>
+        <p>Škorpión, článkonožec z triedy pavúkovcov, ktorý má klepetá a na konci chvosta žihadlo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Popol</summary>
+        <p>Práškovitý zvyšok po horení.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pšenica</summary>
+        <p>Pšenica, obilnina, z ktorej zŕn sa okrem iného vyrába múka.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Rieka</summary>
+        <p>Pomerne veľký prirodzený vodný tok tečúci korytom.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Smiech</summary>
+        <p>Hlasová a telesná reakcia zvyčajne spájaná s pobavením, radosťou alebo humorom.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Akkad</summary>
+        <p>Akkad, staroveké mesto v Mezopotámii, podľa ktorého dostala názov aj Akkadská ríša a príslušné územie. Presnú polohu mesta sa zatiaľ nepodarilo s istotou určiť.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Roh</summary>
+        <p>Roh vo význame tvrdého výrastku na hlave niektorých zvierat. Hebrejské slovo tu nemá význam „svetelný lúč“.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Prázdny džbán</summary>
+        <p>Džbán, v ktorom nič nie je. Slovo „prázdny“ opisuje, čo je v džbáne, teda nič, a nepopiera tým existenciu džbána. Prázdny džbán môže byť naďalej celý, so stenami, dnom a otvorom. Jednoducho nie je plný vody, vína, oleja ani inej látky. Názov takisto neznamená, že v rezni nie sú nijaké dni. Rezeň s názvom „Prázdny džbán“ má dni ako každý iný rezeň. Prázdny je iba džbán v názve.</p>
+      </details>
+    </li>
+  </ul>
+
+  <h3>Všetkých 47 mesiacov</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Hlina</summary>
+        <p>Jemnozrnná zemina, ktorá je za mokra tvárna a sušením alebo vypálením tvrdne.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Granátové jablko</summary>
+        <p>Granátové jablko, guľatý plod s tvrdou šupkou a množstvom šťavnatých semien.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lakeť</summary>
+        <p>Kĺb spájajúci rameno s predlaktím.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Závisť</summary>
+        <p>Žiaľ alebo nevôľa nad výhodou, úspechom či niečím dobrým, čo má niekto iný, niekedy aj s túžbou mať to tiež.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Eridu</summary>
+        <p>Eridu, staroveké sumerské mesto na juhu Mezopotámie.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Zubná pasta</summary>
+        <p>Pasta na čistenie zubov pri používaní zubnej kefky. Názov označuje samotnú pastu, nie zubnú kefku ani čistenie zubov.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tri časti z piatich</summary>
+        <p>Zlomok 3/5, tri rovnaké časti z piatich. Celý výraz tvorí jeden názov. Základný číselný význam je presne 3/5. Výlučne na lexikálnej úrovni sa pripúšťa aj číselná hodnota x spĺňajúca podmienku <code>|x − 3/5| ≤ 1/367</code> vrátane hraničnej hodnoty. Hranica je presná hodnota, nie desatinná aproximácia. Táto výnimka nemení počítadlá, indexy, totožnosť ani nijaký výpočet kalendára.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Karshumav</summary>
+        <p>Vymyslený sled slabík. Nemá nijaký skrytý slovníkový význam. Je to samotný názov.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Leopard</summary>
+        <p>Škvrnitá mačkovitá šelma leopard. Nejde o tigra.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Cín</summary>
+        <p>Chemický prvok cín.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Hmla</summary>
+        <p>Nahromadenie drobučkých kvapiek vody vo vzduchu pri zemskom povrchu. Nejde o dym.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kadidlo</summary>
+        <p>Voňavá živica získavaná zo stromov z čeľade, do ktorej patria kadidlovníky. Používa sa na prevoňanie a ako kadidlo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Vreteno</summary>
+        <p>Nástroj na spriadanie vlákien do nite.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Rebro</summary>
+        <p>Jedna z kostí hrudného koša.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Rohovník</summary>
+        <p>Rohovník alebo jeho plod.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Uruk</summary>
+        <p>Uruk, staroveké sumerské mesto v Mezopotámii.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Hanba</summary>
+        <p>Pocit nepohody alebo bolesti, ktorý pramení z vnímania vlastného nedostatku, zlyhania či trápneho správania.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ťava</summary>
+        <p>Ťava, cicavec prispôsobený životu v suchých oblastiach.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Meď</summary>
+        <p>Chemický prvok meď.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Studňa</summary>
+        <p>Jama alebo šachta vyhĺbená až k podzemnému zdroju vody, aby sa z neho dala čerpať voda.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Žĺtok</summary>
+        <p>Žltá časť vtáčieho vajca.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Hviezda</summary>
+        <p>Nebeské teleso, napríklad Slnko, ktoré vyžaruje energiu vznikajúcu pri fyzikálnych procesoch v jeho vnútri.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Med</summary>
+        <p>Sladká látka, ktorú včely vyrábajú z nektáru alebo rastlinných výlučkov.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Slezina</summary>
+        <p>Slezina, orgán imunitného systému, ktorý sa okrem iného podieľa na filtrovaní krvi. Kánon zámerne rozširuje bežný význam názvu. Toto rozšírenie nemá so slezinou nič spoločné z biologického, etymologického ani kultúrneho hľadiska. Takúto súvislosť si neslobodno vymýšľať. Názov zahŕňa aj mlieko jednohrbej ťavy súvisiace s jej prvým mláďaťom, ktoré sa narodilo živé. Mlieko musí byť nadojené po obvyklom zdanlivom západe Slnka, skôr než stred Slnka dosiahne geometrickú výšku <code>−6°</code> a skôr než sa mláďa samo postaví na nohy. Predchádzajúce gravidity, ktoré sa skončili potratom alebo narodením mŕtveho mláďaťa, nie sú prekážkou. Ak mláďa uhynie skôr, ako sa samo postaví na nohy, podmienka tým neprestáva platiť. Nádoba musí byť keramická s červenou glazúrou a objemom 180 až 220 ml vrátane oboch hraničných hodnôt. Mlieko netreba dojiť priamo z vemena do nádoby. Číselné kritérium sa vzťahuje na objem nádoby bez ohľadu na množstvo skutočne získaného mlieka. Kánon zámerne ponecháva otvorenú otázku, či do časového intervalu patria aj samotné hraničné okamihy.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Vápenec</summary>
+        <p>Usadená hornina tvorená prevažne uhličitanom vápenatým.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Radosť</summary>
+        <p>Kladný pocit šťastia, uspokojenia alebo potešenia.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Figa</summary>
+        <p>Plod figovníka alebo sám figovník.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ninive</summary>
+        <p>Ninive, staroveké asýrske mesto na brehu Tigrisu oproti dnešnému Mosulu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Žaba</summary>
+        <p>Bezchvostý obojživelník zo skupiny, do ktorej patria žaby aj ropuchy.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Smola</summary>
+        <p>Tmavá viskózna látka používaná okrem iného na utesňovanie. Ide o hustú dechtovitú hmotu, nie o všeobecný názov pre každý druh asfaltu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lampa</summary>
+        <p>Predmet slúžiaci na svietenie. Nemusí ísť práve o voskovú sviečku s knôtom.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Zatvorené dvere</summary>
+        <p>Dvere, ktoré sú zatvorené. Zatvorené dvere sú stále dverami. Nestane sa z nich stena, nezmiznú a nemusia byť zamknuté. „Zatvorené“ znamená, že dvere momentálne blokujú priechod, ktorý majú otvárať. „Zamknuté“ by bolo ďalšie tvrdenie, ktoré názov neobsahuje. Aj dvere, ktoré niekto zavrel bez toho, aby otočil kľúčom, preto plne zodpovedajú názvu „Zatvorené dvere“.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sezam</summary>
+        <p>Rastlina sezam alebo jej semená, z ktorých sa okrem iného získava sezamový olej.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Šija</summary>
+        <p>Zadná časť krku.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Striebro</summary>
+        <p>Chemický prvok striebro. Hebrejské slovo tu neoznačuje peniaze ako platidlo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Súsy</summary>
+        <p>Súsy, staroveké mesto v Elame a Perzii. Nejde o kvet ľalie, čo je ďalší význam hebrejského slova.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Búrka</summary>
+        <p>Búrlivé počasie, zvyčajne so silným vetrom a niekedy aj so zrážkami, bleskami či inými sprievodnými javmi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Somár</summary>
+        <p>Somár, domestikovaný cicavec.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Múka</summary>
+        <p>Prášok získaný mletím zŕn alebo podobnej rastlinnej suroviny. V bežnom kontexte ide o obilnú múku.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ľútosť</summary>
+        <p>Žiaľ nad minulým činom, rozhodnutím alebo výsledkom.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Babylon</summary>
+        <p>Babylon, staroveké mezopotámske mesto na Eufrate. Tu ide o miestny názov.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Jazyk</summary>
+        <p>Svalový orgán v ústach. Nejde o jazyk ako prostriedok dorozumievania.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ľan</summary>
+        <p>Rastlina ľan a jej vlákna, z ktorých sa okrem iného vyrába plátno.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Soľ</summary>
+        <p>Slaná látka používaná okrem iného v potravinách, v bežnom živote najmä chlorid sodný. Hebrejské slovo sa tu nečíta vo význame „námorník“, člen posádky lode.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Hruška</summary>
+        <p>Plod hrušky.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Luk</summary>
+        <p>Luk vo význame zbrane s tetivou na vystreľovanie šípov. Nejde o dúhu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Piesok</summary>
+        <p>Sypký zrnitý materiál z malých čiastočiek hornín a minerálov. Hebrejské slovo tu neoznačuje svetské veci v protiklade k posvätným ani všedný deň.</p>
+      </details>
+    </li>
+  </ul>
+
+  <p>Pri preklade do iného jazyka možno použiť inú spisovnú podobu toho istého názvu. Preklad ani prepis do iného písma nevytvára nový rezeň či mesiac. Iba inak vyjadruje tú istú jazykovú jednotku. Štandardné podoby názvov určuje kánon a jazykové pravidlá, ktoré prijal.</p>
+</section>
+
+<section class="about-section" id="day-boundary" data-toc-section data-toc-level="2">
+  <h2>Kedy sa mení deň?</h2>
+  <p>Miestny pastafariánsky deň sa nemení o polnoci. Jeho hranicu určuje <strong>dolný prechod stredu Venuše miestnym poludníkom</strong>, teda okamih, keď stred Venuše prechádza poludníkom pozorovacieho miesta na strane pod obzorom.</p>
+  <p>Preto záleží na polohe pozorovateľa. Dvaja ľudia na rôznych miestach sa môžu v tom istom fyzikálnom okamihu nachádzať v dvoch rôznych miestnych pastafariánskych dňoch. Keď sa presuniete do iného mesta, prestanete používať hranicu dňa predchádzajúceho mesta.</p>
+  <p>Hranica závisí od výpočtu dráhy Venuše bez ohľadu na to, či ju pozorovateľ skutočne vidí. Oblaky, steny ani to, že je Venuša pod obzorom, ju na jej dráhe nezastavia.</p>
+  <p>Diskrétny algoritmus kalendára je presne definovaný. Rovnaké vstupy spracované podľa rovnakých pravidiel dávajú rovnaký výsledok. Pri prevode fyzikálneho okamihu na pastafariánsky deň sa však v súčasnosti používa astronomický model danej implementácie. Samotný numerický profil astronomického výpočtu ešte nie je v kánone definitívne ustálený.</p>
+</section>
+
+<section class="about-section" id="advantages" data-toc-section data-toc-level="2">
+  <h2>Význačné prednosti kalendára</h2>
+  <ul>
+    <li><strong>Dátum, ktorý možno počítať znova a znova.</strong> Ten istý deň z minulosti môže zajtra dostať iný pastafariánsky dátum, pretože sa posunul aj deň činnosti. Nemusíte sa uspokojiť so starým dátumom, ktorý zostáva použiteľný celé roky.</li>
+    <li><strong>Priestranné roky.</strong> Rok môže mať až 5 778 dní, takže kto čaká na ďalší rok, môže sa dočkať podstatne dlhšieho čakania, než býva zvykom.</li>
+    <li><strong>Mesiace, ktoré si vyžadujú pozornosť.</strong> To, že je dnes 119. deň v mesiaci, neznamená, že jeho 120. deň bude zajtra, na budúci týždeň alebo vôbec niekedy v dohľadnom čase. Najbližší výskyt treba vypočítať.</li>
+    <li><strong>Citlivosť na zemepisnú polohu.</strong> Ten istý okamih môže na rôznych miestach patriť do rôznych miestnych pastafariánskych dní. Cesta do iného mesta tak prináša ďalší detail, na ktorý sa oplatí pamätať pri dohadovaní stretnutia.</li>
+    <li><strong>Tlačené kalendáre nezaspia na vavrínoch.</strong> Kalendár pripravený vopred už po zmene dňa činnosti nemusí zodpovedať správnemu výpočtu. Nehrozí teda, že by sa niekto roky uspokojil s tým istým hárkom papiera.</li>
+    <li><strong>Účelné využitie výpočtového výkonu.</strong> Namiesto toho, aby sa kalendár uspokojil s jednoduchou tabuľkou pochopiteľnou na prvý pohľad, dáva počítaču príležitosť vykonať skutočný výpočet zakaždým, keď chcete odpoveď.</li>
+    <li><strong>Obsahuje dni.</strong> Kalendár sa zaoberá dňami. Túto vlastnosť má spoločnú s každým kalendárom na svete a vďaka nej má používateľ zaručené, že nebude musieť viesť kalendár bez dní.</li>
+    <li><strong>Dni sa zobrazujú po poriadku.</strong> Skorší deň je pred neskorším. Je to jeden zo základných výdobytkov kalendárov a v tomto prípade je k dispozícii bez príplatku.</li>
+    <li><strong>Dajú sa v ňom uvádzať dátumy.</strong> Kalendár umožňuje priradiť dňu kalendárny opis. Práve na to sú síce kalendáre určené, ale keď už raz nejakú užitočnú vlastnosť majú, prečo sa o nej nezmieniť?</li>
+  </ul>
+  <p>A to všetko dostanete spolu v jednom kalendári, ako to už býva, keď niekoľko vlastností patrí tomu istému kalendáru.</p>
+</section>
+
+<section class="about-section" id="practical-consequences" data-toc-section data-toc-level="2">
+  <h2>Čo to znamená v praxi?</h2>
+  <p><strong>Tlačený kalendár zle starne.</strong> Pri zmene dňa činnosti sa môžu zmeniť hranice rokov, rezňov aj mesiacov. Almanach vypočítaný dnes nemusí byť správnym almanachom na zajtra.</p>
+  <p><strong>Udalosť zostáva tou istou udalosťou.</strong> Stretnutie, narodenie či historickú udalosť treba viazať na pevný deň alebo okamih na časovej osi. Potom možno zobraziť ich pastafariánsky dátum podľa dňa činnosti a polohy pozorovateľa. Zmena označenia udalosť v čase neposúva.</p>
+  <p><strong>Pastafariánske narodeniny sa neriadia pravidlom „raz za rok“.</strong> Pre každý deň, ktorý prichádza do úvahy, sa nanovo vypočíta jeho dátum aj dátum pôvodného dňa narodenia. Na oba výpočty sa použije ten istý deň činnosti. Narodeniny máte vtedy, keď sa zhodujú názov rezňa aj číslo dňa v ňom alebo názov mesiaca aj číslo dňa v ňom. Číslo roka sa nekontroluje. <a href="./birthdays/">Vysvetlenie a výsledky výskumu pastafariánskych narodenín</a>.</p>
+  <p><strong>Celodenná udalosť nemusí trvať od polnoci do polnoci.</strong> Ak ju vymedzuje miestny pastafariánsky deň, jej hranicu určuje miestny prechod Venuše. Ak ju bez ohľadu na to exportujete do občianskeho kalendára ako udalosť od polnoci do polnoci, jej význam sa môže zmeniť.</p>
+</section>
+
+<section class="about-section" id="foundation-and-tablets" data-toc-section data-toc-level="2">
+  <h2>Deň založenia a Deň tabúľ</h2>
+  <p>Kalendár má dva dôležité pevné oporné body.</p>
+  <dl>
+    <dt><strong>Deň založenia</strong></dt>
+    <dd>22. december 41 222 pred n. l. v gregoriánskom kalendári rozšírenom spätne do minulosti.</dd>
+    <dt><strong>Deň tabúľ</strong></dt>
+    <dd>15. jún 763 pred n. l. v juliánskom kalendári rozšírenom spätne do minulosti, čo zodpovedá 7. júnu 763 pred n. l. v gregoriánskom kalendári rozšírenom spätne do minulosti.</dd>
+  </dl>
+  <p>Delí ich 14 777 149 dní. Deň založenia je aritmetický oporný bod. Nie je to „prvý deň času“ a kalendár siaha aj predň.</p>
+  <p>Tradícia spája Deň tabúľ s odovzdaním tabúľ a podľa historického výpočtu ide o deň zatmenia Slnka za čias Bur-Sagaleho. Oba oporné body zostávajú pevné aj pri zmene dňa činnosti.</p>
+</section>
+
+<section class="about-section" id="calendar-math" data-toc-section data-toc-level="2">
+  <h2>Niekoľko jednoduchých matematických faktov</h2>
+  <p>Existuje 47 názvov mesiacov a každý mesiac môže siahať najviac po 123. deň. Preto je možných <strong>5 781</strong> kombinácií v tvare „názov mesiaca + deň v mesiaci“.</p>
+  <p>Rok môže mať najviac 5 778 dní a každému dňu prislúcha jedna takáto kombinácia. Preto <strong>v každom roku chýbajú aspoň tri z možných kombinácií</strong>. Ani najdlhší rok nemá dosť dní na to, aby sa vyskytli všetky.</p>
+  <p>Keď poznáme deň činnosti a rok, úplná dvojica „názov rezňa + deň v rezni“ alebo „názov mesiaca + deň v mesiaci“ označuje najviac jeden deň daného roka. Úplný pastafariánsky dátum preto spolu s dňom činnosti jednoznačne určuje hľadaný deň.</p>
+  <p>Ak však deň činnosti nepoznáme, samotný úplný pastafariánsky dátum nemusí určovať jedinú vzdialenosť na časovej osi. Tá istá pätica sa môže vyskytovať v rôznych súvislostiach výpočtu.</p>
+</section>
+
+<section class="about-section" id="research" data-toc-section data-toc-level="2">
+  <h2>Čo zistili výpočtové štúdie kalendára?</h2>
+  <p>Okrem overovania samotných pravidiel sa uskutočnili aj rozsiahle výpočtové štúdie kalendára. Nasledujúce údaje sú <strong>empirické zistenia zo vzorky</strong>. Nemajú platnosť zákonov kánonu.</p>
+  <p>Štúdia narodenín H1000 preskúmala 365 243 000 dvojíc narodenie – deň vo vopred naplánovanej vzorke. <a href="./birthdays/">Vysvetlenie pre verejnosť</a> uvádza výsledky a <a href="./birthdays/technical.html">matematická príloha</a> podrobne opisuje definície, metódu, údaje a obmedzenia overovania.</p>
+  <p>V štruktúrnom atlase zostavenom zo 4 096 dní činnosti sa preskúmalo 86 016 štruktúr rokov.</p>
+  <ul>
+    <li>Priemerná dĺžka roka vo vzorke bola približne 4 275 dní a medián bol 4 343 dní.</li>
+    <li>Priemerný počet rezňov za rok bol približne 7,27.</li>
+    <li>Priemerný počet štruktúrnych mesiacov bol približne 41,1.</li>
+    <li>Do jedného mesiaca patrilo v priemere približne 104 dní, no zvyčajne sa rozprestieral takmer cez celý rok.</li>
+    <li>Až 97,482 % súvislých úsekov mesiaca trvalo jediný deň.</li>
+    <li>Nameraná pravdepodobnosť, že dva po sebe idúce dni na časovej osi budú patriť do toho istého mesiaca, bola iba približne 2,998 %.</li>
+  </ul>
+  <p>Samostatná štúdia opakovania „výročí“ preverila vo všetkých smeroch 4 096 dátumov vypočítaných tak, že každý deň bol sám sebe dňom činnosti.</p>
+  <ul>
+    <li>Pri dvojici <strong>názov mesiaca + deň v mesiaci</strong> bol medián času do ďalšej zhody iba jeden pastafariánsky rok. V 77,56 % prípadov nastala zhoda v susednom roku.</li>
+    <li>Oveľa ťažšie bolo predpovedať, kedy sa znova zhodne dvojica <strong>názov rezňa + deň v rezni</strong>. Medián bol tri pastafariánske roky, priemer však ovplyvnil veľmi dlhý chvost rozdelenia.</li>
+    <li>Vo vzorke sa vyskytol extrémny prípad, keď sa „Akkad 3063“ smerom do budúcnosti prvý raz zopakoval až po 51 954 pastafariánskych rokoch.</li>
+  </ul>
+  <p>Tieto zistenia pomáhajú pochopiť, ako sa kalendár zvyčajne správa. Priemer tým nezískava silu zákona. Z toho, že priemerný rok vo vzorke mal určitú dĺžku, nevyplýva, že sa konkrétny rok musí blížiť k priemeru. A výsledok zistený vo všetkých 4 096 prípadoch ešte sám osebe nie je matematickým dôkazom pre všetky možné vstupy.</p>
+</section>
+
+<section class="about-section" id="calculation" data-toc-section data-toc-level="2">
+  <h2>Ako sa kalendár počíta?</h2>
+  <p>Za dátumom stojí presne definovaný diskrétny algoritmus. Z dňa činnosti a hľadaného dňa odvodí sériu číselných údajov, ktoré prejdú miešacím mechanizmom zvaným <strong>Omáčka</strong>. Vytvorí brány, vyberie hranice roka a rezňov, vyberie názvy, vytvorí mesiace a napokon prepletie dni jednotlivých mesiacov naprieč celým rokom.</p>
+  <p>Do podrobného výpočtu vstupujú veľké čísla, kvapky, misy, zamiešania, pečate a mechanizmy kombinatorického výberu. Sú dôležité pre implementáciu a formálne overenie, ale na pochopenie významu dátumu nie sú potrebné, preto ich tu podrobne nerozoberáme.</p>
+  <p>Popri algoritme existuje rýchly výpočtový nástroj s názvom <strong>Pastafarian Calendar Seer</strong>. Úlohou nástroja Seer je počítať rýchlo. Nie je zdrojom autority a sám osebe nie je ani predpísanou implementáciou všetkých krokov algoritmu. Ak je jeho výsledok v rozpore s výsledkom, ktorý vyžaduje kánon, mýli sa Seer.</p>
+</section>
+
+<section class="about-section" id="about-the-monster" data-toc-section data-toc-level="2">
+  <h2>O Príšere</h2>
+  <p><strong>Lietajúca špagetová príšera</strong> je bytosť, ktorá stvorila svet a väčšinu toho, čo v ňom je. Telo má z rezancov a mäsových guliek. Dokáže lietať, prechádzať bežnou hmotou a zostať neviditeľná, keď sa jej to hodí.</p>
+  <p>Príšera dokáže stvoriť hmotu, živé tvory, nebeské telesá aj veľmi zložité mechanizmy. Táto schopnosť ju nezaväzuje pripraviť si pred začiatkom práce riadny plán. Často začne s jednou vecou, prejde k druhej, zistí, že tú prvú treba opraviť, a rozhodne sa, či ju opraví. Niekedy ju naozaj opraví.</p>
+  <p>Tento obraz stvorenia, ktoré vzniká vrstvu po vrstve, s opravami, výnimkami a pravidlami, ktoré zostali na svojom mieste, tvorí aj literárne pozadie kalendára. V príbehu sa improvizuje, v samotnom výpočte nie. Pre dané vstupy algoritmus vráti jedinú presne určenú odpoveď.</p>
+  <p>Pastafariánsky príbeh má oveľa širší záber než kalendár. Patria doň okrem iného piráti, sacharidy, modlitba, odporúčania „Naozaj by som bol radšej, keby si to nerobil“ a ďalšie tradície.</p>
+  <p class="about-actions"><a class="guide-link" href="./monster/sk.html?v=20261214-reader" hreflang="sk">Viac o Príšere</a></p>
+</section>
+
+<section class="about-section" id="authority" data-toc-section data-toc-level="2">
+  <h2>Čo patrí do kánonu a čo je len vysvetlenie?</h2>
+  <p>Toto je <strong>vysvetľujúca stránka</strong>. Z vety sa nestane nové pravidlo len preto, že sa objavila na tejto stránke.</p>
+  <p>Obsah kánonu určuje súbor kánonických textov a pravidlá v ňom prijaté. Medzi kánonickými vydaniami Zvitku neplatí automatická hierarchia. Ani softvérová implementácia sa nestáva zdrojom autority len preto, že je rýchla alebo rozšírená.</p>
+  <p>Implementácia zodpovedajúca kánonu vykonáva všetky kroky kánonického algoritmu. Výpočtová štúdia môže opísať jav, odhaliť pravidelnosť alebo dokázať vetu o algoritme. Ak ide o výsledok zo vzorky, a nie o dokázané pravidlo, výslovne sa to uvádza.</p>
+</section>
+
+<section class="about-section" id="summary" data-toc-section data-toc-level="2">
+  <h2>V skratke</h2>
+  <p>Pastafariánsky kalendár je neintuitívny kalendár, v ktorom dátum závisí tak od dňa, na ktorý sa pýtame, ako aj od dňa, z ktorého sa pýtame.</p>
+  <p>Rok 5000 sa zostavuje okolo dňa činnosti. Rezne sú súvislé úseky. Mesiace sú skupiny dní, ktoré sa môžu navzájom prepletať. Kánon nepozná týždne. Miestny deň sa mení podľa Venuše, nie o polnoci.</p>
+  <p>Za nezvyčajnou štruktúrou je presný algoritmus. Okolo neho sa odvíja pastafariánsky príbeh o špagetovej príšere, stvorení, ktoré sa kopilo vo vrstvách, a nehoráznom množstve sacharidov.</p>
+  <p>Keď poznáme deň činnosti, hľadaný deň a miestne súvislosti, odpoveď je len jedna.</p>
+</section>

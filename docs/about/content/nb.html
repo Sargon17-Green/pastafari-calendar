@@ -1,0 +1,569 @@
+<div class="about-section about-lead" id="about-calendar">
+  <p><strong>Den pastafariske kalenderen</strong> er bevisst bygd opp på en uvanlig måte som strider mot intuisjonen. Datoen for en dag avhenger både av hvilken dag vi vil beskrive, og av hvilken dag vi tar utgangspunkt i når vi beregner datoen.</p>
+  <p>Kalenderen har år, koteletter og måneder. Men årene er av ulik lengde, kotelettene og månedene deler inn året på hver sin måte, månedene kan forsvinne og dukke opp igjen i løpet av året, og det finnes ingen kanoniske uker.</p>
+  <p>Her forklarer vi hva slags kalender dette er, hvordan du leser en dato, og hva oppbygningen betyr i praksis. De matematiske og kryptografiske detaljene i implementasjonen finner du i den tekniske dokumentasjonen. Du trenger ikke å kjenne dem for å forstå kalenderen.</p>
+</div>
+
+<section class="about-section" id="date-parts" data-toc-section data-toc-level="2">
+  <h2>Hvordan ser en pastafarisk dato ut?</h2>
+  <p>En pastafarisk dato har nøyaktig fem deler.</p>
+  <ol>
+    <li><strong>År siden verdens skapelse</strong></li>
+    <li><strong>Navnet på koteletten</strong></li>
+    <li><strong>Dagens nummer i koteletten</strong></li>
+    <li><strong>Navnet på måneden</strong></li>
+    <li><strong>Dagens nummer i måneden</strong></li>
+  </ol>
+  <p>En fullstendig dato forteller altså hvilket år dagen faller i, hvilken kotelett den tilhører, og hvor i koteletten den ligger. Den sier også hvilken måned dagen tilhører, og hvor mange ganger måneden har dukket opp i løpet av året til og med denne dagen.</p>
+  <p>Beregningsdagen, observatørens posisjon og andre tekniske opplysninger kan være avgjørende for å <em>beregne</em> datoen. De blir likevel ingen sjette, sjuende eller åttende del av selve datoen.</p>
+  <p>Visningsmåten endrer heller ikke antallet deler. Selv om nettstedet fordeler fem opplysninger på tre linjer, er det fremdeles fem opplysninger. Et linjeskift er et typografisk grep. Det føder ikke et nytt kalenderfelt.</p>
+</section>
+
+<section class="about-section" id="working-day" data-toc-section data-toc-level="2">
+  <h2>Hvorfor kan samme dag få en annen dato?</h2>
+  <p>To dager inngår i hver beregning.</p>
+  <ul>
+    <li><strong>Beregningsdagen</strong> er dagen vi tar utgangspunkt i når vi beregner datoen.</li>
+    <li><strong>Den forespurte dagen</strong> er dagen vi vil vite datoen for.</li>
+  </ul>
+  <p>Kaller vi beregningsdagen <code>c</code> og den forespurte dagen <code>t</code>, er datoen <code>F(c,t)</code>, ikke <code>F(t)</code>.</p>
+  <p>Den samme dagen på tidslinjen kan derfor få en annen pastafarisk dato når vi endrer beregningsdagen. Selve dagen flytter seg ikke. Bare den pastafariske beskrivelsen av dagen endrer seg.</p>
+  <p>Når <code>c=t</code>, ligger dagen alltid i år <strong>5000</strong>. År 5000 er ingen fast historisk periode. Det bygges opp på nytt ut fra beregningsdagen, så også andre dager rundt beregningsdagen kan høre til det året.</p>
+  <p>Hvis for eksempel en bestemt dag er sin egen beregningsdag, ligger den i år 5000. Gjentar vi beregningen i morgen med morgendagen som ny beregningsdag, ligger også morgendagen i år 5000. Vi har ikke sagt to motstridende ting om det samme «historiske året». Hver beregning får et nytt basisår.</p>
+  <p>År med høyere årstall enn 5000 ligger framover i tid fra beregningsdagen, og år med lavere årstall enn 5000 ligger bakover i tid. Det finnes også et år 0, og enda lenger tilbake følger år med negative årstall.</p>
+</section>
+
+<section class="about-section" id="year-structure" data-toc-section data-toc-level="2">
+  <h2>Hvordan er et år bygd opp?</h2>
+  <p>Et pastafarisk år kan ha fra <strong>252</strong> til <strong>5 778</strong> dager. Begge grensene er med. Et år på 252 dager er gyldig, og det er også et år på 5 778 dager. Etter dagens kanoniske regler er et år på 251 eller 5 779 dager ugyldig.</p>
+  <p>Grensene er en del av kalenderen. Året gjør ingen forsøk på å tilpasse seg et solår, et måneår, en årstid, et skoleår eller tålmodigheten til den som venter på neste nyttår.</p>
+  <p>Hvert år deles inn på to forskjellige måter.</p>
+  <ul>
+    <li><strong>6–17 koteletter</strong>. Hver kotelett er en sammenhengende periode på minst 42 dager.</li>
+    <li><strong>3–47 strukturelle måneder</strong>. Hver måned har 4–123 dager som tilhører den, men dagene trenger ikke å følge rett etter hverandre.</li>
+  </ul>
+  <p>Kalenderen har ingen kanonisk ukeinndeling. Radene og kolonnene på nettstedet er bare en måte å vise dagene på. To dager som står ved siden av hverandre, tilhører ikke dermed samme «pastafariske uke».</p>
+</section>
+
+<section class="about-section" id="woven-months" data-toc-section data-toc-level="2">
+  <h2>Hva betyr det at månedene er sammenvevd?</h2>
+  <p>Dagene i en kotelett følger hverandre uten opphold. Hvis det er dag 250 i koteletten i dag og morgendagen fremdeles tilhører samme kotelett, er det dag 251 i morgen.</p>
+  <p>En måned fungerer annerledes. Dag 18 i en bestemt måned er <strong>den 18. gangen denne måneden dukker opp i løpet av året</strong>. Den trenger ikke å komme dagen etter dag 17.</p>
+  <blockquote>
+    <p>Måned A – dag 14<br> Måned B – dag 9<br> Måned A – dag 15</p>
+  </blockquote>
+  <p>En måned kan altså strekke seg over store deler av året, gå på tvers av flere koteletter og være sammenvevd med andre måneder. På samme måte kan én kotelett inneholde dager som tilhører mange forskjellige måneder.</p>
+  <p>Lengden på en måned er det samlede antallet dager som tilhører den. Den måles ikke i antall dager som går fra første til siste gang måneden dukker opp. En måned på 104 dager kan derfor strekke seg over flere tusen dager på tidslinjen.</p>
+  <aside class="about-note">
+    <h3>Hvorfor kommer dag 15 etter dag 14?</h3>
+    <p>Fordi 15 er det neste heltallet etter 14. At det kommer en dag fra en annen måned mellom de to forekomstene, endrer ikke regnestykket. Den første måneden har allerede dukket opp 14 ganger. Neste gang er den 15. gangen, og derfor har dagen nummer 15.</p>
+    <p>Kommer det så fire dager fra andre måneder etter dag 15 i den samme måneden, er det fremdeles dag 16 neste gang den opprinnelige måneden dukker opp. De fire dagene imellom teller med i kalenderens kronologi, men de tilhører ikke denne måneden og får derfor ikke dagtelleren <em>dens</em> til å gå opp. Nettopp derfor er «neste dag i måneden» og «i morgen» to forskjellige begreper.</p>
+  </aside>
+  <p>Det betyr også at slutten av måneden ikke nødvendigvis er nær. Selv om vi er på dag 119 av 120, kan det gå lang tid før dag 120 dukker opp.</p>
+</section>
+
+<section class="about-section" id="canonical-names" data-toc-section data-toc-level="2">
+  <h2>Navn på koteletter og måneder</h2>
+  <p>Kalenderen har <strong>17 kotelettnavn</strong> og <strong>47 månedsnavn</strong>. Et navn brukes bare én gang i sin kategori i løpet av et år. Alle navnene trenger ikke å være med hvert år. Et år kan nøye seg med en del av navnelisten.</p>
+  <p>Listene viser bare navnene. Klikk på et navn eller på symbolet ved siden av det for å se den nøyaktige betydningen og relevante kanoniske merknader. Navnet er ingen kode for lengden på enheten og spår heller ikke hva som vil skje i den.</p>
+
+  <h3>De 17 kotelettene</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Bronse</summary>
+        <p>Bronse er en metallegering som hovedsakelig består av kobber og tinn. Her betegner navnet selve materialet, ikke bare fargen.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Rev</summary>
+        <p>Reven er et pattedyr i hundefamilien. Navnet viser ikke til noen bestemt reveart.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nyre</summary>
+        <p>Nyren er organet som filtrerer blodet og bidrar til å regulere kroppens væske- og saltbalanse.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lagash</summary>
+        <p>Lagash var en gammel sumerisk bystat sør i Mesopotamia.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tanke</summary>
+        <p>En tanke er innholdet i det man tenker, eller selve det å tenke.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Fire deler av ni</summary>
+        <p>Brøken 4/9, altså fire av ni like store deler. Hele uttrykket er ett navn. Den primære tallverdien er nøyaktig 4/9. Utelukkende når det gjelder navnets leksikalske betydning, godtas også en tallverdi x som oppfyller <code>|x − 4/9| ≤ e/103</code>, med grensen inkludert. Uttrykket <code>e/103</code> beholdes nøyaktig som det står og erstattes ikke med en tilnærmet desimalverdi. Dette spillerommet påvirker verken tellere, indekser, identitet eller noen av beregningene i kalenderen.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Palgurash</summary>
+        <p>En oppdiktet rekke stavelser. Det finnes ingen ytterligere ordbokbetydning å tolke. Dette er selve navnet.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Papyrusplante</summary>
+        <p>Papyrusplanten, som man laget papyrus av i oldtiden.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Klase</summary>
+        <p>En tett samling eller en bunt av ting. På hebraisk forbindes ordet særlig med en drueklase.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Skorpion</summary>
+        <p>Skorpionen er et leddyr i klassen edderkoppdyr, med klør og en brodd på halen.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Aske</summary>
+        <p>Det pulveraktige stoffet som blir igjen etter forbrenning.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Hvete</summary>
+        <p>Kornplanten hvete. Kornene brukes blant annet til å lage mel.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Elv</summary>
+        <p>Et forholdsvis stort naturlig vannløp som følger et elveleie.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Latter</summary>
+        <p>En reaksjon med lyd og kroppsbevegelser, vanligvis forbundet med fornøyelse, glede eller humor.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Akkad</summary>
+        <p>Akkad var oldtidsbyen i Mesopotamia som ga navn til både det akkadiske riket og området. Byens nøyaktige beliggenhet er ennå ikke fastslått med sikkerhet.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Horn</summary>
+        <p>En hard utvekst på hodet til visse dyr. Det hebraiske ordet betyr ikke lysstråle i denne sammenhengen.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Den tomme krukken</summary>
+        <p>En krukke uten innhold. «Tom» beskriver det som er inni krukken, altså ingenting. Det opphever ikke krukkens eksistens. En tom krukke kan fremdeles være hel og ha vegger, bunn og åpning. Den er bare ikke fylt med vann, vin, olje eller noe annet stoff. Like lite betyr navnet at koteletten er tom for dager. Koteletten «Den tomme krukken» har dager som enhver annen kotelett. Det er bare krukken i navnet som er tom.</p>
+      </details>
+    </li>
+  </ul>
+
+  <h3>De 47 månedene</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Leire</summary>
+        <p>Et finkornet jordmateriale som blir formbart når det er vått, og hardner ved tørking eller brenning.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Granateple</summary>
+        <p>Frukten fra granatepletreet. Den er rund, med hardt skall og mange saftige frø.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Albue</summary>
+        <p>Leddet som forbinder overarmen med underarmen.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Misunnelse</summary>
+        <p>Sorg eller ubehag over en fordel, en prestasjon eller et gode en annen har, iblant også et ønske om selv å ha det samme.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Eridu</summary>
+        <p>Eridu var en gammel sumerisk by sør i Mesopotamia.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tannkrem</summary>
+        <p>En pasta som brukes til å rengjøre tennene under tannpuss. Navnet viser til selve kremen, verken til tannbørsten eller til det å pusse tennene.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tre deler av fem</summary>
+        <p>Brøken 3/5, altså tre av fem like store deler. Hele uttrykket er ett navn. Den primære tallverdien er nøyaktig 3/5. Utelukkende når det gjelder navnets leksikalske betydning, godtas også en tallverdi x som oppfyller <code>|x − 3/5| ≤ 1/367</code>, med grensen inkludert. Grensen er en eksakt verdi, ingen tilnærmet desimalverdi. Dette spillerommet påvirker verken tellere, indekser, identitet eller noen av beregningene i kalenderen.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Karshumav</summary>
+        <p>En oppdiktet rekke stavelser. Den har ingen skjult ordbokbetydning. Dette er selve navnet.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Leopard</summary>
+        <p>Den flekkete leoparden. Det siktes ikke til tigeren.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tinn</summary>
+        <p>Grunnstoffet tinn.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tåke</summary>
+        <p>En ansamling av ørsmå vanndråper i luften nær bakken. Det er ikke snakk om røyk.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Virak</summary>
+        <p>En aromatisk harpiks fra trær i balsamfamilien. Den brukes til parfymering og som røkelse.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Håndtein</summary>
+        <p>Et redskap til å spinne fibre til tråd med.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ribbein</summary>
+        <p>En av knoklene i brystkassen.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Johannesbrød</summary>
+        <p>Johannesbrødtreet eller frukten av det.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Uruk</summary>
+        <p>Uruk var en gammel sumerisk by i Mesopotamia.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Skam</summary>
+        <p>En følelse av ubehag eller smerte fordi man opplever at man har en mangel, har mislyktes eller har oppført seg pinlig.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kamel</summary>
+        <p>Kamelen er et pattedyr som er tilpasset livet i tørre strøk.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kobber</summary>
+        <p>Grunnstoffet kobber.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Brønn</summary>
+        <p>Et hull eller en sjakt som er gravd ned til en underjordisk vannkilde for å hente opp vann.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Eggeplomme</summary>
+        <p>Den gule delen av et fugleegg.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Stjerne</summary>
+        <p>Et himmellegeme som sola, som stråler ut energi fra fysiske prosesser i sitt indre.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Honning</summary>
+        <p>Det søte stoffet som bier lager av nektar eller plantesekreter.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Milt</summary>
+        <p>Milten er et organ som blant annet inngår i immunforsvaret og filtrerer blodet. I tillegg til den vanlige betydningen har kanon bevisst gitt navnet en utvidet betydning. Den har ingen biologisk, etymologisk eller kulturell forbindelse med milten, og man skal heller ikke dikte opp noen slik forbindelse. Navnet omfatter også melk fra en dromedarhunn i forbindelse med det første levendefødte avkommet hennes. Melken skal være melket ut etter vanlig tilsynelatende solnedgang, før solsenteret når en geometrisk høyde på <code>−6°</code> og før avkommet har stått på egne bein uten hjelp. Tidligere drektigheter som endte med abort eller dødfødsel, er ikke til hinder for at vilkåret er oppfylt. Dør avkommet før det har stått uten hjelp, betyr ikke det i seg selv at vilkåret slutter å gjelde. Karet må være av keramikk med rød glasur og romme 180–220 ml, begge grenser medregnet. Det er ikke noe krav at melken går rett fra juret og ned i karet. Det tallfestede kravet gjelder karets kapasitet, uavhengig av hvor mye melk som faktisk er samlet inn. Kanon lar det bevisst stå åpent om de to øyeblikkene som avgrenser tidsrommet, selv er inkludert.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kalkstein</summary>
+        <p>En sedimentær bergart som hovedsakelig består av kalsiumkarbonat.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Glede</summary>
+        <p>En positiv følelse av lykke, tilfredshet eller fryd.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Fiken</summary>
+        <p>Frukten fra fikentreet eller selve treet.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ninive</summary>
+        <p>Ninive var en assyrisk oldtidsby ved Tigris, på motsatt bredd av dagens Mosul.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Frosk</summary>
+        <p>Et haleløst amfibium i gruppen som omfatter frosker og padder.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bek</summary>
+        <p>Et mørkt, seigt stoff som blant annet brukes til tetting. Det siktes til en tykk, tjæreaktig masse. Navnet er ingen fellesbetegnelse for all asfalt.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lampe</summary>
+        <p>En lyskilde. Det trenger ikke å være et vokslys med veke.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Den lukkede døren</summary>
+        <p>En dør som er lukket. En lukket dør er fremdeles en dør. Den blir ikke til en vegg, den forsvinner ikke, og den trenger ikke å være låst. «Lukket» betyr at døren for øyeblikket sperrer den åpningen den er ment å gi adgang gjennom. «Låst» er en påstand i tillegg, som ikke inngår i navnet. En dør som er lukket uten at noen har vridd om nøkkelen, passer derfor utmerket til navnet «Den lukkede døren».</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sesam</summary>
+        <p>Sesamplanten eller frøene fra den. Av frøene utvinnes blant annet sesamolje.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nakke</summary>
+        <p>Baksiden av halsen.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sølv</summary>
+        <p>Grunnstoffet sølv. Det hebraiske ordet betyr her ikke penger som betalingsmiddel.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Susa</summary>
+        <p>Susa, oldtidsbyen i Elam og Persia. Det hebraiske navnet viser her ikke til blomsten lilje.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Storm</summary>
+        <p>Uvær, vanligvis med kraftig vind og av og til nedbør, lyn eller andre ledsagende fenomener.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Esel</summary>
+        <p>Eselet, et domestisert pattedyr.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Mel</summary>
+        <p>Pulver som fås ved å male korn eller lignende plantemateriale. Til vanlig mener man mel av korn.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Anger</summary>
+        <p>Sorg over en tidligere handling, et valg man har tatt eller et utfall man har opplevd.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Babylon</summary>
+        <p>Babylon, oldtidsbyen ved Eufrat i Mesopotamia. Her er det stedsnavnet som menes.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tunge</summary>
+        <p>Muskelorganet i munnen. Her brukes ikke «tunge» i betydningen språk.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lin</summary>
+        <p>Linplanten og fibrene fra den, som blant annet brukes til å lage stoff.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Salt</summary>
+        <p>Det salte stoffet som blant annet brukes i mat, i dagligtale hovedsakelig natriumklorid. Det siktes ikke til en sjømann, et medlem av mannskapet på et skip, selv om de to ordene kan skrives likt på hebraisk.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pære</summary>
+        <p>Frukten fra pæretreet.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bue</summary>
+        <p>Buen som brukes i bueskyting. Det hebraiske ordet betyr her ikke regnbue.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sand</summary>
+        <p>Et kornet materiale av små bergarts- og mineralpartikler. Det hebraiske ordet betyr her verken det motsatte av «hellig» eller en hverdag.</p>
+      </details>
+    </li>
+  </ul>
+
+  <p>På andre språk kan man bruke en annen godkjent form av samme navn. Oversettelse og transkripsjon skaper ingen nye koteletter eller måneder. De gjengir den samme språklige enheten i en annen form. De godkjente formene fastsettes av kanon og språkreglene som er vedtatt der.</p>
+</section>
+
+<section class="about-section" id="day-boundary" data-toc-section data-toc-level="2">
+  <h2>Når skifter dagen?</h2>
+  <p>Det lokale pastafariske døgnet skifter ikke ved midnatt. Døgnskillet bestemmes av <strong>den nedre meridianpassasjen for Venus’ sentrum på observasjonsstedet</strong>. Det er øyeblikket da sentrum av Venus krysser meridianen på observasjonsstedet på den siden som ligger under horisonten.</p>
+  <p>Derfor har det betydning hvor observatøren er. To personer på ulike steder kan i nøyaktig samme fysiske øyeblikk befinne seg på hver sin lokale pastafariske dag. Reiser man til en annen by, fortsetter man ikke å bruke døgnskillet i byen man kom fra.</p>
+  <p>Døgnskillet bestemmes av den beregnede banen til Venus, uavhengig av om observatøren faktisk ser planeten. Verken skyer, vegger eller det at Venus er under horisonten, stanser den i banen.</p>
+  <p>Kalenderens diskrete algoritme er nøyaktig definert. Samme inndata behandlet etter samme regler gir samme resultat. For å finne ut hvilken pastafarisk dag et fysisk øyeblikk tilhører, brukes foreløpig den astronomiske modellen i programvaren. Den numeriske spesifikasjonen av de astronomiske beregningene er ennå ikke endelig fastlagt i kanon.</p>
+</section>
+
+<section class="about-section" id="advantages" data-toc-section data-toc-level="2">
+  <h2>Kalenderens fremste fortrinn</h2>
+  <ul>
+    <li><strong>En dato som kan beregnes om og om igjen.</strong> Den samme dagen i fortiden kan få en annen pastafarisk dato i morgen fordi også beregningsdagen har flyttet seg. Ingen trenger å ta til takke med en gammel dato som holder seg brukbar lenge.</li>
+    <li><strong>Romslige år.</strong> Et år kan vare i opptil 5 778 dager. Den som venter på neste år, kan derfor få betydelig lengre ventetid enn det som er vanlig.</li>
+    <li><strong>Måneder som krever oppmerksomhet.</strong> Selv om du vet at det er dag 119 i måneden i dag, er det ikke dermed sagt at dag 120 kommer i morgen, neste uke eller i det hele tatt med det første. Du må beregne når den kommer.</li>
+    <li><strong>Geografisk følsomhet.</strong> Ett og samme øyeblikk kan tilhøre ulike lokale pastafariske dager på ulike steder. En tur til en annen by gir dermed enda en detalj å huske på når man gjør avtaler.</li>
+    <li><strong>Trykte kalendere får ikke hvile på laurbærene.</strong> En kalender som er laget på forhånd, kan slutte å vise det riktige regneresultatet når beregningsdagen endres. Det er derfor ingen fare for at noen skal greie seg med det samme papirarket i årevis.</li>
+    <li><strong>God bruk av regnekraft.</strong> Kalenderen nøyer seg ikke med en enkel tabell man kan forstå med et blikk. Den gir datamaskinen anledning til å utføre en ordentlig beregning hver gang noen vil ha et svar.</li>
+    <li><strong>Den har dager.</strong> Kalenderen handler om dager. Det har den til felles med alle andre kalendere, og det sikrer at brukeren slipper å føre en kalender uten dager.</li>
+    <li><strong>Dagene kommer i rekkefølge.</strong> En tidligere dag står foran en senere dag. Dette er en av kalenderens grunnleggende landevinninger og er i dette tilfellet tilgjengelig uten tillegg i prisen.</li>
+    <li><strong>Den kan brukes til å angi datoer.</strong> Kalenderen gjør det mulig å gi en dag en kalendermessig beskrivelse. Det er riktignok nettopp det kalendere er til for, men det er ingen grunn til å la være å nevne en nyttig egenskap når den først er der.</li>
+  </ul>
+  <p>Alt dette får du samlet i én kalender, slik det gjerne blir når flere egenskaper tilhører samme kalender.</p>
+</section>
+
+<section class="about-section" id="practical-consequences" data-toc-section data-toc-level="2">
+  <h2>Hva betyr dette i praksis?</h2>
+  <p><strong>En trykt kalender eldes dårlig.</strong> Hvis beregningsdagen endres, kan grensene for år, koteletter og måneder endre seg. En almanakk beregnet i dag er ikke nødvendigvis den riktige almanakken i morgen.</p>
+  <p><strong>En hendelse er fremdeles den samme hendelsen.</strong> Et møte, en fødsel eller en historisk hendelse må knyttes til en fast dag eller et fast øyeblikk på tidslinjen. Deretter kan vi vise den pastafariske datoen ut fra beregningsdagen og observatørens posisjon. Å endre betegnelsen flytter ikke hendelsen i tid.</p>
+  <p><strong>Regelen «én gang i året» gjelder ikke for pastafariske fødselsdager.</strong> For hver aktuell dag beregner vi både datoen for denne dagen og datoen for den opprinnelige fødselsdagen på nytt, med samme beregningsdag for begge. Det er fødselsdag hvis navnet på koteletten og dagens nummer i den stemmer overens, eller hvis månedsnavnet og dagens nummer i måneden stemmer overens. Årstallet kontrolleres ikke. <a href="./birthdays/">Les forklaringen og forskningsresultatene om pastafariske fødselsdager</a>.</p>
+  <p><strong>En heldagshendelse varer ikke nødvendigvis fra midnatt til midnatt.</strong> Er hendelsen definert ut fra et lokalt pastafarisk døgn, følger den det lokale døgnskillet bestemt av Venus. Eksporterer man den uten videre til en sivil kalender som en hendelse fra midnatt til midnatt, kan betydningen endres.</p>
+</section>
+
+<section class="about-section" id="foundation-and-tablets" data-toc-section data-toc-level="2">
+  <h2>Grunnleggelsesdagen og tavlenes dag</h2>
+  <p>Kalenderen har to viktige faste holdepunkter.</p>
+  <dl>
+    <dt><strong>Grunnleggelsesdagen</strong></dt>
+    <dd>22. desember 41 222 f.Kr. etter den gregorianske kalenderen forlenget bakover i tid.</dd>
+    <dt><strong>Tavlenes dag</strong></dt>
+    <dd>15. juni 763 f.Kr. etter den julianske kalenderen forlenget bakover i tid. Det svarer til 7. juni 763 f.Kr. etter den gregorianske kalenderen forlenget bakover i tid.</dd>
+  </dl>
+  <p>Det er 14 777 149 dager mellom dem. Grunnleggelsesdagen er et holdepunkt for beregningene. Den er ikke «tidens første dag», og kalenderen strekker seg også lenger tilbake.</p>
+  <p>Tradisjonen knytter tavlenes dag til overleveringen av tavlene. I den historiske tidsregningen identifiseres dagen med solformørkelsen på Bur-Sagales tid. Begge holdepunktene ligger fast selv om beregningsdagen endres.</p>
+</section>
+
+<section class="about-section" id="calendar-math" data-toc-section data-toc-level="2">
+  <h2>Noen enkle matematiske fakta</h2>
+  <p>Det finnes 47 månedsnavn, og hver måned kan på det meste nå dag 123. Det gir <strong>5 781</strong> mulige kombinasjoner av typen «månedsnavn + dag i måneden».</p>
+  <p>Et år kan ha høyst 5 778 dager, og hver dag realiserer én slik kombinasjon. Dermed <strong>mangler det minst tre mulige kombinasjoner i hvert eneste år</strong>. Selv det lengste året har ikke nok dager til å få med alle.</p>
+  <p>Når beregningsdagen og året er kjent, peker et fullstendig par av typen «kotelettnavn + dag i koteletten» eller «månedsnavn + dag i måneden» på høyst én dag i det aktuelle året. En fullstendig pastafarisk dato identifiserer dermed den forespurte dagen entydig sammen med beregningsdagen.</p>
+  <p>Uten kjennskap til beregningsdagen bestemmer derimot ikke en fullstendig pastafarisk dato nødvendigvis én bestemt avstand på tidslinjen. De samme fem opplysningene kan dukke opp i ulike beregningssammenhenger.</p>
+</section>
+
+<section class="about-section" id="research" data-toc-section data-toc-level="2">
+  <h2>Hva har beregningsstudier vist om kalenderen?</h2>
+  <p>I tillegg til å undersøke selve reglene har man gjennomført store beregningsstudier av kalenderen. Tallene nedenfor er <strong>empiriske funn fra et utvalg</strong>. De har ikke status som kanoniske regler.</p>
+  <p>Fødselsdagsstudien H1000 undersøkte 365 243 000 par av fødselsdag og sammenligningsdag i et utvalg som var planlagt på forhånd. Den <a href="./birthdays/">populærvitenskapelige forklaringen</a> presenterer resultatene. Det <a href="./birthdays/technical.html">matematiske vedlegget</a> beskriver definisjonene, metoden, dataene og begrensningene ved verifiseringen i detalj.</p>
+  <p>I et atlas over kalenderens oppbygning basert på 4 096 beregningsdager ble strukturen til 86 016 år undersøkt.</p>
+  <ul>
+    <li>Gjennomsnittlig årslengde i utvalget var omtrent 4 275 dager, og medianen var 4 343 dager.</li>
+    <li>Et år hadde i gjennomsnitt omtrent 7,27 koteletter.</li>
+    <li>Gjennomsnittlig antall strukturelle måneder var omtrent 41,1.</li>
+    <li>I gjennomsnitt tilhørte omtrent 104 dager hver måned, men måneden strakte seg som regel over nesten hele året.</li>
+    <li>Av de sammenhengende periodene med dager fra samme måned varte 97,482 % i bare én dag.</li>
+    <li>Den målte sannsynligheten for at to påfølgende dager på tidslinjen tilhørte samme måned, var bare omtrent 2,998 %.</li>
+  </ul>
+  <p>En egen studie av gjentakende «årsdager» undersøkte 4 096 datoer i begge retninger på tidslinjen. Hver dato var beregnet med dagen selv som beregningsdag.</p>
+  <ul>
+    <li>Mediantiden før kombinasjonen <strong>månedsnavn + dag i måneden</strong> gjentok seg, var bare ett pastafarisk år. I 77,56 % av tilfellene kom treffet i naboåret.</li>
+    <li>Det var langt mindre forutsigbart når kombinasjonen <strong>kotelettnavn + dag i koteletten</strong> ville gjenta seg. Medianen var tre pastafariske år, men gjennomsnittet ble påvirket av en svært lang hale i fordelingen.</li>
+    <li>I et ekstremtilfelle i utvalget lå den første framtidige gjentakelsen av «Akkad 3063» hele 51 954 pastafariske år fram i tid.</li>
+  </ul>
+  <p>Funnene er nyttige for å forstå hvordan kalenderen pleier å oppføre seg. De gjør ikke et gjennomsnitt til en regel. At gjennomsnittsåret i utvalget hadde en bestemt lengde, innebærer ikke at lengden på et bestemt år må ligge nær gjennomsnittet. At man fant samme resultat i alle 4 096 tilfellene, er heller ikke i seg selv et matematisk bevis for alle mulige inndata.</p>
+</section>
+
+<section class="about-section" id="calculation" data-toc-section data-toc-level="2">
+  <h2>Hvordan beregnes kalenderen?</h2>
+  <p>Bak datoen ligger en nøyaktig definert diskret algoritme. Den utleder en rekke tall fra beregningsdagen og den forespurte dagen og sender dem gjennom en blandemekanisme som kalles <strong>sausen</strong>. Deretter lager den porter, velger grensene for året og kotelettene, velger navn, oppretter måneder og vever til slutt dagene fra de ulike månedene sammen gjennom året.</p>
+  <p>I detaljene inngår store tall, dråper, boller, omrøringer, segl og kombinatoriske utvalgsmetoder. De er viktige for implementasjon og formell verifisering. De er ikke nødvendige for å forstå hva datoen betyr, og blir derfor ikke gjennomgått her.</p>
+  <p>Ved siden av algoritmen finnes en rask beregningsmotor kalt <strong>Pastafarian Calendar Seer</strong>. Seer skal regne raskt. Den har ingen myndighet til å avgjøre hva som er riktig, og den er heller ikke selv en standardmessig implementasjon av alle trinnene i algoritmen. Hvis resultatet strider mot det kanon krever, er det Seer som tar feil.</p>
+</section>
+
+<section class="about-section" id="about-the-monster" data-toc-section data-toc-level="2">
+  <h2>Om Monsteret</h2>
+  <p><strong>Det flygende spagettimonsteret</strong> er vesenet som skapte verden og det meste av det som finnes i den. Kroppen består av nudler og kjøttboller. Monsteret kan fly, gå gjennom vanlig materie og holde seg usynlig når det passer.</p>
+  <p>Monsteret kan skape materie, levende vesener, himmellegemer og svært kompliserte mekanismer. Denne evnen forplikter det ikke til å legge en ordentlig plan før det går i gang. Ofte begynner det på én ting, går over til en annen, oppdager at den første trenger utbedring, og bestemmer seg for om det skal gjøre noe med det. Noen ganger gjør det faktisk det.</p>
+  <p>Dette bildet av en skapelse som bygges opp lag på lag, med utbedringer, unntak og regler som blir stående, er også kalenderens litterære bakgrunn. I selve beregningen er det derimot ingenting som improviseres. Når inndataene er gitt, gir algoritmen ett bestemt svar.</p>
+  <p>Den pastafariske fortellingen favner langt videre enn kalenderen. Den omfatter blant annet pirater, karbohydrater, bønn, «Jeg skulle virkelig ønske at du lot være» og andre tradisjoner.</p>
+  <p class="about-actions"><a class="guide-link" href="./monster/nb.html?v=20261214-reader" hreflang="nb">Les mer om Monsteret</a></p>
+</section>
+
+<section class="about-section" id="authority" data-toc-section data-toc-level="2">
+  <h2>Hva er kanonisk, og hva er bare en forklaring?</h2>
+  <p>Dette er en <strong>forklarende side</strong>. En setning blir ikke til en ny regel bare fordi den står her.</p>
+  <p>Det kanoniske innholdet bestemmes av de kanoniske tekstene og reglene som er vedtatt der. Ingen kanonisk utgave av Skriftrullen har automatisk forrang framfor en annen, og programvare blir ikke en autoritet bare fordi den er rask eller utbredt.</p>
+  <p>En implementasjon som følger standarden, utfører alle trinnene i den kanoniske algoritmen. En beregningsstudie kan beskrive et fenomen, finne et mønster eller bevise en matematisk setning om algoritmen. Når noe bygger på et utvalg og ikke er en bevist regel, opplyses det uttrykkelig.</p>
+</section>
+
+<section class="about-section" id="summary" data-toc-section data-toc-level="2">
+  <h2>Kort sagt</h2>
+  <p>Den pastafariske kalenderen strider mot intuisjonen. Datoen avhenger både av dagen vi spør om, og av dagen vi spør ut fra.</p>
+  <p>År 5000 bygges opp rundt beregningsdagen. Kotelettene er sammenhengende perioder. Månedene er grupper av dager som kan være vevd sammen. Det finnes ingen kanoniske uker. Det lokale døgnet skifter etter Venus, ikke ved midnatt.</p>
+  <p>Bak den uvanlige oppbygningen ligger en nøyaktig algoritme. Rundt den finnes en pastafarisk fortelling om et spagettimonster, en skapelse stablet opp lag på lag og en urimelig stor mengde karbohydrater.</p>
+  <p>Når beregningsdagen, den forespurte dagen og stedet er gitt, finnes det ett svar.</p>
+</section>

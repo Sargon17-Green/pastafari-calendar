@@ -1,0 +1,569 @@
+<div class="about-section about-lead" id="about-calendar">
+  <p><strong>Calendarul pastafarian</strong> este un calendar neintuitiv. Structura lui este neobișnuită în mod deliberat. Data unei zile depinde atât de ziua pe care vrem s-o descriem, cât și de ziua de la care pornim calculul.</p>
+  <p>Are ani, șnițele și luni, dar anii nu au o durată fixă, șnițelele și lunile sunt două moduri diferite de a împărți anul, lunile pot să dispară și să reapară pe parcursul anului, iar săptămâni canonice nu există.</p>
+  <p>Pagina de față explică ce este calendarul, cum se citește o dată și ce implicații practice are structura lui. Detaliile matematice și criptografice ale implementării se găsesc în documentația tehnică, dar poți înțelege calendarul și fără să le cunoști.</p>
+</div>
+
+<section class="about-section" id="date-parts" data-toc-section data-toc-level="2">
+  <h2>Cum arată o dată pastafariană?</h2>
+  <p>O dată pastafariană are exact cinci componente.</p>
+  <ol>
+    <li><strong>Anul de la Crearea Lumii</strong></li>
+    <li><strong>Numele șnițelului</strong></li>
+    <li><strong>Ziua în șnițel</strong></li>
+    <li><strong>Numele lunii</strong></li>
+    <li><strong>Ziua în lună</strong></li>
+  </ol>
+  <p>Cu alte cuvinte, o dată completă îți spune în ce an cade ziua, în ce șnițel se află și ce loc ocupă în el, cărei luni îi aparține și la a câta apariție a lunii respective ne aflăm.</p>
+  <p>Ziua de lucru, poziția observatorului și alte detalii tehnice pot fi indispensabile pentru a <em>calcula</em> data, dar nu constituie o a șasea, a șaptea sau a opta componentă a datei propriu-zise.</p>
+  <p>Nici modul de afișare nu schimbă numărul componentelor. Dacă site-ul afișează cele cinci informații pe trei rânduri, tot cinci informații sunt. Trecerea la rând nou e o operație tipografică și nu dă naștere unui nou câmp calendaristic.</p>
+</section>
+
+<section class="about-section" id="working-day" data-toc-section data-toc-level="2">
+  <h2>Cum se face că aceeași zi poate primi altă dată?</h2>
+  <p>În fiecare calcul intervin două zile.</p>
+  <ul>
+    <li><strong>Ziua de lucru</strong> este ziua de la care pornește calculul.</li>
+    <li><strong>Ziua căutată</strong> este ziua a cărei dată vrei s-o afli.</li>
+  </ul>
+  <p>Dacă notăm ziua de lucru cu <code>c</code> și ziua căutată cu <code>t</code>, data este <code>F(c,t)</code>, nu <code>F(t)</code>.</p>
+  <p>De aceea, aceeași zi din șirul cronologic poate avea o altă reprezentare pastafariană când schimbi ziua de lucru. Ziua în sine nu se mută. Se schimbă doar descrierea ei pastafariană.</p>
+  <p>Când <code>c=t</code>, ziua se află întotdeauna în anul <strong>5000</strong>. Anul 5000 nu este o perioadă istorică fixă. El se construiește de fiecare dată în raport cu ziua de lucru, așa că și alte zile din preajma acesteia pot face parte din el.</p>
+  <p>De exemplu, dacă o zi este propria ei zi de lucru, se află în anul 5000. Dacă mâine refaci calculul luând ziua de mâine drept noua zi de lucru, și ziua de mâine se află în anul 5000. Nu sunt două afirmații contradictorii despre același „an istoric”. La fiecare calcul se alege un nou an de referință.</p>
+  <p>Față de ziua de lucru, anii cu numere mai mari de 5000 se află în direcția viitorului, iar cei cu numere mai mici de 5000, în direcția trecutului. Există și anul 0, după care, dacă mergem mai departe în trecut, urmează anii cu numere negative.</p>
+</section>
+
+<section class="about-section" id="year-structure" data-toc-section data-toc-level="2">
+  <h2>Cum este alcătuit un an?</h2>
+  <p>Un an pastafarian poate avea între <strong>252</strong> și <strong>5.778</strong> de zile, cu ambele limite incluse. Este valabil atât un an de 252 de zile, cât și unul de 5.778 de zile. Potrivit regulilor canonice actuale, un an de 251 sau de 5.779 de zile nu este valabil.</p>
+  <p>Aceste limite fac parte din calendar. Anul nu încearcă să se potrivească nici cu anul solar, nici cu anul lunar, nici cu vreun anotimp, nici cu anul școlar și nici cu răbdarea celui care așteaptă următorul An Nou.</p>
+  <p>Fiecare an este împărțit după două sisteme diferite.</p>
+  <ul>
+    <li><strong>Între 6 și 17 șnițele</strong>. Fiecare șnițel este o secvență continuă de cel puțin 42 de zile.</li>
+    <li><strong>Între 3 și 47 de luni structurale</strong>. Fiecărei luni îi aparțin între 4 și 123 de zile, care nu trebuie neapărat să fie consecutive.</li>
+  </ul>
+  <p>În calendar nu există un sistem canonic de săptămâni. Rândurile și coloanele de pe site servesc doar la afișare. Faptul că două zile apar una lângă alta nu le face membre ale aceleiași „săptămâni pastafariene”.</p>
+</section>
+
+<section class="about-section" id="woven-months" data-toc-section data-toc-level="2">
+  <h2>Ce înseamnă „lună întrețesută”?</h2>
+  <p>Un șnițel este o secvență neîntreruptă. Dacă azi e ziua 250 în șnițel și mâine suntem tot în același șnițel, mâine va fi ziua 251.</p>
+  <p>O lună funcționează altfel. Ziua 18 a unei luni reprezintă <strong>a 18-a apariție a acelei luni pe parcursul anului</strong>. Ea nu trebuie neapărat să vină la o zi după ziua 17.</p>
+  <blockquote>
+    <p>Luna A – ziua 14<br> Luna B – ziua 9<br> Luna A – ziua 15</p>
+  </blockquote>
+  <p>Așadar, o lună se poate întinde pe o bună parte din an, poate traversa mai multe șnițele și se poate întrețese cu alte luni. La fel de bine, un singur șnițel poate conține zile din multe luni diferite.</p>
+  <p>Durata unei luni este numărul total de zile care îi aparțin, indiferent câte zile au trecut între prima și ultima ei apariție. Prin urmare, o lună de 104 zile se poate întinde pe un interval de mii de zile.</p>
+  <aside class="about-note">
+    <h3>De ce vine ziua 15 după ziua 14?</h3>
+    <p>Pentru că 15 este numărul întreg care urmează imediat după 14. Faptul că între două apariții ale lunii s-a strecurat o zi din altă lună nu schimbă socoteala. Prima lună a avut deja 14 apariții. Următoarea este a 15-a, deci poartă numărul 15.</p>
+    <p>La fel, dacă după ziua 15 a acelei luni apar patru zile din alte luni, următoarea apariție a lunii inițiale va fi tot ziua 16 a ei. Cele patru zile de la mijloc intră în numărătoarea cronologică a calendarului, dar nu aparțin acelei luni și, prin urmare, nu fac să avanseze contorul <em>ei</em> de zile. Tocmai de aceea „următoarea zi a lunii” și „mâine” sunt două noțiuni diferite.</p>
+  </aside>
+  <p>De aici rezultă și că sfârșitul lunii nu e neapărat aproape. Putem fi în ziua 119 din cele 120 de zile ale unei luni și totuși ziua 120 să apară mult mai târziu.</p>
+</section>
+
+<section class="about-section" id="canonical-names" data-toc-section data-toc-level="2">
+  <h2>Numele șnițelelor și ale lunilor</h2>
+  <p>Calendarul are <strong>17 nume de șnițele</strong> și <strong>47 de nume de luni</strong>. În același an, niciun nume nu se repetă în cadrul aceleiași familii. Nu trebuie să apară toate numele în fiecare an. Un an poate folosi doar o parte din catalog.</p>
+  <p>Listele afișează numai numele. Apasă pe un nume sau pe simbolul de deschidere de lângă el ca să vezi sensul exact și observațiile canonice relevante. Numele nu codifică durata unității și nici nu prezice ce se va întâmpla în acel interval.</p>
+
+  <h3>Cele 17 șnițele</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Bronz</summary>
+        <p>Bronzul, aliaj metalic alcătuit în principal din cupru și cositor. Aici numele desemnează materialul, nu doar o culoare.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Vulpe</summary>
+        <p>Vulpea, mamifer din familia canidelor. Numele nu desemnează o anumită specie de vulpe.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Rinichi</summary>
+        <p>Rinichiul, organ care filtrează sângele și contribuie la reglarea echilibrului lichidelor și al sărurilor din organism.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lagash</summary>
+        <p>Lagash, vechi oraș-stat sumerian din sudul Mesopotamiei.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Gând</summary>
+        <p>Un gând, adică un conținut al gândirii sau însuși actul de a gândi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Patru părți din nouă</summary>
+        <p>Fracția 4/9, patru părți egale din nouă. Întreaga expresie constituie un singur nume. Sensul numeric de bază este exact 4/9. Exclusiv la nivel lexical, se admite și o valoare numerică x pentru care <code>|x − 4/9| ≤ e/103</code>, inclusiv la limită. Expresia <code>e/103</code> se păstrează ca atare, fără a fi înlocuită cu o aproximare zecimală. Această permisiune nu schimbă contoarele, indicii, identitatea sau vreun calcul al calendarului.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Palgurash</summary>
+        <p>Un șir de silabe inventat. Nu mai e nimic de căutat în dicționar pentru a-l interpreta. Acesta este numele în sine.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Rogoz de papirus</summary>
+        <p>Planta din care se făcea papirusul în Antichitate.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ciorchine</summary>
+        <p>Un grup compact sau un mănunchi de elemente. În ebraică, termenul este asociat mai ales cu ciorchinele de struguri.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Scorpion</summary>
+        <p>Scorpionul, artropod din clasa arahnidelor, cu clești și un ac la capătul cozii.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Cenușă</summary>
+        <p>Pulberea rămasă în urma arderii.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Grâu</summary>
+        <p>Grâul, cereală din ale cărei boabe se obține, printre altele, făină.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Râu</summary>
+        <p>Curs natural de apă de dimensiuni relativ mari, care curge printr-o albie.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Râs</summary>
+        <p>Reacție vocală și corporală asociată de obicei cu amuzamentul, bucuria sau umorul.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Akkad</summary>
+        <p>Akkad, oraș antic din Mesopotamia care a dat numele său și Imperiului Akkadian, și regiunii. Amplasarea exactă a orașului nu a fost încă stabilită cu certitudine.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Corn</summary>
+        <p>Cornul, în sensul de protuberanță dură de pe capul anumitor animale. Aici cuvântul ebraic nu are sensul de „rază de lumină”.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ulciorul gol</summary>
+        <p>Un ulcior care nu conține nimic. „Gol” descrie ce se află în ulcior, adică nimic, fără a anula existența ulciorului. Un ulcior gol poate fi în continuare un ulcior întreg, cu pereți, fund și gură. Pur și simplu nu e plin cu apă, vin, ulei sau altă substanță. Tot așa, numele nu înseamnă că șnițelul e gol de zile. Șnițelul numit „Ulciorul gol” are zile ca orice alt șnițel. Doar ulciorul din nume este gol.</p>
+      </details>
+    </li>
+  </ul>
+
+  <h3>Cele 47 de luni</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Lut</summary>
+        <p>Material pământos cu granulație fină, care devine plastic când este umed și se întărește prin uscare sau ardere.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Rodie</summary>
+        <p>Rodia, fruct rotund, cu coajă tare și multe semințe zemoase.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Cot</summary>
+        <p>Articulația care leagă brațul de antebraț.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Invidie</summary>
+        <p>Mâhnire sau nemulțumire în fața unui avantaj, a unei reușite sau a unui lucru bun de care se bucură altcineva, uneori însoțită de dorința de a avea același lucru.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Eridu</summary>
+        <p>Eridu, vechi oraș sumerian din sudul Mesopotamiei.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pastă de dinți</summary>
+        <p>Substanță păstoasă folosită pentru curățarea dinților în timpul periajului. Numele se referă strict la pastă, fără a include periuța de dinți sau acțiunea de a peria dinții.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Trei părți din cinci</summary>
+        <p>Fracția 3/5, trei părți egale din cinci. Întreaga expresie constituie un singur nume. Sensul numeric de bază este exact 3/5. Exclusiv la nivel lexical, se admite și o valoare numerică x pentru care <code>|x − 3/5| ≤ 1/367</code>, inclusiv la limită. Limita este o valoare exactă, nu o aproximare zecimală. Această permisiune nu schimbă contoarele, indicii, identitatea sau vreun calcul al calendarului.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Karshumav</summary>
+        <p>Un șir de silabe inventat. Nu are vreun sens lexical ascuns. Acesta este numele în sine.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Leopard</summary>
+        <p>Leopardul, felina cu blana pătată. Nu este vorba despre tigru.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Cositor</summary>
+        <p>Elementul chimic cositor.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ceață</summary>
+        <p>O concentrație de picături minuscule de apă în aer, aproape de suprafața solului. Nu este vorba despre fum.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tămâie</summary>
+        <p>Rășină aromatică obținută de la arbori din familia celor care produc tămâie, folosită în parfumerie și arsă ca tămâie.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Fus</summary>
+        <p>Unealtă folosită la răsucirea fibrelor pentru a obține un fir.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Coastă</summary>
+        <p>Unul dintre oasele cutiei toracice.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Roșcovă</summary>
+        <p>Roșcovul sau fructul său.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Uruk</summary>
+        <p>Uruk, vechi oraș sumerian din Mesopotamia.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Rușine</summary>
+        <p>Senzație de disconfort sau de durere provocată de perceperea unui defect, a unui eșec sau a unui comportament stânjenitor.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Cămilă</summary>
+        <p>Cămila, mamifer adaptat vieții în regiuni aride.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Cupru</summary>
+        <p>Elementul chimic cupru.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Fântână</summary>
+        <p>Groapă sau puț săpat până la o sursă de apă subterană pentru a scoate apă din ea.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Gălbenuș</summary>
+        <p>Partea galbenă a unui ou de pasăre.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Stea</summary>
+        <p>Corp ceresc, precum Soarele, care emite energie în urma unor procese fizice ce au loc în interiorul său.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Miere</summary>
+        <p>Substanța dulce produsă de albine din nectar sau din secreții vegetale.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Splină</summary>
+        <p>Splina, organ care face parte din sistemul imunitar și contribuie, printre altele, la filtrarea sângelui. Pe lângă sensul obișnuit, există o extindere canonică deliberată a sensului. Aceasta nu are nicio legătură biologică, etimologică sau culturală cu splina și nici nu trebuie inventată una. Numele include și laptele unei cămile cu o singură cocoașă, asociat primului ei pui născut viu. Laptele trebuie muls după apusul aparent obișnuit al Soarelui, înainte ca centrul Soarelui să atingă înălțimea geometrică de <code>−6°</code> și înainte ca puiul să se fi ridicat singur în picioare. Gestațiile anterioare încheiate prin avort sau prin nașterea unui pui mort nu invalidează condiția. Dacă puiul moare înainte de a se ridica singur în picioare, condiția nu încetează să se aplice din acest motiv. Vasul trebuie să fie din ceramică, cu glazură roșie și o capacitate de 180–220 ml, inclusiv cele două limite. Nu este obligatoriu ca laptele să fie muls direct din uger în vas. Criteriul numeric se referă la capacitatea vasului, indiferent de cantitatea de lapte colectată efectiv. Canonul lasă în mod deliberat deschisă întrebarea dacă sunt incluse chiar momentele care delimitează intervalul de timp.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Calcar</summary>
+        <p>Rocă sedimentară alcătuită în principal din carbonat de calciu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bucurie</summary>
+        <p>Emoție pozitivă de fericire, mulțumire sau veselie.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Smochină</summary>
+        <p>Fructul smochinului sau smochinul însuși.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ninive</summary>
+        <p>Ninive, vechiul oraș asirian de pe malul Tigrului, vizavi de actualul oraș Mosul.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Broască</summary>
+        <p>Amfibian fără coadă din grupul care cuprinde broaștele și broaștele râioase.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Smoală</summary>
+        <p>Substanță închisă la culoare și vâscoasă, folosită, printre altele, la etanșare. Numele desemnează o materie groasă, asemănătoare gudronului, și nu este un termen general pentru orice fel de asfalt.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lampă</summary>
+        <p>Obiect folosit la iluminat. Nu trebuie să fie neapărat o lumânare de ceară cu fitil.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ușa închisă</summary>
+        <p>O ușă care este închisă. O ușă închisă rămâne o ușă. Nu se transformă în perete, nu dispare și nici nu trebuie să fie încuiată. „Închisă” înseamnă că ușa blochează în acest moment trecerea pe care e menită s-o deschidă. „Încuiată” ar fi o afirmație în plus, care nu e cuprinsă în nume. Așadar, și o ușă pe care cineva a închis-o fără să răsucească cheia corespunde pe deplin numelui „Ușa închisă”.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Susan</summary>
+        <p>Planta de susan sau semințele sale, din care se obține, printre altele, ulei de susan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ceafă</summary>
+        <p>Partea din spate a gâtului.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Argint</summary>
+        <p>Elementul chimic argint. Aici cuvântul ebraic nu se referă la bani ca mijloc de plată.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Susa</summary>
+        <p>Susa, vechiul oraș din Elam și din Persia. Nu este vorba despre floarea de crin, un alt sens al cuvântului ebraic.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Furtună</summary>
+        <p>Vreme agitată, de obicei cu vânt puternic și uneori cu precipitații, fulgere sau alte fenomene însoțitoare.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Măgar</summary>
+        <p>Măgarul, mamifer domesticit.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Făină</summary>
+        <p>Pulbere obținută prin măcinarea boabelor sau a altor materii vegetale asemănătoare. În contextul obișnuit, făină de cereale.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Regret</summary>
+        <p>Părere de rău pentru o faptă, o alegere sau un rezultat din trecut.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Babilon</summary>
+        <p>Babilon, vechiul oraș mesopotamian de pe malul Eufratului. Aici este vorba despre numele locului.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Limbă</summary>
+        <p>Organul muscular din gură. Nu este vorba despre „limbă” în sensul de sistem de comunicare.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>In</summary>
+        <p>Planta de in și fibrele ei, folosite, printre altele, la fabricarea țesăturilor.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sare</summary>
+        <p>Substanța sărată folosită, printre altele, în alimentație. În viața de zi cu zi este vorba în principal de clorură de sodiu. Se exclude lectura cuvântului ebraic cu sensul de „marinar”, membru al echipajului unei nave.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pară</summary>
+        <p>Fructul părului.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Arc</summary>
+        <p>Arcul, în sensul de armă cu coardă pentru lansarea săgeților. Nu este vorba despre curcubeu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nisip</summary>
+        <p>Material granular alcătuit din particule mici de roci și minerale. Sunt excluse sensurile cuvântului ebraic care desemnează profanul în opoziție cu sacrul sau o zi de lucru obișnuită.</p>
+      </details>
+    </li>
+  </ul>
+
+  <p>În traducerea în alte limbi se poate folosi o altă formă standard a aceluiași nume. Traducerea sau transliterarea prezintă aceeași entitate lingvistică sub altă formă, fără a crea un șnițel nou sau o lună nouă. Formele standard sunt stabilite potrivit canonului și regulilor lingvistice adoptate în el.</p>
+</section>
+
+<section class="about-section" id="day-boundary" data-toc-section data-toc-level="2">
+  <h2>Când se schimbă ziua?</h2>
+  <p>Ziua pastafariană locală nu se schimbă la miezul nopții. Limita ei este dată de <strong>trecerea inferioară a centrului planetei Venus prin meridianul local</strong>, momentul în care centrul planetei Venus traversează meridianul locului de observație pe partea aflată sub orizont.</p>
+  <p>De aceea contează poziția observatorului. În același moment fizic, două persoane aflate în locuri diferite se pot afla în zile pastafariene locale diferite. Când treci în alt oraș, nu mai folosești limita zilei din orașul anterior.</p>
+  <p>Limita depinde de calculul traiectoriei planetei Venus, indiferent dacă observatorul o vede sau nu. Norii, pereții și faptul că Venus se află sub orizont nu o opresc din drum.</p>
+  <p>Algoritmul discret al calendarului este definit cu precizie. Aceleași date de intrare, prelucrate după aceleași reguli, dau același rezultat. În schimb, pentru a stabili ce zi pastafariană corespunde unui moment fizic, se folosește deocamdată modelul astronomic al implementării. Canonul nu a stabilit încă forma definitivă a profilului numeric astronomic propriu-zis.</p>
+</section>
+
+<section class="about-section" id="advantages" data-toc-section data-toc-level="2">
+  <h2>Marile calități ale calendarului</h2>
+  <ul>
+    <li><strong>O dată pe care o poți recalcula la nesfârșit.</strong> Aceeași zi din trecut poate primi mâine o altă dată pastafariană, fiindcă a avansat și ziua de lucru. Nu e nevoie să te mulțumești cu o dată veche care rămâne utilă multă vreme.</li>
+    <li><strong>Ani încăpători.</strong> Un an poate ajunge la 5.778 de zile, așa că cine așteaptă anul viitor poate beneficia de o perioadă de așteptare mult mai lungă decât de obicei.</li>
+    <li><strong>Luni care cer atenție.</strong> Faptul că azi e ziua 119 a lunii nu înseamnă că ziua 120 va fi mâine, săptămâna viitoare sau măcar în curând. Trebuie să calculezi când va avea loc următoarea apariție.</li>
+    <li><strong>Sensibilitate geografică.</strong> Același moment poate aparține unor zile pastafariene locale diferite în locuri diferite. O călătorie în alt oraș mai adaugă, așadar, un amănunt de care merită să ții seama când stabilești o întâlnire.</li>
+    <li><strong>Calendarele tipărite nu se culcă pe o ureche.</strong> Un calendar întocmit dinainte poate să nu mai reflecte calculul corect odată ce s-a schimbat ziua de lucru. Nu există, așadar, riscul ca cineva să se mulțumească ani la rând cu aceeași foaie de hârtie.</li>
+    <li><strong>O bună întrebuințare a puterii de calcul.</strong> În loc să se mulțumească cu un tabel simplu, pe care îl înțelegi dintr-o privire, calendarul îi dă calculatorului ocazia să facă un calcul adevărat ori de câte ori vrei un răspuns.</li>
+    <li><strong>Are zile.</strong> Calendarul se ocupă de zile. Este o însușire pe care o are în comun cu absolut orice calendar și care garantează că utilizatorul nu va fi nevoit să țină un calendar fără zile.</li>
+    <li><strong>Zilele apar în ordine.</strong> O zi mai timpurie se află înaintea unei zile mai târzii. Este o realizare fundamentală a calendarelor, disponibilă în acest caz fără costuri suplimentare.</li>
+    <li><strong>Cu el poți indica date.</strong> Calendarul permite atribuirea unei descrieri calendaristice unei zile. Ce-i drept, tocmai pentru asta au fost făcute calendarele, dar de ce să nu menționăm o calitate utilă atunci când există?</li>
+  </ul>
+  <p>Și toate cele de mai sus vin laolaltă într-un singur calendar, așa cum se întâmplă când mai multe însușiri aparțin aceluiași calendar.</p>
+</section>
+
+<section class="about-section" id="practical-consequences" data-toc-section data-toc-level="2">
+  <h2>Ce înseamnă asta în practică?</h2>
+  <p><strong>Un calendar tipărit îmbătrânește prost.</strong> Schimbarea zilei de lucru poate modifica limitele anilor, ale șnițelelor și ale lunilor. Un almanah calculat azi nu este neapărat almanahul corect pentru mâine.</p>
+  <p><strong>Un eveniment rămâne același eveniment.</strong> O întâlnire, o naștere sau un eveniment istoric trebuie să aibă ca reper o zi ori un moment stabil pe axa timpului. Ulterior se poate afișa data pastafariană în funcție de ziua de lucru și de poziția observatorului. Schimbarea etichetei nu mută evenimentul în timp.</p>
+  <p><strong>Ziua de naștere pastafariană nu respectă regula „o dată pe an”.</strong> Pentru fiecare zi candidată se recalculează atât data acelei zile, cât și data zilei în care s-a născut persoana, folosind aceeași zi de lucru pentru ambele. Este ziua de naștere dacă coincid numele șnițelului și numărul zilei în șnițel sau numele lunii și numărul zilei în lună. Numărul anului nu se verifică. <a href="./birthdays/">Explicații și rezultate ale studiului despre zilele de naștere pastafariene</a>.</p>
+  <p><strong>Un eveniment de o zi întreagă nu durează neapărat de la miezul nopții până la miezul nopții următoare.</strong> Dacă evenimentul este definit în funcție de ziua pastafariană locală, limita sa e cea stabilită de Venus în acel loc. Exportarea lui fără alte precauții într-o agendă civilă ca eveniment de la miezul nopții la miezul nopții poate să-i schimbe sensul.</p>
+</section>
+
+<section class="about-section" id="foundation-and-tablets" data-toc-section data-toc-level="2">
+  <h2>Ziua Întemeierii și Ziua Tablelor</h2>
+  <p>Calendarul are două repere fixe importante.</p>
+  <dl>
+    <dt><strong>Ziua Întemeierii</strong></dt>
+    <dd>22 decembrie 41.222 î.Hr. în calendarul gregorian extins în trecut.</dd>
+    <dt><strong>Ziua Tablelor</strong></dt>
+    <dd>15 iunie 763 î.Hr. în calendarul iulian extins în trecut, dată care corespunde zilei de 7 iunie 763 î.Hr. în calendarul gregorian extins în trecut.</dd>
+  </dl>
+  <p>Între ele sunt 14.777.149 de zile. Ziua Întemeierii este un reper aritmetic. Nu este „prima zi a timpului”, iar calendarul se întinde și înaintea ei.</p>
+  <p>Tradiția leagă Ziua Tablelor de înmânarea tablelor, iar calculul istoric o identifică drept ziua eclipsei de Soare din vremea lui Bur-Sagale. Ambele repere rămân fixe chiar și atunci când se schimbă ziua de lucru.</p>
+</section>
+
+<section class="about-section" id="calendar-math" data-toc-section data-toc-level="2">
+  <h2>Câteva observații matematice simple</h2>
+  <p>Există 47 de nume de luni, iar o lună poate ajunge cel mult la ziua 123. Prin urmare, există <strong>5.781</strong> de combinații posibile de forma „numele lunii + ziua în lună”.</p>
+  <p>Un an poate avea cel mult 5.778 de zile, iar fiecărei zile îi corespunde o astfel de combinație. Așadar, <strong>în fiecare an lipsesc cel puțin trei dintre combinațiile posibile</strong>. Nici măcar anul cel mai lung nu are destule zile pentru ca toate să apară.</p>
+  <p>Dacă se cunosc ziua de lucru și anul, o pereche completă „numele șnițelului + ziua în șnițel” sau „numele lunii + ziua în lună” indică cel mult o zi din acel an. Prin urmare, data pastafariană completă, împreună cu ziua de lucru, identifică fără echivoc ziua căutată.</p>
+  <p>În schimb, dacă nu știm ziua de lucru, data pastafariană completă nu determină neapărat de una singură o distanță unică pe axa timpului. Aceleași cinci valori pot apărea în contexte de calcul diferite.</p>
+</section>
+
+<section class="about-section" id="research" data-toc-section data-toc-level="2">
+  <h2>Ce au descoperit studiile computaționale despre calendar?</h2>
+  <p>Pe lângă verificarea regulilor în sine, s-au făcut studii computaționale de amploare asupra calendarului. Datele de mai jos sunt <strong>rezultate empirice obținute pe un eșantion</strong>. Ele nu au statut de legi canonice.</p>
+  <p>Studiul H1000 despre zilele de naștere a analizat 365.243.000 de perechi naștere–zi într-un eșantion stabilit dinainte. <a href="./birthdays/">Explicația pentru publicul larg</a> prezintă rezultatele, iar <a href="./birthdays/technical.html">anexa matematică</a> detaliază definițiile, metoda, datele și limitele verificării.</p>
+  <p>Într-un atlas structural alcătuit pe baza a 4.096 de zile de lucru au fost examinate 86.016 structuri anuale.</p>
+  <ul>
+    <li>Durata medie a anului în eșantion a fost de aproximativ 4.275 de zile, iar mediana a fost de 4.343 de zile.</li>
+    <li>Numărul mediu de șnițele pe an a fost de aproximativ 7,27.</li>
+    <li>Numărul mediu de luni structurale a fost de aproximativ 41,1.</li>
+    <li>Unei luni îi aparțineau în medie aproximativ 104 zile, dar de obicei luna se întindea pe aproape tot anul.</li>
+    <li>În 97,482% din cazuri, o secvență continuă a unei luni dura o singură zi.</li>
+    <li>Probabilitatea măsurată ca două zile consecutive în ordine cronologică să aparțină aceleiași luni a fost de numai aproximativ 2,998%.</li>
+  </ul>
+  <p>Într-un studiu separat al recurenței „aniversărilor” au fost verificate în toate direcțiile 4.096 de date calculate luând fiecare zi drept propria ei zi de lucru.</p>
+  <ul>
+    <li>Pentru perechea <strong>numele lunii + ziua în lună</strong>, mediana timpului până la următoarea potrivire a fost de un singur an pastafarian. În 77,56% din cazuri, potrivirea a apărut în anul alăturat.</li>
+    <li>Era mult mai greu de prevăzut când va reapărea perechea <strong>numele șnițelului + ziua în șnițel</strong>. Mediana a fost de trei ani pastafarieni, dar media a fost influențată de o coadă foarte lungă a distribuției.</li>
+    <li>În eșantion a apărut un caz extrem în care prima reapariție a perechii „Akkad 3063” în viitor a avut loc după 51.954 de ani pastafarieni.</li>
+  </ul>
+  <p>Aceste rezultate ajută la înțelegerea tendințelor calendarului. Ele nu transformă o medie în lege. Faptul că durata medie a anului în eșantion a avut o anumită valoare nu obligă vreun an anume să se apropie de medie. Iar un rezultat observat în toate cele 4.096 de cazuri nu constituie, de unul singur, o demonstrație matematică pentru toate datele de intrare posibile.</p>
+</section>
+
+<section class="about-section" id="calculation" data-toc-section data-toc-level="2">
+  <h2>Cum se calculează calendarul?</h2>
+  <p>În spatele datei se află un algoritm discret definit cu precizie. El obține o serie de numărători pornind de la ziua de lucru și ziua căutată, le trece prin mecanismul de amestecare numit <strong>Sosul</strong>, creează porți, alege limitele anului și ale șnițelelor, alege nume, creează luni și, în cele din urmă, întrețese zilele lunilor pe tot parcursul anului.</p>
+  <p>Detaliile exacte implică numere mari, picături, boluri, amestecări, peceți și mecanisme de selecție combinatorie. Sunt importante pentru implementare și verificare formală, dar nu sunt necesare pentru a înțelege sensul datei și, prin urmare, nu sunt prezentate aici pe larg.</p>
+  <p>Pe lângă algoritm există un motor rapid numit <strong>Pastafarian Calendar Seer</strong>. Seer a fost conceput să calculeze repede. Nu este o sursă de autoritate și nici nu constituie o implementare care respectă toate etapele algoritmului canonic. Dacă un rezultat al său contrazice rezultatul cerut de canon, Seer este cel care greșește.</p>
+</section>
+
+<section class="about-section" id="about-the-monster" data-toc-section data-toc-level="2">
+  <h2>Despre Monstru</h2>
+  <p><strong>Monstrul Zburător de Spaghete</strong> este ființa care a creat lumea și cele mai multe dintre lucrurile din ea. Corpul său este alcătuit din tăiței și chiftele. Poate să zboare, să treacă prin materia obișnuită și să rămână invizibil când îi convine.</p>
+  <p>Monstrul poate crea materie, ființe vii, corpuri cerești și mecanisme foarte complexe. Această capacitate nu-l obligă să-și facă un plan ordonat înainte de a se apuca de treabă. Adesea începe un lucru, trece la altul, descoperă că primul are nevoie de reparații și hotărăște dacă să-l repare. Uneori chiar îl repară.</p>
+  <p>Imaginea aceasta a unei creații care se construiește strat cu strat, cu reparații, excepții și reguli care rămân la locul lor, constituie și fundalul literar al calendarului. Improvizația din poveste nu se extinde la calcul. Pentru un set dat de intrări, algoritmul întoarce un singur răspuns bine definit.</p>
+  <p>Povestea pastafariană e mult mai amplă decât calendarul și cuprinde, printre altele, pirați, carbohidrați, rugăciuni, îndemnurile „Chiar aș prefera să nu faci asta” și alte tradiții.</p>
+  <p class="about-actions"><a class="guide-link" href="./monster/ro.html?v=20261214-reader" hreflang="ro">Mai multe despre Monstru</a></p>
+</section>
+
+<section class="about-section" id="authority" data-toc-section data-toc-level="2">
+  <h2>Ce ține de canon și ce e doar o explicație?</h2>
+  <p>Aceasta este o <strong>pagină explicativă</strong>. O propoziție nu dă naștere unei reguli noi doar pentru că apare aici.</p>
+  <p>Conținutul canonic este stabilit de corpusul canonic și de regulile adoptate în el. Între edițiile canonice ale Sulului nu există o ierarhie automată, iar o implementare software nu devine o sursă de autoritate doar pentru că e rapidă sau larg răspândită.</p>
+  <p>O implementare conformă execută toate etapele algoritmului canonic. Un studiu computațional poate descrie un fenomen, descoperi o regularitate sau demonstra o teoremă despre algoritm. Când este vorba de un eșantion și nu de o regulă demonstrată, acest lucru este indicat explicit.</p>
+</section>
+
+<section class="about-section" id="summary" data-toc-section data-toc-level="2">
+  <h2>Pe scurt</h2>
+  <p>Calendarul pastafarian este un calendar neintuitiv în care data depinde atât de ziua despre care întrebi, cât și de ziua din care pui întrebarea.</p>
+  <p>Anul 5000 se construiește în jurul zilei de lucru. Șnițelele sunt secvențe continue. Lunile sunt grupuri de zile care se pot întrețese. Nu există săptămâni canonice. Ziua locală se schimbă în funcție de Venus, nu la miezul nopții.</p>
+  <p>În spatele structurii neobișnuite se află un algoritm precis. În jurul lui se țese o poveste pastafariană despre un monstru de spaghete, o creație care s-a tot adunat în straturi și o cantitate absurdă de carbohidrați.</p>
+  <p>Odată cunoscute ziua de lucru, ziua căutată și contextul geografic, există un singur răspuns.</p>
+</section>

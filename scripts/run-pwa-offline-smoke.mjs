@@ -663,7 +663,7 @@ const swSource = await readFile(SW_PATH, "utf8");
 const coreAssets = parseStringArray(swSource, "CORE_ASSETS");
 const optionalAssets = parseStringArray(swSource, "OPTIONAL_ASSETS");
 assert.equal(coreAssets.length, 26, `Expected 26 core assets, got ${coreAssets.length}`);
-assert.equal(optionalAssets.length, 4 + 2 * (Object.keys(ARTICLE_LOCALES).length - 1));
+assert.equal(optionalAssets.length, 5 + 2 * (Object.keys(ARTICLE_LOCALES).length - 1));
 console.log(`[INFO] install composition: core=${coreAssets.length}, optional-precache=0, optional-static=${optionalAssets.length}`);
 
 const serverState = createServerState(swSource);
@@ -745,15 +745,15 @@ try {
     .waitFor({ state: "attached", timeout: UI_TIMEOUT_MS });
   const onlineFrenchSummaries = await page.locator("#article-content #canonical-names summary").count();
   assert.equal(onlineFrenchSummaries, 64, "French About must expose all canonical names");
-  await assertRuntimePresence(page, "./about/content/fr.html?v=20261114-fr17", true);
+  await assertRuntimePresence(page, "./about/content/fr.html?v=20261214-reader", true);
   await assertRuntimePresence(page, "./i18n/locales/fr.js?v=22-articles", true);
 
-  const onlineFrMonster = await page.goto(`${origin}${BASE_PATH}about/monster/fr.html`, {
+  const onlineFrMonster = await page.goto(`${origin}${BASE_PATH}about/monster/fr.html?v=20261214-reader`, {
     waitUntil: "load", timeout: UI_TIMEOUT_MS,
   });
   assertSuccessfulNavigation(onlineFrMonster, "online French Monster");
   assert.equal(await page.locator("details.penguin-note").count(), 21);
-  await assertRuntimePresence(page, "./about/monster/fr.html", true);
+  await assertRuntimePresence(page, "./about/monster/fr.html?v=20261214-reader", true);
   console.log("[PASS] French About and annotated Monster pages cached on first online visit");
 
   // Keep the original Hebrew persisted-locale and offline baseline unchanged.
@@ -833,7 +833,7 @@ try {
     articleLanguage: document.querySelector("#article-content")?.lang,
     articleDirection: document.querySelector("#article-content")?.dir,
     names: document.querySelectorAll("#article-content #canonical-names summary").length,
-    localizedMonsterLink: Boolean(document.querySelector('#article-content a[href="./monster/fr.html"]')),
+    localizedMonsterLink: Boolean(document.querySelector('#article-content a[href="./monster/fr.html?v=20261214-reader"]')),
   }));
   assert.deepEqual(frOfflineState, {
     pageLanguage: "fr", pageDirection: "ltr",
@@ -843,7 +843,7 @@ try {
   assertOfflineResponsesCameFromServiceWorker(diagnostics, "offline-french-about", "French About offline assets");
 
   diagnostics.phase = "offline-french-monster";
-  const frMonsterOffline = await page.goto(`${origin}${BASE_PATH}about/monster/fr.html`, {
+  const frMonsterOffline = await page.goto(`${origin}${BASE_PATH}about/monster/fr.html?v=20261214-reader`, {
     waitUntil: "load", timeout: UI_TIMEOUT_MS,
   });
   const monsterNavigation = assertSuccessfulNavigation(frMonsterOffline, "offline French Monster");
@@ -857,7 +857,7 @@ try {
   }));
   assert.deepEqual(monsterState, {
     lang: "fr", dir: "ltr", notes: 21,
-    stylesheet: "../../styles.css?v=16-about-polish",
+    stylesheet: "../../styles.css?v=17-article-reflow",
   });
   assertOfflineResponsesCameFromServiceWorker(diagnostics, "offline-french-monster", "French Monster offline assets");
   console.log("[PASS] both French explanation pages survive offline navigation with annotations and stylesheet");

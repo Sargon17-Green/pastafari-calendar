@@ -4,7 +4,68 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Lendavast Spagetikoletisest</title>
-  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../styles.css?v=17-article-reflow">
+  <style>
+    /* Local controls for the penguin appendix and its independent notes. */
+    .penguin-appendix {
+      margin-block: 1.8rem 0;
+      border: 1px solid var(--line);
+      border-radius: 0.7rem;
+      background: var(--panel);
+    }
+    .penguin-appendix > summary {
+      cursor: pointer;
+      padding: 1rem 1.2rem;
+      background: #f5eddf;
+      border-radius: 0.7rem;
+    }
+    .penguin-appendix > summary h2 {
+      display: inline;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", "Noto Serif Hebrew", serif;
+      font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+      line-height: 1.4;
+    }
+    .penguin-appendix[open] > summary {
+      border-bottom: 1px solid var(--line);
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+    .penguin-appendix > p,
+    .penguin-appendix > section {
+      margin-inline: clamp(0.85rem, 2.4vw, 1.5rem);
+    }
+    .penguin-note {
+      margin-block: 0.2rem 1rem;
+    }
+    .penguin-note > summary {
+      width: fit-content;
+      padding: 0.25rem 0.1rem;
+      cursor: pointer;
+      color: var(--accent-dark);
+      font-family: "David", "Times New Roman", serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: underline dotted;
+      text-underline-offset: 0.2em;
+    }
+    .penguin-note-content {
+      max-width: 69ch;
+      margin-block: 0.25rem 0.55rem;
+      padding: 0.7rem 0.9rem;
+      border-inline-start: 3px solid #ab876c;
+      border-radius: 0.3rem;
+      background: #f8f1e8;
+      font-family: "David", "Times New Roman", serif;
+    }
+    .penguin-note-content p {
+      margin: 0;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+  </style>
+  <meta name="google" content="notranslate">
 </head>
 <body class="about-page">
   <div class="app-shell about-shell">
@@ -43,7 +104,7 @@
 <h2>Loodud maailm</h2>
 <p>Koletis ei juhi kõiki maailma üksikasju ühtemoodi. Mõned tema käivitatud asjad töötavad edasi ka siis, kui ta nendega enam ei tegele; keemilised reaktsioonid, bioloogilised protsessid ja paljud muud süsteemid võivad jätkuda kaua pärast käivitamist.</p>
 <p>See ei tähenda, et koletis oleks algusest peale ehitanud isetoimiva maailma, et oma töövaeva vähendada. Sageli lakkas ta lihtsalt millegagi tegelemast ja see jätkas omapäi.</p>
-<p>Teised mehhanismid nii ei tööta. <strong>Raskusjõud</strong> on kõige tähtsam näide: teadaolevalt ei püsi inimesed maapinnal mitte isetoimiva abstraktse gravitatsioonivälja tõttu, vaid seepärast, et koletis surub neid allapoole spetsiaalselt igaühele eraldatud nuudlipikendusega. Seega mõjub igale inimesele allapoole suunatud tõuge, mitte tõmme, nagu Newton ekslikult arvas.</p>
+<p>Teised mehhanismid nii ei tööta. <strong>Raskusjõud</strong> on kõige tähtsam näide: teadaolevalt ei püsi inimesed maapinnal mitte isetoimiva abstraktse gravitatsioonivälja tõttu, vaid seepärast, et koletis surub neid allapoole spetsiaalselt igaühele eraldatud nuudlipikendusega. Seega mõjub igale inimesele allapoole suunatud tõuge, mitte tõmme, nagu Newton ekslikult arvas. Juba Einstein näitas, et Newtoni raskusjõu kirjeldus pole täpne, ehkki ka tema ei märganud nuudeljätkeid.</p>
 <p>Mehhanism toimib ka loomade ja esemete puhul, kuigi pole selge, kas igale kivile on eraldatud eraldi nuudel või käsitletakse mitut kivi koos. Kivi seisukohalt pole sel praktilist vahet. Kui inimene hüppab, ei lakka koletis teda surumast; lühikest aega on ülespoole liikumine piisavalt tugev. Seejärel enam mitte.</p>
 </section>
 <section id="כיצד-פועלת-הכבידה-בפועל" class="level2">
@@ -149,6 +210,7 @@
 <h2>Usutalitused</h2>
 <p>Pasta söömine on levinud pastafari tava. Mõnikord on see osa rituaalist ja mõnikord õhtusöök. Reedet peetakse pühaks päevaks, mis sobib eriti hästi puhkamiseks.</p>
 <p>Piraadirõivastust peetakse usuliseks tegevuseks sobivaks. See on seotud piraatide staatusega, mitte praktilise vajadusega merele minna.</p>
+<p>(Arvatavasti valmistaks Koletisele rõõmu ka baklažaani ohverdamine hõõguvatel sütel, kui selle kõrval põletataks loheverest viirukit.)</p>
 <p>Pole kohustust ehitada kindlat palvepaika, et koletis sinna pääseks, sest ta läbib seinu. Sellegipoolest võib rajada mugava istumiskoha, soovitatavalt koos köögiga.</p>
 </section>
 <section id="אני-ממש-מעדיף-שלא" class="level2">
@@ -184,7 +246,7 @@
 </section>
 <section id="נספח-מדוע-אין-להפקיד-ביתחרושת-לדודישמש-בידי-פינגווינים"
 class="level2">
-<h2>Lisa: miks ei tohiks päikesesoojusveeboilerite tehast pingviinide juhtida anda</h2>
+<details class="penguin-appendix"><summary><h2>Lisa: miks ei tohiks päikesesoojusveeboilerite tehast pingviinide juhtida anda</h2></summary>
 <p>Kõike eelöeldut silmas pidades tasub käsitleda ka üht vahel tekkivat praktilist küsimust: kas pingviinidele oleks mõistlik anda juhtida päikesesoojusveeboilerite tehas.</p>
 <p>Vastus on eitav.</p>
 <p>Oluline on selgitada, et see ei ole etteheide pingviinidele. Pingviinid on hästi kohastunud paljudeks tegevusteks, sealhulgas ujumiseks, sukeldumiseks, meresaagi püüdmiseks, jääl liikumiseks, raskes olukorras haudumiseks ja mõne liigi puhul väga pikaks külma ja tuule käes seismiseks. Päikesesoojusveeboilerite tehase juhtimine lihtsalt ei kuulu nende erialade hulka, milleks sobivad nende keha, käitumine ja võimed.</p>
@@ -193,13 +255,16 @@ class="level2">
 <p>Esimene raskus on mehaaniline.</p>
 <p>Pingviinide tiivad on arenenud jäikadeks loibadeks, mis sobivad tõhusaks vees liikumiseks. Ujumiseks on see suurepärane lahendus, kuid täpset haaret nõudva töö jaoks üsna kehv.</p>
 <p>Päikesesoojusveeboilerite tehases tuleb muu hulgas kasutada klaviatuure ja puuteekraane, avada pakendeid, tutvuda dokumentidega, ühendada väikseid osi, kasutada tööriistu, keerata kruvisid ja teha täpseid kontrolle. Pingviinil pole kätel sõrmi, sest tal pole käsi.</p>
+<details class="penguin-note"><summary>Märkus 1</summary><div class="penguin-note-content"><p>Oota nüüd, Koletis, millal sa viimati nägid tehase direktorit koosteliini ääres iga kruvi ise kinni keeramas? Sõrmedeta pingviinist ei pruugi head koostelukkseppa saada, aga see pole veel põhjus teda direktorikohale sobimatuks tunnistada. Kui just sinu juures ei vastuta iga tegevjuht ka akutrelli eest.</p></div></details>
 <p>Muidugi saab projekteerida seadmeid, mida juhitakse noka või jalgadega, kuid sel juhul pole küsimus enam pingviini kohandamises tehasele, vaid tehase kohandamises pingviinile. Insenertehniliselt on see mõningal määral võimalik, kuid suurendab keerukust, kulusid ja rikkekohti, lahendamata seejuures muid probleeme.</p>
+<details class="penguin-note"><summary>Märkus 2</summary><div class="penguin-note-content"><p>Kas tema noka pärast tuleb siis terve tootmisliin ümber projekteerida? Inimesed võivad masinaid edasi käitada. Pingviini järgi tuleb kohandada ainult need töövahendid, mida ta juhtimiseks kasutab. Aga muidugi kõlab terve tehase ümberehitamine palju hirmutavamalt.</p></div></details>
 </section>
 <section id="תקשורת" class="level3">
 <h3>Suhtlus</h3>
 <p>Tööstustehas pole üksnes masinate kogum. See on organisatsioon.</p>
 <p>Seal tuleb edastada tööjuhiseid, teatada riketest, ajakohastada tehnilisi spetsifikatsioone, kooskõlastada tootmist, hankeid, laovarusid, kvaliteedikontrolli, hooldust, müüki ja turustamist ning reageerida olukordadele, mida protseduuris ette nähtud ei ole.</p>
 <p>Pingviinid suhtlevad üksteisega häälitsuste, kehaasendite ja muude käitumuslike märkide abil. Need süsteemid sobivad nende sotsiaalsete ja bioloogiliste vajadustega. Puuduvad tõendid, et nende suhtlussüsteem võimaldaks näiteks eristada sõnumeid „Tuleb tellida veel viiskümmend tagasilöögiklappi” ja „Viimane päikesekollektorite saadetis ei vasta spetsifikatsioonile”.</p>
+<details class="penguin-note"><summary>Märkus 3</summary><div class="penguin-note-content"><p>Koletis, sa ajad korraldusest arusaamise segi oskusega see heebrea keeles välja öelda. Pingviin, kes ei suuda hüüda „viiskümmend ventiili“, võib ometi mõista, mida telliti ja mis kohale jõudis. Kasutada saab ka liidest või vahendajat. Kas kontrollisid, millest ta aru saab, või ainult seda, mida ta öelda suudab?</p></div></details>
 <p>See erinevus on oluline.</p>
 <p>Isegi kui pingviini on võimalik õpetada kindlale märgile reageerima, ei järeldu sellest, et temaga saaks pidada avatud arutelu kvartalieelarve ületamise üle.</p>
 </section>
@@ -208,21 +273,26 @@ class="level2">
 <p>Tänapäevane tehas toodab suures koguses teavet.</p>
 <p>Selle teabe hulka kuuluvad osade numbrid, kogused, mõõtmed, rõhud, temperatuurid, kuupäevad, arved, tellimused, ohutusjuhised, katsetulemused, joonised ja hooldusdokumendid.</p>
 <p>Pingviinid ei oska lugeda tehnilisi dokumente. Nad ei kirjuta neid ka ise.</p>
+<details class="penguin-note"><summary>Märkus 4</summary><div class="penguin-note-content"><p>Kas direktor peab tõesti iga joonist ja aruannet ise lugema ja koostama? Töötajad saavad ette lugeda, kokkuvõtteid teha ja dokumente ette valmistada. Küsimus on selles, kas pingviin mõistab talle seletatud sisu. Kahju, et see küsimus sul paberite vahele ära kadus.</p></div></details>
 <p>Sarnane raskus tekib arvutamisel. Tehasejuht peab tegelema koguste, kulude, toodangumahtude, praagimäärade, tarneaegade ja laovarudega. Iga juht ei pea ise keerukaid arvutusi tegema, kuid ta peab vähemalt mõistma talle esitatavaid arve.</p>
 <p>Arvutustabelit vaatav pingviin võib seda kaua silmitseda. Sellest ei piisa.</p>
+<details class="penguin-note"><summary>Märkus 5</summary><div class="penguin-note-content"><p>Pikk pilk arvutustabelile ei tõenda arusaamist, selles on sul õigus. Aga see ei tõenda ka arusaamise puudumist. Proovi andmeid talle teisiti esitada, enne kui hakkad Exceli jõllitamise kestuse järgi hindeid jagama.</p></div></details>
 </section>
 <section id="בקרת-איכות" class="level3">
 <h3>Kvaliteedikontroll</h3>
 <p>Päikesesoojusveeboiler on süsteem, mis peab vett pidama, taluma rõhku, tulema toime temperatuurimuutustega ja püsima välitingimustes töökorras aastaid. Keevituse, tihenduse, isolatsiooni, pinnakatte või ühenduste puudused võivad muuta toote vigaseks või ohtlikuks. Seepärast on vaja järjekindlat kvaliteedikontrollisüsteemi.</p>
 <p>Ka siin tekib probleem. Ei saa loota sellele, et pingviin „näeb, kui midagi on valesti”. Vaja on võrrelda toodet kindla spetsifikatsiooniga, dokumenteerida tulemused ja otsustada, kas konkreetne osa vastab nõuetele.</p>
 <p>Pingviin suudab esemeid eristada, keerulises keskkonnas liikuda ja oma eluks olulisi üksikasju ära tunda. Sellest ei tulene, et ta oskaks kinnitada keevisõmbluse nõuetekohasust.</p>
+<details class="penguin-note"><summary>Märkus 6</summary><div class="penguin-note-content"><p>Õnneks ei pea inimesest direktor iga tehase keevisõmblust isiklikult tegema ja heaks kiitma. Selleks on pädevad kvaliteedikontrolli spetsialistid ja katsetuste süsteem. Direktoril tuleb hoolitseda, et kõik toimiks nii nagu peab. Ta ise ei pea olema lipsuga röntgeniaparaat.</p></div></details>
 </section>
 <section id="בטיחות" class="level3">
 <h3>Ohutus</h3>
 <p>Päikesesoojusveeboilerite tootmise tehases võib olla raskeid metalle, teravaid servi, lõike- ja painutuspinke, tõsteseadmeid, keevitustöid, elektrit, kuumi pindu ja liikuvaid koormaid.</p>
 <p>Töökeskkond on tavaliselt kavandatud inimestele, kes kannavad sobivaid isikukaitsevahendeid.</p>
 <p>Pingviinisuurune kiiver probleemi ei lahenda.</p>
+<details class="penguin-note"><summary>Märkus 7</summary><div class="penguin-note-content"><p>Armas Koletis, kes ütles, et direktor peab päev läbi rippuvate koormate all ringi kõndima? Talle võib anda kabineti väljaspool ohuala. Aga siis läheb ju see suurepärane argument pingviini kiivrist kaotsi.</p></div></details>
 <p>Ka turvajalatsid pole lihtne lahendus, sest pingviini jalg on ehitatud teisiti kui inimese oma. Kaitseprillid ei lahenda loibade probleemi ning helkurvesti lisamine ei anna iseenesest arusaamist põrandamärgistusest ega lukustus- ja märgistusprotseduuridest.</p>
+<details class="penguin-note"><summary>Märkus 8</summary><div class="penguin-note-content"><p>Vest ei õpeta töökorda tundma, tõepoolest. Inimesele ei anna see ka juhtimisoskust. Tootmistöölised vajavad sobivaid kaitsevahendeid ja direktor ei pea nende kõrval tsehhis töötama. Sa pole ikka veel selgitanud, miks see takistab tal neid juhtida.</p></div></details>
 <p>Seega on tõeline oht, et pingviin on vähem kaitstud kui töötaja, kelle jaoks töökeskkond on projekteeritud.</p>
 </section>
 <section id="אקלים" class="level3">
@@ -230,6 +300,7 @@ class="level2">
 <p>Mõned pingviiniliigid elavad väga külmades piirkondades, kuid mitte kõik pingviinid pole Antarktika elanikud ning seepärast ei tohi neid kirjeldada olenditena, kes vajavad alati külmumistemperatuuri.</p>
 <p>Sellegipoolest on nende keha suurel määral kohastunud soojust hoidma. Rasvakiht, tihe sulestik ja muud füsioloogilised mehhanismid vähendavad soojuskadu.</p>
 <p>Soe tehas, eriti metallitööde ja keevitamise ala, võib seega olla mõne liigi jaoks problemaatiline keskkond. Tehase jahutamine pingviinidele mugava tasemeni suurendaks energiatarvet ja võib muuta töökeskkonna nende kõrval töötavatele inimestele vähem mugavaks.</p>
+<details class="penguin-note"><summary>Märkus 9</summary><div class="penguin-note-content"><p>Jahutame siis pingviini kabinetti ning jätame keevitajad ja ülejäänud tehase rahule. Konditsioneer ühes toas on pisut vähem dramaatiline lahendus kui jäätunud tehas. Jah, saab ka nii, et inimestest ei tehta pulgajäätist.</p></div></details>
 <p>Muidugi võib rajada eraldi kliimaseadmega piirkonnad.</p>
 <p>Ka siin tekib küsimus: miks?</p>
 </section>
@@ -237,13 +308,17 @@ class="level2">
 <h3>Toorained</h3>
 <p>Pingviinid söövad olenevalt liigist peamiselt mereloomi, näiteks kalu, krilli ja kalmaare.</p>
 <p>Ükski neist pole päikesesoojusveeboileri valmistamisel peamine tooraine.</p>
+<details class="penguin-note"><summary>Märkus 10</summary><div class="penguin-note-content"><p>See argument on peaaegu täiuslik, ainult et juhtimisega pole sel mingit pistmist. Inimesest direktorgi ei söö hommikuks terast ja klaasi. Pingviini toidusedel ei määra, millest valmistatakse päikeseboilereid. Kui mugav, et terve lõik just sellele tugines.</p></div></details>
 <p>Tehasele on vaja metalli, isolatsioonimaterjale, klaasi, torusid, ühendusdetaile, pinnakatteid ja muid komponente. Pingviinil pole nende leidmisel, hankimisel ega kontrollimisel mingit erilist eelist.</p>
+<details class="penguin-note"><summary>Märkus 11</summary><div class="penguin-note-content"><p>Pingviin pole hankespetsialist? Põrutav uudis! Võib palgata hankejuhi, nagu päris tehases. Direktoril ei pruugi iga üksiku kruvi ostmisel olla mingit erilist eelist, aga ta saab ikkagi juhtida seda, kes kruvi ostab.</p></div></details>
 <p>See, et pingviin oskab vee all väga hästi kala leida, ei tähenda automaatselt, et ta oskaks leida odava terasetarnija.</p>
+<details class="penguin-note"><summary>Märkus 12</summary><div class="penguin-note-content"><p>Üks hetk, kes üldse väitis, et kalapüük on terasetarnijate leidmise kiirkursus? Võtsid väite, mida keegi polnud esitanud, ja lükkasid selle innukalt ümber. Isegi kõikvõimsal Koletisel tasuks vahel leida endale tõeline vastane.</p></div></details>
 </section>
 <section id="לוגיסטיקה" class="level3">
 <h3>Logistika</h3>
 <p>Valmistooted peavad tehasest välja jõudma.</p>
 <p>Päikesesoojusveeboilerid on liiga suured ja rasked, et pingviin saaks neid oma keha jõul otstarbekalt transportida. Ka kahveltõstuki juhtimine ei lahenda raskust, sest tavaliste tõstukite juhtsüsteemid on ehitatud inimesele.</p>
+<details class="penguin-note"><summary>Märkus 13</summary><div class="penguin-note-content"><p>Mis ajast on tehase direktor ühtlasi tõstukijuht ja pakikandja? On veotöölised ja tõstukijuhid, kes sõidavad täiesti tavaliste tõstukitega. Pingviinile pole vaja tõstukit ehitada. Tuleb lihtsalt meeles pidada, et tema ülesanne on juhtida tõstukijuhti.</p></div></details>
 <p>Pingviinide jaoks võib ehitada spetsiaalse kahveltõstuki.</p>
 <p>Võib ka ehitamata jätta.</p>
 </section>
@@ -252,22 +327,28 @@ class="level2">
 <p>Ka pingviinide juhitav tehas peaks tõenäoliselt palkama inimesi tegema suurt osa eelkirjeldatud töödest.</p>
 <p>Sellest tekib veel üks korralduslik probleem: pingviinid peaksid juhtima inimtöötajaid.</p>
 <p>Juht peab määrama prioriteete, lahendama erimeelsusi, hindama töötulemusi, selgitama otsuseid, võtma vastu uusi töötajaid ja vahel teatama töötajale, et tema puhkusesoov jäeti rahuldamata.</p>
+<details class="penguin-note"><summary>Märkus 14</summary><div class="penguin-note-content"><p>Uute töötajate sisseelamine, puhkused, vaidlused, kõik ühe loiva peal? Olemas on meeskonnajuhid ja personaliosakond. Kui jääb otsuseid, mida ei saa teistele delegeerida, siis näita, et pingviin ei suuda neid teha või isegi otsustada, kellele ülejäänu usaldada.</p></div></details>
 <p>Puudub usaldusväärne võimalus teha kindlaks, kas pingviini vali hüüd tähendab sellises olukorras „Taotlus on heaks kiidetud”, „Taotlus on tagasi lükatud” või „Koridoris on kala”.</p>
 <p>Juhtimissüsteem, milles iga otsus nõuab inimesest tõlki, annab suure osa juhtimisest tegelikult inimestele tagasi.</p>
+<details class="penguin-note"><summary>Märkus 15</summary><div class="penguin-note-content"><p>Tõlk ei saa direktoriks pelgalt seetõttu, et ta otsuse valjusti välja ütleb. Ka inimesed kasutavad tõlke, andmata neile üle oma volitusi. Tuleb uurida, kas pingviin üldse suudab otsustada ja kas vahendaja on usaldusväärne. Miks eeldada, et iga tõlkija on tehases juba võimu haaranud?</p></div></details>
 </section>
 <section id="אחריות-משפטית" class="level3">
 <h3>Õiguslik vastutus</h3>
 <p>Tehas on ka õigus- ja kaubandussüsteemis tegutsev üksus.</p>
 <p>On lepingud, tootevastutus, ohutuseeskirjad, maksud, kindlustus, töösuhted ning mõnikord ka litsentsid ja load.</p>
 <p>Pingviin ei saa lepingut tavapärases õiguslikus tähenduses allkirjastada. Samuti ei saa eeldada, et ta selle sisust aru saab.</p>
+<details class="penguin-note"><summary>Märkus 16</summary><div class="penguin-note-content"><p>Kui talle ei saa pastakat pihku anda, ei pea temalt veel kabinetti ära võtma. Tegevuse juhtimine ja lepingute allkirjastamise õigus on eri asjad. Allkirja andma võib volitada inimese ja jätta pingviinile tema vastutusalasse kuuluva töö juhtimise, kui ta seda tõesti oskab.</p></div></details>
 <p>Tindine jalajälg võib näida üsna ametlik, kuid see ei lahenda probleemi.</p>
+<details class="penguin-note"><summary>Märkus 17</summary><div class="penguin-note-content"><p>Tindine jalajälg on lõbus mõte, aga keegi ei pakkunud seda õigusliku lahendusena. Alla võib kirjutada volitatud inimesest esindaja. Siin vaidled sa templipadjaga ja jätad kõrvale küsimuse, kas pingviin suudab juhtida.</p></div></details>
 </section>
 <section id="שאלת-הניסיון" class="level3">
 <h3>Kogemuse küsimus</h3>
 <p>Võidakse väita, et kõik need on alustamisraskused ja et sobiva väljaõppe korral omandavad pingviinid kogemusi.</p>
 <p>See väide ei ole piisav.</p>
 <p>Väljaõpe võib parandada sooritust valdkonnas, mida olend on võimeline õppima ja mille tegevusi ta suudab teha. See ei kõrvalda põhilisi anatoomilisi ega tunnetuslikke piiranguid. Ei leidu mõistlikku hulka tootmisjuhtimise täienduskoolitusi, mille läbimise järel pingviinile sõrmed kasvaksid.</p>
+<details class="penguin-note"><summary>Märkus 18</summary><div class="penguin-note-content"><p>Milline üllatus, juhtimiskoolitusel ei kasvagi sõrmi! Inimestele ei kasva seal ka tiibu. Mõte on õppida kavandama, kaaluma ja juhtima. Anatoomia võib endiseks jääda. Aga kursuse lõpus on ju palju lihtsam sõrmi üle lugeda.</p></div></details>
 <p>Ka kogenud pingviinidelt sotsiaalse õppimise teel saadud teadmised ei lahenda probleemi, kui algusest peale pole ühtegi kogenud pingviini, kes oleks päikesesoojusveeboilerite tehast juhtinud.</p>
+<details class="penguin-note"><summary>Märkus 19</summary><div class="penguin-note-content"><p>Kui pole kogenud pingviini, ei saa ükski uus pingviin õppida? Väga tore, selle loogika järgi ei oleks saanud olla ka ajaloo esimest direktorit. Õppida saab inimestelt, koolitusel ja praktika käigus. Pretsedendi puudumine ei tõenda, et seda ei saa luua.</p></div></details>
 </section>
 <section id="יתרונות-אפשריים" class="level3">
 <h3>Võimalikud eelised</h3>
@@ -276,6 +357,7 @@ class="level2">
 <p>Need on tunnustust väärivad omadused.</p>
 <p>Need lihtsalt ei ole päikesesoojusveeboilerite tehase juhtimisel määravad omadused.</p>
 <p>Ka suurepärasest ujumisoskusest pole raamatupidamisosakonnas erilist kasu.</p>
+<details class="penguin-note"><summary>Märkus 20</summary><div class="penguin-note-content"><p>Ujumine ei aita raamatupidamises, õige. Kiire jooksmine ka mitte. Ainult et direktor ei pea olema raamatupidaja ja ametis kasutu anne ei pruugi olla puudus. Miks lasta sel argumendil pingviinist sügavamale sukelduda?</p></div></details>
 </section>
 <section id="מסקנה" class="level3">
 <h3>Järeldus</h3>
@@ -283,10 +365,12 @@ class="level2">
 <p>Küsimus on selles, kas nende oskuste kogum sobib inimeste tarbeks soojussüsteeme tootva tööstusrajatise juhtimiseks.</p>
 <p>Pole head põhjust arvata, et sobib.</p>
 <p>Et nad saaksid seda rolli täita, tuleks muuta masinaid, juhtimisliideseid, töökeskkonda, suhtlussüsteeme, ohutusprotsesse ja organisatsiooni ülesehitust, jättes samal ajal inimestele enamiku keelt, dokumenteerimist, insenertehnilist otsustusvõimet ja õiguslikku vastutust nõudvatest toimingutest.</p>
+<details class="penguin-note"><summary>Märkus 21</summary><div class="penguin-note-content"><p>Jälle see sinu võlukunst, Koletis. Niipea kui inimesed teevad erialast tööd, kuulutad sa, et pingviinil pole enam midagi juhtida. Aga direktorid juhivad ka spetsialiste. Kas ta oskab soovitusi kaaluda ja otsuseid teha? Seda tulebki uurida. Küsimust ei saa maha tõmmata pelgalt sellepärast, et aruande kirjutas keegi teine.</p></div></details>
 <p>Selles etapis pole selge, mis eelis oleks pingviinide seadmisel tehase etteotsa.</p>
 <p>Seepärast soovitatakse seni, kuni pole saadud uusi andmeid, jätta päikesesoojusveeboilerite tehaste juhtimine inimeste hooleks.</p>
 <p>Pingviinid tuleks pigem jätta ametitesse, kus pingviiniks olemine on eelis.</p>
 </section>
+</details>
 </section>
 
       </article>

@@ -5,7 +5,68 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>Über das Fliegende Spaghettimonster</title>
-<link href="../../styles.css" rel="stylesheet"/>
+<link href="../../styles.css?v=17-article-reflow" rel="stylesheet"/>
+  <style>
+    /* Local controls for the penguin appendix and its independent notes. */
+    .penguin-appendix {
+      margin-block: 1.8rem 0;
+      border: 1px solid var(--line);
+      border-radius: 0.7rem;
+      background: var(--panel);
+    }
+    .penguin-appendix > summary {
+      cursor: pointer;
+      padding: 1rem 1.2rem;
+      background: #f5eddf;
+      border-radius: 0.7rem;
+    }
+    .penguin-appendix > summary h2 {
+      display: inline;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", "Noto Serif Hebrew", serif;
+      font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+      line-height: 1.4;
+    }
+    .penguin-appendix[open] > summary {
+      border-bottom: 1px solid var(--line);
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+    .penguin-appendix > p,
+    .penguin-appendix > section {
+      margin-inline: clamp(0.85rem, 2.4vw, 1.5rem);
+    }
+    .penguin-note {
+      margin-block: 0.2rem 1rem;
+    }
+    .penguin-note > summary {
+      width: fit-content;
+      padding: 0.25rem 0.1rem;
+      cursor: pointer;
+      color: var(--accent-dark);
+      font-family: "David", "Times New Roman", serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: underline dotted;
+      text-underline-offset: 0.2em;
+    }
+    .penguin-note-content {
+      max-width: 69ch;
+      margin-block: 0.25rem 0.55rem;
+      padding: 0.7rem 0.9rem;
+      border-inline-start: 3px solid #ab876c;
+      border-radius: 0.3rem;
+      background: #f8f1e8;
+      font-family: "David", "Times New Roman", serif;
+    }
+    .penguin-note-content p {
+      margin: 0;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+  </style>
+  <meta name="google" content="notranslate">
 </head>
 <body class="about-page">
 <div class="app-shell about-shell">
@@ -44,7 +105,7 @@
 <h2>Die erschaffene Welt</h2>
 <p>Das Monster betreibt die verschiedenen Vorgänge in der Welt nicht alle auf dieselbe Weise. Einiges, was es in Gang gesetzt hat, funktioniert auch dann weiter, wenn es sich nicht mehr darum kümmert. Chemische Reaktionen, biologische Vorgänge und viele andere Systeme können noch lange weiterlaufen, nachdem sie gestartet wurden.</p>
 <p>Das heißt nicht, dass das Monster im Voraus eine autonome Welt gebaut hätte, um sich Arbeit zu sparen. In vielen Fällen hat es einfach aufgehört, sich mit einer Sache zu befassen, und die Sache lief weiter.</p>
-<p>Andere Mechanismen funktionieren nicht so. Das wichtigste Beispiel ist die <strong>Schwerkraft</strong>: Soweit bekannt, bleiben Menschen nicht wegen eines abstrakten, von selbst wirkenden Gravitationsfeldes auf dem Boden, sondern weil das Monster sie mit einem eigens für sie vorgesehenen Nudelanhang nach unten drückt. Jeder Mensch erfährt folglich einen Druck nach unten, keine Anziehung nach unten, wie Newton irrtümlich annahm.</p>
+<p>Andere Mechanismen funktionieren nicht so. Das wichtigste Beispiel ist die <strong>Schwerkraft</strong>: Soweit bekannt, bleiben Menschen nicht wegen eines abstrakten, von selbst wirkenden Gravitationsfeldes auf dem Boden, sondern weil das Monster sie mit einem eigens für sie vorgesehenen Nudelanhang nach unten drückt. Jeder Mensch erfährt folglich einen Druck nach unten, keine Anziehung nach unten, wie Newton irrtümlich annahm. Schon Einstein hat gezeigt, dass Newtons Beschreibung der Schwerkraft ungenau war. Allerdings sind auch ihm die Nudelanhänge entgangen.</p>
 <p>Dieser Mechanismus wirkt auch auf Tiere und Gegenstände, wobei unklar ist, ob jedem Stein eine eigene Nudel zugeteilt wird oder mehrere Steine gemeinsam betreut werden. Für den Stein macht das praktisch keinen Unterschied. Springt ein Mensch hoch, hört das Monster nicht auf, ihn nach unten zu drücken; für kurze Zeit ist nur die Aufwärtsbewegung stark genug. Danach ist sie es nicht mehr.</p>
 </section>
 <section class="level2" id="כיצד-פועלת-הכבידה-בפועל">
@@ -150,6 +211,7 @@
 <h2>Religiöse Praxis</h2>
 <p>Nudeln zu essen ist ein verbreiteter pastafarischer Brauch. Manchmal ist es Teil eines Rituals, manchmal ist es das Abendessen. Der Freitag gilt als heiliger Tag und eignet sich besonders gut zum Ausruhen.</p>
 <p>Piratenkleidung gilt als angemessen für religiöse Aktivitäten. Das hängt mit der Stellung der Piraten zusammen, nicht mit einer praktischen Notwendigkeit, in See zu stechen.</p>
+<p>(Vermutlich hätte das Monster auch seine Freude an einer auf glühenden Kohlen geopferten Aubergine, begleitet vom Duft von Drachenblut-Räucherwerk.)</p>
 <p>Man muss keine besondere Gebetsstätte errichten, damit das Monster sie erreichen kann, denn es geht durch Wände hindurch. Man kann trotzdem einen gemütlichen Ort zum Sitzen bauen, vorzugsweise mit Küche.</p>
 </section>
 <section class="level2" id="אני-ממש-מעדיף-שלא">
@@ -184,7 +246,7 @@
 <p>Die Schwerkraft beispielsweise braucht noch immer sehr viele Nudeln.</p>
 </section>
 <section class="level2" id="נספח-מדוע-אין-להפקיד-ביתחרושת-לדודישמש-בידי-פינגווינים">
-<h2>Anhang: Warum man Pinguinen keine Fabrik für Solarwarmwasserbereiter anvertrauen sollte</h2>
+<details class="penguin-appendix"><summary><h2>Anhang: Warum man Pinguinen keine Fabrik für Solarwarmwasserbereiter anvertrauen sollte</h2></summary>
 <p>Angesichts all dessen sollten wir auch eine praktische Frage behandeln, die gelegentlich aufkommt: Sollte man Pinguine eine Fabrik für Solarwarmwasserbereiter leiten lassen?</p>
 <p>Die Antwort lautet Nein.</p>
 <p>Dabei muss ausdrücklich klargestellt werden, dass dies kein Vorwurf gegen Pinguine ist. Pinguine sind für zahlreiche Tätigkeiten bestens geeignet: Schwimmen, Tauchen, die Jagd auf Meerestiere, die Fortbewegung auf Eis, das Brüten unter schwierigen Bedingungen und bei manchen Arten auch sehr langes Ausharren in Kälte und Wind. Die Leitung einer Fabrik für Solarwarmwasserbereiter gehört schlicht nicht zu den Aufgaben, für die ihr Körperbau, ihr Verhalten und ihre Fähigkeiten ausgelegt sind.</p>
@@ -193,13 +255,16 @@
 <p>Die erste Schwierigkeit ist mechanischer Art.</p>
 <p>Die Flügel der Pinguine haben sich zu steifen Flossen entwickelt, die einen effizienten Antrieb im Wasser ermöglichen. Fürs Schwimmen ist das eine ausgezeichnete Lösung, für Arbeiten, die präzises Greifen verlangen, eine ziemlich schlechte.</p>
 <p>In einer Fabrik für Solarwarmwasserbereiter muss man unter anderem Tastaturen und Touchscreens bedienen, Verpackungen öffnen, Dokumente prüfen, kleine Teile verbinden, Werkzeuge benutzen, Schrauben drehen und genaue Kontrollen durchführen. Ein Pinguin hat keine Finger an seinen Händen, weil er keine Hände hat.</p>
+<details class="penguin-note"><summary>Anmerkung 1</summary><div class="penguin-note-content"><p>Moment mal, Monster. Wann hast du zuletzt einen Werksleiter am Fließband gesehen, der jede Schraube selbst festzieht? Ohne Finger taugt der Pinguin womöglich wenig für die Montage. Warum sollte er deshalb als Werksleiter ausscheiden? Ist bei dir jeder Geschäftsführer auch für den Akkuschrauber zuständig?</p></div></details>
 <p>Natürlich ließen sich Geräte entwickeln, die mit Schnabel oder Füßen bedient werden können. Dann ginge es aber nicht mehr darum, den Pinguin an die Fabrik anzupassen, sondern die Fabrik an den Pinguin. Ingenieurtechnisch wäre das bis zu einem gewissen Grad möglich; es würde allerdings zusätzliche Komplexität, Kosten und Fehlerquellen schaffen, ohne die anderen Probleme zu lösen.</p>
+<details class="penguin-note"><summary>Anmerkung 2</summary><div class="penguin-note-content"><p>Wegen seines Schnabels soll man also die ganze Fertigungsstraße neu planen? Die Menschen können die Maschinen weiter bedienen. Anpassen muss man nur die Geräte, die der Pinguin zum Leiten des Betriebs braucht. Klar, der Umbau einer ganzen Fabrik klingt viel bedrohlicher.</p></div></details>
 </section>
 <section class="level3" id="תקשורת">
 <h3>Kommunikation</h3>
 <p>Ein Industriebetrieb besteht nicht nur aus Maschinen. Er ist auch eine Organisation.</p>
 <p>Dort müssen Arbeitsanweisungen übermittelt, Störungen gemeldet, Spezifikationen aktualisiert, Produktion, Einkauf, Lagerhaltung, Qualitätssicherung, Wartung, Verkauf und Vertrieb aufeinander abgestimmt und Situationen bewältigt werden, die in keiner Verfahrensanweisung vorgesehen sind.</p>
 <p>Pinguine verständigen sich durch Laute, Körperhaltungen und andere Verhaltenssignale. Diese Kommunikationssysteme sind auf ihre sozialen und biologischen Bedürfnisse zugeschnitten. Es gibt keine Belege dafür, dass ihre Verständigung beispielsweise zwischen „Es müssen weitere fünfzig Rückschlagventile bestellt werden“ und „Die letzte Lieferung von Sonnenkollektoren entspricht nicht der Spezifikation“ unterscheiden kann.</p>
+<details class="penguin-note"><summary>Anmerkung 3</summary><div class="penguin-note-content"><p>Monster, du verwechselst das Verstehen einer Anweisung mit der Fähigkeit, sie auf Hebräisch auszusprechen. Ein Pinguin, der nicht „fünfzig Ventile“ brüllen kann, weiß vielleicht trotzdem, was bestellt und was geliefert wurde. Es gäbe auch eine Benutzerschnittstelle oder einen Vermittler. Hast du geprüft, was er versteht, oder nur, was er sagen kann?</p></div></details>
 <p>Dieser Unterschied ist wichtig.</p>
 <p>Selbst wenn man einen Pinguin darauf trainieren kann, auf ein bestimmtes Zeichen zu reagieren, folgt daraus nicht, dass sich mit ihm ein ergebnisoffenes Gespräch über eine Überschreitung des Quartalsbudgets führen lässt.</p>
 </section>
@@ -208,21 +273,26 @@
 <p>Eine moderne Fabrik erzeugt große Mengen an Informationen.</p>
 <p>Dazu gehören Teilenummern, Stückzahlen, Maße, Drücke, Temperaturen, Datumsangaben, Rechnungen, Bestellungen, Sicherheitsanweisungen, Prüfergebnisse, Zeichnungen und Wartungsaufzeichnungen.</p>
 <p>Pinguine können keine technischen Unterlagen lesen. Sie schreiben auch keine.</p>
+<details class="penguin-note"><summary>Anmerkung 4</summary><div class="penguin-note-content"><p>Muss der Werksleiter jede Zeichnung und jeden Bericht selbst lesen und anfertigen? Es gibt Beschäftigte, die vorlesen, zusammenfassen und Unterlagen erstellen. Versteht der Pinguin den Inhalt, wenn man ihn ihm erklärt? Schade, dass dir die Frage zwischen den Papierstapeln abhandengekommen ist.</p></div></details>
 <p>Ähnliche Schwierigkeiten bestehen beim Rechnen. Eine Fabrikleitung muss mit Mengen, Kosten, Produktionsleistungen, Ausschussquoten, Lieferzeiten und Lagerbeständen umgehen können. Nicht jede Führungskraft muss selbst höhere Mathematik beherrschen, doch zumindest die Zahlen verstehen, die ihr vorgelegt werden.</p>
 <p>Ein Pinguin, der eine Tabellenkalkulation betrachtet, kann sehr lange darauf schauen. Das reicht nicht.</p>
+<details class="penguin-note"><summary>Anmerkung 5</summary><div class="penguin-note-content"><p>Wer lange auf eine Tabelle starrt, hat sie damit noch nicht verstanden. Da hast du recht. Das Gegenteil ist aber genauso wenig bewiesen. Zeig ihm die Daten doch mal anders, bevor du Noten nach der Dauer des Starrens auf Excel vergibst.</p></div></details>
 </section>
 <section class="level3" id="בקרת-איכות">
 <h3>Qualitätskontrolle</h3>
 <p>Ein Solarwarmwasserbereiter ist ein System, das Wasser halten, einem Druck standhalten, Temperaturschwankungen bewältigen und über Jahre im Freien funktionsfähig bleiben muss. Fehler an Schweißnähten, Dichtungen, Isolierung, Beschichtung oder Verbindungen können zu einem mangelhaften oder gefährlichen Produkt führen. Deshalb braucht es eine konsequente Qualitätskontrolle.</p>
 <p>Auch hier entsteht ein Problem. Man kann sich nicht darauf verlassen, dass der Pinguin „schon sehen wird, wenn etwas nicht stimmt“. Nötig sind der Vergleich mit einer festgelegten Spezifikation, die Dokumentation der Ergebnisse und die Entscheidung, ob ein bestimmtes Bauteil die Anforderungen erfüllt.</p>
 <p>Ein Pinguin kann Gegenstände wahrnehmen, sich in einer komplexen Umgebung bewegen und Einzelheiten erkennen, die für sein Leben wichtig sind. Daraus folgt nicht, dass er die ordnungsgemäße Ausführung einer Schweißnaht bescheinigen kann.</p>
+<details class="penguin-note"><summary>Anmerkung 6</summary><div class="penguin-note-content"><p>Zum Glück muss ein menschlicher Werksleiter nicht jede Naht persönlich schweißen und abnehmen. Dafür gibt es qualifizierte Fachkräfte in der Qualitätssicherung und ein Prüfsystem. Er muss dafür sorgen, dass beides funktioniert. Ein Röntgengerät mit Krawatte muss er nicht sein.</p></div></details>
 </section>
 <section class="level3" id="בטיחות">
 <h3>Arbeitssicherheit</h3>
 <p>In einer Fabrik für Solarwarmwasserbereiter kann man es mit Schwermetallen, scharfen Kanten, Schneid- und Biegemaschinen, Hebezeugen, Schweißarbeiten, Elektrizität, heißen Oberflächen und bewegten Lasten zu tun haben.</p>
 <p>Eine solche Umgebung wird normalerweise für Menschen ausgelegt, die geeignete Schutzausrüstung tragen.</p>
 <p>Ein Schutzhelm in Pinguingröße löst das Problem nicht.</p>
+<details class="penguin-note"><summary>Anmerkung 7</summary><div class="penguin-note-content"><p>Liebes Monster, wer sagt denn, dass der Werksleiter den ganzen Tag unter schwebenden Lasten herumlaufen muss? Gib ihm ein Büro außerhalb des Gefahrenbereichs. Dann fällt allerdings das schöne Argument mit dem Pinguinhelm weg.</p></div></details>
 <p>Auch Sicherheitsschuhe sind keine einfache Lösung, weil ein Pinguinfuß anders aufgebaut ist als ein Menschenfuß. Eine Schutzbrille beseitigt das Flossenproblem nicht. Und durch das Anlegen einer Warnweste versteht man nicht automatisch Bodenmarkierungen oder Verfahren zur Sicherung und Kennzeichnung abgeschalteter Anlagen.</p>
+<details class="penguin-note"><summary>Anmerkung 8</summary><div class="penguin-note-content"><p>Die Weste vermittelt keine Verfahrenskenntnisse, richtig. Einem Menschen verleiht sie auch keine Führungsqualitäten. Die Leute in der Produktion brauchen geeignete Schutzausrüstung. Der Werksleiter muss nicht neben ihnen in der Halle arbeiten. Warum er sie deshalb nicht führen kann, hast du immer noch nicht erklärt.</p></div></details>
 <p>Es besteht also die reale Gefahr, dass der Pinguin weniger gut geschützt ist als der menschliche Beschäftigte, für den die Arbeitsumgebung gestaltet wurde.</p>
 </section>
 <section class="level3" id="אקלים">
@@ -230,6 +300,7 @@
 <p>Einige Pinguinarten leben in sehr kalten Regionen. Nicht alle Pinguine stammen aber aus der Antarktis, deshalb wäre es falsch, sie als Tiere darzustellen, die stets Temperaturen um den Gefrierpunkt benötigen.</p>
 <p>Dennoch ist ihr Körper in hohem Maße darauf ausgelegt, Wärme zu bewahren. Eine Fettschicht, dichtes Gefieder und weitere physiologische Mechanismen mindern den Wärmeverlust.</p>
 <p>Eine warme Fabrik, besonders ein Bereich mit Metallbearbeitung und Schweißarbeiten, kann daher für bestimmte Arten eine problematische Umgebung darstellen. Würde man die Fabrik so weit herunterkühlen, dass die Temperaturen für Pinguine angenehm wären, erhöhte das den Energieverbrauch und könnte das Arbeitsumfeld für die Menschen neben ihnen unangenehmer machen.</p>
+<details class="penguin-note"><summary>Anmerkung 9</summary><div class="penguin-note-content"><p>Dann kühlt man eben das Büro des Pinguins. Die Schweißer und der Rest der Fabrik bleiben verschont. Eine Klimaanlage in einem einzigen Zimmer ist etwas weniger dramatisch als eine tiefgefrorene Fabrik. Ja, das geht sogar, ohne aus der Belegschaft Eis am Stiel zu machen.</p></div></details>
 <p>Natürlich könnte man getrennte klimatisierte Bereiche einrichten.</p>
 <p>Auch hier stellt sich die Frage, wozu.</p>
 </section>
@@ -237,13 +308,17 @@
 <h3>Rohstoffe</h3>
 <p>Pinguine ernähren sich je nach Art vor allem von Meerestieren wie Fischen, Krill und Tintenfischen.</p>
 <p>Keines dieser Meerestiere ist ein zentraler Rohstoff bei der Herstellung eines Solarwarmwasserbereiters.</p>
+<details class="penguin-note"><summary>Anmerkung 10</summary><div class="penguin-note-content"><p>Ein fast perfektes Argument. Nur mit Betriebsführung hat es nichts zu tun. Auch menschliche Werksleiter frühstücken weder Stahl noch Glas. Der Speiseplan des Pinguins bestimmt nicht, woraus man solare Warmwasserbereiter baut. Wie praktisch, dass genau darauf der ganze Absatz beruht.</p></div></details>
 <p>Die Fabrik braucht Metall, Dämmstoffe, Glas, Rohre, Verbindungsstücke, Beschichtungen und weitere Komponenten. Beim Auffinden, Einkaufen oder Prüfen solcher Materialien haben Pinguine keinen besonderen Vorteil.</p>
+<details class="penguin-note"><summary>Anmerkung 11</summary><div class="penguin-note-content"><p>Der Pinguin ist kein Einkaufsexperte? Eine Sensation! Man kann eine Einkaufsleitung einstellen, wie in einem richtigen Betrieb. Wer beim Kauf jeder einzelnen Schraube kein besonderes Talent beweist, kann trotzdem denjenigen führen, der sie kauft.</p></div></details>
 <p>Dass ein Pinguin hervorragend einen Fisch unter Wasser aufspüren kann, bedeutet nicht automatisch, dass er auch einen preisgünstigen Stahllieferanten findet.</p>
+<details class="penguin-note"><summary>Anmerkung 12</summary><div class="penguin-note-content"><p>Augenblick. Wer hat behauptet, Fischen sei ein Schnellkurs in der Suche nach Stahllieferanten? Du hast mit großem Eifer eine These widerlegt, die niemand aufgestellt hat. Selbst ein allmächtiges Monster könnte sich gelegentlich einen echten Gegner suchen.</p></div></details>
 </section>
 <section class="level3" id="לוגיסטיקה">
 <h3>Logistik</h3>
 <p>Fertige Produkte müssen die Fabrik verlassen.</p>
 <p>Solarwarmwasserbereiter sind zu groß und schwer, als dass ein Pinguin sie mit seinem Körper sinnvoll transportieren könnte. Auch das Führen eines Gabelstaplers beseitigt die Schwierigkeit nicht, denn die Steuerungen gewöhnlicher Gabelstapler sind für menschliche Bedienpersonen konstruiert.</p>
+<details class="penguin-note"><summary>Anmerkung 13</summary><div class="penguin-note-content"><p>Seit wann ist der Werksleiter gleichzeitig Gabelstaplerfahrer und Lastenträger? Für den Transport gibt es Leute, die ganz normale Gabelstapler fahren. Man braucht keinen Sonderstapler für den Pinguin. Man muss sich nur daran erinnern, dass er den Fahrer anleiten soll.</p></div></details>
 <p>Man könnte einen besonderen Gabelstapler für Pinguine bauen.</p>
 <p>Man könnte es auch lassen.</p>
 </section>
@@ -252,22 +327,28 @@
 <p>Auch eine von Pinguinen geführte Fabrik müsste vermutlich für einen erheblichen Teil der zuvor beschriebenen Arbeiten Menschen beschäftigen.</p>
 <p>Daraus ergibt sich eine weitere organisatorische Schwierigkeit: Die Pinguine müssten menschliche Beschäftigte führen.</p>
 <p>Eine Führungskraft muss Prioritäten setzen, Streitigkeiten schlichten, Leistungen beurteilen, Entscheidungen erklären, neue Beschäftigte einarbeiten und manchmal auch mitteilen, dass ein Urlaubsantrag abgelehnt wurde.</p>
+<details class="penguin-note"><summary>Anmerkung 14</summary><div class="penguin-note-content"><p>Neue Leute einarbeiten, Urlaubsanträge und Streitfälle bearbeiten, alles mit einer Flosse? Es gibt Teamleitungen und eine Personalabteilung. Falls sich manche Entscheidungen nicht delegieren lassen, zeig doch, dass der Pinguin sie nicht treffen oder nicht einmal entscheiden kann, wem er den Rest überträgt.</p></div></details>
 <p>Es gibt keine verlässliche Möglichkeit herauszufinden, ob ein lauter Pinguinruf in einer solchen Situation „Antrag genehmigt“, „Antrag abgelehnt“ oder „Im Flur liegt ein Fisch“ bedeutet.</p>
 <p>Ein Managementsystem, in dem für jede Entscheidung ein menschlicher Dolmetscher gebraucht wird, verlagert einen großen Teil der Leitung faktisch wieder zurück auf die Menschen.</p>
+<details class="penguin-note"><summary>Anmerkung 15</summary><div class="penguin-note-content"><p>Wer eine Entscheidung laut verdolmetscht, wird dadurch nicht zum Werksleiter. Auch Menschen nehmen Dolmetscher in Anspruch, ohne ihnen ihre Befugnisse abzutreten. Man muss prüfen, ob der Pinguin entscheiden kann und ob der Vermittler zuverlässig ist. Wer übersetzt, hat noch lange nicht die Fabrik übernommen.</p></div></details>
 </section>
 <section class="level3" id="אחריות-משפטית">
 <h3>Rechtliche Verantwortung</h3>
 <p>Eine Fabrik ist auch ein Unternehmen, das innerhalb einer Rechts- und Wirtschaftsordnung tätig ist.</p>
 <p>Dazu gehören Verträge, Produkthaftung, Sicherheitsvorschriften, Steuern, Versicherungen, Arbeitsbeziehungen und manchmal auch Lizenzen und Genehmigungen.</p>
 <p>Ein Pinguin kann keinen Vertrag im üblichen rechtlichen Sinn unterschreiben, und man kann nicht voraussetzen, dass er dessen Inhalt versteht.</p>
+<details class="penguin-note"><summary>Anmerkung 16</summary><div class="penguin-note-content"><p>Nur weil du ihm keinen Stift in die Hand drücken kannst, musst du ihm doch nicht das Büro wegnehmen. Den Betrieb zu leiten und Verträge unterschreiben zu dürfen sind zwei verschiedene Aufgaben. Ein Mensch kann Zeichnungsvollmacht erhalten und der Pinguin seinen Bereich leiten, wenn er es denn kann.</p></div></details>
 <p>Ein mit Tinte aufgedrückter Fußabdruck kann ziemlich offiziell aussehen, löst das Problem aber nicht.</p>
+<details class="penguin-note"><summary>Anmerkung 17</summary><div class="penguin-note-content"><p>Ein Fußabdruck in Tinte ist eine lustige Idee, aber niemand hat ihn als juristische Lösung vorgeschlagen. Ein bevollmächtigter Mensch kann unterschreiben. Hier streitest du dich mit einem Stempelkissen, statt zu fragen, ob der Pinguin einen Betrieb leiten kann.</p></div></details>
 </section>
 <section class="level3" id="שאלת-הניסיון">
 <h3>Die Frage der Erfahrung</h3>
 <p>Man könnte einwenden, all das seien nur Anfangsschwierigkeiten und die Pinguine würden mit angemessener Schulung Erfahrung sammeln.</p>
 <p>Dieser Einwand reicht nicht aus.</p>
 <p>Schulungen können die Leistung bei Aufgaben verbessern, die ein Lebewesen erlernen und ausführen kann. Sie heben keine grundlegenden anatomischen und kognitiven Einschränkungen auf. Es gibt keine vernünftige Anzahl von Fortbildungen im Produktionsmanagement, nach denen einem Pinguin Finger wachsen würden.</p>
+<details class="penguin-note"><summary>Anmerkung 18</summary><div class="penguin-note-content"><p>Was für eine Überraschung, in einem Führungskräfteseminar wachsen einem keine Finger! Menschen wachsen dort auch keine Flügel. Man soll planen, abwägen und führen lernen. Die Anatomie bleibt, wie sie ist. Natürlich ist es leichter, am Kursende Finger zu zählen.</p></div></details>
 <p>Auch das Lernen von erfahrenen Artgenossen löst das Problem nicht, wenn es von vornherein keinen erfahrenen Pinguin gibt, der schon eine Fabrik für Solarwarmwasserbereiter geleitet hat.</p>
+<details class="penguin-note"><summary>Anmerkung 19</summary><div class="penguin-note-content"><p>Ohne erfahrenen Pinguin kann kein Neuling dazulernen? Prima. Nach dieser Logik hätte es den ersten Betriebsleiter der Geschichte gar nicht geben dürfen. Man kann von Menschen, in Kursen und in der Praxis lernen. Fehlt ein Präzedenzfall, ist damit nicht bewiesen, dass man keinen schaffen kann.</p></div></details>
 </section>
 <section class="level3" id="יתרונות-אפשריים">
 <h3>Mögliche Vorteile</h3>
@@ -276,6 +357,7 @@
 <p>Das sind durchaus achtenswerte Eigenschaften.</p>
 <p>Nur sind es nicht die entscheidenden Eigenschaften für die Leitung einer Fabrik für Solarwarmwasserbereiter.</p>
 <p>Auch hervorragende Schwimmfähigkeiten nützen in der Buchhaltung nicht besonders viel.</p>
+<details class="penguin-note"><summary>Anmerkung 20</summary><div class="penguin-note-content"><p>Schwimmen hilft bei der Buchhaltung nicht, richtig. Schnell laufen auch nicht. Der Werksleiter muss aber nicht Buchhalter sein, und ein Talent, das er für seine Stelle nicht braucht, ist noch kein Nachteil. Warum lässt du dieses Argument tiefer tauchen als den Pinguin?</p></div></details>
 </section>
 <section class="level3" id="מסקנה">
 <h3>Fazit</h3>
@@ -283,10 +365,12 @@
 <p>Die Frage ist, ob ihre Fähigkeiten insgesamt zur Leitung einer Industrieanlage passen, die thermische Systeme für den menschlichen Gebrauch herstellt.</p>
 <p>Es gibt keinen guten Grund, dies anzunehmen.</p>
 <p>Damit sie die Aufgabe erfüllen könnten, müsste man die Maschinen, die Bedienoberflächen, die Arbeitsumgebung, die Kommunikationssysteme, die Sicherheitsabläufe und die Organisationsstruktur verändern. Gleichzeitig müsste man die meisten Tätigkeiten, die Sprache, Dokumentation, technisches Urteilsvermögen und rechtliche Verantwortung voraussetzen, weiterhin Menschen überlassen.</p>
+<details class="penguin-note"><summary>Anmerkung 21</summary><div class="penguin-note-content"><p>Da ist er wieder, dein Trick, Monster. Sobald Menschen die Facharbeit erledigen, verkündest du, für den Pinguin gebe es nichts mehr zu leiten. Führungskräfte leiten auch Fachleute. Kann er Empfehlungen abwägen und Entscheidungen treffen? Das gilt es zu prüfen. Die Frage erledigt sich nicht dadurch, dass jemand anders den Bericht geschrieben hat.</p></div></details>
 <p>An diesem Punkt ist der Vorteil einer Fabrikleitung durch Pinguine nicht mehr klar erkennbar.</p>
 <p>Bis neue Daten vorliegen, empfiehlt es sich daher, Fabriken für Solarwarmwasserbereiter von Menschen leiten zu lassen.</p>
 <p>Die Pinguine sollte man vorzugsweise bei Aufgaben belassen, bei denen es von Vorteil ist, dass sie Pinguine sind.</p>
 </section>
+</details>
 </section>
 </article>
 </main>

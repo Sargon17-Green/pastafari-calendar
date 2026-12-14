@@ -1,0 +1,569 @@
+<div class="about-section about-lead" id="about-calendar">
+  <p><strong>De pastafarische kalender</strong> zit opzettelijk anders in elkaar dan je zou verwachten. De datum van een dag hangt zowel af van de dag die je wilt beschrijven als van de dag die je als uitgangspunt voor de berekening neemt.</p>
+  <p>Er zijn jaren, koteletten en maanden. Maar de jaren hebben geen vaste lengte, de indeling in koteletten verschilt van die in maanden, maanden kunnen in de loop van het jaar verdwijnen en terugkomen en er zijn geen canonieke weken.</p>
+  <p>Op deze pagina lees je wat dit voor kalender is, hoe je een datum leest en wat de opbouw in de praktijk betekent. De wiskundige en cryptografische details van de implementatie staan in de technische documentatie. Ook zonder die kennis kun je de kalender begrijpen.</p>
+</div>
+
+<section class="about-section" id="date-parts" data-toc-section data-toc-level="2">
+  <h2>Hoe ziet een pastafarische datum eruit?</h2>
+  <p>Een pastafarische datum bestaat uit precies vijf onderdelen.</p>
+  <ol>
+    <li><strong>Het jaar sinds de Schepping van de Wereld</strong></li>
+    <li><strong>De naam van de kotelet</strong></li>
+    <li><strong>De dag in de kotelet</strong></li>
+    <li><strong>De naam van de maand</strong></li>
+    <li><strong>De dag in de maand</strong></li>
+  </ol>
+  <p>Een volledige datum vertelt je dus in welk jaar de dag valt, in welke kotelet en op welke plaats in die kotelet. Ook zie je bij welke maand de dag hoort en voor de hoeveelste keer die maand dan in het jaar voorkomt.</p>
+  <p>De werkdag, de locatie van de waarnemer en andere technische gegevens kunnen onmisbaar zijn om de datum te <em>berekenen</em>. Daarmee zijn ze nog geen zesde, zevende of achtste onderdeel van de datum zelf.</p>
+  <p>Ook de weergave verandert niets aan het aantal onderdelen. Als de site de vijf gegevens op drie regels zet, zijn het er nog steeds vijf. Een regel afbreken is een typografische ingreep. Er wordt geen nieuw kalenderveld geboren.</p>
+</section>
+
+<section class="about-section" id="working-day" data-toc-section data-toc-level="2">
+  <h2>Waarom kan dezelfde dag een andere datum krijgen?</h2>
+  <p>Bij elke berekening spelen twee dagen een rol.</p>
+  <ul>
+    <li><strong>De werkdag</strong> is de dag die als uitgangspunt voor de berekening dient.</li>
+    <li><strong>De opgevraagde dag</strong> is de dag waarvan je de datum wilt weten.</li>
+  </ul>
+  <p>Als we de werkdag aangeven met <code>c</code> en de opgevraagde dag met <code>t</code>, dan is de datum <code>F(c,t)</code> en niet <code>F(t)</code>.</p>
+  <p>Daarom kan precies dezelfde dag op de tijdlijn een andere pastafarische datum krijgen als je de werkdag wijzigt. De dag zelf verschuift niet. Alleen de pastafarische beschrijving ervan verandert.</p>
+  <p>Als <code>c=t</code>, valt de dag altijd in het jaar <strong>5000</strong>. Jaar 5000 is geen vaste historische periode. Het wordt telkens opnieuw opgebouwd rond de werkdag, zodat ook andere dagen in de buurt van de werkdag in dat jaar kunnen vallen.</p>
+  <p>Neem bijvoorbeeld een dag die zijn eigen werkdag is. Die valt in het jaar 5000. Herhaal je de berekening morgen met de dag van morgen als nieuwe werkdag, dan valt ook morgen in het jaar 5000. Dat zijn geen twee tegenstrijdige uitspraken over hetzelfde ‘historische jaar’. Bij elke berekening wordt een nieuw basisjaar gekozen.</p>
+  <p>Ten opzichte van de werkdag liggen jaren met een nummer boven de 5000 in de toekomst en jaren met een nummer onder de 5000 in het verleden. Er is ook een jaar 0. Ga je nog verder terug, dan kom je bij jaren met een negatief nummer.</p>
+</section>
+
+<section class="about-section" id="year-structure" data-toc-section data-toc-level="2">
+  <h2>Hoe is een jaar opgebouwd?</h2>
+  <p>Een pastafarisch jaar kan <strong>252</strong> tot <strong>5.778</strong> dagen tellen. Beide grenswaarden tellen mee. Een jaar van 252 dagen is dus toegestaan en een van 5.778 dagen ook. Een jaar van 251 of 5.779 dagen is volgens de huidige canonieke regels ongeldig.</p>
+  <p>Die grenzen horen bij de kalender. Het jaar doet geen poging zich aan te passen aan een zonnejaar, een maanjaar, een seizoen, een schooljaar of het geduld van wie op de volgende nieuwjaarsdag wacht.</p>
+  <p>Elk jaar wordt op twee verschillende manieren ingedeeld.</p>
+  <ul>
+    <li><strong>6–17 koteletten</strong>. Elke kotelet is een aaneengesloten reeks van ten minste 42 dagen.</li>
+    <li><strong>3–47 structurele maanden</strong>. Bij elke maand horen 4–123 dagen, maar die hoeven elkaar niet direct op te volgen.</li>
+  </ul>
+  <p>De kalender heeft geen canonieke weekindeling. De rijen en kolommen op de site dienen alleen voor de weergave. Dat twee dagen naast elkaar staan, maakt ze nog geen deel van dezelfde ‘pastafarische week’.</p>
+</section>
+
+<section class="about-section" id="woven-months" data-toc-section data-toc-level="2">
+  <h2>Wat is een ‘verweven maand’?</h2>
+  <p>De dagen van een kotelet volgen elkaar op. Is het vandaag dag 250 van een kotelet en valt morgen nog in dezelfde kotelet, dan is het morgen dag 251.</p>
+  <p>Bij een maand werkt dat anders. Dag 18 van een bepaalde maand is <strong>de 18e keer dat die maand in de loop van het jaar voorkomt</strong>. Die dag hoeft niet direct op dag 17 te volgen.</p>
+  <blockquote>
+    <p>Maand A – dag 14<br> Maand B – dag 9<br> Maand A – dag 15</p>
+  </blockquote>
+  <p>Zo kan een maand zich over een groot deel van het jaar uitstrekken, door verschillende koteletten lopen en met andere maanden verweven zijn. Omgekeerd kan één kotelet dagen van heel veel verschillende maanden bevatten.</p>
+  <p>De lengte van een maand is het totale aantal dagen dat bij die maand hoort. Hoeveel dagen er tussen de eerste en de laatste verschijning zijn verstreken, doet er niet toe. Een maand van 104 dagen kan zich op de tijdlijn dus over duizenden dagen uitstrekken.</p>
+  <aside class="about-note">
+    <h3>Waarom komt dag 15 na dag 14?</h3>
+    <p>Omdat 15 het eerstvolgende gehele getal na 14 is. Dat er tussen twee verschijningen van de maand een dag van een andere maand is geschoven, verandert niets aan de rekensom. De eerste maand was al 14 keer voorgekomen. De volgende keer is de 15e keer en krijgt dus nummer 15.</p>
+    <p>Komen er na dag 15 van diezelfde maand vier dagen van andere maanden, dan is de eerstvolgende dag van de oorspronkelijke maand nog altijd dag 16. De vier tussenliggende dagen tellen gewoon mee op de tijdlijn van de kalender. Maar ze horen niet bij de oorspronkelijke maand en verhogen de dagteller van <em>die</em> maand dus ook niet. Precies daarom zijn ‘de volgende dag van de maand’ en ‘morgen’ twee verschillende begrippen.</p>
+  </aside>
+  <p>Dat betekent ook dat het einde van de maand nog lang niet in zicht hoeft te zijn. Het kan dag 119 van de 120 zijn en toch kan het nog heel lang duren voor de 120e dag van die maand aanbreekt.</p>
+</section>
+
+<section class="about-section" id="canonical-names" data-toc-section data-toc-level="2">
+  <h2>De namen van de koteletten en de maanden</h2>
+  <p>De kalender heeft <strong>17 namen voor koteletten</strong> en <strong>47 namen voor maanden</strong>. Binnen elke groep komt een naam per jaar hoogstens één keer voor. Niet alle namen hoeven elk jaar aan bod te komen. Een jaar kan volstaan met een deel van de lijst.</p>
+  <p>In de lijsten staan alleen de namen. Klik op een naam of op het uitklapsymbool ernaast voor de precieze betekenis en de bijbehorende canonieke toelichting. De naam is geen code voor de lengte van de eenheid en voorspelt ook niet wat er in die periode zal gebeuren.</p>
+
+  <h3>De 17 koteletten</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Brons</summary>
+        <p>De metaallegering brons, die voornamelijk uit koper en tin bestaat. Hier gaat het om de naam van het materiaal en niet alleen om een kleur.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Vos</summary>
+        <p>Een vos, een zoogdier uit de familie van de hondachtigen. De naam duidt geen specifieke vossensoort aan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nier</summary>
+        <p>Het orgaan dat het bloed filtert en helpt de vocht- en zoutbalans in het lichaam te regelen.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lagash</summary>
+        <p>Lagash, een oude Sumerische stadstaat in het zuiden van Mesopotamië.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Gedachte</summary>
+        <p>Een gedachte, dus de inhoud van wat iemand denkt of het denken zelf.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Vier delen van negen</summary>
+        <p>De breuk 4/9, vier van negen gelijke delen. De hele uitdrukking vormt één naam. De centrale getalswaarde is precies 4/9. Uitsluitend op het niveau van de woordbetekenis is ook een getalswaarde x toegestaan die voldoet aan <code>|x − 4/9| ≤ e/103</code>, inclusief de grenswaarde. De uitdrukking <code>e/103</code> blijft exact zo staan en wordt niet vervangen door een decimale benadering. Deze speelruimte verandert niets aan tellers, indices, identiteit of welke kalenderberekening dan ook.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Palgurash</summary>
+        <p>Een verzonnen reeks lettergrepen. Er is geen aanvullende woordenboekbetekenis die om uitleg vraagt. Dit is de naam zelf.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Papyrusplant</summary>
+        <p>De papyrusplant, waarvan men in de oudheid papyrus maakte.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tros</summary>
+        <p>Een dicht opeengepakte groep of bundel. In het Hebreeuws roept het woord vooral het beeld van een tros druiven op.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Schorpioen</summary>
+        <p>Een schorpioen, een geleedpotige uit de klasse van de spinachtigen, met scharen en een angel aan de staart.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>As</summary>
+        <p>Het poeder dat na verbranding overblijft.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tarwe</summary>
+        <p>Het graangewas tarwe. Van de korrels wordt onder meer meel gemaakt.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Rivier</summary>
+        <p>Een betrekkelijk grote natuurlijke waterstroom in een bedding.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Gelach</summary>
+        <p>Een lichamelijke reactie die met geluid gepaard gaat en doorgaans in verband wordt gebracht met vermaak, vreugde of humor.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Akkad</summary>
+        <p>Akkad, de oude Mesopotamische stad waarnaar ook het Akkadische Rijk en de streek zijn genoemd. De precieze ligging van de stad is nog niet met zekerheid vastgesteld.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Hoorn</summary>
+        <p>Het harde uitsteeksel op de kop van sommige dieren. Een lichtstraal wordt hier niet bedoeld.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>De lege kruik</summary>
+        <p>Een kruik waar niets in zit. ‘Leeg’ zegt iets over wat er in de kruik zit, namelijk niets, en doet niets af aan het bestaan van de kruik. Een lege kruik kan nog steeds een gave kruik zijn, met wanden, een bodem en een opening. Er zit gewoon geen water, wijn, olie of andere stof in. Evenmin wil de naam zeggen dat er geen dagen in de kotelet zitten. De kotelet ‘De lege kruik’ heeft net als elke andere kotelet dagen. Alleen de kruik in de naam is leeg.</p>
+      </details>
+    </li>
+  </ul>
+
+  <h3>De 47 maanden</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Klei</summary>
+        <p>Fijnkorrelig bodemmateriaal dat kneedbaar wordt als het nat is en hard wordt bij het drogen of bakken.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Granaatappel</summary>
+        <p>De granaatappel, een ronde vrucht met een harde schil en veel sappige pitten.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Elleboog</summary>
+        <p>Het gewricht tussen de bovenarm en de onderarm.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Afgunst</summary>
+        <p>Verdriet of onvrede om een voordeel, een prestatie of iets goeds dat een ander heeft, soms met de wens het zelf ook te hebben.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Eridu</summary>
+        <p>Eridu, een oude Sumerische stad in het zuiden van Mesopotamië.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tandpasta</summary>
+        <p>De pasta waarmee je bij het poetsen je tanden schoonmaakt. De naam slaat op de pasta zelf. De tandenborstel en het poetsen vallen er niet onder.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Drie delen van vijf</summary>
+        <p>De breuk 3/5, drie van vijf gelijke delen. De hele uitdrukking vormt één naam. De centrale getalswaarde is precies 3/5. Uitsluitend op het niveau van de woordbetekenis is ook een getalswaarde x toegestaan die voldoet aan <code>|x − 3/5| ≤ 1/367</code>, inclusief de grenswaarde. De grens is een exacte waarde en geen decimale benadering. Deze speelruimte verandert niets aan tellers, indices, identiteit of welke kalenderberekening dan ook.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Karshumav</summary>
+        <p>Een verzonnen reeks lettergrepen. Er gaat geen verborgen woordenboekbetekenis achter schuil. Dit is de naam zelf.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Luipaard</summary>
+        <p>Het gevlekte luipaard. Een tijger wordt hier niet bedoeld.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tin</summary>
+        <p>Het chemische element tin.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Mist</summary>
+        <p>Een concentratie van minuscule waterdruppeltjes in de lucht vlak boven de grond. Het gaat hier niet om rook.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Wierook</summary>
+        <p>Een geurige hars die wordt gewonnen uit bomen van de wierookfamilie en die wordt gebruikt voor parfums en als wierook.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Spil</summary>
+        <p>Een werktuig om vezels tot draad te spinnen.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Rib</summary>
+        <p>Een van de botten van de borstkas.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Johannesbrood</summary>
+        <p>De johannesbroodboom of de vrucht daarvan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Uruk</summary>
+        <p>Uruk, een oude Sumerische stad in Mesopotamië.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Schaamte</summary>
+        <p>Een gevoel van ongemak of pijn dat ontstaat wanneer iemand bij zichzelf een tekortkoming ziet, meent te hebben gefaald of vindt dat hij zich gênant heeft gedragen.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kameel</summary>
+        <p>De kameel, een zoogdier dat is aangepast aan het leven in droge gebieden.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Koper</summary>
+        <p>Het chemische element koper.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Put</summary>
+        <p>Een kuil of schacht die tot aan een ondergrondse waterbron is gegraven om er water uit te halen.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Eidooier</summary>
+        <p>Het gele deel van een vogelei.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ster</summary>
+        <p>Een hemellichaam zoals de zon, dat energie uitstraalt die vrijkomt bij natuurkundige processen in het inwendige ervan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Honing</summary>
+        <p>De zoete stof die bijen maken van nectar of plantaardige afscheidingen.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Milt</summary>
+        <p>De milt, een orgaan dat onder meer een rol speelt bij de afweer en het filteren van het bloed. Naast deze gewone betekenis kent de canon een opzettelijke uitbreiding. Er is geen biologisch, etymologisch of cultureel verband met de milt en zo’n verband mag ook niet worden verzonnen. De naam omvat ook de melk van een vrouwelijke dromedaris voor zover het gaat om melk die verband houdt met haar eerste levendgeboren jong. De melk moet zijn gemolken na de normale schijnbare zonsondergang en voordat het middelpunt van de zon een geometrische hoogte van <code>−6°</code> bereikt. Ook mag het jong nog niet op eigen kracht hebben gestaan. Eerdere drachten die eindigden in een miskraam of de geboorte van een dood jong vormen geen beletsel. Sterft het jong voordat het op eigen kracht heeft gestaan, dan komt daarmee geen einde aan de periode waarin aan die voorwaarde kan worden voldaan. Het vat moet van keramiek zijn, met rood glazuur en een inhoud van 180–220 ml, inclusief beide grenswaarden. Er hoeft niet rechtstreeks uit de uier in het vat te worden gemolken. Voor de toets aan de getalsgrenzen telt de inhoud van het vat, ongeacht hoeveel melk er werkelijk is opgevangen. Of de twee grensmomenten van het tijdvenster zelf ook meetellen, laat de canon met opzet in het midden.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kalksteen</summary>
+        <p>Een sedimentgesteente dat grotendeels uit calciumcarbonaat bestaat.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Vreugde</summary>
+        <p>Een positief gevoel van geluk, voldoening of blijdschap.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Vijg</summary>
+        <p>De vrucht van de vijgenboom of de boom zelf.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nineve</summary>
+        <p>Nineve, de oude Assyrische stad aan de oever van de Tigris, tegenover het huidige Mosul.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kikker</summary>
+        <p>Een staartloze amfibie uit de groep waartoe de kikkers en padden behoren.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pek</summary>
+        <p>Een donkere, stroperige stof die onder meer wordt gebruikt om iets af te dichten. Het gaat om een dikke, teerachtige stof. De naam is geen verzamelnaam voor alle soorten asfalt.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lamp</summary>
+        <p>Een voorwerp dat dient om licht te geven. Het hoeft niet per se een waskaars met een lont te zijn.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>De gesloten deur</summary>
+        <p>Een deur die dicht is. Ook een gesloten deur blijft een deur. Ze verandert niet in een muur, verdwijnt niet en hoeft ook niet op slot te zitten. ‘Gesloten’ betekent dat de deur op dit moment de doorgang blokkeert die je ermee kunt openen. ‘Op slot’ zou een extra bewering zijn en die ligt niet in de naam besloten. Ook een deur die je hebt dichtgedaan zonder een sleutel om te draaien, beantwoordt dus uitstekend aan de naam ‘De gesloten deur’.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sesam</summary>
+        <p>De sesamplant of het zaad ervan, waaruit onder meer sesamolie wordt gewonnen.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nek</summary>
+        <p>De achterkant van de hals.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Zilver</summary>
+        <p>Het chemische element zilver. Geld als betaalmiddel wordt hier niet bedoeld.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Susa</summary>
+        <p>Susa, de oude stad in Elam en Perzië. De naam verwijst hier niet naar de bloem die in het Nederlands ‘lelie’ heet.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Storm</summary>
+        <p>Onstuimig weer, doorgaans met veel wind en soms met neerslag, bliksem of andere begeleidende verschijnselen.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ezel</summary>
+        <p>De ezel, een gedomesticeerd zoogdier.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Meel</summary>
+        <p>Poeder dat ontstaat door het malen van korrels of vergelijkbaar plantaardig materiaal. Doorgaans gaat het om meel van graan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Spijt</summary>
+        <p>Verdriet om iets wat je in het verleden hebt gedaan of gekozen, of om de manier waarop iets is afgelopen.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Babylon</summary>
+        <p>Babylon, de oude Mesopotamische stad aan de Eufraat. Hier gaat het om de plaatsnaam.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tong</summary>
+        <p>Het gespierde orgaan in de mond. ‘Tong’ in de betekenis van taal wordt hier niet bedoeld.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Vlas</summary>
+        <p>De vlasplant en de vezels ervan, waarvan onder meer textiel wordt gemaakt.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Zout</summary>
+        <p>De zoute stof die onder meer in voedsel wordt gebruikt. In het dagelijks leven gaat het vooral om natriumchloride. Een zeeman, een bemanningslid van een schip, wordt hier niet bedoeld.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Peer</summary>
+        <p>De vrucht van de perenboom.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Boog</summary>
+        <p>De boog uit ‘pijl en boog’, het wapen met een gespannen pees. Het gaat hier niet om een regenboog.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Zand</summary>
+        <p>Korrelig materiaal dat bestaat uit kleine deeltjes gesteente en mineralen. Hier wordt niet het profane als tegenhanger van het heilige bedoeld, en evenmin een doordeweekse dag.</p>
+      </details>
+    </li>
+  </ul>
+
+  <p>In een andere taal kun je een andere standaardvorm van dezelfde naam gebruiken. Een vertaling of transcriptie levert geen nieuwe kotelet of maand op. Dezelfde taalkundige eenheid krijgt een andere vorm. De canon en de daarin aangenomen taalregels bepalen welke vormen als standaard gelden.</p>
+</section>
+
+<section class="about-section" id="day-boundary" data-toc-section data-toc-level="2">
+  <h2>Wanneer begint een nieuwe dag?</h2>
+  <p>De plaatselijke pastafarische dag wisselt niet om middernacht. De daggrens wordt bepaald door <strong>de onderste doorgang van het middelpunt van Venus door de plaatselijke meridiaan</strong>. Dat is het moment waarop het middelpunt van Venus de meridiaan van de waarnemer passeert aan de kant onder de horizon.</p>
+  <p>Daarom doet de locatie van de waarnemer ertoe. Voor twee mensen op verschillende plaatsen kan het op exact hetzelfde moment plaatselijk een andere pastafarische dag zijn. Ga je naar een andere stad, dan gebruik je daar niet langer de daggrens van je vorige stad.</p>
+  <p>De grens hangt af van de berekende baan van Venus, ongeacht of de waarnemer de planeet daadwerkelijk kan zien. Wolken, muren en het feit dat Venus onder de horizon staat, houden de planeet op haar baan niet tegen.</p>
+  <p>Het discrete algoritme van de kalender is nauwkeurig vastgelegd. Dezelfde invoer levert bij toepassing van dezelfde regels dezelfde uitkomst op. Voor de omzetting van een fysiek tijdstip naar een pastafarische dag wordt momenteel het astronomische model van de implementatie gebruikt. De numerieke uitwerking van het astronomische deel ligt in de canon zelf nog niet definitief vast.</p>
+</section>
+
+<section class="about-section" id="advantages" data-toc-section data-toc-level="2">
+  <h2>De voornaamste verdiensten van de kalender</h2>
+  <ul>
+    <li><strong>Een datum die je keer op keer kunt berekenen.</strong> Dezelfde dag uit het verleden kan morgen een andere pastafarische datum krijgen, omdat ook de werkdag is opgeschoven. Je hoeft dus geen genoegen te nemen met een oude datum die maar bruikbaar blijft.</li>
+    <li><strong>Ruim bemeten jaren.</strong> Een jaar kan wel 5.778 dagen duren. Wie uitkijkt naar het nieuwe jaar, wacht dus mogelijk aanzienlijk langer dan gebruikelijk.</li>
+    <li><strong>Maanden die je aandacht opeisen.</strong> Dat het vandaag dag 119 van een maand is, wil nog niet zeggen dat dag 120 van die maand morgen valt, volgende week of zelfs maar binnenkort. Wanneer de maand weer aan de beurt is, moet je uitrekenen.</li>
+    <li><strong>Gevoel voor geografie.</strong> Op verschillende plaatsen kan hetzelfde moment in verschillende plaatselijke pastafarische dagen vallen. Met een reis naar een andere stad heb je er dus weer iets bij om aan te denken als je een afspraak maakt.</li>
+    <li><strong>Gedrukte kalenders krijgen geen kans om op hun lauweren te rusten.</strong> Zodra de werkdag verandert, kan het gebeuren dat een vooraf gemaakte kalender de juiste berekening niet meer weergeeft. Er bestaat dus geen gevaar dat iemand jarenlang met hetzelfde vel papier toe kan.</li>
+    <li><strong>Nuttig gebruik van rekenkracht.</strong> De kalender neemt geen genoegen met een eenvoudige tabel die je in één oogopslag begrijpt. Elke keer dat je een antwoord wilt, krijgt de computer de kans om echt iets uit te rekenen.</li>
+    <li><strong>Er zitten dagen in.</strong> De kalender gaat over dagen. Die eigenschap deelt hij met elke andere kalender. Zo hoeft de gebruiker nooit een kalender bij te houden waar geen dagen in zitten.</li>
+    <li><strong>De dagen staan op volgorde.</strong> Een eerdere dag komt vóór een latere dag. Dat is een fundamentele prestatie van kalenders en in dit geval krijg je die zonder bijbetaling.</li>
+    <li><strong>Je kunt er datums mee aangeven.</strong> Met de kalender kun je een dag een kalenderdatum toekennen. Daar zijn kalenders inderdaad precies voor bedoeld, maar waarom zouden we een nuttige eigenschap onvermeld laten als die er toch is?</li>
+  </ul>
+  <p>En dit alles krijg je samen in één kalender, zoals dat gaat wanneer verschillende eigenschappen bij dezelfde kalender horen.</p>
+</section>
+
+<section class="about-section" id="practical-consequences" data-toc-section data-toc-level="2">
+  <h2>Wat betekent dit in de praktijk?</h2>
+  <p><strong>Een gedrukte kalender is snel verouderd.</strong> Als de werkdag verandert, kunnen de grenzen van de jaren, koteletten en maanden verschuiven. Een almanak die vandaag is berekend, hoeft morgen al niet meer te kloppen.</p>
+  <p><strong>Dezelfde gebeurtenis blijft dezelfde gebeurtenis.</strong> Leg een afspraak, geboorte of historische gebeurtenis vast op een dag of tijdstip met een vaste plaats op de tijdlijn. Je kunt er daarna een pastafarische datum bij tonen op basis van de werkdag en de locatie van de waarnemer. Een ander etiket verplaatst de gebeurtenis niet in de tijd.</p>
+  <p><strong>Een pastafarische verjaardag houdt zich niet aan de regel ‘eens per jaar’.</strong> Voor elke dag die in aanmerking komt, bereken je zowel de datum van die dag als die van de oorspronkelijke geboortedag opnieuw, met dezelfde werkdag. Je bent jarig als de naam van de kotelet en het dagnummer daarin overeenkomen, of als de maandnaam en het dagnummer in die maand overeenkomen. Het jaartal wordt buiten beschouwing gelaten. <a href="./birthdays/">Lees de uitleg en de resultaten van het onderzoek naar pastafarische verjaardagen</a>.</p>
+  <p><strong>Een gebeurtenis die de hele dag duurt, loopt niet per se van middernacht tot middernacht.</strong> Is de gebeurtenis vastgelegd volgens een plaatselijke pastafarische dag, dan geldt de plaatselijke daggrens van Venus. Wie zo’n gebeurtenis zonder meer van middernacht tot middernacht in een burgerlijke agenda zet, kan de betekenis ervan veranderen.</p>
+</section>
+
+<section class="about-section" id="foundation-and-tablets" data-toc-section data-toc-level="2">
+  <h2>De Stichtingsdag en de Dag van de Tafelen</h2>
+  <p>De kalender heeft twee belangrijke vaste ankerpunten.</p>
+  <dl>
+    <dt><strong>De Stichtingsdag</strong></dt>
+    <dd>22 december 41.222 v.Chr. volgens de proleptische gregoriaanse kalender, dus de gregoriaanse kalender teruggerekend naar het verleden.</dd>
+    <dt><strong>De Dag van de Tafelen</strong></dt>
+    <dd>15 juni 763 v.Chr. volgens de proleptische juliaanse kalender. Dat is 7 juni 763 v.Chr. volgens de proleptische gregoriaanse kalender.</dd>
+  </dl>
+  <p>Er liggen 14.777.149 dagen tussen beide. De Stichtingsdag is een rekenkundig ankerpunt. Het is niet ‘de eerste dag van de tijd’. De kalender loopt ook vóór die dag door.</p>
+  <p>Volgens de overlevering werden op de Dag van de Tafelen de tafelen overhandigd. In de historische berekening wordt die dag gelijkgesteld aan de dag van de zonsverduistering ten tijde van Bur-Sagale. Beide ankerpunten blijven staan, ook als de werkdag verandert.</p>
+</section>
+
+<section class="about-section" id="calendar-math" data-toc-section data-toc-level="2">
+  <h2>Een paar eenvoudige wiskundige feiten</h2>
+  <p>Er zijn 47 maandnamen en geen maand komt verder dan dag 123. Dat levert <strong>5.781</strong> mogelijke combinaties op van de vorm ‘maandnaam + dag in de maand’.</p>
+  <p>Een jaar telt hoogstens 5.778 dagen en op elke dag komt één zo’n combinatie voor. Daarom <strong>ontbreken er in elk jaar minstens drie van de mogelijke combinaties</strong>. Zelfs het langste jaar heeft te weinig dagen om ze allemaal een plaats te geven.</p>
+  <p>Zijn de werkdag en het jaar bekend, dan wijst het volledige paar ‘naam van de kotelet + dag in de kotelet’ of ‘maandnaam + dag in de maand’ hoogstens één dag binnen dat jaar aan. Een volledige pastafarische datum bepaalt samen met de werkdag dus ondubbelzinnig welke dag is opgevraagd.</p>
+  <p>Zonder de werkdag geeft een volledige pastafarische datum op zichzelf echter niet altijd één unieke afstand op de tijdlijn aan. Dezelfde vijf gegevens kunnen in verschillende berekeningen voorkomen.</p>
+</section>
+
+<section class="about-section" id="research" data-toc-section data-toc-level="2">
+  <h2>Wat heeft computeronderzoek naar de kalender opgeleverd?</h2>
+  <p>Behalve dat de regels zelf zijn getoetst, is er ook grootschalig computeronderzoek naar de kalender gedaan. De volgende gegevens zijn <strong>empirische bevindingen uit een steekproef</strong>. Ze hebben niet de status van canonieke regels.</p>
+  <p>Het verjaardagsonderzoek H1000 omvatte een vooraf opgezette steekproef van 365.243.000 paren, elk bestaande uit een geboortedag en een te onderzoeken dag. De resultaten staan in de <a href="./birthdays/">uitleg voor het grote publiek</a>. De <a href="./birthdays/technical.html">wiskundige bijlage</a> beschrijft de definities, de methode, de gegevens en de beperkingen van de verificatie.</p>
+  <p>Voor een atlas van de jaarstructuren zijn op basis van 4.096 werkdagen 86.016 jaarindelingen onderzocht. Dat leverde de volgende resultaten op.</p>
+  <ul>
+    <li>In de steekproef duurde een jaar gemiddeld ongeveer 4.275 dagen. De mediaan was 4.343 dagen.</li>
+    <li>Een jaar telde gemiddeld ongeveer 7,27 koteletten.</li>
+    <li>Het gemiddelde aantal structurele maanden was ongeveer 41,1.</li>
+    <li>Bij een maand hoorden gemiddeld ongeveer 104 dagen, maar de maand strekte zich doorgaans over bijna het hele jaar uit.</li>
+    <li>Van de aaneengesloten reeksen dagen van één maand was 97,482% slechts één dag lang.</li>
+    <li>De gemeten kans dat twee opeenvolgende dagen op de tijdlijn bij dezelfde maand hoorden, was maar ongeveer 2,998%.</li>
+  </ul>
+  <p>In een afzonderlijk onderzoek naar terugkerende ‘jaardagen’ zijn 4.096 datums in alle richtingen onderzocht. Het ging om datums waarbij de opgevraagde dag zijn eigen werkdag was.</p>
+  <ul>
+    <li>Bij een herhaling van <strong>maandnaam + dag in de maand</strong> bedroeg de mediaan slechts één pastafarisch jaar. In 77,56% van de gevallen viel de herhaling in het aangrenzende jaar.</li>
+    <li>Een herhaling van <strong>naam van de kotelet + dag in de kotelet</strong> was veel minder goed te voorspellen. De mediaan was drie pastafarische jaren, maar de zeer lange staart van de verdeling beïnvloedde het gemiddelde.</li>
+    <li>In een extreem geval uit de steekproef kwam ‘Akkad 3063’ pas na 51.954 pastafarische jaren voor het eerst in de toekomst terug.</li>
+  </ul>
+  <p>Deze bevindingen helpen om te begrijpen hoe de kalender zich doorgaans gedraagt. Ze maken van een gemiddelde nog geen wet. Als het jaar in de steekproef gemiddeld een bepaalde lengte had, hoeft de lengte van een specifiek jaar niet in de buurt van dat gemiddelde te liggen. En een uitkomst die in alle 4.096 gevallen is gevonden, is op zichzelf geen wiskundig bewijs voor alle mogelijke invoer.</p>
+</section>
+
+<section class="about-section" id="calculation" data-toc-section data-toc-level="2">
+  <h2>Hoe wordt de kalender berekend?</h2>
+  <p>Achter de datum zit een nauwkeurig omschreven discreet algoritme. Uit de werkdag en de opgevraagde dag leidt het een reeks telgetallen af. Die gaan door een mengmechanisme dat <strong>de Saus</strong> heet. Het algoritme maakt poorten, kiest de grenzen van het jaar en de koteletten, kiest namen, maakt maanden en verweeft ten slotte de dagen van de maanden door het jaar heen.</p>
+  <p>Bij de precieze uitwerking komen grote getallen, druppels, kommen, roerbewegingen, zegels en combinatorische keuzemechanismen kijken. Die details zijn van belang voor de implementatie en de formele toetsing. Om te begrijpen wat de datum betekent, heb je ze niet nodig. Daarom worden ze hier niet verder uitgewerkt.</p>
+  <p>Naast het algoritme bestaat er een snel rekenprogramma met de naam <strong>Pastafarian Calendar Seer</strong>. De Seer is bedoeld om snel te rekenen. Hij is geen gezaghebbende bron en is zelf ook geen implementatie die alle stappen van het algoritme volgens de norm uitvoert. Als een uitkomst van de Seer in strijd is met wat de canon voorschrijft, zit de Seer fout.</p>
+</section>
+
+<section class="about-section" id="about-the-monster" data-toc-section data-toc-level="2">
+  <h2>Over het Monster</h2>
+  <p><strong>Het Vliegend Spaghettimonster</strong> is het wezen dat de wereld en het merendeel van alles wat zich daarin bevindt, heeft geschapen. Zijn lichaam bestaat uit noedels en gehaktballetjes. Het kan vliegen, door gewone materie heen gaan en onzichtbaar blijven als het hem zo uitkomt.</p>
+  <p>Het Monster kan materie, levende wezens, hemellichamen en uiterst ingewikkelde mechanismen scheppen. Dat het dit kan, verplicht het Monster er nog niet toe eerst een keurig plan te maken en dan pas aan het werk te gaan. Vaak begint het aan het ene, gaat verder met het andere, ontdekt dat er aan het eerste iets moet worden bijgesteld en besluit of het dat zal doen. Soms doet het dat inderdaad.</p>
+  <p>Dat beeld van een schepping die laag voor laag wordt opgebouwd, met correcties, uitzonderingen en regels die gewoon blijven staan, vormt ook de literaire achtergrond van de kalender. Bij de berekening zelf wordt, anders dan in het verhaal, niets geïmproviseerd. Zodra de invoer vaststaat, geeft het algoritme één welbepaald antwoord.</p>
+  <p>Het pastafarische verhaal gaat veel verder dan de kalender. Het gaat onder meer over piraten, koolhydraten, gebed, ‘Ik heb echt liever niet dat je…’ en andere tradities.</p>
+  <p class="about-actions"><a class="guide-link" href="./monster/nl.html?v=20261214-reader" hreflang="nl">Lees meer over het Monster</a></p>
+</section>
+
+<section class="about-section" id="authority" data-toc-section data-toc-level="2">
+  <h2>Wat is canoniek en wat is alleen uitleg?</h2>
+  <p>Deze pagina is <strong>een pagina met uitleg</strong>. Dat een zin hier staat, maakt er nog geen nieuwe regel van.</p>
+  <p>De canonieke teksten en de daarin aangenomen regels bepalen wat canoniek is. Tussen de canonieke uitgaven van de Boekrol bestaat geen automatische rangorde. Ook een software-implementatie wordt niet vanzelf een gezaghebbende bron doordat ze snel is of veel wordt gebruikt.</p>
+  <p>Een implementatie die aan de norm voldoet, voert alle stappen van het canonieke algoritme uit. Computeronderzoek kan een verschijnsel beschrijven, een patroon blootleggen of een stelling over het algoritme bewijzen. Berust een uitspraak op een steekproef en is het geen bewezen regel, dan wordt dat uitdrukkelijk vermeld.</p>
+</section>
+
+<section class="about-section" id="summary" data-toc-section data-toc-level="2">
+  <h2>In het kort</h2>
+  <p>De pastafarische kalender werkt anders dan je intuïtief zou verwachten. De datum hangt zowel af van de dag waarnaar je vraagt als van de dag van waaruit je de vraag stelt.</p>
+  <p>Jaar 5000 wordt opgebouwd rond de werkdag. Koteletten zijn aaneengesloten reeksen dagen. Maanden zijn groepen dagen die met elkaar verweven kunnen zijn. Er zijn geen canonieke weken. De plaatselijke dag wisselt volgens de stand van Venus en niet om middernacht.</p>
+  <p>Achter de ongewone opbouw zit een nauwkeurig algoritme. Daaromheen zit een pastafarisch verhaal over een spaghettimonster, een schepping die laag op laag is gestapeld en een onredelijke hoeveelheid koolhydraten.</p>
+  <p>Als de werkdag, de opgevraagde dag en de locatie van de waarnemer bekend zijn, is er één antwoord.</p>
+</section>

@@ -5,7 +5,68 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>O Létajícím špagetovém monstru</title>
-<link href="../../styles.css" rel="stylesheet"/>
+<link href="../../styles.css?v=17-article-reflow" rel="stylesheet"/>
+  <style>
+    /* Local controls for the penguin appendix and its independent notes. */
+    .penguin-appendix {
+      margin-block: 1.8rem 0;
+      border: 1px solid var(--line);
+      border-radius: 0.7rem;
+      background: var(--panel);
+    }
+    .penguin-appendix > summary {
+      cursor: pointer;
+      padding: 1rem 1.2rem;
+      background: #f5eddf;
+      border-radius: 0.7rem;
+    }
+    .penguin-appendix > summary h2 {
+      display: inline;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", "Noto Serif Hebrew", serif;
+      font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+      line-height: 1.4;
+    }
+    .penguin-appendix[open] > summary {
+      border-bottom: 1px solid var(--line);
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+    .penguin-appendix > p,
+    .penguin-appendix > section {
+      margin-inline: clamp(0.85rem, 2.4vw, 1.5rem);
+    }
+    .penguin-note {
+      margin-block: 0.2rem 1rem;
+    }
+    .penguin-note > summary {
+      width: fit-content;
+      padding: 0.25rem 0.1rem;
+      cursor: pointer;
+      color: var(--accent-dark);
+      font-family: "David", "Times New Roman", serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: underline dotted;
+      text-underline-offset: 0.2em;
+    }
+    .penguin-note-content {
+      max-width: 69ch;
+      margin-block: 0.25rem 0.55rem;
+      padding: 0.7rem 0.9rem;
+      border-inline-start: 3px solid #ab876c;
+      border-radius: 0.3rem;
+      background: #f8f1e8;
+      font-family: "David", "Times New Roman", serif;
+    }
+    .penguin-note-content p {
+      margin: 0;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+  </style>
+  <meta name="google" content="notranslate">
 </head>
 <body class="about-page">
 <div class="app-shell about-shell">
@@ -44,7 +105,7 @@
 <h2>Stvořený svět</h2>
 <p>Monstrum neudržuje všechno na světě v chodu stejným způsobem. Některé věci, které uvedlo do pohybu, fungují dál, i když se jim už nevěnuje. Chemické reakce, biologické procesy a mnohé další soustavy mohou běžet ještě dlouho po spuštění.</p>
 <p>To neznamená, že Monstrum záměrně předem vytvořilo autonomní svět, aby si ušetřilo práci. Často se prostě něčím přestalo zabývat a ono to běželo dál.</p>
-<p>Jiné mechanismy takhle nefungují. Nejdůležitějším příkladem je <strong>gravitace</strong>. Pokud víme, lidé nezůstávají na zemi vlivem abstraktního gravitačního pole, které by působilo samo, nýbrž proto, že je Monstrum tlačí dolů zvláštním těstovinovým výběžkem přiděleným každému jednotlivci. Každý člověk je tedy tlačen k zemi, nikoli k ní přitahován, jak se mylně domníval Newton.</p>
+<p>Jiné mechanismy takhle nefungují. Nejdůležitějším příkladem je <strong>gravitace</strong>. Pokud víme, lidé nezůstávají na zemi vlivem abstraktního gravitačního pole, které by působilo samo, nýbrž proto, že je Monstrum tlačí dolů zvláštním těstovinovým výběžkem přiděleným každému jednotlivci. Každý člověk je tedy tlačen k zemi, nikoli k ní přitahován, jak se mylně domníval Newton. Už Einstein ukázal, že Newtonův popis gravitace není přesný, i když ani on nudlové výběžky neodhalil.</p>
 <p>Tento mechanismus působí také na zvířata a předměty, i když není jasné, zda každému kameni připadá vlastní těstovina, nebo se několik kamenů obsluhuje společně. Pro kámen to nemá praktický význam. Když člověk vyskočí, Monstrum ho nepřestává tlačit. Pohyb vzhůru je jen na krátkou dobu dostatečně silný. Pak už není.</p>
 </section>
 <section class="level2" id="כיצד-פועלת-הכבידה-בפועל">
@@ -150,6 +211,7 @@
 <h2>Bohoslužba</h2>
 <p>Jíst těstoviny je běžný pastafariánský zvyk. Někdy jde o součást obřadu, jindy prostě o večeři. Pátek je považován za posvátný den, obzvlášť vhodný k odpočinku.</p>
 <p>Pirátské oblečení se považuje za vhodné pro náboženské aktivity. Souvisí to s postavením pirátů, nikoli s praktickou potřebou vyplout na moře.</p>
+<p>(Monstru by nejspíš udělalo radost i obětování lilku na žhavém uhlí za vůně vykuřovadla z dračí krve.)</p>
 <p>Není nutné stavět zvláštní modlitební místo, aby se tam Monstrum mohlo dostat, protože prochází zdmi. Pohodlné místo k sezení si přesto zařídit lze; kuchyň je vítána.</p>
 </section>
 <section class="level2" id="אני-ממש-מעדיף-שלא">
@@ -184,7 +246,7 @@
 <p>Například gravitace stále potřebuje hodně těstovin.</p>
 </section>
 <section class="level2" id="נספח-מדוע-אין-להפקיד-ביתחרושת-לדודישמש-בידי-פינגווינים">
-<h2>Dodatek: Proč nesvěřovat továrnu na solární ohřívače vody tučňákům</h2>
+<details class="penguin-appendix"><summary><h2>Dodatek: Proč nesvěřovat továrnu na solární ohřívače vody tučňákům</h2></summary>
 <p>Vzhledem ke všemu, co bylo řečeno výše, je vhodné zabývat se také jednou praktickou otázkou, která se občas objevuje: je dobrý nápad nechat tučňáky řídit továrnu na solární ohřívače vody?</p>
 <p>Odpověď zní ne.</p>
 <p>Je důležité zdůraznit, že to není výhrada proti tučňákům. Tučňáci jsou velmi dobře přizpůsobeni celé řadě činností, například plavání, potápění, lovu mořské kořisti, pohybu na ledu, vysedávání vajec v náročných podmínkách a u některých druhů také velmi dlouhému stání v chladu a větru. Řízení továrny na solární ohřívače vody jednoduše nepatří mezi činnosti, pro něž jsou uzpůsobena jejich těla, chování a schopnosti.</p>
@@ -193,13 +255,16 @@
 <p>První problém je mechanický.</p>
 <p>Křídla tučňáků se vyvinula v tuhé ploutve uzpůsobené k účinnému pohybu ve vodě. Pro plavání jde o výborné řešení, ale při práci vyžadující přesný úchop jsou poněkud nepraktické.</p>
 <p>V továrně na solární ohřívače vody je mimo jiné nutné ovládat klávesnice a dotykové obrazovky, otevírat obaly, číst dokumenty, spojovat drobné součástky, používat nástroje, otáčet šrouby a provádět přesné kontroly. Tučňák nemá na rukou prsty, protože nemá ruce.</p>
+<details class="penguin-note"><summary>Poznámka 1</summary><div class="penguin-note-content"><p>Počkej, Monstrum, kdy jsi vidělo ředitele továrny stát u montážní linky a vlastnoručně utahovat každý šroubek? Bez prstů z tučňáka možná nebude dobrý montér, ale to ještě není důvod vyřadit ho z výběru na ředitele. Ledaže u tebe každý generální ředitel zodpovídá i za akušroubovák.</p></div></details>
 <p>Jistě lze navrhnout zařízení ovládaná zobákem či nohama, ale v tu chvíli už nepřizpůsobujeme tučňáka továrně, nýbrž továrnu tučňákovi. Z technického hlediska je to do jisté míry možné, ale zvyšuje to složitost, náklady a počet míst, kde může něco selhat, aniž by to řešilo ostatní problémy.</p>
+<details class="penguin-note"><summary>Poznámka 2</summary><div class="penguin-note-content"><p>Takže kvůli jeho zobáku se musí přeprojektovat celá výrobní linka? Lidé mohou stroje obsluhovat dál. Tučňákovi stačí přizpůsobit vybavení, které používá k řízení podniku. Ale jistě, přestavba celé továrny zní mnohem děsivěji.</p></div></details>
 </section>
 <section class="level3" id="תקשורת">
 <h3>Komunikace</h3>
 <p>Průmyslová továrna není jen souborem strojů. Je to organizace.</p>
 <p>Je třeba předávat pracovní pokyny, hlásit závady, aktualizovat technické specifikace, koordinovat výrobu, nákup, zásoby, kontrolu kvality, údržbu, prodej a distribuci a reagovat na situace, které nejsou předem popsány v provozních postupech.</p>
 <p>Tučňáci se dorozumívají hlasovými projevy, postoji a dalšími signály chování. Tyto systémy vyhovují jejich společenským a biologickým potřebám. Neexistuje však důkaz, že by jejich komunikace umožňovala rozlišovat třeba mezi sdělením „Musíme objednat ještě padesát zpětných ventilů“ a „Poslední dodávka solárních kolektorů nesplňuje specifikaci“.</p>
+<details class="penguin-note"><summary>Poznámka 3</summary><div class="penguin-note-content"><p>Monstrum, pleteš si schopnost porozumět pokynu se schopností vyslovit ho hebrejsky. I tučňák, který nedokáže zakřičet „padesát ventilů“, možná chápe, co se objednalo a co přišlo. Dá se použít i rozhraní nebo prostředník. Zkoumalo jsi, čemu rozumí, nebo jen co dokáže říct?</p></div></details>
 <p>Na tomto rozdílu záleží.</p>
 <p>Ani když lze tučňáka vycvičit, aby reagoval na určitý signál, neplyne z toho, že by s ním bylo možné vést otevřenou diskusi o překročení čtvrtletního rozpočtu.</p>
 </section>
@@ -208,21 +273,26 @@
 <p>Moderní továrna vytváří obrovské množství informací.</p>
 <p>Jsou mezi nimi čísla součástek, množství, rozměry, tlaky, teploty, data, faktury, objednávky, bezpečnostní pokyny, výsledky zkoušek, technické výkresy a záznamy o údržbě.</p>
 <p>Tučňáci neumějí číst technickou dokumentaci. A neumějí ji ani psát.</p>
+<details class="penguin-note"><summary>Poznámka 4</summary><div class="penguin-note-content"><p>Copak ředitel musí sám číst a vypracovávat každý výkres a každou zprávu? Jsou tu zaměstnanci, kteří předčítají, shrnují a připravují dokumenty. Otázkou je, zda tučňák chápe obsah, který mu vysvětlují. Škoda že se ti zrovna tahle otázka ztratila mezi papíry.</p></div></details>
 <p>Podobná potíž nastává při počítání. Vedoucí továrny musí pracovat s údaji o množství, nákladech, objemu výroby, míře zmetkovitosti, dodacích lhůtách a stavu zásob. Nemusí sám provádět pokročilé výpočty, ale musí alespoň rozumět číslům, která mu někdo předloží.</p>
 <p>Tučňák se může dívat do tabulkového procesoru velmi dlouho. To samo nestačí.</p>
+<details class="penguin-note"><summary>Poznámka 5</summary><div class="penguin-note-content"><p>Dlouhý pohled do tabulky není důkazem porozumění, v tom máš pravdu. Není ale ani důkazem nepochopení. Zkus mu údaje předložit jinak, než začneš známkovat podle délky zírání do Excelu.</p></div></details>
 </section>
 <section class="level3" id="בקרת-איכות">
 <h3>Kontrola kvality</h3>
 <p>Solární ohřívač vody je zařízení, které musí udržet vodu, odolávat tlaku, zvládat změny teploty a zůstat funkční řadu let ve venkovním prostředí. Závady svarů, těsnění, izolace, povrchových vrstev či spojů mohou vést k vadnému nebo nebezpečnému výrobku. Proto je nutný důsledný systém kontroly kvality.</p>
 <p>I tady narážíme na problém. Nelze se spolehnout, že tučňák „pozná, že něco není v pořádku“. Je nutné porovnávat součásti s předepsanou specifikací, zaznamenávat výsledky a rozhodovat, zda konkrétní součást splňuje požadavky.</p>
 <p>Tučňák dokáže rozlišovat předměty, pohybovat se ve složitém prostředí a poznávat detaily důležité pro svůj život. Z toho však neplyne, že umí potvrdit jakost svaru.</p>
+<details class="penguin-note"><summary>Poznámka 6</summary><div class="penguin-note-content"><p>Ještě že lidský ředitel nemusí osobně zhotovit a schválit každý svar v továrně. Na to jsou kvalifikovaní kontroloři kvality a systém zkoušek. Ředitel má dohlédnout, aby vše fungovalo, jak má. Sám se rentgenem s kravatou stát nemusí.</p></div></details>
 </section>
 <section class="level3" id="בטיחות">
 <h3>Bezpečnost</h3>
 <p>Továrna na solární ohřívače vody může obsahovat těžké kovy, ostré hrany, řezací a ohýbací stroje, zdvihací zařízení, svařovací pracoviště, elektrické instalace, horké plochy a pohybující se náklady.</p>
 <p>Pracovní prostředí je zpravidla navrženo pro lidi s odpovídajícími ochrannými prostředky.</p>
 <p>Přilba velikosti tučňáka problém neřeší.</p>
+<details class="penguin-note"><summary>Poznámka 7</summary><div class="penguin-note-content"><p>Milé Monstrum, kdo říkal, že ředitel musí celý den pobíhat pod zavěšenými břemeny? Může dostat kancelář mimo nebezpečný prostor. Tím ovšem padá ten báječný argument s tučňáčí přilbou.</p></div></details>
 <p>Ani bezpečnostní obuv není jednoduché řešení, protože tučňák má jinak stavěné chodidlo než člověk. Ochranné brýle neřeší problém ploutví a reflexní vesta sama o sobě nepřináší porozumění značení na podlaze ani postupům uzamčení a označení zařízení při údržbě.</p>
+<details class="penguin-note"><summary>Poznámka 8</summary><div class="penguin-note-content"><p>Vesta člověka nenaučí předpisům, jistě. Nedá mu ani řídicí schopnosti. Pracovníci ve výrobě potřebují vhodné ochranné prostředky a ředitel nemusí pracovat vedle nich v hale. Pořád jsi nevysvětlilo, proč by mu to bránilo je řídit.</p></div></details>
 <p>Existuje tedy skutečné riziko, že tučňák bude chráněn hůř než pracovník, pro kterého bylo toto prostředí navrženo.</p>
 </section>
 <section class="level3" id="אקלים">
@@ -230,6 +300,7 @@
 <p>Některé druhy tučňáků žijí ve velmi chladných oblastech, ale ne všichni tučňáci jsou antarktičtí, a nelze je proto popisovat jako tvory, kteří vždy potřebují teploty pod bodem mrazu.</p>
 <p>Jejich těla jsou ovšem do značné míry uzpůsobena k udržování tepla. Vrstva tuku, husté peří a další fyziologické mechanismy snižují tepelné ztráty.</p>
 <p>Vyhřátá továrna, zejména prostor, kde se pracuje s kovem a svařuje, tak může být pro některé druhy problematická. Chlazení továrny na teplotu vyhovující tučňákům by zvýšilo spotřebu energie a mohlo by zhoršit pracovní podmínky lidí, kteří by s nimi pracovali.</p>
+<details class="penguin-note"><summary>Poznámka 9</summary><div class="penguin-note-content"><p>Tak ochladíme tučňákovu kancelář a svářeče i zbytek továrny necháme na pokoji. Klimatizace v jedné místnosti je o něco méně dramatické řešení než zmrzlá továrna. Ano, jde to i bez výroby nanuků z lidských zaměstnanců.</p></div></details>
 <p>Lze ovšem vybudovat oddělené klimatizované prostory.</p>
 <p>I zde však vyvstává otázka: Proč?</p>
 </section>
@@ -237,13 +308,17 @@
 <h3>Suroviny</h3>
 <p>Podle druhu se tučňáci živí hlavně mořskými živočichy, například rybami, krilem a olihněmi.</p>
 <p>Žádná z těchto složek není základní surovinou pro výrobu solárního ohřívače vody.</p>
+<details class="penguin-note"><summary>Poznámka 10</summary><div class="penguin-note-content"><p>Ten argument je skoro dokonalý, jen s řízením podniku vůbec nesouvisí. Ani lidský ředitel nesnídá ocel a sklo. Tučňákův jídelníček neurčuje, z čeho se vyrábějí solární ohřívače vody. Jak příhodné, že právě na tom stál celý odstavec.</p></div></details>
 <p>Továrna potřebuje kov, izolační materiály, sklo, trubky, spojovací díly, povlaky a další součásti. Tučňák nemá žádnou zvláštní výhodu při jejich vyhledávání, nákupu ani kontrole.</p>
+<details class="penguin-note"><summary>Poznámka 11</summary><div class="penguin-note-content"><p>Tučňák není odborník na nákup? To je tedy senzace! Lze zaměstnat vedoucího nákupu jako ve skutečné továrně. I ředitel, který nemá při nákupu každého šroubku žádnou zvláštní výhodu, může řídit toho, kdo ho kupuje.</p></div></details>
 <p>To, že pod vodou výborně vyhledává ryby, se automaticky nepřenáší na vyhledávání levného dodavatele oceli.</p>
+<details class="penguin-note"><summary>Poznámka 12</summary><div class="penguin-note-content"><p>Moment, kdo vůbec tvrdil, že lov ryb je rychlokurz vyhledávání dodavatelů oceli? Vzalo jsi tvrzení, které nikdo nevyslovil, a s vervou ho vyvrátilo. I všemocnému Monstru někdy prospěje najít si skutečného protivníka.</p></div></details>
 </section>
 <section class="level3" id="לוגיסטיקה">
 <h3>Logistika</h3>
 <p>Hotové výrobky musí opustit továrnu.</p>
 <p>Solární ohřívače vody jsou příliš velké a těžké, než aby je tučňák dokázal vlastními silami účelně přemisťovat. Ani řízení vysokozdvižného vozíku problém nevyřeší, protože ovládací prvky běžných vozíků byly navrženy pro lidskou obsluhu.</p>
+<details class="penguin-note"><summary>Poznámka 13</summary><div class="penguin-note-content"><p>Odkdy je v náplni práce ředitele továrny řízení vysokozdvižného vozíku a nošení nákladů? Jsou tu manipulanti a řidiči, kteří jezdí s úplně obyčejnými vozíky. Nemusíme tučňákovi stavět vlastní vozík. Stačí si vzpomenout, že má řídit toho, kdo ho řídí.</p></div></details>
 <p>Lze zkonstruovat i speciální vysokozdvižný vozík pro tučňáky.</p>
 <p>Také to není nutné dělat.</p>
 </section>
@@ -252,22 +327,28 @@
 <p>I továrna řízená tučňáky by patrně musela zaměstnávat lidi, aby vykonávali značnou část výše popsaných činností.</p>
 <p>Tím vzniká další organizační problém: tučňáci by museli řídit lidské zaměstnance.</p>
 <p>Vedoucí musí určovat priority, řešit spory, hodnotit pracovní výkony, vysvětlovat rozhodnutí, přijímat nové zaměstnance a občas někomu oznámit, že jeho žádost o dovolenou byla zamítnuta.</p>
+<details class="penguin-note"><summary>Poznámka 14</summary><div class="penguin-note-content"><p>Zaškolování nových zaměstnanců, dovolené, spory, to všechno na jedné ploutvi? Jsou tu vedoucí týmů a personální oddělení. Zbývají-li rozhodnutí, která nelze delegovat, ukaž, že je tučňák nedokáže učinit nebo že ani neumí rozhodnout, komu svěřit zbytek.</p></div></details>
 <p>Neexistuje spolehlivý způsob, jak v takové situaci poznat, zda hlasité zavolání tučňáka znamená „Žádosti se vyhovuje“, „Žádost se zamítá“, nebo „Na chodbě je ryba“.</p>
 <p>Systém řízení, v němž každé rozhodnutí vyžaduje lidského tlumočníka, ve skutečnosti převádí velkou část řízení zase na lidi.</p>
+<details class="penguin-note"><summary>Poznámka 15</summary><div class="penguin-note-content"><p>Tlumočník se nestane ředitelem jen tím, že rozhodnutí vysloví nahlas. I lidé využívají tlumočníky, aniž jim předávají pravomoci. Zjisti, zda tučňák vůbec dokáže rozhodovat a zda je prostředník spolehlivý. Proč předpokládat, že kdo tlumočí, ten už ovládl továrnu?</p></div></details>
 </section>
 <section class="level3" id="אחריות-משפטית">
 <h3>Právní odpovědnost</h3>
 <p>Továrna je také subjektem působícím v právním a obchodním prostředí.</p>
 <p>Existují smlouvy, odpovědnost za výrobky, bezpečnostní předpisy, daně, pojištění, pracovněprávní vztahy a někdy také licence a povolení.</p>
 <p>Tučňák nemůže podepsat smlouvu v běžném právním smyslu a nelze předpokládat, že rozumí jejímu obsahu.</p>
+<details class="penguin-note"><summary>Poznámka 16</summary><div class="penguin-note-content"><p>To, že mu nemůžeš dát do ruky pero, ještě neznamená, že mu musíš sebrat kancelář. Řídit provoz a mít podpisové právo k uzavírání smluv jsou dvě různé věci. Podpisem lze pověřit člověka a tučňákovi nechat řízení toho, za co odpovídá, pokud to opravdu umí.</p></div></details>
 <p>Otisk nohy namočené do inkoustu může vypadat docela úředně, ale problém neřeší.</p>
+<details class="penguin-note"><summary>Poznámka 17</summary><div class="penguin-note-content"><p>Otisk nohy namočené v inkoustu je zábavný nápad, ale jako právní řešení ho nikdo nenavrhl. Podepsat se může pověřený lidský zástupce. Tady se přeš s razítkovou poduškou a otázka, zda tučňák dokáže řídit podnik, zůstává stranou.</p></div></details>
 </section>
 <section class="level3" id="שאלת-הניסיון">
 <h3>Otázka zkušeností</h3>
 <p>Někdo by mohl namítnout, že jsou to jen počáteční obtíže a že při správném výcviku tučňáci získají zkušenosti.</p>
 <p>Tato námitka nestačí.</p>
 <p>Výcvik může zlepšit výkon v činnosti, kterou se daný tvor dokáže naučit vykonávat. Neodstraní však základní anatomická a kognitivní omezení. Neexistuje rozumný počet školení v řízení výroby, po jejichž absolvování by tučňákovi narostly prsty.</p>
+<details class="penguin-note"><summary>Poznámka 18</summary><div class="penguin-note-content"><p>Jaké překvapení, po manažerském kurzu nenarostou prsty! Lidem po něm také nenarostou křídla. Jde o to naučit se plánovat, zvažovat a řídit. Anatomie se měnit nemusí. Jenže spočítat na konci kurzu prsty je mnohem snazší.</p></div></details>
 <p>Nepomůže ani společenské učení od zkušených tučňáků, pokud neexistuje žádný zkušený tučňák, který by továrnu na solární ohřívače vody už řídil.</p>
+<details class="penguin-note"><summary>Poznámka 19</summary><div class="penguin-note-content"><p>Když není žádný zkušený tučňák, nemůže se to žádný nový naučit? Výborně, podle téhle logiky neměl existovat ani první ředitel v dějinách. Učit se dá od lidí, v kurzech i v praxi. To, že něco ještě nemá precedens, nedokazuje, že ho nelze vytvořit.</p></div></details>
 </section>
 <section class="level3" id="יתרונות-אפשריים">
 <h3>Možné přednosti</h3>
@@ -276,6 +357,7 @@
 <p>To jsou vlastnosti hodné uznání.</p>
 <p>Nejsou to však vlastnosti rozhodující pro řízení továrny na solární ohřívače vody.</p>
 <p>Ani vynikající plavecké schopnosti nejsou v účetním oddělení nijak zvlášť užitečné.</p>
+<details class="penguin-note"><summary>Poznámka 20</summary><div class="penguin-note-content"><p>Plavání při vedení účetnictví nepomůže, pravda. Rychlý běh také ne. Jenže ředitel nemusí být účetním a nadání, které se při práci nehodí, nemusí být na škodu. Proč nechat tenhle argument potopit se hlouběji než tučňáka?</p></div></details>
 </section>
 <section class="level3" id="מסקנה">
 <h3>Závěr</h3>
@@ -283,14 +365,15 @@
 <p>Otázkou je, zda souhrn jejich schopností odpovídá řízení průmyslového provozu, který vyrábí tepelné systémy určené lidem.</p>
 <p>Neexistuje dobrý důvod domnívat se, že ano.</p>
 <p>Aby mohli tuto funkci vykonávat, bylo by nutné změnit stroje, ovládací rozhraní, pracovní prostředí, komunikační systémy, bezpečnostní postupy i organizační strukturu. Většina úkonů vyžadujících jazyk, dokumentaci, technický úsudek a právní odpovědnost by přitom stejně musela připadnout lidem.</p>
+<details class="penguin-note"><summary>Poznámka 21</summary><div class="penguin-note-content"><p>A už zase čaruješ, Monstrum. Jakmile odbornou práci dělají lidé, oznámíš, že tučňák už nemá co řídit. Jenže ředitelé řídí i odborníky. Umí zvážit doporučení a rozhodnout se? To je třeba zjistit. Tu otázku přece neškrtneme jen proto, že zprávu napsal někdo jiný.</p></div></details>
 <p>V takové situaci není jasné, jakou výhodu by přineslo postavit tučňáky do čela továrny.</p>
 <p>Dokud se tedy neobjeví nové údaje, doporučuje se, aby továrny na solární ohřívače vody řídili lidé.</p>
 <p>Tučňáky je lepší ponechat v úlohách, kde je výhodou právě to, že jsou tučňáci.</p>
 </section>
+</details>
 </section>
 </article>
 </main>
 </div>
 </body>
 </html>
-

@@ -69,8 +69,8 @@ test("service worker keeps an atomic core shell and a bounded optional/on-demand
     "./about/about.js?v=20261214-reader",
     "./about/canonical-names.js?v=20261214-names",
     "./about/content/registry.js?v=20261214-reader",
-    "./about/content/he.html?v=4-about-polish",
-    "./styles.css?v=16-about-polish",
+    "./about/content/he.html?v=20261214-reader",
+    "./styles.css?v=17-article-reflow",
     "./app.js?v=26-articles",
     "./reverse-ui.js?v=22-articles",
     "./reverse-search-controller.js",
@@ -99,12 +99,13 @@ test("service worker keeps an atomic core shell and a bounded optional/on-demand
     "./icons/icon.svg?v=9-canonical-names",
     "./icons/icon-192.png",
     "./icons/icon-512.png",
+    "./about/monster/index.html?v=20261214-reader",
   ];
   const translationAssets = Object.values(ARTICLE_LOCALES)
     .filter(({ code }) => code !== "he")
     .flatMap(({ code, asset }) => [
       "./about/" + asset.slice(2),
-      "./about/monster/" + code + ".html",
+      "./about/monster/" + code + ".html?v=20261214-reader",
     ]);
   assert.deepEqual(optionalAssets, [...requiredOptional, ...translationAssets],
     "Each published translation needs exactly one article and one Monster page");
@@ -145,7 +146,7 @@ test("service worker keeps an atomic core shell and a bounded optional/on-demand
 
   const html = await readFile(path.join(DOCS, "index.html"), "utf8");
   for (const entry of [
-    "./styles.css?v=16-about-polish",
+    "./styles.css?v=17-article-reflow",
     "./app.js?v=26-articles",
     "./manifest.webmanifest?v=11-locales",
     "./icons/favicon-32x32.png?v=spaghetti-calendar-2",

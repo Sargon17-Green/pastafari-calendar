@@ -1,0 +1,569 @@
+<div class="about-section about-lead" id="about-calendar">
+  <p><strong>意面教日历</strong>的结构刻意设计得与众不同，凭直觉很难猜透。某一天的日期既取决于要描述的是哪一天，也取决于从哪一天出发做计算。</p>
+  <p>这里有年、肉排和月份。不过，每年的长度不固定，肉排和月份是两种不同的划分方式。一个月可以在年中消失，过些日子再出现。正典也没有规定星期。</p>
+  <p>本页介绍这是一部什么样的日历、怎样读懂日期，以及这样的结构在实际使用中意味着什么。计算中用到的数学和密码学方法，技术文档里都有详解。看懂日历并不需要先掌握这些细节。</p>
+</div>
+
+<section class="about-section" id="date-parts" data-toc-section data-toc-level="2">
+  <h2>意面教日历中的日期是什么样的？</h2>
+  <p>一个完整的意面教日期恰好由五项组成。</p>
+  <ol>
+    <li><strong>创世第几年</strong></li>
+    <li><strong>肉排的名称</strong></li>
+    <li><strong>肉排中的第几天</strong></li>
+    <li><strong>月份的名称</strong></li>
+    <li><strong>月内第几天</strong></li>
+  </ol>
+  <p>换句话说，完整的日期会告诉你，这一天在哪一年、哪块肉排里，在这块肉排里排第几，属于哪个月，以及这是这个月在当年第几次出现。</p>
+  <p>作业日、观测者的位置和其他技术细节，可能都是<em>计算</em>日期的必要条件。但它们不会因此成为日期本身的第六、第七或第八项。</p>
+  <p>显示方式也不影响项目数。网站把五项信息排成三行，信息仍然只有五项。换行是排版操作，生不出新的历法字段来。</p>
+</section>
+
+<section class="about-section" id="working-day" data-toc-section data-toc-level="2">
+  <h2>为什么同一天会有不同的日期？</h2>
+  <p>每次计算都涉及两个日子。</p>
+  <ul>
+    <li><strong>作业日</strong>，即计算以哪一天为出发点。</li>
+    <li><strong>查询日</strong>，即你想知道哪一天的日期。</li>
+  </ul>
+  <p>用 <code>c</code> 表示作业日，用 <code>t</code> 表示查询日，那么日期就是 <code>F(c,t)</code>，而非 <code>F(t)</code>。</p>
+  <p>所以，时间轴上的同一天，换个作业日来算，在意面教日历里就可能有另一种写法。这一天本身没动，变的只是意面教日历对它的描述。</p>
+  <p>当 <code>c=t</code> 时，这一天一定在创世第 <strong>5000</strong> 年。第 5000 年不对应历史上某个固定的时期。每次计算都以作业日为基准重新构建这一年，因此作业日前后的其他日子也可能属于这一年。</p>
+  <p>举个例子，某一天以自己为作业日，就在第 5000 年。第二天再算，让第二天成为新的作业日，第二天也在第 5000 年。这里并没有对同一个“历史年份”做出两种相互矛盾的判断。每次计算都重新选定了基准年。</p>
+  <p>以作业日为参照，年份编号大于 5000 的年份在未来方向，小于 5000 的年份在过去方向。还有第 0 年，再往前就是年份编号为负数的年份。</p>
+</section>
+
+<section class="about-section" id="year-structure" data-toc-section data-toc-level="2">
+  <h2>一年是怎样构成的？</h2>
+  <p>意面教日历的一年可以有 <strong>252</strong> 到 <strong>5,778</strong> 天。两端都算在内。252 天的一年合乎规定，5,778 天的一年也合乎规定。按照现行正典，251 天或 5,779 天的一年都不合规定。</p>
+  <p>这两个界限本来就是历法的一部分。一年的长短无须迁就太阳年、太阴年、季节、学年，或是盼着过年的人的耐心。</p>
+  <p>每一年都按两套不同的体系划分。</p>
+  <ul>
+    <li><strong>6 至 17 块肉排</strong>。每块肉排都是一段连续的日子，长度至少为 42 天。</li>
+    <li><strong>3 至 47 个结构月</strong>。每个月有 4 至 123 天归它所有，这些天不必连续。</li>
+  </ul>
+  <p>正典没有规定星期制度。网站上的行和列只是显示方式。两天在屏幕上挨着，并不意味着它们属于同一个“意面教星期”。</p>
+</section>
+
+<section class="about-section" id="woven-months" data-toc-section data-toc-level="2">
+  <h2>“交织的月份”是什么意思？</h2>
+  <p>肉排中的日子是连续的。如果今天是某块肉排的第 250 天，明天还在这块肉排里，那明天就是第 251 天。</p>
+  <p>月份另有一套算法。某月的第 18 天，指的是<strong>这个月在这一年里第 18 次出现</strong>。它不一定紧跟在第 17 天的后面。</p>
+  <blockquote>
+    <p>甲月第 14 天<br> 乙月第 9 天<br> 甲月第 15 天</p>
+  </blockquote>
+  <p>因此，一个月可以铺开在一年的大部分时间里，跨过好几块肉排，和其他月份交织在一起。同样，一块肉排里也可以包含许多不同月份的日子。</p>
+  <p>一个月的长度是属于这个月的总天数，并非从它第一次出现到最后一次出现经过了多少天。因此，一个长度为 104 天的月份，在时间轴上完全可能横跨几千天。</p>
+  <aside class="about-note">
+    <h3>为什么第 15 天排在第 14 天之后？</h3>
+    <p>因为 15 是 14 后面的下一个整数。这个月两次出现之间插进了另一个月的一天，算术也不会变。原来的月份已经出现了 14 次，下次就是第 15 次，所以编号为 15。</p>
+    <p>同理，如果这个月的第 15 天之后接连出现四个属于其他月份的日子，等原来的月份再次出现，仍然是它的第 16 天。按时间顺序数日子时，中间那四天照算，但既然不属于这个月，就不会让<em>这个月自己的</em>天数计数器往前走。这正是“这个月的下一天”和“明天”分属两个概念的原因。</p>
+  </aside>
+  <p>由此可见，离月底也未必真的很近。一个月可能已经到了第 119 天，总共也就 120 天，可第 120 天也许还要过很久才出现。</p>
+</section>
+
+<section class="about-section" id="canonical-names" data-toc-section data-toc-level="2">
+  <h2>肉排和月份的名称</h2>
+  <p>这部日历有 <strong>17 个肉排名</strong>和 <strong>47 个月份名称</strong>。在同一年里，同一类名称不会重复。每年也不必用上所有名字，只选用名录中的一部分就可以。</p>
+  <p>列表只显示名称。点名称或旁边的展开符号，就能看到确切含义和正典中的相关注释。名称既不暗藏这段时间有多长的编码，也不预言这段时间里会发生什么。</p>
+
+  <h3>17 块肉排</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>青铜</summary>
+        <p>青铜，一种主要由铜和锡组成的合金。这里指材料本身，不单指颜色。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>狐狸</summary>
+        <p>狐狸，犬科哺乳动物。这个名字不特指哪一种狐狸。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>肾脏</summary>
+        <p>过滤血液、参与调节体内水盐平衡的器官。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>拉加什</summary>
+        <p>拉加什，古代美索不达米亚南部的苏美尔城邦。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>思想</summary>
+        <p>思考的内容，或思考这一活动本身。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>九分之四</summary>
+        <p>分数 4/9，也就是把整体分成相等的九份，取其中四份。整个短语是一个名字。它所表示的核心数值恰好是 4/9。仅在词义层面，也允许用满足 <code>|x − 4/9| ≤ e/103</code> 的数值 x 来表示，含边界值。表达式 <code>e/103</code> 须精确保留，不得换成近似小数。这项许可不改变计数器、索引、所指对象的同一性，也不影响日历的任何计算。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>帕尔古拉什</summary>
+        <p>一串虚构的音节。它没有其他需要解读的字典义，这就是名字本身。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>纸莎草</summary>
+        <p>纸莎草，古人用来制作莎草纸的植物。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>簇</summary>
+        <p>紧密聚在一起或扎成一束的东西。在希伯来语里，这个词尤其容易让人联想到一串葡萄。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>蝎子</summary>
+        <p>蝎子，有螯、尾部有刺的蛛形纲节肢动物。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>灰烬</summary>
+        <p>燃烧后留下的粉末状残余物。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>小麦</summary>
+        <p>谷类作物小麦。它的籽粒用途之一是磨成面粉。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>河流</summary>
+        <p>沿河道流动的、规模较大的天然水流。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>笑声</summary>
+        <p>通常与好玩、愉快或幽默有关的发声和身体反应。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>阿卡德</summary>
+        <p>阿卡德，古代美索不达米亚的一座城市。阿卡德帝国和阿卡德地区都以它命名。该城的确切位置至今尚未确定。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>角</summary>
+        <p>某些动物头上长出的坚硬突起。这里不取希伯来语中同一个词的另一层意思“光线”。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>空罐</summary>
+        <p>里面没装东西的罐子。“空”说的是罐子里有什么，也就是一无所有。它并没有否认罐子本身的存在。空罐依然可以是个完好无损的罐子，有罐壁、罐底和罐口，只是没装水、酒、油或其他东西。同样，这个名字也没说肉排里空无一日。名为“空罐”的肉排和其他肉排一样有日子，空的只是名字里的罐子。</p>
+      </details>
+    </li>
+  </ul>
+
+  <h3>47 个月份</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>黏土</summary>
+        <p>颗粒细小的土，湿时可塑，干燥或烧制后变硬。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>石榴</summary>
+        <p>石榴的果实，外形圆，果皮硬，里面有许多汁水丰盈的籽粒。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>肘</summary>
+        <p>连接上臂与前臂的关节。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>嫉妒</summary>
+        <p>因他人的优势、成就或拥有的好东西而感到难过或不快，有时还希望自己也能拥有。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>埃里都</summary>
+        <p>埃里都，古代美索不达米亚南部的苏美尔城市。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>牙膏</summary>
+        <p>刷牙时用来清洁牙齿的膏状物。名字指的是膏体本身，既不指牙刷，也不指刷牙这个动作。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>五分之三</summary>
+        <p>分数 3/5，也就是把整体分成相等的五份，取其中三份。整个短语是一个名字。它所表示的核心数值恰好是 3/5。仅在词义层面，也允许用满足 <code>|x − 3/5| ≤ 1/367</code> 的数值 x 来表示，含边界值。这个界限取精确值，不是近似小数。这项许可不改变计数器、索引、所指对象的同一性，也不影响日历的任何计算。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>卡尔舒马夫</summary>
+        <p>一串虚构的音节。它没有隐藏的字典义，这就是名字本身。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>豹</summary>
+        <p>身上有斑点的豹。这里不指老虎。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>锡</summary>
+        <p>化学元素锡。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>雾</summary>
+        <p>近地面空气中聚集的大量微小水滴。这里不指烟。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>乳香</summary>
+        <p>从橄榄科树木中提取的芳香树脂，用于调香和熏香。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>纺锤</summary>
+        <p>把纤维纺成线的工具。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>肋骨</summary>
+        <p>构成胸廓的骨头之一。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>角豆</summary>
+        <p>角豆树或其果实。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>乌鲁克</summary>
+        <p>乌鲁克，古代美索不达米亚的苏美尔城市。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>羞耻</summary>
+        <p>因意识到自己的缺陷、失败或令人难堪的行为而产生的不适或痛苦。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>骆驼</summary>
+        <p>骆驼，适应干旱地区生活的哺乳动物。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>铜</summary>
+        <p>化学元素铜。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>井</summary>
+        <p>为汲取地下水而向下挖到水源处的坑或竖井。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>蛋黄</summary>
+        <p>鸟蛋中黄色的部分。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>星星</summary>
+        <p>像太阳这样的天体，向外释放由内部物理过程产生的能量。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>蜂蜜</summary>
+        <p>蜜蜂用花蜜或植物分泌物酿成的甜味物质。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>脾脏</summary>
+        <p>脾脏是免疫系统的一部分，也承担过滤血液等功能。除通常的含义外，正典还特意为这个名字加了一层引申义。它与脾脏在生物学、词源或文化上都毫无关联，也不得编造这种关联。这个名字还包括母单峰骆驼的乳汁，且须与这头母驼生下的第一只活产幼驼有关。挤奶时间须在通常所见的日落之后、太阳中心的几何高度达到 <code>−6°</code> 之前，而且当时幼驼还从未靠自己的力量站立。母驼此前有过流产或产下死胎，不妨碍满足这一条件。如果幼驼在自行站立之前死亡，也不会仅仅因此就不再有满足条件的机会。容器必须是施红釉的陶瓷器，容量为 180 至 220 毫升，两个端点都算在内。没有规定必须从乳房直接把奶挤进这个容器。数值标准考察的是容器的容量，而非实际收集到的奶量。至于允许挤奶的这段时间是否包括起止的两个瞬间，正典特意留而未决。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>石灰岩</summary>
+        <p>主要由碳酸钙组成的沉积岩。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>喜悦</summary>
+        <p>幸福、满足或欢欣的积极感受。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>无花果</summary>
+        <p>无花果的果实或无花果树。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>尼尼微</summary>
+        <p>尼尼微，底格里斯河畔的古亚述城市，与今天的摩苏尔隔河相望。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>青蛙</summary>
+        <p>无尾的两栖动物，所属类群包括青蛙和蟾蜍。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>沥青</summary>
+        <p>深色黏稠物质，可用于密封等用途。这里特指浓稠的焦油状物质，并非所有沥青材料的统称。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>灯</summary>
+        <p>照明用具。未必非得是一支有烛芯的蜡烛。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>关闭的门</summary>
+        <p>正关着的一扇门。门关上了仍然是门，不会变成墙，不会消失，也未必上了锁。“关闭”表示此刻门挡住了它原本可以敞开的出入口。“上锁”是额外的判断，名字里没这么说。因此，一扇关上时没转钥匙的门也完全配得上“关闭的门”这个名字。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>芝麻</summary>
+        <p>芝麻这种植物或它的种子。种子的用途之一是榨芝麻油。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>后颈</summary>
+        <p>脖子后面的部分。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>银</summary>
+        <p>化学元素银。这里不指用来付款的钱。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>苏萨</summary>
+        <p>苏萨，古代埃兰和波斯的城市。这里不指百合花。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>风暴</summary>
+        <p>通常伴有强风的恶劣天气，有时还有降水、闪电等现象。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>驴</summary>
+        <p>驯养的哺乳动物驴。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>面粉</summary>
+        <p>将谷粒或类似的植物原料磨成的粉末，通常指谷物磨成的粉。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>后悔</summary>
+        <p>因过去的行为、选择或结果而感到懊悔。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>巴比伦</summary>
+        <p>巴比伦，幼发拉底河畔的古代美索不达米亚城市。这里是地名。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>舌头</summary>
+        <p>口腔中的肌肉器官。“舌头”在这里不取“语言”的意思。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>亚麻</summary>
+        <p>亚麻这种植物及其纤维，纤维的用途之一是织布。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>盐</summary>
+        <p>有咸味的物质，用途之一是调味，日常所说的盐主要是氯化钠。这里不指希伯来语中辅音拼写相同的“水手”，也就是船员。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>梨</summary>
+        <p>梨树的果实。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>弓</summary>
+        <p>张弦射箭用的弓。这里不指天上的彩虹。</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>沙</summary>
+        <p>由岩石和矿物的细小颗粒组成的物质。这里的希伯来语词既不取与“神圣”相对的“世俗”之义，也不指平常的工作日。</p>
+      </details>
+    </li>
+  </ul>
+
+  <p>翻译成其他语言时，可以采用同一名称的另一种标准形式。翻译或音译不会创造新的肉排或月份，只是用另一种形式表达同一个名称。哪些形式符合标准，由正典和其中采纳的语言规则决定。</p>
+</section>
+
+<section class="about-section" id="day-boundary" data-toc-section data-toc-level="2">
+  <h2>新的一天从什么时候开始？</h2>
+  <p>意面教日历在当地的换日时刻并非午夜。分界点是<strong>金星中心在当地经过下中天的时刻</strong>，也就是金星中心通过观测地点子午圈位于地平线下方那一侧的瞬间。</p>
+  <p>因此，观测者的位置很重要。在物理上完全相同的一个瞬间，身处两地的两个人可能分别处在意面教日历中不同的当地日。到了另一座城市，就不再沿用上一座城市的换日时刻。</p>
+  <p>分界点取决于对金星轨道的计算，与观测者实际上能不能看见金星无关。云层、墙壁，乃至金星位于地平线以下这个事实，都不会让金星停止运行。</p>
+  <p>日历使用的离散算法有严格的定义。相同的输入按相同的规则处理，必定得到相同的结果。至于如何把一个物理时刻换算为意面教日历中的一天，目前采用的是软件实现中的天文模型。天文数值计算的具体规范本身，正典尚未最终敲定。</p>
+</section>
+
+<section class="about-section" id="advantages" data-toc-section data-toc-level="2">
+  <h2>这部日历的突出优点</h2>
+  <ul>
+    <li><strong>日期可以算了又算。</strong>过去的某一天，明天再算，或许就有了另一个意面教日期，因为作业日也往前走了。你不必委屈自己，凑合着用一个长久有效的旧日期。</li>
+    <li><strong>一年宽裕得很。</strong>一年最长可达 5,778 天。盼着来年的人，可能有幸享受到远超常规的等候时间。</li>
+    <li><strong>月份让人时刻保持专注。</strong>知道今天是某月第 119 天，并不能说明这个月的第 120 天会在明天、下星期，甚至近期到来。下次是哪天，得算。</li>
+    <li><strong>对地理位置十分敏感。</strong>同一瞬间在不同地点可以属于不同的意面教当地日。因此，去另一座城市，就又多了一件约时间时值得记住的事。</li>
+    <li><strong>纸质日历也没机会高枕无忧。</strong>作业日一变，提前做好的日历就有可能不再反映正确的计算结果。所以不用担心有人会拿着同一张纸用上好多年。</li>
+    <li><strong>充分利用算力。</strong>日历没有拿一张一眼就能看懂的简单表格打发你。每次你想知道答案，它都会给电脑一次认真做计算的机会。</li>
+    <li><strong>里面有日子。</strong>日历管的是日子。这是它与世上一切日历共有的特点，确保使用者不至于被迫管理一部连一天都没有的日历。</li>
+    <li><strong>日子按顺序出现。</strong>早的日子排在晚的日子前面。这是日历的一项基础性成就，在这里享用这项成就无需额外付费。</li>
+    <li><strong>可以用它标明日期。</strong>日历能给某一天配上一份历法上的描述。诚然，这正是发明日历的目的，不过既然有这么个实用的功能，也没理由不提一提。</li>
+  </ul>
+  <p>而且，以上优点全都集合在一部日历里。几项特点同属一部日历时，事情通常就是这样的。</p>
+</section>
+
+<section class="about-section" id="practical-consequences" data-toc-section data-toc-level="2">
+  <h2>实际使用时意味着什么？</h2>
+  <p><strong>印出来的日历不经放。</strong>改变作业日，有可能改变年、肉排和月份的界限。今天算出的年历未必就是明天该用的那一本。</p>
+  <p><strong>事件还是原来那件事。</strong>约会、出生或历史事件，都应固定在时间轴上某个稳定的日子或时刻。然后再按作业日和观测者的位置显示相应的意面教日期。改换标签不会挪动事件发生的时间。</p>
+  <p><strong>意面教生日没有“一年一次”的规定。</strong>对每个候选日，都要用同一个作业日重新计算候选日和实际出生那天的日期。肉排名和肉排内的日序号都相同，或者月份名和月内的日序号都相同，这天就是生日。年份编号不在比对之列。<a href="./birthdays/">阅读意面教生日的说明和研究结果</a>。</p>
+  <p><strong>全天活动未必从午夜持续到下一个午夜。</strong>如果活动按意面教日历的当地日定义，起止就以金星在当地的换日时刻为准。直接把它当作从午夜到午夜的活动导出到民用日程表，可能会改变它本来的含义。</p>
+</section>
+
+<section class="about-section" id="foundation-and-tablets" data-toc-section data-toc-level="2">
+  <h2>奠基日和石板日</h2>
+  <p>这部日历有两个重要的固定基准日。</p>
+  <dl>
+    <dt><strong>奠基日</strong></dt>
+    <dd>将公历向古代回推，日期为公元前 41,222 年 12 月 22 日。</dd>
+    <dt><strong>石板日</strong></dt>
+    <dd>将儒略历向古代回推，日期为公元前 763 年 6 月 15 日，按同样的方法回推公历，则是公元前 763 年 6 月 7 日。</dd>
+  </dl>
+  <p>两日相距 14,777,149 天。奠基日是推算用的基准，并非“时间的第一天”。在它之前，这部日历照样延续。</p>
+  <p>石板日在传统中与授予石板一事相连，按历史年代推算，则对应布尔·萨加莱时期发生日食的那一天。作业日改变时，这两个基准日依然固定不动。</p>
+</section>
+
+<section class="about-section" id="calendar-math" data-toc-section data-toc-level="2">
+  <h2>几个简单的数学事实</h2>
+  <p>月份名有 47 个，每个月最多到第 123 天。所以“月份名＋月内日序号”共有 <strong>5,781</strong> 种可能的组合。</p>
+  <p>一年最多 5,778 天，每天实现其中一种组合。因此，<strong>每年至少有三种可能的组合不会出现</strong>。哪怕最长的一年，也没有足够的天数把所有组合用上一遍。</p>
+  <p>已知作业日和年份时，只要“肉排名＋肉排内日序号”或“月份名＋月内日序号”中的任意一对信息齐全，在那一年里就至多能指向一天。所以，完整的意面教日期加上作业日，可以唯一确定查询日。</p>
+  <p>反过来，如果不知道作业日，单凭一个完整的意面教日期，未必能唯一确定时间轴上的距离。不同的计算条件下可能出现同样的五项组合。</p>
+</section>
+
+<section class="about-section" id="research" data-toc-section data-toc-level="2">
+  <h2>用计算机研究这部日历，有哪些发现？</h2>
+  <p>除了检验规则本身，研究者还用计算机对这部日历做了大规模研究。下列数据是<strong>从样本中得到的实证发现</strong>，不属于正典的规定。</p>
+  <p>生日研究 H1000 使用预先设计的样本，考察了 365,243,000 对出生日期与待查日期的组合。研究结果见<a href="./birthdays/">面向公众的说明</a>，定义、方法、数据和验证的局限详见<a href="./birthdays/technical.html">数学附录</a>。</p>
+  <p>一份以 4,096 个作业日为基础编成的年份结构图集考察了 86,016 个年份的结构，结果如下。</p>
+  <ul>
+    <li>样本中，一年的平均长度约为 4,275 天，中位数为 4,343 天。</li>
+    <li>每年平均约有 7.27 块肉排。</li>
+    <li>每年的结构月平均约有 41.1 个。</li>
+    <li>属于同一个月的日子平均约有 104 天，但从这个月第一次到最后一次出现，通常横跨几乎一整年。</li>
+    <li>同一个月的连续区间中，有 97.482% 只持续一天。</li>
+    <li>根据实测，时间上相邻的两天属于同一个月的概率仅约为 2.998%。</li>
+  </ul>
+  <p>另一项关于“周年日”何时重现的研究考察了 4,096 个以当天为自身作业日的日期，并沿时间轴向前、向后查找。</p>
+  <ul>
+    <li><strong>月份名＋月内日序号</strong>再次吻合，所需时间的中位数仅为一个意面教年。77.56% 的吻合出现在相邻的那一年。</li>
+    <li><strong>肉排名＋肉排内日序号</strong>何时再次吻合就难预测得多。中位数为三个意面教年，平均数则受到了分布中极长的尾部的影响。</li>
+    <li>样本中有个极端案例，“阿卡德 3063”在未来方向第一次重现，要等到 51,954 个意面教年以后。</li>
+  </ul>
+  <p>这些发现有助于理解日历通常会怎么表现，但不会把平均值变成定律。样本中一年的平均长度是多少，并不能约束某个特定年份的长度必须接近平均值。即使某个结果在 4,096 个案例中无一例外地出现，单凭这一点，也不足以从数学上证明它对所有可能的输入都成立。</p>
+</section>
+
+<section class="about-section" id="calculation" data-toc-section data-toc-level="2">
+  <h2>日历是怎么算出来的？</h2>
+  <p>日期背后有一套定义严格的离散算法。它从作业日和查询日生成一系列数，送进名为<strong>酱汁</strong>的搅拌机制，生成门，选定年份和肉排的边界，挑选名称，构建月份，最后把各月的日子交织在全年之中。</p>
+  <p>具体过程涉及大数、滴、碗、搅拌、印章和组合数学中的选取机制。这些细节对于实现和形式化验证很重要，但理解日期的含义并不需要它们，因此这里不再展开。</p>
+  <p>除了这套算法，还有一款名叫 <strong>Pastafarian Calendar Seer</strong> 的高速计算引擎。Seer 的任务是算得快。它无权裁定什么是正确答案，本身也不是按规范逐步执行全部算法的标准实现。倘若 Seer 给出的结果和正典要求的结果冲突，错的是 Seer。</p>
+</section>
+
+<section class="about-section" id="about-the-monster" data-toc-section data-toc-level="2">
+  <h2>关于怪兽</h2>
+  <p><strong>飞天意面怪兽</strong>创造了世界和世上大部分事物。祂的身体由面条和肉丸组成，能飞，能穿过普通物质，也能在自己觉得方便的时候一直隐身。</p>
+  <p>怪兽能创造物质、生物、天体和极其复杂的机制。拥有这种能力，并不意味着祂开工前一定得拟好一份有条不紊的计划。祂经常先动手做一件事，接着去做另一件，发现前一件需要修补，再决定修不修。有时候祂还真修。</p>
+  <p>创世一层层往上叠，中间有修补，有例外，也有一直留在原处的规则。这幅图景也是这部日历的文学背景。不过，故事可以即兴发挥，计算本身却不行。输入一旦给定，算法就只返回一个确定的答案。</p>
+  <p>意面教的故事远比这部日历丰富，还讲到海盗、碳水化合物、祈祷、“我真的希望你别……”以及其他种种传统。</p>
+  <p class="about-actions"><a class="guide-link" href="./monster/zh.html?v=20261214-reader" hreflang="zh">详细了解飞天意面怪兽</a></p>
+</section>
+
+<section class="about-section" id="authority" data-toc-section data-toc-level="2">
+  <h2>哪些属于正典，哪些只是说明？</h2>
+  <p>这是一张<strong>说明页</strong>。一句话不会因为写在这里就变成新规则。</p>
+  <p>正典的内容由正典文献集及其中采纳的规则决定。经卷的各个正典版本之间没有天然的优先顺序，软件实现也不会因为速度快或用的人多就成了裁定对错的权威。</p>
+  <p>符合规范的实现会执行正典算法的全部步骤。计算研究可以描述现象、发现规律，或者证明有关算法的定理。凡是讲样本而非已经证明的普遍规律，都会明确标出。</p>
+</section>
+
+<section class="about-section" id="summary" data-toc-section data-toc-level="2">
+  <h2>简而言之</h2>
+  <p>意面教日历是一部不太合乎直觉的日历。日期既取决于你问的是哪一天，也取决于你从哪一天出发来问。</p>
+  <p>第 5000 年围绕作业日构建。肉排是一段段连续的日子。月份是若干天的集合，可以彼此交织。正典没有规定星期。当地换日看金星，不看午夜。</p>
+  <p>这套奇特结构的背后是一套精确的算法。围绕着它的，则是一个关于意面怪兽、层层叠起的创世过程和多得不合常理的碳水化合物的意面教故事。</p>
+  <p>作业日、查询日和地点条件一经给定，答案就只有一个。</p>
+</section>

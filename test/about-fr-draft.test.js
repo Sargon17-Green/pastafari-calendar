@@ -227,17 +227,17 @@ test("French release candidate has complete localized About and Monster pages wi
   ]);
   assert.equal(ARTICLE_LOCALES.fr.code, "fr");
   assert.equal(ARTICLE_LOCALES.fr.dir, "ltr");
-  assert.equal(ARTICLE_LOCALES.fr.asset, "./content/fr.html?v=20261114-fr17");
+  assert.equal(ARTICLE_LOCALES.fr.asset, "./content/fr.html?v=20261214-reader");
   assert.equal((article.match(/<details class="about-name-details">/g) ?? []).length, 64);
   assert.deepEqual([...article.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]), IDS);
   assert.equal((article.match(/data-toc-section/g) ?? []).length, 15);
   assert.equal((article.match(/<summary>([^<]+)<\/summary>/g) ?? []).length, 64);
-  assert.ok(article.includes('href="./monster/fr.html" hreflang="fr"'));
+  assert.ok(article.includes('href="./monster/fr.html?v=20261214-reader" hreflang="fr"'));
   assert.doesNotMatch(article, /Publication gate|English destination is real/, "no stale draft-only disclaimer in the published article");
   assert.ok(draftArticle.includes('href="./monster/en.html" hreflang="en"'));
   assert.ok(monster.startsWith('<!doctype html>\n<html lang="fr" dir="ltr">'));
   assert.ok(monster.includes('href="../?lang=fr"'));
-  assert.ok(monster.includes('href="../../styles.css?v=16-about-polish"'), "offline Monster must use the core-cached stylesheet URL");
+  assert.ok(monster.includes('href="../../styles.css?v=17-article-reflow"'), "offline Monster must use the core-cached stylesheet URL");
   assert.ok(monster.includes("penguin-appendix"));
   assert.equal((monster.match(/<details class="penguin-note">/g) ?? []).length, 21);
   assert.equal((monster.match(/<section\b/g) ?? []).length, 39);
@@ -261,8 +261,8 @@ test("French release references and Service Worker optional assets are exactly v
   for (const asset of [
     "./about/about.js?v=20261214-reader",
     "./about/content/registry.js?v=20261214-reader",
-    "./about/content/fr.html?v=20261114-fr17",
-    "./about/monster/fr.html",
+    "./about/content/fr.html?v=20261214-reader",
+    "./about/monster/fr.html?v=20261214-reader",
   ]) assert.ok(worker.includes('"' + asset + '"'), "missing PWA asset " + asset);
   assert.match(registry, /fr:\s*Object\.freeze\(\{/);
   assert.match(monsterIndex, /Object\.hasOwn\(ARTICLE_LOCALES, code\)/);

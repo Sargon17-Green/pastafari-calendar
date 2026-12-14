@@ -4,7 +4,68 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Uçan Spagetti Monsteri haqqında</title>
-  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../styles.css?v=17-article-reflow">
+  <style>
+    /* Local controls for the penguin appendix and its independent notes. */
+    .penguin-appendix {
+      margin-block: 1.8rem 0;
+      border: 1px solid var(--line);
+      border-radius: 0.7rem;
+      background: var(--panel);
+    }
+    .penguin-appendix > summary {
+      cursor: pointer;
+      padding: 1rem 1.2rem;
+      background: #f5eddf;
+      border-radius: 0.7rem;
+    }
+    .penguin-appendix > summary h2 {
+      display: inline;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", "Noto Serif Hebrew", serif;
+      font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+      line-height: 1.4;
+    }
+    .penguin-appendix[open] > summary {
+      border-bottom: 1px solid var(--line);
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+    .penguin-appendix > p,
+    .penguin-appendix > section {
+      margin-inline: clamp(0.85rem, 2.4vw, 1.5rem);
+    }
+    .penguin-note {
+      margin-block: 0.2rem 1rem;
+    }
+    .penguin-note > summary {
+      width: fit-content;
+      padding: 0.25rem 0.1rem;
+      cursor: pointer;
+      color: var(--accent-dark);
+      font-family: "David", "Times New Roman", serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: underline dotted;
+      text-underline-offset: 0.2em;
+    }
+    .penguin-note-content {
+      max-width: 69ch;
+      margin-block: 0.25rem 0.55rem;
+      padding: 0.7rem 0.9rem;
+      border-inline-start: 3px solid #ab876c;
+      border-radius: 0.3rem;
+      background: #f8f1e8;
+      font-family: "David", "Times New Roman", serif;
+    }
+    .penguin-note-content p {
+      margin: 0;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+  </style>
+  <meta name="google" content="notranslate">
 </head>
 <body class="about-page">
   <div class="app-shell about-shell">
@@ -87,7 +148,7 @@ Bir çox halda o, sadəcə nəyəsə baxmağı dayandırıb və həmin şey işl
 bildiyimiz qədər, insanlar öz-özünə işləyən mücərrəd cazibə sahəsinə görə yerdə
 qalmırlar; Monster hər birini ayrıca bir əlavə əriştə vasitəsilə aşağı
 itələyir. Beləliklə hər insan aşağıya doğru itələnir; Nyutonun səhvən düşündüyü
-kimi aşağı çəkilmir.</p>
+kimi aşağı çəkilmir. Eynşteyn artıq göstərmişdi ki, Nyutonun cazibə qüvvəsi haqqında təsviri dəqiq deyil. Düzdür, əriştə çıxıntılarını o da görməmişdi.</p>
 <p>Mexanizm heyvanlara və əşyalara da təsir edir, baxmayaraq ki, hər daş üçün ayrıca
 əriştə ayrıldığı, yoxsa bir neçə daşın birlikdə idarə edildiyi aydın deyil. Daş üçün
 praktik fərq yoxdur. İnsan tullananda Monster onu itələməyi dayandırmır; qısa müddət
@@ -297,6 +358,7 @@ bəzi yerlərdə həddindən artıq bişən makaron var.</p>
 axşam yeməyidir. Cümə günü müqəddəs gün sayılır və istirahət üçün xüsusilə münasibdir.</p>
 <p>Pirat geyimi dini fəaliyyət üçün uyğun sayılır. Bu, piratların statusu ilə bağlıdır,
 praktik olaraq dənizə çıxmaq ehtiyacı ilə yox.</p>
+<p>(Yəqin ki, əjdaha qanı buxurunun ətri altında köz üstündə badımcan qurban verilməsi də Monsterin xoşuna gələrdi.)</p>
 <p>Monsterin çata bilməsi üçün xüsusi ibadət yeri tikmək məcburi deyil, çünki o, divarların
 içindən keçir. Yenə də oturmağa rahat yer tikmək olar və içində mətbəx olması arzuolunandır.</p>
 </section>
@@ -352,7 +414,7 @@ yaxşı işləyən sistemləri yerində saxlayıb.</p>
 </section>
 <section id="נספח-מדוע-אין-להפקיד-ביתחרושת-לדודישמש-בידי-פינגווינים"
 class="level2">
-<h2>Əlavə: niyə günəş su qızdırıcısı zavodunu pinqvinlərə həvalə etmək olmaz</h2>
+<details class="penguin-appendix"><summary><h2>Əlavə: niyə günəş su qızdırıcısı zavodunu pinqvinlərə həvalə etmək olmaz</h2></summary>
 <p>Yuxarıda deyilənlərin işığında bəzən ortaya çıxan praktik sualı da nəzərdən keçirmək
 yerinə düşər: günəş su qızdırıcısı zavodunun idarəsini pinqvinlərə vermək yaxşı fikirdirmi?</p>
 <p>Cavab xeyrdir.</p>
@@ -370,10 +432,12 @@ davranışlarının və qabiliyyətlərinin uyğunlaşdığı ixtisaslardan biri
 istifadə etmək, qablaşdırma açmaq, sənədlərə baxmaq, kiçik hissələri birləşdirmək, alətlərdən
 istifadə etmək, vintləri fırlatmaq və dəqiq yoxlamalar aparmaq lazımdır. Pinqvinin əlində
 barmaq yoxdur, çünki əli yoxdur.</p>
+<details class="penguin-note"><summary>Qeyd 1</summary><div class="penguin-note-content"><p>Bir dəqiqə, Monster. Sən nə vaxt zavod direktorunun konveyerin yanında dayanıb hər vinti şəxsən bərkitdiyini görmüsən? Barmaqları olmayan pinqvin bəlkə də yaxşı montajçı olmaz, amma niyə onu direktor kimi də sıradan çıxaraq? Yoxsa sizdə hər baş direktor elektrik vintaçanına da cavabdehdir?</p></div></details>
 <p>Əlbəttə, dimdik və ya ayaqla idarə olunan avadanlıq layihələndirmək olar, amma bu
 mərhələdə söhbət pinqvini zavoda uyğunlaşdırmaqdan yox, zavodu pinqvinə uyğunlaşdırmaqdan
 gedir. Bu, mühəndislik baxımından müəyyən dərəcədə mümkündür, amma digər problemləri həll
 etmədən mürəkkəbliyi, xərci və nasazlıq yarana biləcək nöqtələrin sayını artırır.</p>
+<details class="penguin-note"><summary>Qeyd 2</summary><div class="penguin-note-content"><p>Deməli, dimdiyinə görə bütün istehsal xəttini yenidən layihələndirmək lazımdır? İnsanlar dəzgahları işlətməyə davam edə bilərlər. Yalnız pinqvinin idarəetmə üçün istifadə etdiyi avadanlığı uyğunlaşdırmaq kifayətdir. Təbii ki, bütöv zavodu yenidən qurmaq daha qorxulu səslənir.</p></div></details>
 </section>
 <section id="תקשורת" class="level3">
 <h3>Ünsiyyət</h3>
@@ -387,6 +451,7 @@ qurur. Bu sistemlər onların sosial və bioloji ehtiyaclarına uyğundur. Onlar
 sisteminin, məsələn, “əlavə əlli ədəd geri dönməz klapan sifariş etmək lazımdır” ilə
 “günəş kollektorlarının son göndərişi spesifikasiyaya uyğun deyil” arasında fərq qoymağa
 imkan verdiyinə dair dəlil yoxdur.</p>
+<details class="penguin-note"><summary>Qeyd 3</summary><div class="penguin-note-content"><p>Monster, sən göstərişi anlamaqla onu ivritcə deyə bilməyi qarışdırırsan. «Əlli klapan» deyə qışqıra bilməyən pinqvin bəlkə də nəyin sifariş edildiyini və nəyin gəldiyini anlayır. İnterfeysdən və ya vasitəçidən də istifadə etmək olar. Onun nəyi anladığını yoxladın, yoxsa yalnız nə deyə bildiyini?</p></div></details>
 <p>Bu fərq vacibdir.</p>
 <p>Pinqvini müəyyən işarəyə reaksiya verməyə öyrətmək mümkün olsa belə, bu, həmin yolla
 rüblük büdcədən kənara çıxma barədə açıq müzakirə aparmağın mümkün olduğu demək deyil.</p>
@@ -398,10 +463,12 @@ rüblük büdcədən kənara çıxma barədə açıq müzakirə aparmağın müm
 sifarişlər, təhlükəsizlik təlimatları, sınaq nəticələri, texniki cizgilər və texniki xidmət
 qeydləri var.</p>
 <p>Pinqvinlər texniki sənədləri oxuya bilmirlər. Onları yazmırlar da.</p>
+<details class="penguin-note"><summary>Qeyd 4</summary><div class="penguin-note-content"><p>Məgər direktor hər çertyoju və hesabatı şəxsən oxuyub hazırlamalıdır? Ucadan oxuyan, xülasə verən, sənəd hazırlayan işçilər var. Sual budur ki, məzmunu izah edəndə pinqvin onu anlayırmı? Heyif, bu sual kağızların arasında itib.</p></div></details>
 <p>Oxşar çətinlik hesablamada da var. Zavod rəhbəri miqdarlar, xərclər, istehsal həcmi,
 çıxdaş faizləri, çatdırılma vaxtları və ehtiyatlarla işləməlidir. Hər rəhbərin mürəkkəb
 hesablamaları şəxsən etməsi vacib deyil, amma ən azı ona göstərilən rəqəmləri başa düşməlidir.</p>
 <p>Elektron cədvələ baxan pinqvin ona uzun müddət baxa bilər. Bu kifayət deyil.</p>
+<details class="penguin-note"><summary>Qeyd 5</summary><div class="penguin-note-content"><p>Cədvələ uzun müddət baxmaq onu anlamağı sübut etmir, burada haqlısan. Amma anlamamağı da sübut etmir. Excel-ə nə qədər baxdığına görə qiymət verməzdən əvvəl məlumatları başqa cür təqdim etməyə çalış.</p></div></details>
 </section>
 <section id="בקרת-איכות" class="level3">
 <h3>Keyfiyyətə nəzarət</h3>
@@ -415,6 +482,7 @@ tələblərə cavab verib-vermədiyi barədə qərar lazımdır.</p>
 <p>Pinqvin əşyaları ayırd edə, mürəkkəb mühitdə hərəkət edə və həyatı üçün vacib detalları
 tanıya bilər. Buradan onun qaynaq tikişinin düzgünlüyünü təsdiqləyə biləcəyi nəticəsi
 çıxmır.</p>
+<details class="penguin-note"><summary>Qeyd 6</summary><div class="penguin-note-content"><p>Yaxşı ki, insan olan direktor zavoddakı hər tikişi şəxsən qaynaq edib təsdiqləməli deyil. Bunun üçün ixtisaslı keyfiyyətə nəzarət işçiləri və sınaq sistemi var. Direktor onların düzgün işləməsini təmin etməlidir. Özünün qalstuklu rentgen aparatına çevrilməsi lazım deyil.</p></div></details>
 </section>
 <section id="בטיחות" class="level3">
 <h3>Təhlükəsizlik</h3>
@@ -422,10 +490,12 @@ tanıya bilər. Buradan onun qaynaq tikişinin düzgünlüyünü təsdiqləyə b
 yükqaldırma avadanlığı, qaynaq, elektrik, isti səthlər və yüklərin hərəkəti ola bilər.</p>
 <p>Mühit adətən uyğun fərdi mühafizə vasitələri geyinən insanlar üçün layihələndirilir.</p>
 <p>Pinqvin ölçüsündə dəbilqə problemi həll etmir.</p>
+<details class="penguin-note"><summary>Qeyd 7</summary><div class="penguin-note-content"><p>Əziz Monster, kim deyib ki, direktor bütün günü asılı yüklərin altında gəzməlidir? Ona təhlükəli sahədən kənarda bir kabinet vermək olar. Amma onda pinqvinin dəbilqəsi barədə o gözəl dəlilin əldən gedər.</p></div></details>
 <p>Təhlükəsizlik ayaqqabısı da sadə həll deyil, çünki pinqvinin ayaq pəncəsi insanınkından
 fərqli qurulub. Qoruyucu eynək üzgəclər problemini həll etmir, işıq əks etdirən jilet əlavə
 etmək isə öz-özlüyündə döşəmə nişanlarını və ya kilidləmə-etiketləmə prosedurlarını başa
 düşmək qabiliyyəti yaratmır.</p>
+<details class="penguin-note"><summary>Qeyd 8</summary><div class="penguin-note-content"><p>Jilet insana qaydaları başa salmır, əlbəttə. Ona rəhbərlik bacarığı da vermir. İstehsalat işçilərinə uyğun qoruyucu vasitələr lazımdır. Direktor onların yanında sexdə işləməyə məcbur deyil. Bunun onlara rəhbərlik etməyə necə mane olduğunu hələ də izah etməmisən.</p></div></details>
 <p>Beləliklə, pinqvinin bu iş mühiti üçün nəzərdə tutulmuş işçilər qədər yaxşı qoruna bilməməsi
 riski realdır.</p>
 </section>
@@ -439,6 +509,7 @@ və başqa fizioloji mexanizmlər istilik itkisini azaldır.</p>
 <p>Zavodun isti mühiti, xüsusən metal emalı və qaynaq aparılan sahələrdəki şərait, bəzi növlər üçün
 problemli ola bilər. Zavodu pinqvinlər üçün rahat səviyyəyə qədər soyutmaq enerji
 sərfini artıracaq və onların yanında işləyən insanlar üçün iş mühitini daha az rahat edə bilər.</p>
+<details class="penguin-note"><summary>Qeyd 9</summary><div class="penguin-note-content"><p>Onda qaynaqçıları və bütün zavodu yox, pinqvinin kabinetini soyudaq. Bir otağa kondisioner qoymaq donmuş zavod qədər dramatik deyil. Bəli, bunu işçiləri çubuqlu dondurmaya çevirmədən də etmək olar.</p></div></details>
 <p>Əlbəttə, ayrıca iqlimləndirilən sahələr qurmaq olar.</p>
 <p>Burada da sual yaranır: niyə?</p>
 </section>
@@ -447,11 +518,14 @@ sərfini artıracaq və onların yanında işləyən insanlar üçün iş mühit
 <p>Pinqvinlər növdən asılı olaraq əsasən balıq, kril və kalmar kimi dəniz heyvanları ilə
 qidalanır.</p>
 <p>Bunların heç biri günəş su qızdırıcısı istehsalında əsas xammal deyil.</p>
+<details class="penguin-note"><summary>Qeyd 10</summary><div class="penguin-note-content"><p>İdarəetməyə heç bir aidiyyəti olmasa da, dəlil az qala qüsursuzdur. İnsan direktor da səhər yeməyində polad və şüşə yemir. Günəş su qızdırıcılarının nədən hazırlanacağını pinqvinin qidası müəyyən etmir. Nə yaxşı ki, bütün abzası məhz bunun üzərində qurmusan.</p></div></details>
 <p>Zavoda metal, izolyasiya materialları, şüşə, borular, birləşdiricilər, örtüklər və başqa
 komponentlər lazımdır. Pinqvinin onları tapmaqda, almaqda və ya yoxlamaqda xüsusi üstünlüyü
 yoxdur.</p>
+<details class="penguin-note"><summary>Qeyd 11</summary><div class="penguin-note-content"><p>Pinqvin satınalma mütəxəssisi deyil? Nə sarsıdıcı xəbər! Əsl zavodda olduğu kimi satınalma şöbəsinə müdir götürmək olar. Hər vinti almaqda xüsusi məharəti olmayan direktor onu alan işçiyə rəhbərlik edə bilər.</p></div></details>
 <p>Onun su altında balıq tapmaqda çox yaxşı olması avtomatik olaraq ucuz polad təchizatçısı
 tapmaq bacarığına çevrilmir.</p>
+<details class="penguin-note"><summary>Qeyd 12</summary><div class="penguin-note-content"><p>Bir saniyə. Kim deyib ki, balıq tutmaq polad təchizatçıları tapmaq üzrə sürətli kursdur? Heç kimin irəli sürmədiyi fikri böyük həvəslə təkzib etdin. Hətta hər şeyə qadir Monster də hərdən özünə həqiqi rəqib tapsa yaxşıdır.</p></div></details>
 </section>
 <section id="לוגיסטיקה" class="level3">
 <h3>Logistika</h3>
@@ -459,6 +533,7 @@ tapmaq bacarığına çevrilmir.</p>
 <p>Günəş su qızdırıcıları pinqvinin öz bədəni ilə daşıması praktik olmayacaq qədər
 iri və ağırdır. Çəngəlli yükləyici idarə etmək də çətinliyi həll etmir, çünki adi çəngəlli yükləyicilərin
 idarəetmə sistemləri insan operatorları üçün qurulub.</p>
+<details class="penguin-note"><summary>Qeyd 13</summary><div class="penguin-note-content"><p>Zavod direktoru nə vaxt çəngəlli yükləyici sürücüsünə və yükdaşıyana çevrildi? Daşıma işçiləri və adi yükləyiciləri idarə edən sürücülər var. Pinqvinə xüsusi yükləyici düzəltmək lazım deyil. Yadına sal ki, o, sürücüyə rəhbərlik etməlidir.</p></div></details>
 <p>Pinqvinlər üçün xüsusi çəngəlli yükləyici düzəltmək olar.</p>
 <p>Düzəltməmək də olar.</p>
 </section>
@@ -470,10 +545,12 @@ hissəsini yerinə yetirmək üçün insanları işə götürməli olacaq.</p>
 <p>Rəhbər prioritetləri müəyyənləşdirməli, mübahisələri həll etməli, iş nəticələrini
 qiymətləndirməli, qərarları izah etməli, yeni işçiləri qəbul etməli və bəzən işçiyə onun
 məzuniyyət ərizəsinin rədd edildiyini bildirməlidir.</p>
+<details class="penguin-note"><summary>Qeyd 14</summary><div class="penguin-note-content"><p>Yeni işçiləri qarşılamaq və işə alışdırmaq, məzuniyyətlər, mübahisələr, hamısı bir üzgəcin üstündə? Qrup rəhbərləri və insan resursları şöbəsi var. Başqasına həvalə edilə bilməyən qərarlar qalırsa, göstər ki, pinqvin onları qəbul edə bilmir, hətta qalanlarını kimə həvalə edəcəyini də müəyyən edə bilmir.</p></div></details>
 <p>Belə halda pinqvinin yüksək səslə çağırmasının “ərizə təsdiqləndi”, “ərizə rədd edildi”
 və ya “dəhlizdə balıq var” demək olduğunu etibarlı şəkildə müəyyən etməyin yolu yoxdur.</p>
 <p>Hər qərarın insan tərcüməçi tələb etdiyi idarəetmə sistemi faktiki olaraq idarəetmənin
 böyük hissəsini yenidən insanlara qaytarır.</p>
+<details class="penguin-note"><summary>Qeyd 15</summary><div class="penguin-note-content"><p>Tərcüməçi qərarı ucadan söyləməklə direktor olmur. İnsanlar da səlahiyyətlərini vermədən tərcüməçilərdən istifadə edirlər. Hər tərcümə edənin artıq zavodu ələ keçirdiyini düşünməzdən əvvəl pinqvinin qərar verə bilib-bilmədiyini və vasitəçinin etibarlı olub-olmadığını yoxlamaq lazımdır.</p></div></details>
 </section>
 <section id="אחריות-משפטית" class="level3">
 <h3>Hüquqi məsuliyyət</h3>
@@ -482,7 +559,9 @@ böyük hissəsini yenidən insanlara qaytarır.</p>
 münasibətləri və bəzən lisenziyalar və icazələr var.</p>
 <p>Pinqvin adi hüquqi mənada müqavilə imzalaya bilməz və onun məzmununu başa düşdüyünü
 fərz etmək olmaz.</p>
+<details class="penguin-note"><summary>Qeyd 16</summary><div class="penguin-note-content"><p>Ona qələm verə bilmirsənsə, kabinetini əlindən almağa da məcbur deyilsən. İşi idarə etmək və müqavilə imzalamaq səlahiyyəti ayrı-ayrı vəzifələrdir. İmza səlahiyyətini bir insana verib pinqvinə öz sahəsini idarə etməyi tapşırmaq olar, əgər bunu həqiqətən bacarırsa.</p></div></details>
 <p>Mürəkkəbə batırılmış ayağın izi kifayət qədər rəsmi görünə bilər, amma problemi həll etmir.</p>
+<details class="penguin-note"><summary>Qeyd 17</summary><div class="penguin-note-content"><p>Mürəkkəbli ayaq izi gülməli fikirdir, amma heç kim bunu hüquqi həll kimi təklif etməyib. İnsanlardan səlahiyyətli nümayəndə imza ata bilər. Sən burada pinqvinin rəhbərlik bacarığını müzakirə etmək əvəzinə möhür yastığı ilə mübahisə edirsən.</p></div></details>
 </section>
 <section id="שאלת-הניסיון" class="level3">
 <h3>Təcrübə məsələsi</h3>
@@ -492,8 +571,10 @@ təcrübə toplayacaqlar.</p>
 <p>Təlim canlının öyrənib yerinə yetirə bildiyi sahədə nəticəni yaxşılaşdıra bilər.
 Əsas anatomik və koqnitiv məhdudiyyətləri aradan qaldırmır. İstehsalın idarə edilməsi üzrə
 ağlabatan həcmdə təlim pinqvinin barmaqlarının çıxması ilə nəticələnməyəcək.</p>
+<details class="penguin-note"><summary>Qeyd 18</summary><div class="penguin-note-content"><p>Nə qəribədir, idarəetmə kursu keçəndə barmaqlar bitmir! İnsanlara da qanad çıxmır. Məqsəd anatomiya dəyişmək deyil. Plan qurmağı, götür-qoy etməyi və idarə etməyi öyrənməkdir. Amma kursun sonunda barmaqları saymaq daha asandır.</p></div></details>
 <p>Təcrübəli pinqvinlərdən sosial öyrənmə də əvvəllər günəş su qızdırıcısı zavodunu idarə etmiş
 təcrübəli pinqvin yoxdursa, bunu həll etmir.</p>
+<details class="penguin-note"><summary>Qeyd 19</summary><div class="penguin-note-content"><p>Təcrübəli pinqvin yoxdursa, heç bir yeni pinqvin öyrənə bilməz? Əla, bu məntiqlə tarixdə ilk direktor da mövcud ola bilməzdi. İnsanlardan, təlimdən və praktik təcrübədən öyrənmək olar. Bir işin əvvəllər görülməməsi onun ilk dəfə görülə bilməyəcəyini sübut etmir.</p></div></details>
 </section>
 <section id="יתרונות-אפשריים" class="level3">
 <h3>Mümkün üstünlüklər</h3>
@@ -504,6 +585,7 @@ edir. Çox ağır ekoloji şəraitdə də fəaliyyət göstərə bilirlər.</p>
 <p>Bunlar təqdirəlayiq xüsusiyyətlərdir.</p>
 <p>Sadəcə günəş su qızdırıcısı zavodunu idarə etmək üçün həlledici xüsusiyyətlər bunlar deyil.</p>
 <p>Əla üzmək bacarığı da mühasibat şöbəsində xüsusilə faydalı deyil.</p>
+<details class="penguin-note"><summary>Qeyd 20</summary><div class="penguin-note-content"><p>Üzmək mühasibatda kömək etmir, doğrudur. Sürətlə qaçmaq da elə. Lakin direktor mühasib olmaq məcburiyyətində deyil və vəzifəyə faydası olmayan istedad mütləq çatışmazlıq sayılmır. Niyə bu dəlilin pinqvindən də dərinə dalmasına yol verək?</p></div></details>
 </section>
 <section id="מסקנה" class="level3">
 <h3>Nəticə</h3>
@@ -515,11 +597,13 @@ sənaye qurğusunu idarə etməyə uyğun olub-olmamasıdır.</p>
 kommunikasiya sistemlərini, təhlükəsizlik proseslərini və təşkilati quruluşu dəyişmək,
 eyni zamanda dil, sənədləşdirmə, mühəndis mühakiməsi və hüquqi məsuliyyət tələb edən
 əməliyyatların çoxunu insanların öhdəsində saxlamaq lazım gələrdi.</p>
+<details class="penguin-note"><summary>Qeyd 21</summary><div class="penguin-note-content"><p>Yenə öz sehrini göstərdin, Monster. Peşəkar işi insanlar görən kimi elan edirsən ki, pinqvinin idarə edəcəyi heç nə qalmayıb. Axı rəhbərlər mütəxəssislərə də rəhbərlik edirlər. O, tövsiyələri götür-qoy edib qərar verə bilirmi? Araşdırılmalı sual budur. Hesabatı başqası yazıb deyə sualı silmə.</p></div></details>
 <p>Bu mərhələdə pinqvinləri zavodun başına qoymağın üstünlüyü aydın deyil.</p>
 <p>Buna görə yeni məlumatlar əldə olunanadək günəş su qızdırıcısı zavodlarının insanlar
 tərəfindən idarə olunması tövsiyə edilir.</p>
 <p>Pinqvinləri isə pinqvin olmağın üstünlük sayıldığı işlərdə saxlamaq daha yaxşıdır.</p>
 </section>
+</details>
 </section>
 
       </article>

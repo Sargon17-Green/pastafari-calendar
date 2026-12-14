@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import { ANNOTATED_TRANSLATIONS } from "../docs/about/content/registry.js";
+import { ARTICLE_LOCALES } from "../docs/about/content/registry.js";
 import { startServer } from "./serve-i18n-docs.mjs";
 import { canonicalNameGroups } from "../docs/about/canonical-names.js";
 import { loadLocale } from "../docs/i18n/registry.js";
@@ -42,7 +42,7 @@ async function checkDisclosures(page, selector, expected) {
 async function checkArticle(page, baseUrl, code) {
   const locale = await loadLocale(code);
   const about = baseUrl + "about/?lang=" + code + "#canonical-names";
-  const monster = baseUrl + "about/monster/" + code + ".html";
+  const monster = baseUrl + "about/monster/" + (code === "he" ? "index" : code) + ".html?v=20261214-reader";
   const loaded = '#article-content[aria-busy="false"][lang="' + code + '"]';
   const names = canonicalNameGroups(locale).flatMap(({ names }) => names.map(({ id, label }) => [id, label]));
   await page.goto(about);
@@ -61,7 +61,7 @@ async function checkArticle(page, baseUrl, code) {
 
   await page.locator("#about-the-monster a").click();
   await page.waitForURL(monster);
-  assert.deepEqual(await page.evaluate(() => [document.documentElement.lang, document.documentElement.dir]),
+  assert.deepEqual(await page.evaluate(() => [document.documentElement.lang.split("-")[0], document.documentElement.dir]),
     [code, locale.dir]);
   assert.equal(await page.locator(".level2").count(), 26);
   assert.equal(await page.locator(".level3").count(), 13);
@@ -80,8 +80,9 @@ async function checkArticle(page, baseUrl, code) {
     await page.waitForURL(baseUrl + "about/?lang=" + code);
     await page.waitForSelector(loaded);
     assert.equal(await page.locator(summaries).count(), 64);
-    await page.selectOption("#language-selector", "he");
-    await page.waitForSelector('#article-content[lang="he"][dir="rtl"]');
+    const other = code === "he" ? "en" : "he";
+    await page.selectOption("#language-selector", other);
+    await page.waitForSelector('#article-content[lang="' + other + '"][aria-busy="false"]');
     await page.selectOption("#language-selector", code);
     await page.waitForSelector(loaded);
     assert.equal(await page.locator("#about-load-error").isVisible(), false);
@@ -90,29 +91,36 @@ async function checkArticle(page, baseUrl, code) {
   }
 }
 
-const codes = ANNOTATED_TRANSLATIONS;
-if (codes.length) {
-  const browser = await chromium.launch();
+async function checkLanguages(browser, baseUrl, codes) {
+  // Each page gets its own service worker and offline state.
+  const page = await browser.newPage();
   try {
-    const server = await startServer();
-    try {
-      const page = await browser.newPage();
-      const errors = [];
-      page.on("pageerror", (error) => errors.push(error.message));
-      await page.goto(server.baseUrl + "about/?lang=he");
-      await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
-      // Visit Hebrew again under worker control to populate the optional locale cache.
-      await page.reload();
-      await page.waitForSelector('#article-content[lang="he"]');
-      for (const code of codes) {
-        await checkArticle(page, server.baseUrl, code);
-        assert.deepEqual(errors, [], code);
-        console.log("[PASS] " + code + " About and Monster, 85 disclosures, reflow, navigation and offline reuse");
-      }
-    } finally {
-      await server.close();
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.goto(baseUrl + "about/?lang=he");
+    await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+    await page.reload();
+    await page.waitForSelector('#article-content[lang="he"]');
+    for (const code of codes) {
+      await checkArticle(page, baseUrl, code);
+      assert.deepEqual(errors, [], code);
+      console.log("[PASS] " + code + " About and Monster, 85 disclosures, reflow, navigation and offline reuse");
     }
   } finally {
-    await browser.close();
+    await page.close();
   }
+}
+
+const browser = await chromium.launch();
+try {
+  const server = await startServer();
+  try {
+    const codes = Object.keys(ARTICLE_LOCALES);
+    await Promise.all([0, 1].map((lane) =>
+      checkLanguages(browser, server.baseUrl, codes.filter((_, i) => i % 2 === lane))));
+  } finally {
+    await server.close();
+  }
+} finally {
+  await browser.close();
 }

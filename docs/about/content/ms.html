@@ -1,0 +1,569 @@
+<div class="about-section about-lead" id="about-calendar">
+  <p><strong>Kalendar Pastafari</strong> sengaja disusun dengan cara luar biasa yang sukar dijangka secara intuitif. Tarikh sesuatu hari bergantung pada hari yang hendak kita nyatakan dan juga pada hari yang dijadikan asas pengiraan.</p>
+  <p>Ada tahun, potongan dan bulan. Namun, tempoh setahun tidak tetap, potongan dan bulan membahagikan tahun dengan cara yang berlainan, bulan boleh hilang lalu muncul semula sepanjang tahun dan tiada minggu yang ditetapkan dalam kanon.</p>
+  <p>Halaman ini menerangkan apa itu Kalendar Pastafari, cara membaca tarikh dan kesan susunannya dalam amalan. Butiran matematik dan kriptografi yang digunakan untuk melaksanakan kaedah pengiraan tersedia dalam dokumentasi teknikal. Anda tidak perlu mengetahuinya untuk memahami kalendar ini.</p>
+</div>
+
+<section class="about-section" id="date-parts" data-toc-section data-toc-level="2">
+  <h2>Bagaimanakah rupa tarikh Pastafari?</h2>
+  <p>Tarikh Pastafari mempunyai tepat lima bahagian.</p>
+  <ol>
+    <li><strong>Tahun sejak penciptaan dunia</strong></li>
+    <li><strong>Nama potongan</strong></li>
+    <li><strong>Nombor hari dalam potongan</strong></li>
+    <li><strong>Nama bulan</strong></li>
+    <li><strong>Nombor hari dalam bulan</strong></li>
+  </ol>
+  <p>Ringkasnya, tarikh lengkap menyatakan tahun yang merangkumi hari itu, potongan yang memuatkannya dan kedudukannya dalam potongan tersebut. Kita juga tahu hari itu tergolong dalam bulan mana dan sudah berapa kali bulan itu muncul sepanjang tahun setakat hari tersebut.</p>
+  <p>Hari pengiraan, lokasi pemerhati dan butiran teknikal lain mungkin amat penting untuk <em>mengira</em> tarikh, tetapi semuanya bukan bahagian keenam, ketujuh atau kelapan tarikh itu sendiri.</p>
+  <p>Cara tarikh dipaparkan juga tidak mengubah bilangan bahagiannya. Jika laman ini memaparkan kelima-lima butiran dalam tiga baris, bilangannya masih lima. Memulakan baris baharu ialah urusan tipografi. Tindakan itu tidak melahirkan medan baharu dalam kalendar.</p>
+</section>
+
+<section class="about-section" id="working-day" data-toc-section data-toc-level="2">
+  <h2>Mengapakah hari yang sama boleh diberi tarikh yang berbeza?</h2>
+  <p>Setiap pengiraan melibatkan dua hari.</p>
+  <ul>
+    <li><strong>Hari pengiraan</strong> – hari yang dijadikan asas pengiraan.</li>
+    <li><strong>Hari yang dicari</strong> – hari yang ingin kita ketahui tarikhnya.</li>
+  </ul>
+  <p>Jika hari pengiraan dilambangkan dengan <code>c</code> dan hari yang dicari dengan <code>t</code>, tarikhnya ialah <code>F(c,t)</code>, bukannya <code>F(t)</code>.</p>
+  <p>Oleh itu, hari yang sama dalam urutan masa boleh mempunyai tarikh Pastafari yang berbeza apabila hari pengiraan diubah. Hari itu sendiri tidak berganjak. Yang berubah hanyalah cara Kalendar Pastafari menyatakannya.</p>
+  <p>Apabila <code>c=t</code>, hari tersebut sentiasa berada dalam tahun <strong>5000</strong>. Tahun 5000 tidak merujuk kepada suatu tempoh yang tetap dalam sejarah. Tahun itu dibentuk semula berdasarkan hari pengiraan. Oleh itu, hari-hari lain di sekitar hari pengiraan juga boleh termasuk dalam tahun tersebut.</p>
+  <p>Contohnya, jika sesuatu hari dijadikan hari pengiraannya sendiri, hari itu berada dalam tahun 5000. Jika esok kita mengira sekali lagi dengan menjadikan hari esok sebagai hari pengiraan yang baharu, hari esok juga berada dalam tahun 5000. Tiada dua pernyataan yang bercanggah tentang “tahun dalam sejarah” yang sama. Setiap kali pengiraan dibuat, tahun asas yang baharu dipilih.</p>
+  <p>Dari hari pengiraan, tahun yang bernombor lebih besar daripada 5000 terletak ke arah masa hadapan dan tahun yang bernombor lebih kecil daripada 5000 terletak ke arah masa lampau. Ada juga tahun 0, diikuti tahun yang bernombor negatif jika kita terus mengundur.</p>
+</section>
+
+<section class="about-section" id="year-structure" data-toc-section data-toc-level="2">
+  <h2>Bagaimanakah satu tahun disusun?</h2>
+  <p>Setahun dalam Kalendar Pastafari boleh mengandungi <strong>252</strong> hingga <strong>5,778</strong> hari. Kedua-dua had diambil kira. Tahun yang mempunyai 252 hari sah, begitu juga tahun yang mempunyai 5,778 hari. Menurut peraturan kanon semasa, tahun yang mempunyai 251 atau 5,779 hari tidak sah.</p>
+  <p>Had ini sebahagian daripada kalendar. Tahun tidak cuba menyesuaikan diri dengan tahun suria, tahun qamari, musim, tahun persekolahan atau tahap kesabaran orang yang menunggu Tahun Baharu seterusnya.</p>
+  <p>Setiap tahun dibahagikan mengikut dua sistem yang berlainan.</p>
+  <ul>
+    <li><strong>6–17 potongan</strong>. Setiap potongan ialah rangkaian sekurang-kurangnya 42 hari berturut-turut.</li>
+    <li><strong>3–47 bulan struktur</strong>. Setiap bulan mengandungi 4–123 hari, tetapi hari tersebut tidak semestinya berturutan.</li>
+  </ul>
+  <p>Kanon kalendar ini tidak menetapkan sistem minggu. Baris dan lajur di laman ini hanya untuk mengatur paparan. Dua hari yang dipaparkan bersebelahan tidak dengan sendirinya tergolong dalam “minggu Pastafari” yang sama.</p>
+</section>
+
+<section class="about-section" id="woven-months" data-toc-section data-toc-level="2">
+  <h2>Apakah maksud bulan yang “saling berjalin”?</h2>
+  <p>Hari dalam potongan sentiasa berturutan. Jika hari ini hari ke-250 dalam sesuatu potongan dan esok masih dalam potongan yang sama, esok ialah hari ke-251.</p>
+  <p>Bulan pula berbeza. Hari ke-18 dalam sesuatu bulan ialah <strong>kali ke-18 bulan itu muncul sepanjang tahun</strong>. Hari tersebut tidak semestinya jatuh betul-betul sehari selepas hari ke-17.</p>
+  <blockquote>
+    <p>Bulan A – hari ke-14<br> Bulan B – hari ke-9<br> Bulan A – hari ke-15</p>
+  </blockquote>
+  <p>Maka satu bulan boleh merentasi sebahagian besar tahun, melangkaui beberapa potongan dan berjalin dengan bulan-bulan lain. Begitu juga, satu potongan boleh mengandungi hari daripada banyak bulan.</p>
+  <p>Tempoh sebulan ialah jumlah hari yang tergolong dalam bulan itu, bukannya bilangan hari yang berlalu antara kemunculan pertama dengan kemunculan terakhirnya. Oleh itu, bulan yang mempunyai 104 hari boleh merentasi tempoh beribu-ribu hari.</p>
+  <aside class="about-note">
+    <h3>Mengapakah hari ke-15 menyusul hari ke-14?</h3>
+    <p>Kerana 15 ialah integer seterusnya selepas 14. Satu hari daripada bulan lain yang terselit antara dua kemunculan bulan itu tidak mengubah kiraan. Bulan pertama sudah muncul 14 kali. Kemunculan berikutnya ialah kali ke-15, maka nombornya 15.</p>
+    <p>Begitu juga, jika selepas hari ke-15 bulan tersebut muncul empat hari daripada bulan lain, kemunculan seterusnya bagi bulan asal tetap hari ke-16 bulan itu. Empat hari di antaranya dikira mengikut urutan masa dalam kalendar. Namun, oleh sebab hari-hari itu tidak tergolong dalam bulan asal, bilangan hari <em>bulan itu</em> tidak bertambah. Itulah sebabnya “hari seterusnya dalam bulan ini” dan “esok” ialah dua perkara yang berlainan.</p>
+  </aside>
+  <p>Hal ini juga bererti hujung bulan belum tentu dekat. Kita mungkin sudah sampai ke hari ke-119 daripada jumlah 120 hari dalam sebulan, namun hari ke-120 bulan itu mungkin muncul jauh kemudian.</p>
+</section>
+
+<section class="about-section" id="canonical-names" data-toc-section data-toc-level="2">
+  <h2>Nama potongan dan bulan</h2>
+  <p>Kalendar ini mempunyai <strong>17 nama potongan</strong> dan <strong>47 nama bulan</strong>. Dalam tahun yang sama, nama tidak berulang dalam kumpulan yang sama. Tidak semua nama perlu muncul setiap tahun. Sesuatu tahun mungkin hanya menggunakan sebahagian daripada senarai nama.</p>
+  <p>Senarai ini hanya memaparkan nama. Klik nama atau ikon pembuka di sebelahnya untuk melihat maksud yang tepat serta catatan yang berkaitan dalam kanon. Nama tidak mengandungi kod bagi tempoh sesuatu unit dan tidak meramalkan apa yang akan berlaku dalam tempoh tersebut.</p>
+
+  <h3>17 potongan</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Gangsa</summary>
+        <p>Gangsa, aloi logam yang sebahagian besarnya terdiri daripada tembaga dan timah. Nama ini merujuk kepada bahannya, bukan sekadar warnanya.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Rubah</summary>
+        <p>Rubah, mamalia daripada keluarga anjing. Nama ini tidak merujuk kepada mana-mana spesies rubah tertentu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Buah Pinggang</summary>
+        <p>Organ yang menapis darah dan turut mengawal keseimbangan cecair dan garam dalam badan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lagash</summary>
+        <p>Lagash, sebuah negara kota Sumer purba di selatan Mesopotamia.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Fikiran</summary>
+        <p>Isi fikiran atau perbuatan berfikir itu sendiri.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Empat Bahagian daripada Sembilan</summary>
+        <p>Pecahan 4/9, iaitu empat daripada sembilan bahagian yang sama besar. Seluruh frasa ini ialah satu nama. Nilai angka utamanya tepat 4/9. Pada peringkat leksikal sahaja, nilai x yang memenuhi <code>|x − 4/9| ≤ e/103</code> juga dibenarkan, termasuk nilai pada hadnya. Ungkapan <code>e/103</code> dikekalkan dalam bentuk tepat dan tidak digantikan dengan anggaran perpuluhan. Kelonggaran ini tidak mengubah pembilang, indeks, identiti atau sebarang pengiraan kalendar.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Palgurash</summary>
+        <p>Urutan suku kata rekaan. Tiada makna kamus lain yang perlu ditafsirkan. Itulah namanya.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Rumput Papirus</summary>
+        <p>Tumbuhan papirus yang digunakan untuk menghasilkan papirus pada zaman dahulu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Gugus</summary>
+        <p>Sekumpulan benda yang terletak rapat atau terikat bersama. Dalam bahasa Ibrani, perkataan ini khususnya dikaitkan dengan segugus anggur.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kala Jengking</summary>
+        <p>Kala jengking, artropod daripada kelas Arachnida yang mempunyai sepit dan sengat pada ekor.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Abu</summary>
+        <p>Serbuk yang tinggal selepas pembakaran.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Gandum</summary>
+        <p>Gandum, tanaman bijirin yang bijinya antara lain digunakan untuk membuat tepung.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sungai</summary>
+        <p>Aliran air semula jadi yang agak besar dan mengalir mengikut alur.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Gelak Ketawa</summary>
+        <p>Tindak balas dalam bentuk suara dan gerak badan yang biasanya dikaitkan dengan rasa terhibur, gembira atau lucu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Akkad</summary>
+        <p>Akkad, kota purba di Mesopotamia yang turut memberikan namanya kepada Empayar Akkad dan wilayah tersebut. Lokasi sebenar kota itu masih belum dapat dipastikan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tanduk</summary>
+        <p>Bahagian keras yang tumbuh pada kepala sesetengah haiwan. Perkataan Ibrani yang sama di sini tidak bermaksud sinar cahaya.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kendi Kosong</summary>
+        <p>Kendi yang tiada isinya. “Kosong” menerangkan apa yang ada di dalam kendi, iaitu tiada apa-apa. Perkataan itu tidak menafikan kewujudan kendi. Kendi kosong masih boleh berupa kendi yang sempurna, lengkap dengan dinding, dasar dan mulut. Cuma di dalamnya tiada air, wain, minyak atau bahan lain. Begitu juga, nama itu tidak bererti potongan tersebut kosong tanpa hari. Potongan “Kendi Kosong” ada harinya seperti potongan lain. Yang kosong hanyalah kendi dalam namanya.</p>
+      </details>
+    </li>
+  </ul>
+
+  <h3>47 bulan</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Tanah Liat</summary>
+        <p>Tanah berbutir halus yang mudah dibentuk apabila basah dan mengeras apabila dikeringkan atau dibakar.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Delima</summary>
+        <p>Buah delima, buah bulat berkulit keras yang mengandungi banyak biji bersalut isi berjus.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Siku</summary>
+        <p>Sendi yang menghubungkan lengan atas dengan lengan bawah.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Iri Hati</summary>
+        <p>Rasa sedih atau tidak senang melihat kelebihan, pencapaian atau nikmat yang dikecapi orang lain, adakalanya disertai keinginan untuk turut memilikinya.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Eridu</summary>
+        <p>Eridu, sebuah kota Sumer purba di selatan Mesopotamia.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ubat Gigi</summary>
+        <p>Bahan berbentuk pes yang digunakan untuk membersihkan gigi ketika memberus gigi. Nama ini merujuk kepada pes itu sendiri, bukannya berus gigi atau perbuatan memberus gigi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tiga Bahagian daripada Lima</summary>
+        <p>Pecahan 3/5, iaitu tiga daripada lima bahagian yang sama besar. Seluruh frasa ini ialah satu nama. Nilai angka utamanya tepat 3/5. Pada peringkat leksikal sahaja, nilai x yang memenuhi <code>|x − 3/5| ≤ 1/367</code> juga dibenarkan, termasuk nilai pada hadnya. Had itu nilai tepat, bukannya anggaran perpuluhan. Kelonggaran ini tidak mengubah pembilang, indeks, identiti atau sebarang pengiraan kalendar.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Karshumav</summary>
+        <p>Urutan suku kata rekaan. Tiada makna kamus yang tersembunyi. Itulah namanya.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Harimau Bintang</summary>
+        <p>Harimau bintang yang berbintik, bukan harimau belang.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Timah</summary>
+        <p>Unsur kimia timah.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kabus</summary>
+        <p>Titisan air yang amat halus dan berkumpul di udara berhampiran permukaan tanah. Yang dimaksudkan bukan asap.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kemenyan</summary>
+        <p>Damar harum daripada pokok dalam keluarga penghasil kemenyan, digunakan sebagai pewangi dan bahan dupa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Gelendong</summary>
+        <p>Alat untuk memintal serat menjadi benang.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tulang Rusuk</summary>
+        <p>Salah satu tulang yang membentuk sangkar dada.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Karob</summary>
+        <p>Pokok karob atau buahnya.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Uruk</summary>
+        <p>Uruk, sebuah kota Sumer purba di Mesopotamia.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Malu</summary>
+        <p>Rasa tidak selesa atau pedih yang timbul apabila menyedari sesuatu kekurangan, kegagalan atau perlakuan yang memalukan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Unta</summary>
+        <p>Unta, mamalia yang tubuhnya sesuai untuk hidup di kawasan gersang.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tembaga</summary>
+        <p>Unsur kimia tembaga.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Perigi</summary>
+        <p>Lubang yang digali hingga mencapai sumber air bawah tanah supaya airnya boleh ditimba atau dipam keluar.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kuning Telur</summary>
+        <p>Bahagian kuning dalam telur unggas.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bintang</summary>
+        <p>Jasad samawi seperti Matahari yang memancarkan tenaga daripada proses fizik di dalamnya.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Madu</summary>
+        <p>Bahan manis yang dihasilkan oleh lebah daripada nektar atau rembesan tumbuhan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Limpa</summary>
+        <p>Limpa ialah organ yang antara lain berperanan dalam sistem imun dan penapisan darah. Dalam kanon, makna nama ini sengaja diperluas melangkaui makna biasanya. Makna tambahan tersebut tiada kaitan dengan limpa dari segi biologi, asal usul perkataan atau budaya. Jangan mereka-reka kaitan sedemikian. Nama ini turut merangkumi susu unta betina berbonggol satu yang berkaitan dengan anak pertamanya yang lahir hidup. Susu itu hendaklah diperah selepas Matahari kelihatan terbenam seperti biasa, sebelum pusat Matahari mencapai altitud geometri <code>−6°</code> dan sebelum anak unta itu berdiri sendiri. Kehamilan terdahulu yang berakhir dengan keguguran atau kelahiran mati tidak menjejaskan syarat ini. Jika anak unta mati sebelum sempat berdiri sendiri, kematiannya tidak dengan sendirinya menutup tempoh berkenaan. Bekasnya mestilah daripada seramik bersalut gerlis merah dengan kapasiti 180–220 mL, termasuk kedua-dua had kapasiti. Susu tidak perlu diperah terus daripada ambing ke dalam bekas itu. Ukuran berangka yang diambil kira ialah kapasiti bekas, bukan isi padu susu yang benar-benar terkumpul. Persoalan sama ada detik tepat permulaan dan pengakhiran tempoh itu turut dikira sengaja dibiarkan tanpa keputusan muktamad dalam kanon.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Batu Kapur</summary>
+        <p>Batuan enapan yang sebahagian besarnya terdiri daripada kalsium karbonat.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kegembiraan</summary>
+        <p>Perasaan positif berupa kebahagiaan, kepuasan atau keriangan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ara</summary>
+        <p>Buah ara atau pokoknya.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nineveh</summary>
+        <p>Nineveh, kota purba Assyria yang terletak di tebing Sungai Tigris, bertentangan dengan bandar Mosul hari ini.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Katak</summary>
+        <p>Amfibia tidak berekor daripada kumpulan yang merangkumi katak dan kodok.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tar</summary>
+        <p>Bahan gelap dan likat yang antara lain digunakan untuk menutup celah supaya kedap. Yang dimaksudkan ialah tar pekat, bukan istilah umum bagi semua jenis asfalt.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lampu</summary>
+        <p>Alat penerangan. Tidak semestinya lilin bersumbu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pintu Tertutup</summary>
+        <p>Pintu yang tertutup. Pintu tertutup masih tetap pintu. Pintu itu tidak bertukar menjadi dinding, tidak hilang dan tidak semestinya berkunci. “Tertutup” bermaksud laluan yang boleh dibuka oleh pintu itu kini dihalang oleh pintu tersebut. “Berkunci” ialah pernyataan tambahan yang tidak terkandung dalam nama. Maka pintu yang ditutup tanpa memutar anak kunci pun menepati nama “Pintu Tertutup”.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bijan</summary>
+        <p>Pokok bijan atau bijinya, yang antara lain digunakan untuk menghasilkan minyak bijan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tengkuk</summary>
+        <p>Bahagian belakang leher.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Perak</summary>
+        <p>Unsur kimia perak. Perkataan Ibrani yang sama di sini tidak bermaksud wang sebagai alat pembayaran.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Susa</summary>
+        <p>Susa, kota purba di Elam dan Parsi. Nama Ibrani di sini tidak merujuk kepada bunga lili.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ribut</summary>
+        <p>Keadaan cuaca bergelora, lazimnya disertai angin kencang dan kadangkala hujan atau bentuk kerpasan lain, kilat atau gejala yang berkaitan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Keledai</summary>
+        <p>Keledai, mamalia yang telah dijinakkan oleh manusia.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tepung</summary>
+        <p>Serbuk hasil kisaran bijirin atau bahan tumbuhan yang serupa. Dalam konteks biasa, tepung daripada bijirin.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Penyesalan</summary>
+        <p>Rasa kesal atas perbuatan, pilihan atau hasil sesuatu perkara pada masa lalu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Babylon</summary>
+        <p>Babylon, kota purba Mesopotamia di tebing Sungai Furat. Di sini nama tersebut merujuk kepada tempat.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lidah</summary>
+        <p>Organ berotot di dalam mulut. “Lidah” di sini tidak bermaksud bahasa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Flaks</summary>
+        <p>Tumbuhan flaks dan seratnya yang antara lain digunakan untuk membuat kain.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Garam</summary>
+        <p>Bahan masin yang antara lain digunakan dalam makanan. Dalam kegunaan harian, bahan ini terutamanya natrium klorida. Bukan perkataan Ibrani yang hampir sama bunyinya dan bermaksud kelasi, iaitu anak kapal.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pir</summary>
+        <p>Buah pir.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Busur</summary>
+        <p>Busur bertali untuk melancarkan anak panah. Perkataan Ibrani di sini tidak bermaksud pelangi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pasir</summary>
+        <p>Bahan berbutir yang terdiri daripada zarah kecil batuan dan mineral. Perkataan Ibrani di sini tidak bermaksud “duniawi” sebagai lawan “suci” dan tidak juga merujuk kepada hari bekerja biasa.</p>
+      </details>
+    </li>
+  </ul>
+
+  <p>Apabila diterjemahkan ke bahasa lain, nama yang sama boleh dinyatakan dalam bentuk baku yang lain. Terjemahan atau transliterasi tidak mewujudkan potongan atau bulan baharu. Kedua-duanya hanya menyatakan unsur bahasa yang sama dalam bentuk yang berbeza. Bentuk baku ditentukan oleh kanon dan peraturan bahasa yang diterima pakai di dalamnya.</p>
+</section>
+
+<section class="about-section" id="day-boundary" data-toc-section data-toc-level="2">
+  <h2>Bilakah hari bertukar?</h2>
+  <p>Hari Pastafari tempatan tidak bertukar pada tengah malam. Sempadannya ditentukan oleh <strong>lintasan bawah pusat Zuhrah pada meridian tempatan</strong>, iaitu detik pusat Zuhrah melintasi meridian di lokasi pemerhati pada bahagian yang terletak di bawah ufuk.</p>
+  <p>Itulah sebabnya lokasi pemerhati penting. Pada detik fizikal yang sama, dua orang di tempat berlainan boleh berada dalam dua hari Pastafari tempatan yang berbeza. Apabila berpindah ke bandar lain, kita tidak terus menggunakan sempadan hari bandar sebelumnya.</p>
+  <p>Sempadan itu bergantung pada pengiraan laluan Zuhrah, sama ada pemerhati benar-benar nampak Zuhrah atau tidak. Awan, dinding atau hakikat bahawa Zuhrah berada di bawah ufuk tidak menghentikan pergerakannya.</p>
+  <p>Algoritma diskret kalendar ini ditakrifkan dengan tepat. Input yang sama, apabila diproses mengikut peraturan yang sama, memberikan hasil yang sama. Untuk menentukan hari Pastafari bagi sesuatu detik fizikal pula, model astronomi dalam pelaksanaan perisian semasa digunakan. Spesifikasi berangka pengiraan astronomi itu sendiri belum dimuktamadkan dalam kanon.</p>
+</section>
+
+<section class="about-section" id="advantages" data-toc-section data-toc-level="2">
+  <h2>Kelebihan utama kalendar ini</h2>
+  <ul>
+    <li><strong>Tarikh yang boleh dikira berulang kali.</strong> Esok, hari yang sama pada masa lampau mungkin mendapat tarikh Pastafari yang lain kerana hari pengiraan juga sudah berganjak. Tidak perlu berpuas hati dengan tarikh lama yang masih berguna untuk tempoh yang panjang.</li>
+    <li><strong>Tahun yang lapang.</strong> Tempoh setahun boleh mencecah 5,778 hari. Maka sesiapa yang menantikan tahun hadapan mungkin diberi tempoh menunggu yang jauh lebih panjang daripada biasa.</li>
+    <li><strong>Bulan yang menuntut perhatian.</strong> Walaupun kita tahu hari ini hari ke-119 dalam sesuatu bulan, itu tidak bererti hari ke-120 bulan tersebut akan jatuh esok, minggu hadapan atau dalam masa terdekat sekalipun. Kita perlu mengira bila bulan itu akan muncul lagi.</li>
+    <li><strong>Peka terhadap geografi.</strong> Detik yang sama boleh tergolong dalam hari Pastafari tempatan yang berlainan di tempat yang berlainan. Maka perjalanan ke bandar lain menambah satu lagi perkara yang wajar diingati semasa membuat janji temu.</li>
+    <li><strong>Kalendar bercetak tidak sempat berasa selesa.</strong> Kalendar yang disediakan terlebih dahulu mungkin tidak lagi menunjukkan hasil pengiraan yang betul setelah hari pengiraan berubah. Jadi, tiada risiko sesiapa akan berpuas hati menggunakan sekeping kertas yang sama selama bertahun-tahun.</li>
+    <li><strong>Kuasa pengkomputeran dimanfaatkan.</strong> Daripada sekadar berpuas hati dengan jadual ringkas yang boleh difahami sekali imbas, kalendar ini memberi komputer peluang membuat pengiraan sebenar setiap kali kita mahukan jawapan.</li>
+    <li><strong>Ada harinya.</strong> Kalendar ini berkisar tentang hari. Ciri yang turut dimiliki oleh setiap kalendar ini menjamin pengguna tidak terpaksa menguruskan kalendar yang tiada hari.</li>
+    <li><strong>Hari dipaparkan mengikut urutan.</strong> Hari yang lebih awal mendahului hari yang lebih lewat. Ini pencapaian asas dalam bidang kalendar dan bagi kalendar ini, ciri tersebut tersedia tanpa bayaran tambahan.</li>
+    <li><strong>Boleh digunakan untuk menyatakan tarikh.</strong> Kalendar ini membolehkan kita memberikan keterangan mengikut kalendar bagi sesuatu hari. Memang itulah tujuan kalendar dicipta, tetapi tiada sebab untuk tidak menyebut sesuatu ciri yang berguna apabila ciri itu ada.</li>
+  </ul>
+  <p>Semua yang disebut tadi tersedia serentak dalam satu kalendar, sebagaimana lazimnya apabila beberapa ciri dimiliki oleh kalendar yang sama.</p>
+</section>
+
+<section class="about-section" id="practical-consequences" data-toc-section data-toc-level="2">
+  <h2>Apakah maksudnya dalam amalan?</h2>
+  <p><strong>Kalendar bercetak cepat lapuk.</strong> Perubahan hari pengiraan boleh mengubah sempadan tahun, potongan dan bulan. Almanak yang dikira hari ini belum tentu tepat untuk hari esok.</p>
+  <p><strong>Peristiwa tetap peristiwa yang sama.</strong> Pertemuan, kelahiran atau peristiwa bersejarah perlu dikaitkan dengan hari atau detik yang tetap dalam urutan masa. Selepas itu, tarikh Pastafari boleh dipaparkan mengikut hari pengiraan dan lokasi pemerhati. Menukar label tidak mengubah waktu kejadian.</p>
+  <p><strong>Hari lahir Pastafari tidak tertakluk pada peraturan “setahun sekali”.</strong> Bagi setiap hari yang mungkin menjadi hari lahir, tarikh hari itu dan tarikh hari kelahiran asal dikira semula berdasarkan hari pengiraan yang sama. Hari lahir jatuh apabila nama potongan dan nombor hari dalamnya sepadan, atau nama bulan dan nombor hari dalamnya sepadan. Nombor tahun tidak disemak. <a href="./birthdays/">Penjelasan dan hasil kajian tentang hari lahir Pastafari</a>.</p>
+  <p><strong>Acara sepanjang hari tidak semestinya berlangsung dari tengah malam hingga tengah malam berikutnya.</strong> Jika acara ditakrifkan mengikut hari Pastafari tempatan, sempadannya ialah sempadan tempatan yang ditentukan oleh Zuhrah. Mengeksportnya begitu sahaja ke kalendar awam sebagai acara dari tengah malam hingga tengah malam berikutnya boleh mengubah maksudnya.</p>
+</section>
+
+<section class="about-section" id="foundation-and-tablets" data-toc-section data-toc-level="2">
+  <h2>Hari Asas dan Hari Loh</h2>
+  <p>Kalendar ini mempunyai dua titik rujukan tetap yang penting.</p>
+  <dl>
+    <dt><strong>Hari Asas</strong></dt>
+    <dd>22 Disember 41,222 SM mengikut kalendar Gregory yang diterapkan juga pada zaman sebelum kalendar itu diperkenalkan.</dd>
+    <dt><strong>Hari Loh</strong></dt>
+    <dd>15 Jun 763 SM mengikut kalendar Julian yang diterapkan pada zaman sebelumnya, bersamaan dengan 7 Jun 763 SM mengikut kalendar Gregory yang diterapkan dengan cara yang sama.</dd>
+  </dl>
+  <p>Jarak antara kedua-duanya ialah 14,777,149 hari. Hari Asas ialah titik rujukan aritmetik, bukannya “hari pertama kewujudan masa”. Kalendar ini juga meliputi hari-hari sebelumnya.</p>
+  <p>Menurut tradisi, Hari Loh dikaitkan dengan penyerahan loh-loh tersebut. Dalam pengiraan sejarah, hari itu dikenal pasti sebagai hari gerhana Matahari pada zaman Bur-Sagale. Kedua-dua titik rujukan kekal tetap walaupun hari pengiraan berubah.</p>
+</section>
+
+<section class="about-section" id="calendar-math" data-toc-section data-toc-level="2">
+  <h2>Beberapa fakta matematik yang mudah</h2>
+  <p>Terdapat 47 nama bulan dan nombor hari tertinggi bagi setiap bulan ialah hari ke-123. Oleh itu, terdapat <strong>5,781</strong> kemungkinan gabungan “nama bulan + nombor hari dalam bulan”.</p>
+  <p>Setahun boleh mengandungi paling banyak 5,778 hari dan setiap hari mewakili satu gabungan tersebut. Oleh itu, <strong>setiap tahun pasti ada sekurang-kurangnya tiga gabungan yang tidak muncul</strong>. Tahun yang paling panjang sekalipun tidak cukup hari untuk memuatkan semuanya.</p>
+  <p>Apabila hari pengiraan dan tahun diketahui, pasangan lengkap “nama potongan + nombor hari dalam potongan” atau “nama bulan + nombor hari dalam bulan” merujuk kepada paling banyak satu hari dalam tahun itu. Maka tarikh Pastafari yang lengkap berserta hari pengiraan membolehkan hari yang dicari dikenal pasti tanpa sebarang kekaburan.</p>
+  <p>Sebaliknya, tanpa mengetahui hari pengiraan, tarikh Pastafari yang lengkap sahaja belum tentu dapat menentukan satu jarak yang unik pada garis masa. Kelima-lima nilai yang sama boleh muncul dalam konteks pengiraan yang berlainan.</p>
+</section>
+
+<section class="about-section" id="research" data-toc-section data-toc-level="2">
+  <h2>Apakah dapatan kajian pengkomputeran tentang kalendar ini?</h2>
+  <p>Selain peraturannya sendiri diuji, kalendar ini turut menjadi bahan kajian pengkomputeran berskala besar. Data berikut ialah <strong>dapatan empirikal daripada sampel</strong>, bukannya peraturan kanon.</p>
+  <p>Kajian hari lahir H1000 menguji 365,243,000 pasangan hari kelahiran dan hari ujian dalam sampel yang direka terlebih dahulu. <a href="./birthdays/">Penerangan untuk orang ramai</a> memaparkan hasil kajian. <a href="./birthdays/technical.html">Lampiran matematik</a> memperincikan takrif, kaedah, data dan batas pengesahan.</p>
+  <p>Sebuah atlas struktur dibina berdasarkan 4,096 hari pengiraan. Pemeriksaan terhadap 86,016 struktur tahun di dalamnya menghasilkan dapatan berikut.</p>
+  <ul>
+    <li>Dalam sampel itu, purata tempoh setahun ialah kira-kira 4,275 hari dan mediannya 4,343 hari.</li>
+    <li>Purata bilangan potongan setahun ialah kira-kira 7.27.</li>
+    <li>Purata bilangan bulan struktur ialah kira-kira 41.1.</li>
+    <li>Sebulan mengandungi kira-kira 104 hari secara purata, namun lazimnya merentasi hampir sepanjang tahun.</li>
+    <li>Sebanyak 97.482% daripada semua rangkaian hari berturutan dalam bulan yang sama hanya sepanjang satu hari.</li>
+    <li>Kebarangkalian yang diukur bahawa dua hari berturutan mengikut urutan masa tergolong dalam bulan yang sama hanyalah kira-kira 2.998%.</li>
+  </ul>
+  <p>Kajian berasingan tentang pengulangan “ulang tahun” meneliti 4,096 tarikh yang dikira dengan menjadikan hari itu sendiri sebagai hari pengiraan. Carian dalam semua arah menghasilkan dapatan berikut.</p>
+  <ul>
+    <li>Bagi padanan berulang <strong>nama bulan + nombor hari dalam bulan</strong>, median tempoh menunggu hanya satu tahun Pastafari. Sebanyak 77.56% padanan berlaku pada tahun yang bersebelahan.</li>
+    <li>Jauh lebih sukar untuk menjangka bila <strong>nama potongan + nombor hari dalam potongan</strong> akan sepadan lagi. Mediannya tiga tahun Pastafari, tetapi puratanya dipengaruhi oleh ekor taburan yang sangat panjang.</li>
+    <li>Dalam satu kes ekstrem dalam sampel, “Akkad 3063” hanya berulang buat kali pertama pada masa hadapan selepas 51,954 tahun Pastafari.</li>
+  </ul>
+  <p>Dapatan ini membantu kita memahami kecenderungan kalendar. Namun, nilai purata tidak menjadi peraturan dengan sendirinya. Berapa pun purata tempoh setahun dalam sampel itu, tempoh sesuatu tahun tidak semestinya menghampiri purata tersebut. Hasil yang diperoleh dalam kesemua 4,096 kes juga bukan dengan sendirinya bukti matematik bagi semua input yang mungkin.</p>
+</section>
+
+<section class="about-section" id="calculation" data-toc-section data-toc-level="2">
+  <h2>Bagaimanakah kalendar ini dikira?</h2>
+  <p>Di sebalik tarikh terdapat algoritma diskret yang ditakrifkan dengan tepat. Algoritma ini menerbitkan satu siri nombor daripada hari pengiraan dan hari yang dicari, lalu memprosesnya melalui mekanisme adunan yang dinamakan <strong>Sos</strong>. Seterusnya, algoritma membentuk Gerbang, memilih sempadan tahun dan potongan, memilih nama, membentuk bulan dan akhirnya menjalin hari daripada pelbagai bulan sepanjang tahun.</p>
+  <p>Perinciannya melibatkan nombor besar, Titisan, Mangkuk, kacauan, meterai dan kaedah pemilihan berasaskan kombinatorik. Semua ini penting untuk pelaksanaan dan pengujian formal, tetapi tidak diperlukan untuk memahami maksud tarikh. Oleh itu, butirannya tidak dihuraikan di sini.</p>
+  <p>Di samping algoritma tersebut terdapat enjin pengiraan pantas bernama <strong>Pastafarian Calendar Seer</strong>. Seer direka untuk mengira dengan pantas. Seer tidak mempunyai kuasa menetapkan peraturan dan bukan pelaksanaan piawai yang menjalankan setiap langkah algoritma. Jika hasilnya bercanggah dengan hasil yang dikehendaki kanon, Seer yang silap.</p>
+</section>
+
+<section class="about-section" id="about-the-monster" data-toc-section data-toc-level="2">
+  <h2>Tentang Sang Raksasa</h2>
+  <p><strong>Raksasa Spageti Terbang</strong> ialah entiti yang mencipta dunia dan sebahagian besar isinya. Tubuhnya terdiri daripada mi dan bebola daging. Ia boleh terbang, menembusi jirim biasa dan kekal ghaib apabila hal itu memudahkannya.</p>
+  <p>Sang Raksasa boleh mencipta jirim, hidupan, jasad samawi dan mekanisme yang amat rumit. Kebolehan ini tidak mewajibkannya menyediakan rancangan yang teratur sebelum mula bekerja. Selalunya ia memulakan satu kerja, beralih kepada kerja lain, mendapati kerja pertama memerlukan pembetulan dan memutuskan sama ada hendak membetulkannya. Kadangkala ia benar-benar berbuat demikian.</p>
+  <p>Gambaran penciptaan berlapis-lapis, dengan segala pembetulan, pengecualian dan peraturan yang kekal di tempatnya, turut menjadi latar sastera kalendar ini. Berbeza dengan kisah itu, pengiraannya sendiri tidak dibuat secara spontan. Apabila input diberikan, algoritma menghasilkan satu jawapan yang pasti.</p>
+  <p>Kisah Pastafari jauh lebih luas daripada kalendar ini. Antaranya termasuklah lanun, karbohidrat, doa, “Aku Benar-benar Lebih Suka Kalau Kau Tidak Melakukannya” dan pelbagai tradisi lain.</p>
+  <p class="about-actions"><a class="guide-link" href="./monster/ms.html?v=20261214-reader" hreflang="ms">Baca lebih lanjut tentang Sang Raksasa</a></p>
+</section>
+
+<section class="about-section" id="authority" data-toc-section data-toc-level="2">
+  <h2>Yang manakah sebahagian daripada kanon dan yang manakah sekadar penerangan?</h2>
+  <p>Halaman ini ialah <strong>halaman penerangan</strong>. Sesuatu ayat yang tertera di sini tidak dengan sendirinya mewujudkan peraturan baharu.</p>
+  <p>Kandungan kanon ditentukan oleh himpunan naskhah yang diiktiraf dan peraturan yang diterima pakai di dalamnya. Antara edisi Naskhah Gulungan yang diiktiraf dalam kanon, tiada satu pun yang secara automatik lebih tinggi kedudukannya daripada edisi lain. Pelaksanaan perisian juga tidak menjadi sumber berwibawa semata-mata kerana pantas atau digunakan secara meluas.</p>
+  <p>Pelaksanaan piawai menjalankan setiap langkah algoritma yang ditetapkan dalam kanon. Kajian pengkomputeran boleh menghuraikan fenomena, mengenal pasti pola atau membuktikan teorem tentang algoritma. Jika sesuatu dapatan berasaskan sampel dan bukannya peraturan umum yang telah dibuktikan, hal itu dinyatakan dengan jelas.</p>
+</section>
+
+<section class="about-section" id="summary" data-toc-section data-toc-level="2">
+  <h2>Ringkasnya</h2>
+  <p>Kalendar Pastafari sukar dijangka secara intuitif. Tarikh bergantung pada hari yang ditanyakan dan juga hari yang dijadikan asas ketika bertanya.</p>
+  <p>Tahun 5000 dibentuk di sekitar hari pengiraan. Potongan ialah rangkaian hari yang berturutan. Bulan ialah kumpulan hari yang boleh saling berjalin. Kanon tidak menetapkan minggu. Hari tempatan bertukar mengikut Zuhrah, bukannya pada tengah malam.</p>
+  <p>Di sebalik susunan luar biasa ini terdapat algoritma yang tepat. Di sekelilingnya ada kisah Pastafari tentang raksasa spageti, penciptaan yang bertimbun lapis demi lapis dan karbohidrat dalam kuantiti yang tidak masuk akal.</p>
+  <p>Apabila hari pengiraan, hari yang dicari dan maklumat lokasi yang berkaitan diketahui, jawapannya hanya satu.</p>
+</section>
