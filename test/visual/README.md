@@ -67,7 +67,7 @@ For geometry-only checks without pixel comparison:
 npm run test:visual:layout
 ```
 
-Artifacts are written under `artifacts/visual/`. On a pixel failure the runner writes the actual image, a copy of the expected image, a generated diff image, a JSON report, and a Playwright trace for the failing scenario.
+Artifacts are written under `artifacts/visual/`. When a pixel comparison fails, the runner keeps the actual, expected and diff images, measures repeatability and saves the trace. It reports all pixel differences together and fails the run if any exceed the existing thresholds. The comparison job never writes baselines.
 
 ## Updating baselines intentionally
 
@@ -95,11 +95,13 @@ When Playwright or its browser revision is upgraded intentionally, rebuild the s
 
 ### Baseline provenance
 
-The current committed snapshots were regenerated on 2026-09-25 in the canonical Ubuntu 24.04 / Node 22 environment with Playwright 1.62.1 and Chromium 151.0.7922.34. The regeneration was required by the intentional public-UI change that replaces the main-page “How do I use this site?” entry points with “About the calendar” links and moves the existing site-usage guide out of the main calculator page.
+The original set was regenerated on 2026-09-25 in the canonical Ubuntu 24.04 / Node 22 environment with Playwright 1.62.1 and Chromium 151.0.7922.34. The regeneration was required by the intentional public-UI change that replaces the main-page “How do I use this site?” entry points with “About the calendar” links and moves the existing site-usage guide out of the main calculator page.
 
 All 23 pixel baselines were captured three times. The canonical capture reported zero changed pixels between repeated captures for every snapshot, so every stored `maxDiffPixelRatio` remains zero. The complete candidate set was reviewed before being accepted. The responsive/layout suite also exercised the new `/about/` page at desktop and mobile sizes with a stable `#day-boundary` deep link and reported PASS in both cases.
 
 These snapshots supersede the 2026-08-18 canonical set. The rendering environment itself did not change; the baseline update records an intentional product/UI change, not a browser or font-stack migration. Future browser or runner upgrades must still be handled by generating candidates in the canonical environment, reviewing the images, and committing the accepted PNGs, metadata and checksums together.
+
+On 2026-12-14, [visual run 49385994416](https://github.com/Sargon17-Green/pastafari-calendar/actions/runs/49385994416) captured three changed images in the same canonical environment. The reviewed comparison artifacts for `long-de-desktop`, `long-de-mobile` and `script-bn-mobile` show localized About links and explain the default search date. The German desktop image shows a compact floating link. On narrow screens the duplicate link stays out of the way while expanded settings are in view. A layout check verifies that the link returns on scroll or collapse. The metadata records the new heights after text wrapping. The thresholds and masks are unchanged. Three captures per changed image yielded zero measured variation. See `localizedSnapshots` in the metadata for the exact source revision.
 
 ### About-page visual coverage
 
