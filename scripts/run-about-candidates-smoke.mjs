@@ -1,0 +1,117 @@
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+import { candidates, reviewAssets } from "./about-candidates.mjs";
+import { startServer } from "./serve-i18n-docs.mjs";
+import { canonicalNameGroups } from "../docs/about/canonical-names.js";
+import { loadLocale } from "../docs/i18n/registry.js";
+
+async function checkLayout(page, code) {
+  for (const [width, height] of [[320, 720], [390, 844], [1280, 900]]) {
+    await page.setViewportSize({ width, height });
+    const overflow = await page.evaluate(async () => {
+      await document.fonts.ready;
+      const root = document.documentElement;
+      return root.scrollWidth - root.clientWidth;
+    });
+    assert(overflow <= 1, code + " overflow at " + width + "px by " + overflow + "px on " + page.url());
+  }
+}
+
+async function checkDisclosures(page, selector, expected) {
+  const controls = page.locator(selector);
+  const labels = await controls.allTextContents();
+  assert.equal(labels.length, expected);
+  const session = await page.context().newCDPSession(page);
+  const { nodes } = await session.send("Accessibility.getFullAXTree");
+  await session.detach();
+  const exposed = nodes.filter((node) => node.role?.value === "DisclosureTriangle")
+    .map((node) => node.name?.value?.trim());
+  for (const label of labels) assert(exposed.includes(label.trim()), "Missing accessible name " + label);
+
+  // Use real keyboard events on every control. Leave all panels open for reflow.
+  for (const element of await controls.elementHandles()) {
+    await element.focus();
+    await page.keyboard.press("Enter");
+    assert(await element.evaluate((el) => el.parentElement.open && document.activeElement === el));
+    await page.keyboard.press("Space");
+    assert(await element.evaluate((el) => !el.parentElement.open && document.activeElement === el));
+    await element.evaluate((el) => { el.parentElement.open = true; });
+  }
+}
+
+async function checkCandidate(page, baseUrl, code) {
+  const locale = await loadLocale(code);
+  const about = baseUrl + "about/?lang=" + code + "#canonical-names";
+  const monster = baseUrl + "about/monster/" + code + ".html";
+  const loaded = '#article-content[aria-busy="false"][lang="' + code + '"]';
+  const names = canonicalNameGroups(locale).flatMap(({ names }) => names.map(({ id, label }) => [id, label]));
+  await page.goto(about);
+  await page.waitForSelector(loaded);
+  assert.equal(await page.evaluate(() => document.activeElement.id), "canonical-names");
+  assert.equal(await page.locator("#about-toc-list a").count(), 16);
+  assert.equal(await page.locator("#about-language-notice").isVisible(), false);
+  assert.deepEqual(await page.evaluate(() => [document.documentElement.lang, document.documentElement.dir,
+    document.querySelector("#article-content").dir]), [code, locale.dir, locale.dir]);
+  const summaries = "#canonical-names summary";
+  assert.deepEqual(await page.locator(summaries).evaluateAll((els) =>
+    els.map((el) => [el.dataset.canonicalNameId, el.textContent])), names);
+  await checkDisclosures(page, summaries, 64);
+  await checkLayout(page, code);
+
+  await page.locator("#about-the-monster a").click();
+  await page.waitForURL(monster);
+  assert.deepEqual(await page.evaluate(() => [document.documentElement.lang, document.documentElement.dir]),
+    [code, locale.dir]);
+  assert.equal(await page.locator(".level2").count(), 26);
+  assert.equal(await page.locator(".level3").count(), 13);
+  const appendix = page.locator(".penguin-appendix > summary");
+  await appendix.press("Enter");
+  await checkDisclosures(page, ".penguin-note > summary", 21);
+  await checkLayout(page, code);
+  await appendix.press("Space");
+  assert.equal(await page.locator(".penguin-appendix[open]").count(), 0);
+
+  await page.context().setOffline(true);
+  try {
+    await page.reload();
+    assert.equal(await page.locator(".penguin-note").count(), 21);
+    await page.locator("a.guide-link").click();
+    await page.waitForURL(baseUrl + "about/?lang=" + code);
+    await page.waitForSelector(loaded);
+    assert.equal(await page.locator(summaries).count(), 64);
+    await page.selectOption("#language-selector", "he");
+    await page.waitForSelector('#article-content[lang="he"][dir="rtl"]');
+    await page.selectOption("#language-selector", code);
+    await page.waitForSelector(loaded);
+    assert.equal(await page.locator("#about-load-error").isVisible(), false);
+  } finally {
+    await page.context().setOffline(false);
+  }
+}
+
+const codes = await candidates();
+if (codes.length) {
+  const browser = await chromium.launch();
+  try {
+    const server = await startServer(await reviewAssets());
+    try {
+      const page = await browser.newPage();
+      const errors = [];
+      page.on("pageerror", (error) => errors.push(error.message));
+      await page.goto(server.baseUrl + "about/?lang=he");
+      await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+      // Visit Hebrew again under worker control to populate the optional locale cache.
+      await page.reload();
+      await page.waitForSelector('#article-content[lang="he"]');
+      for (const code of codes) {
+        await checkCandidate(page, server.baseUrl, code);
+        assert.deepEqual(errors, [], code);
+        console.log("[PASS] " + code + " About and Monster preview, 85 disclosures, reflow, navigation and offline reuse");
+      }
+    } finally {
+      await server.close();
+    }
+  } finally {
+    await browser.close();
+  }
+}

@@ -1,0 +1,569 @@
+<div class="about-section about-lead" id="about-calendar">
+  <p>Sadyang kakatwa ang pagkakabuo ng <strong>Kalendaryong Pastafari</strong> kaya mahirap hulaan kung paano ito gumagana. Ang petsa ng isang araw ay nakadepende kapuwa sa araw na nais ilarawan at sa araw na pinagbabatayan ng pagkalkula.</p>
+  <p>May mga taon, cutlet at buwan dito. Walang takdang haba ang mga taon, magkaiba ang paghahati ng taon sa mga cutlet at sa mga buwan, puwedeng mawala at muling lumitaw ang mga buwan sa loob ng taon, at walang mga linggong itinakda sa kanon.</p>
+  <p>Ipinapaliwanag sa pahinang ito kung ano ang kalendaryo, paano basahin ang isang petsa at ano ang mga praktikal na epekto ng ganitong pagkakabuo nito. Nasa teknikal na dokumentasyon ang mga detalye ng matematika at kriptograpiyang ginamit sa pagpapatupad ng mga tuntunin. Hindi kailangang alam ang mga iyon para maunawaan ang kalendaryo.</p>
+</div>
+
+<section class="about-section" id="date-parts" data-toc-section data-toc-level="2">
+  <h2>Ano ang anyo ng isang petsang Pastafari?</h2>
+  <p>Eksaktong lima ang mga bahagi ng isang petsang Pastafari.</p>
+  <ol>
+    <li><strong>Taon mula sa Paglikha ng Mundo</strong></li>
+    <li><strong>Pangalan ng cutlet</strong></li>
+    <li><strong>Araw sa cutlet</strong></li>
+    <li><strong>Pangalan ng buwan</strong></li>
+    <li><strong>Araw sa buwan</strong></li>
+  </ol>
+  <p>Sa madaling salita, sinasabi ng buong petsa kung saang taon pumapatak ang araw, saang cutlet ito kabilang at ika-ilang araw ito roon, at saang buwan ito kabilang at ika-ilang paglitaw ito ng buwang iyon.</p>
+  <p>Maaaring kailanganin ang araw ng pagkalkula, ang lokasyon ng tagamasid at iba pang teknikal na detalye upang <em>makalkula</em> ang petsa. Hindi naman sila ang ikaanim, ikapito o ikawalong bahagi ng petsa mismo.</p>
+  <p>Hindi rin nagbabago ang bilang ng mga bahagi dahil sa paraan ng pagpapakita ng petsa. Kung inilatag ng site ang limang detalye sa tatlong linya, lima pa rin ang mga detalye. Usapin ng tipograpiya ang paglipat sa bagong linya. Hindi ito ang pagsilang ng bagong field sa kalendaryo.</p>
+</section>
+
+<section class="about-section" id="working-day" data-toc-section data-toc-level="2">
+  <h2>Bakit puwedeng mag-iba ang petsa ng iisang araw?</h2>
+  <p>Dalawang araw ang sangkot sa bawat pagkalkula.</p>
+  <ul>
+    <li><strong>Araw ng pagkalkula</strong> – ang araw na pinagbabatayan ng pagkalkula</li>
+    <li><strong>Araw na hinahanap</strong> – ang araw na tinutukoy kapag nagtatanong tayo ng petsa</li>
+  </ul>
+  <p>Kung gagamitin ang <code>c</code> para sa araw ng pagkalkula at ang <code>t</code> para sa araw na hinahanap, ang petsa ay <code>F(c,t)</code>, hindi <code>F(t)</code>.</p>
+  <p>Kaya puwedeng mag-iba ang petsang Pastafari ng iisang araw sa takbo ng panahon kapag binago ang araw ng pagkalkula. Hindi gumalaw ang araw mismo. Ang paglalarawan lang dito sa kalendaryong Pastafari ang nagbago.</p>
+  <p>Kapag <code>c=t</code>, laging nasa taong <strong>5000</strong> ang araw na iyon. Walang permanenteng puwesto sa kasaysayan ang taong 5000. Muli itong binubuo batay sa araw ng pagkalkula, kaya maaari ding mapabilang dito ang iba pang mga araw sa paligid ng araw ng pagkalkula.</p>
+  <p>Halimbawa, kung ang isang araw ang sarili nitong araw ng pagkalkula, nasa taong 5000 ito. Kung uulitin natin ang pagkalkula kinabukasan at gagamitin ang araw na iyon bilang bagong araw ng pagkalkula, nasa taong 5000 din ang kinabukasang iyon. Walang dalawang magkasalungat na pahayag dito tungkol sa iisang “taon sa kasaysayan”. Sa bawat pagkalkula, bagong taon ang pinipiling batayan.</p>
+  <p>Mula sa araw ng pagkalkula, matatagpuan sa hinaharap ang mga taong may numerong higit sa 5000 at sa nakaraan ang mga taong may numerong kulang sa 5000. Mayroon ding taon 0, at kung patuloy na babalikan ang nakaraan, susunod dito ang mga taong negatibo ang numero.</p>
+</section>
+
+<section class="about-section" id="year-structure" data-toc-section data-toc-level="2">
+  <h2>Paano binubuo ang isang taon?</h2>
+  <p>Maaaring magkaroon ng <strong>252</strong> hanggang <strong>5,778</strong> araw ang isang taong Pastafari. Kasama ang magkabilang dulo ng saklaw. Pinapayagan ang taong may 252 araw at ang taong may 5,778 araw. Hindi pinapayagan ng kasalukuyang mga tuntunin ng kanon ang taong may 251 o 5,779 araw.</p>
+  <p>Bahagi ng kalendaryo ang mga hangganang ito. Hindi sinisikap ng taon na umayon sa taong solar, taong lunar, panahon, taon ng pag-aaral o haba ng pasensiya ng naghihintay sa susunod na Bagong Taon.</p>
+  <p>May dalawang magkaibang paraan ng paghahati sa bawat taon.</p>
+  <ul>
+    <li><strong>6–17 cutlet</strong>. Ang bawat cutlet ay binubuo ng hindi bababa sa 42 magkakasunod na araw.</li>
+    <li><strong>3–47 buwang bumubuo sa taon</strong>. May 4–123 araw na kabilang sa bawat buwan, ngunit hindi kailangang magkakasunod ang mga ito.</li>
+  </ul>
+  <p>Walang sistema ng mga linggong itinakda sa kanon ng kalendaryo. Para lamang sa pagsasaayos ng pahina ang mga hilera at hanay sa site. Hindi porke magkatabi sa screen ang dalawang araw ay kabilang na ang mga ito sa iisang “linggong Pastafari”.</p>
+</section>
+
+<section class="about-section" id="woven-months" data-toc-section data-toc-level="2">
+  <h2>Ano ang ibig sabihin ng “magkakahabing buwan”?</h2>
+  <p>Tuloy-tuloy ang isang cutlet. Kung ika-250 araw ngayon sa isang cutlet at bahagi pa rin ng cutlet na iyon ang bukas, ika-251 araw na bukas.</p>
+  <p>Iba ang takbo ng buwan. Ang araw 18 ng isang buwan ay ang <strong>ika-18 paglitaw ng buwang iyon sa loob ng taon</strong>. Hindi kailangang pumatak ito sa mismong kinabukasan ng araw 17.</p>
+  <blockquote>
+    <p>Buwan A – araw 14<br> Buwan B – araw 9<br> Buwan A – araw 15</p>
+  </blockquote>
+  <p>Kaya maaaring sumaklaw ang isang buwan sa malaking bahagi ng taon, tumawid sa ilang cutlet at maging kahabi ng iba pang mga buwan. Gayundin, maaaring maglaman ang isang cutlet ng mga araw na kabilang sa maraming buwan.</p>
+  <p>Ang haba ng buwan ay ang kabuuang bilang ng mga araw na kabilang dito. Hindi ito ang bilang ng mga araw na lumipas mula sa una hanggang sa huling paglitaw ng buwan. Kaya maaaring lumipas ang libo-libong araw mula sa simula hanggang sa katapusan ng isang buwang may 104 na araw.</p>
+  <aside class="about-note">
+    <h3>Bakit araw 15 ang kasunod ng araw 14?</h3>
+    <p>Dahil 15 ang kasunod na integer ng 14. Walang nabago sa bilang nang sumingit ang isang araw ng ibang buwan sa pagitan ng dalawang paglitaw ng buwan. Lumitaw na nang 14 na beses ang unang buwan. Ika-15 na ang susunod na paglitaw nito, kaya 15 ang numero niyon.</p>
+    <p>Gayundin, kung pagkatapos ng araw 15 ng buwang iyon ay lumitaw ang apat na araw ng ibang mga buwan, araw 16 pa rin ng orihinal na buwan ang susunod na paglitaw nito. Binibilang sa kalendaryo ang apat na araw na sumingit, ayon sa pagkakasunod-sunod ng mga ito sa panahon. Pero dahil hindi sakop ng orihinal na buwan ang apat na iyon, hindi nadaragdagan ang bilang ng mga araw <em>nito</em>. Kaya nga magkaiba ang “susunod na araw sa buwan” at ang “bukas”.</p>
+  </aside>
+  <p>Ibig sabihin din nito, maaaring malayo pa ang katapusan ng buwan. Puwedeng nasa araw 119 na tayo ng buwang may 120 araw, pero matagal pa bago lumitaw ang ika-120 araw nito.</p>
+</section>
+
+<section class="about-section" id="canonical-names" data-toc-section data-toc-level="2">
+  <h2>Mga pangalan ng mga cutlet at buwan</h2>
+  <p>May <strong>17 pangalan ng cutlet</strong> at <strong>47 pangalan ng buwan</strong> ang kalendaryo. Sa loob ng isang taon, hindi inuulit ang isang pangalan sa parehong pangkat. Hindi kailangang lumitaw ang lahat ng pangalan bawat taon. Maaaring bahagi lamang ng talaan ang magamit sa isang taon.</p>
+  <p>Mga pangalan lamang ang makikita sa mga listahan. I-click ang isang pangalan o ang simbolo ng pagbubukas sa tabi nito para makita ang eksaktong kahulugan at mga kaugnay na tala sa kanon. Walang nakatagong kodigo sa pangalan na nagsasaad ng haba ng yunit, at wala rin itong hinuhulaan tungkol sa mangyayari sa loob niyon.</p>
+
+  <h3>Ang 17 cutlet</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Bronse</summary>
+        <p>Ang haluang metal na bronse, na pangunahing binubuo ng tanso at estanyo. Pangalan ito ng materyal mismo, hindi lamang ng kulay.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Soro</summary>
+        <p>Ang soro, isang mamalya na kabilang sa pamilya ng mga aso. Walang partikular na espesye ng soro na tinutukoy ang pangalan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bato</summary>
+        <p>Ang organong tinatawag na bato, na nagsasala ng dugo at tumutulong sa pagpapanatili ng balanse ng mga likido at asin sa katawan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lagash</summary>
+        <p>Ang Lagash, isang sinaunang lungsod-estado ng mga Sumeryo sa timog Mesopotamia.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kaisipan</summary>
+        <p>Ang naiisip o ang mismong pag-iisip.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Apat na Bahagi ng Siyam</summary>
+        <p>Ang praksiyong 4/9, o apat sa siyam na magkakapantay na bahagi. Iisang pangalan ang buong parirala. Eksaktong 4/9 ang pangunahing halagang numerikal nito. Bilang kahulugan lamang ng pangalan, pinapayagan din ang halagang x na tumutupad sa <code>|x − 4/9| ≤ e/103</code>, kasama ang hangganan. Pinananatili ang eksaktong anyong <code>e/103</code> at hindi ito pinapalitan ng tinatayang halagang desimal. Walang binabago ang pahintulot na ito sa mga bilang, indeks, pagkakakilanlan o anumang pagkalkula ng kalendaryo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Palgurash</summary>
+        <p>Isang inimbentong pagkakasunod-sunod ng mga pantig. Wala na itong iba pang kahulugang pangdiksyunaryo na dapat unawain. Ito na mismo ang pangalan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Halamang Papiro</summary>
+        <p>Ang halamang ginamit noong unang panahon sa paggawa ng papiro.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kumpol</summary>
+        <p>Mga bagay na magkakadikit o magkakabigkis. Sa Hebreo, ang salitang ito ay partikular na iniuugnay sa isang kumpol ng ubas.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Alakdan</summary>
+        <p>Ang alakdan, isang artropod na kabilang sa mga araknido, na may mga sipit at pantusok sa buntot.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Abo</summary>
+        <p>Ang pulbos na naiiwan matapos masunog ang isang bagay.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Trigo</summary>
+        <p>Ang halamang siryal na trigo. Isa ang harina sa mga produktong ginagawa mula sa mga butil nito.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ilog</summary>
+        <p>Isang likas at medyo malaking daloy ng tubig na bumabagtas sa isang daluyan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tawa</summary>
+        <p>Isang tugon ng tinig at katawan na karaniwang iniuugnay sa pagkatuwa, saya o pagpapatawa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Akkad</summary>
+        <p>Ang Akkad, ang sinaunang lungsod sa Mesopotamia na pinagkunan din ng pangalan ng Imperyong Akkad at ng rehiyon. Hindi pa tiyak ang eksaktong kinaroroonan ng lungsod.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sungay</summary>
+        <p>Ang matigas na umbok na tumutubo sa ulo ng ilang hayop. Hindi sinag ng liwanag ang tinutukoy ng salitang Hebreo rito.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ang Walang Lamang Banga</summary>
+        <p>Isang bangang walang laman. Inilalarawan ng “walang laman” kung ano ang nasa loob ng banga, ibig sabihin, wala. Hindi nito pinabubulaanan ang pag-iral ng banga. Maaari pa ring buo ang bangang walang laman, may mga gilid, ilalim at bunganga. Wala lang itong lamang tubig, alak, langis o iba pang sangkap. Gayundin, hindi sinasabi ng pangalan na walang araw ang cutlet. May mga araw ang cutlet na “Ang Walang Lamang Banga” gaya ng alinmang cutlet. Ang banga lang sa pangalan ang walang laman.</p>
+      </details>
+    </li>
+  </ul>
+
+  <h3>Ang 47 buwan</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Luad</summary>
+        <p>Lupang pino ang butil, madaling hubugin kapag basa at tumitigas kapag pinatuyo o dinarang sa apoy.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Granada</summary>
+        <p>Ang bunga ng granada, isang bilugang prutas na matigas ang balat at maraming butong nababalot sa makatas na laman.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Siko</summary>
+        <p>Ang kasukasuan na nagdurugtong sa itaas at ibabang bahagi ng braso.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Inggit</summary>
+        <p>Lungkot o pagkabagabag dahil sa kalamangan, tagumpay o anumang mabuting bagay na tinatamasa ng iba, na kung minsan ay may kasamang pagnanais na mapasaiyo rin iyon.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Eridu</summary>
+        <p>Ang Eridu, isang sinaunang lungsod ng mga Sumeryo sa timog Mesopotamia.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tutpeyst</summary>
+        <p>Sangkap na parang krema na ginagamit sa paglilinis ng ngipin kapag nagsisipilyo. Ang tinutukoy ay ang mismong ipinapahid sa ngipin, hindi ang sipilyo o ang pagsisipilyo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tatlong Bahagi ng Lima</summary>
+        <p>Ang praksiyong 3/5, o tatlo sa limang magkakapantay na bahagi. Iisang pangalan ang buong parirala. Eksaktong 3/5 ang pangunahing halagang numerikal nito. Bilang kahulugan lamang ng pangalan, pinapayagan din ang halagang x na tumutupad sa <code>|x − 3/5| ≤ 1/367</code>, kasama ang hangganan. Eksakto ang halaga ng hangganan at hindi ito isang pagtatayang desimal. Walang binabago ang pahintulot na ito sa mga bilang, indeks, pagkakakilanlan o anumang pagkalkula ng kalendaryo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Karshumav</summary>
+        <p>Isang inimbentong pagkakasunod-sunod ng mga pantig. Wala itong nakatagong kahulugang pangdiksyunaryo. Ito na mismo ang pangalan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Leyopardo</summary>
+        <p>Ang leyopardong may mga batik. Hindi tigre ang tinutukoy.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Estanyo</summary>
+        <p>Ang elementong kemikal na estanyo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Manipis na Hamog</summary>
+        <p>Kalipunan ng napakaliliit na patak ng tubig sa hangin malapit sa lupa. Hindi usok ang tinutukoy.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kamanyang</summary>
+        <p>Mabangong dagta mula sa mga punong kabilang sa pamilya ng kamanyang, na ginagamit sa pagpapabango at bilang insenso.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Suliran</summary>
+        <p>Kasangkapang ginagamit sa pagpilipit ng mga hibla upang gawing sinulid.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tadyang</summary>
+        <p>Isa sa mga buto ng dibdib.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Carob</summary>
+        <p>Ang punong carob o ang bunga nito.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Uruk</summary>
+        <p>Ang Uruk, isang sinaunang lungsod ng mga Sumeryo sa Mesopotamia.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Hiya</summary>
+        <p>Pagkaasiwa o sakit ng kalooban dahil sa inaakalang kapintasan, kabiguan o nakahihiyang asal.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kamelyo</summary>
+        <p>Ang kamelyo, isang mamalyang angkop sa pamumuhay sa mga tuyong rehiyon.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tanso</summary>
+        <p>Ang elementong kemikal na tanso.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Balon</summary>
+        <p>Hukay na umaabot sa pinagmumulan ng tubig sa ilalim ng lupa upang makasalok o makabomba ng tubig mula rito.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pula ng Itlog</summary>
+        <p>Ang dilaw na bahagi ng itlog ng ibon.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bituin</summary>
+        <p>Isang katawang selestiyal gaya ng Araw na naglalabas ng enerhiya mula sa mga prosesong pisikal na nagaganap sa loob nito.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pulot</summary>
+        <p>Matamis na sangkap na ginagawa ng mga bubuyog mula sa nektar o iba pang katas na inilalabas ng mga halaman.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pali</summary>
+        <p>Ang pali, isang organong may tungkulin, bukod sa iba pa, sa pagtatanggol ng katawan laban sa sakit at sa pagsasala ng dugo. Sadyang pinalawak sa kanon ang karaniwang kahulugang ito. Walang kaugnayan sa pali ang dagdag na kahulugan, sa biyolohiya man, sa pinagmulan ng salita o sa kultura, at hindi dapat mag-imbento ng gayong ugnayan. Saklaw din ng pangalan ang gatas ng babaeng kamelyong iisa ang umbok, kaugnay ng unang anak nitong ipinanganak nang buhay. Kailangang naganap ang paggagatas pagkatapos ng karaniwang paglubog ng Araw ayon sa nakikitang posisyon nito at bago umabot sa heometrikong taas na <code>−6°</code> ang sentro ng Araw, habang hindi pa nakatatayo nang mag-isa ang anak. Hindi hadlang ang mga naunang pagbubuntis na nauwi sa pagkalaglag o sa pagsilang ng patay na anak. Kung mamatay ang anak bago pa ito makatayo nang mag-isa, ang pagkamatay nito ay hindi magwawakas sa panahong saklaw ng kondisyong ito. Kailangang seramika ang sisidlan, may pulang glase at may kapasidad na 180–220 mL, kasama ang magkabilang hangganan. Hindi kailangang dumiretso ang gatas mula sa suso ng kamelyo papunta sa sisidlan. Kapasidad ng sisidlan ang sinusukat para sa kondisyong numerikal na ito, gaano man karami ang gatas na aktuwal na nakolekta. Sadyang iniwang bukás sa kanon ang tanong kung kasama ang mismong mga sandali ng simula at wakas ng itinakdang pagitan ng oras.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Apog</summary>
+        <p>Batong sedimentaryo na karamihan ay kalsiyum karbonato.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Galak</summary>
+        <p>Positibong damdamin ng saya, kasiyahan o tuwa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Igos</summary>
+        <p>Ang bunga ng igos o ang puno nito.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nineveh</summary>
+        <p>Ang Nineveh, ang sinaunang lungsod ng mga Asiryo sa pampang ng Ilog Tigris, sa tapat ng kasalukuyang Mosul.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Palaka</summary>
+        <p>Isang ampibyang walang buntot mula sa pangkat na kinabibilangan ng mga palaka at palakang-lupa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Alkitran</summary>
+        <p>Maitim at malapot na sangkap na ginagamit, bukod sa iba pa, sa pagtatapal upang maiwasan ang pagtagas. Makapal na alkitran ang tinutukoy rito. Hindi ito pangkalahatang tawag sa lahat ng uri ng aspalto.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lampara</summary>
+        <p>Kasangkapang nagbibigay-liwanag. Hindi kailangang isa itong kandilang yari sa pagkit at may mitsa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ang Saradong Pinto</summary>
+        <p>Pintong nakasara. Pinto pa rin ang saradong pinto. Hindi ito nagiging dingding, hindi ito naglalaho at hindi rin kailangang nakakandado ito. Ang ibig sabihin ng “sarado” ay kasalukuyang nakaharang ang pinto sa daanang dapat nitong buksan. Hiwalay na pahayag ang “nakakandado”, at hindi kasama iyon sa pangalan. Kaya kahit pintong isinara nang walang ipinihit na susi ay pasok na pasok sa pangalang “Ang Saradong Pinto”.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Linga</summary>
+        <p>Ang halamang linga o ang mga buto nito. Isa sa mga produktong nakukuha sa mga butong ito ang langis ng linga.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Batok</summary>
+        <p>Ang likod ng leeg.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pilak</summary>
+        <p>Ang elementong kemikal na pilak. Hindi salapi bilang pambayad ang tinutukoy ng salitang Hebreo rito.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Susa</summary>
+        <p>Ang Susa, ang sinaunang lungsod sa Elam at Persia. Hindi ang bulaklak na liryo ang tinutukoy ng pangalang Hebreo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bagyo</summary>
+        <p>Masamang panahon na karaniwang may malalakas na hangin at kung minsan ay may ulan o iba pang presipitasyon, kidlat o iba pang kasabay na penomeno.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Asno</summary>
+        <p>Ang asno, isang mamalyang pinaamo ng tao.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Harina</summary>
+        <p>Pulbos na nakukuha sa paggiling ng mga butil o katulad na sangkap mula sa halaman. Karaniwang tinutukoy ang harina mula sa mga siryal.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pagsisisi</summary>
+        <p>Lungkot dahil sa isang ginawa, pinili o kinalabasan noong nakaraan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Babylon</summary>
+        <p>Ang Babylon, ang sinaunang lungsod sa Mesopotamia sa pampang ng Ilog Eufrates. Pangalan ng lugar ang gamit dito.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Dila</summary>
+        <p>Ang organong binubuo ng mga kalamnan sa loob ng bibig. Hindi “wika” ang kahulugan ng salitang “dila” rito.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lino</summary>
+        <p>Ang halamang lino at ang mga hibla nito, na ginagamit, bukod sa iba pa, sa paggawa ng tela.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Asin</summary>
+        <p>Maalat na sangkap na ginagamit, bukod sa iba pa, sa pagkain. Sa pang-araw-araw na gamit, pangunahing tinutukoy rito ang sodyum klorido. Sa Hebreo, may kahawig itong salita na nangangahulugang marino, isang tauhan ng barko. Hindi iyon ang tinutukoy dito.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Peras</summary>
+        <p>Ang bunga ng punong peras.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Busog</summary>
+        <p>Ang busog na may nababanat na tali para sa pagpapakawala ng palaso. Hindi bahaghari ang tinutukoy ng salitang Hebreo rito.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Buhangin</summary>
+        <p>Materyal na binubuo ng maliliit na butil ng bato at mineral. Ang salitang Hebreo rito ay hindi nangangahulugang “sekular” bilang kabaligtaran ng “banal”, at hindi rin ito tumutukoy sa ordinaryong araw ng trabaho.</p>
+      </details>
+    </li>
+  </ul>
+
+  <p>Sa pagsasalin sa ibang wika, maaaring gumamit ng ibang pamantayang anyo ng parehong pangalan. Hindi lumilikha ng bagong cutlet o buwan ang pagsasalin o paglilipat sa ibang sistema ng pagsulat. Inihahayag lamang sa ibang anyo ang iisang yunit ng wika. Ang kanon at ang mga tuntunin sa wikang pinagtibay nito ang nagtatakda ng mga pamantayang anyo.</p>
+</section>
+
+<section class="about-section" id="day-boundary" data-toc-section data-toc-level="2">
+  <h2>Kailan nagpapalit ang araw?</h2>
+  <p>Hindi sa hatinggabi nagpapalit ang lokal na araw na Pastafari. Ang hangganan nito ay itinatalaga ayon sa <strong>pagtawid ng sentro ng Venus sa ibabang bahagi ng lokal na meridyano</strong>. Ito ang sandaling tumatawid ang sentro ng Venus sa meridyano ng lugar ng tagamasid, sa panig na nasa ilalim ng abot-tanaw.</p>
+  <p>Kaya mahalaga ang lokasyon ng tagamasid. Sa iisang sandali sa pisikal na daigdig, maaaring magkaiba ang lokal na araw na Pastafari ng dalawang taong nasa magkaibang lugar. Kapag lumipat ng lungsod, hindi na ginagamit ang hangganan ng araw sa dating lungsod.</p>
+  <p>Nakasalalay ang hangganan sa pagkalkula ng landas ng Venus, nakikita man talaga ito ng tagamasid o hindi. Hindi nakapipigil sa pag-usad ng Venus sa landas nito ang mga ulap, ang mga dingding o ang katotohanang nasa ilalim ito ng abot-tanaw.</p>
+  <p>Eksakto ang pagkakatukoy sa diskretong algoritmo ng kalendaryo. Laging pareho ang resulta kapag pareho ang datos na ipinasok at ang mga tuntuning inilapat. Sa pag-uugnay naman ng isang pisikal na sandali sa isang araw na Pastafari, kasalukuyang ginagamit ang modelong astronomiko ng programang nagpapatupad ng mga tuntunin. Hindi pa pinal sa kanon ang mismong mga detalyeng numerikal ng pagkalkulang astronomiko.</p>
+</section>
+
+<section class="about-section" id="advantages" data-toc-section data-toc-level="2">
+  <h2>Mga natatanging bentahe ng kalendaryo</h2>
+  <ul>
+    <li><strong>Isang petsang makakalkula nang paulit-ulit.</strong> Bukas, maaaring magkaroon ng ibang petsang Pastafari ang isang araw sa nakaraan dahil sumulong din ang araw ng pagkalkula. Hindi na kailangang magtiis sa lumang petsang matagal na mapakikinabangan.</li>
+    <li><strong>Mga taong sagana sa panahon.</strong> Maaaring umabot sa 5,778 araw ang isang taon, kaya ang naghihintay sa susunod na taon ay mapagkalooban ng mas mahabang paghihintay kaysa sa nakagawian.</li>
+    <li><strong>Mga buwang humihingi ng pansin.</strong> Kahit alam nating araw 119 ngayon ng isang buwan, walang katiyakang papatak ang ika-120 araw nito bukas, sa susunod na linggo o kahit sa malapit na hinaharap. Kailangang kalkulahin kung kailan ang susunod na paglitaw nito.</li>
+    <li><strong>Pagiging sensitibo sa heograpiya.</strong> Maaaring magkaiba ang lokal na araw na Pastafari sa magkaibang lugar sa iisang sandali. Kaya kapag bumiyahe sa ibang lungsod, may isa pang detalyeng makabubuting tandaan sa pakikipag-ayos ng iskedyul.</li>
+    <li><strong>Hindi nagiging kampante ang mga nakalimbag na kalendaryo.</strong> Sa sandaling magbago ang araw ng pagkalkula, posibleng lumihis na sa tamang resulta ang isang kalendaryong inihanda nang maaga. Kaya walang panganib na may makuntento sa iisang piraso ng papel sa loob ng maraming taon.</li>
+    <li><strong>Kapaki-pakinabang na gamit ng kakayahan ng computer.</strong> Sa halip na makuntento sa isang simpleng talahanayang mauunawaan sa isang tingin, binibigyan ng kalendaryo ang computer ng pagkakataong gumawa ng tunay na pagkalkula sa tuwing may gustong malaman ang gumagamit.</li>
+    <li><strong>May mga araw ito.</strong> Mga araw ang paksa ng kalendaryo. Taglay rin ng lahat ng kalendaryo ang katangiang ito, na tumitiyak na hindi mapipilitang pangasiwaan ng gumagamit ang isang kalendaryong walang mga araw.</li>
+    <li><strong>Sunod-sunod ang pagkakalista ng mga araw.</strong> Nauuna ang mas maagang araw sa mas huling araw. Isa ito sa mga pangunahing tagumpay ng mga kalendaryo, at dito ay makukuha ito nang walang dagdag na bayad.</li>
+    <li><strong>Magagamit ito sa pagtukoy ng mga petsa.</strong> Sa tulong ng kalendaryo, puwedeng bigyan ng paglalarawan sa kalendaryo ang isang araw. Ito nga mismo ang layunin ng mga kalendaryo, pero wala namang dahilan para hindi banggitin ang isang kapaki-pakinabang na katangian kung taglay ito.</li>
+  </ul>
+  <p>At lahat ng nabanggit ay sama-samang makukuha sa iisang kalendaryo, gaya ng nangyayari kapag ang ilang katangian ay pawang taglay ng iisang kalendaryo.</p>
+</section>
+
+<section class="about-section" id="practical-consequences" data-toc-section data-toc-level="2">
+  <h2>Ano ang ibig sabihin nito sa praktika?</h2>
+  <p><strong>Madaling maluma ang nakalimbag na kalendaryo.</strong> Kapag binago ang araw ng pagkalkula, maaaring magbago ang mga hangganan ng mga taon, cutlet at buwan. Ang almanakeng kinalkula ngayon ay maaaring mali na bukas.</p>
+  <p><strong>Ang isang pangyayari ay mananatiling siya ring pangyayari.</strong> Ang pulong, kapanganakan o makasaysayang pangyayari ay dapat iugnay sa isang tiyak na araw o sandaling hindi nagbabago sa takbo ng panahon. Saka ito maaaring bigyan ng petsang Pastafari ayon sa araw ng pagkalkula at lokasyon ng tagamasid. Hindi naililipat sa ibang panahon ang pangyayari kapag pinalitan ang tawag dito.</p>
+  <p><strong>Walang tuntuning “minsan sa isang taon” ang kaarawang Pastafari.</strong> Sa bawat araw na maaaring maging kaarawan, muling kinakalkula ang petsa ng araw na iyon at ang petsa ng mismong araw ng kapanganakan, gamit ang iisang araw ng pagkalkula. Kaarawan iyon kung magkatugma ang pangalan ng cutlet at ang numero ng araw dito, o kung magkatugma ang pangalan ng buwan at ang numero ng araw dito. Hindi sinusuri ang numero ng taon. <a href="./birthdays/">Paliwanag at mga resulta ng pag-aaral tungkol sa mga kaarawang Pastafari</a>.</p>
+  <p><strong>Ang pangyayaring buong araw ay hindi laging mula hatinggabi hanggang hatinggabi.</strong> Kung lokal na araw na Pastafari ang batayan ng pangyayari, ang lokal na hangganang itinakda ayon sa Venus ang hangganan nito. Maaaring magbago ang kahulugan ng pangyayari kung basta na lang ito ie-export sa kalendaryong sibil bilang pangyayaring mula hatinggabi hanggang hatinggabi.</p>
+</section>
+
+<section class="about-section" id="foundation-and-tablets" data-toc-section data-toc-level="2">
+  <h2>Ang Araw ng Pagtatatag at ang Araw ng mga Tapyas</h2>
+  <p>May dalawang mahalagang araw na nagsisilbing nakapirming batayan ng kalendaryo.</p>
+  <dl>
+    <dt><strong>Araw ng Pagtatatag</strong></dt>
+    <dd>22 Disyembre 41,222 BCE sa kalendaryong Gregorian na inilapat pabalik sa nakaraan.</dd>
+    <dt><strong>Araw ng mga Tapyas</strong></dt>
+    <dd>15 Hunyo 763 BCE sa kalendaryong Julian na inilapat pabalik sa nakaraan, katumbas ng 7 Hunyo 763 BCE sa kalendaryong Gregorian na inilapat din pabalik sa nakaraan.</dd>
+  </dl>
+  <p>Ang pagitan ng dalawang ito ay 14,777,149 araw. Batayan sa aritmetika ang Araw ng Pagtatatag. Hindi ito ang “unang araw ng panahon”, at umaabot din ang kalendaryo sa mga araw bago iyon.</p>
+  <p>Ayon sa tradisyon, sa Araw ng mga Tapyas iniuugnay ang pagkakaloob ng mga tapyas. Sa pagkalkulang pangkasaysayan, ito ang araw ng eklipse ng Araw noong panahon ni Bur-Sagale. Nananatiling nakapirmi ang dalawang batayang ito kahit magbago ang araw ng pagkalkula.</p>
+</section>
+
+<section class="about-section" id="calendar-math" data-toc-section data-toc-level="2">
+  <h2>Ilang simpleng katotohanan sa matematika</h2>
+  <p>May 47 pangalan ng buwan, at hanggang araw 123 lamang ang maaaring abutin ng bawat buwan. Kaya may <strong>5,781</strong> posibleng kombinasyon na may anyong “pangalan ng buwan + araw sa buwan”.</p>
+  <p>Hanggang 5,778 araw lamang ang maaaring mapaloob sa isang taon, at bawat araw ay tumutugma sa isang kombinasyon. Kaya <strong>sa bawat taon, hindi bababa sa tatlo sa mga posibleng kombinasyon ang nawawala</strong>. Kahit sa pinakamahabang taon ay kulang ang mga araw para lumitaw ang lahat ng kombinasyon.</p>
+  <p>Kapag alam ang araw ng pagkalkula at ang taon, ang buong pares na “pangalan ng cutlet + araw sa cutlet” o “pangalan ng buwan + araw sa buwan” ay tumutukoy sa hindi hihigit sa isang araw sa loob ng taong iyon. Kaya sa buong petsang Pastafari kasama ang araw ng pagkalkula, matutukoy nang walang anumang kalabuan ang araw na hinahanap.</p>
+  <p>Kung hindi naman alam ang araw ng pagkalkula, maaaring hindi sapat ang buong petsang Pastafari para matukoy ang iisang distansya sa aksis ng panahon. Ang parehong limang detalye ay maaaring lumitaw sa magkakaibang kalagayan ng pagkalkula.</p>
+</section>
+
+<section class="about-section" id="research" data-toc-section data-toc-level="2">
+  <h2>Ano ang natuklasan sa mga pag-aaral na gumamit ng computer para suriin ang kalendaryo?</h2>
+  <p>Bukod sa pagsusuri sa mga tuntunin mismo, nagsagawa ng malalaking pag-aaral sa kalendaryo gamit ang computer. Ang mga sumusunod ay <strong>mga empirikal na resulta mula sa isang sampol</strong> at hindi mga tuntunin ng kanon.</p>
+  <p>Sa pag-aaral na H1000 tungkol sa mga kaarawan, sinuri ang 365,243,000 pares ng kapanganakan at araw mula sa isang sampol na paunang idinisenyo. Makikita ang mga resulta sa <a href="./birthdays/">paliwanag para sa publiko</a> at ang mga detalye ng mga depinisyon, pamamaraan, datos at limitasyon ng beripikasyon sa <a href="./birthdays/technical.html">apendiks sa matematika</a>.</p>
+  <p>Sa isang atlas ng mga istruktura na binuo mula sa 4,096 na araw ng pagkalkula, sinuri ang 86,016 na istruktura ng taon. Ito ang mga natuklasan.</p>
+  <ul>
+    <li>Sa sampol, humigit-kumulang 4,275 araw ang karaniwang haba ng taon at 4,343 araw ang medyan.</li>
+    <li>Humigit-kumulang 7.27 ang karaniwang bilang ng mga cutlet sa isang taon.</li>
+    <li>Humigit-kumulang 41.1 ang karaniwang bilang ng mga buwang bumubuo sa isang taon.</li>
+    <li>Sa karaniwan, mga 104 na araw ang kabilang sa isang buwan, ngunit madalas na halos buong taon ang saklaw nito.</li>
+    <li>Sa mga pangkat ng magkakasunod na araw ng isang buwan, 97.482% ang may habang isang araw lamang.</li>
+    <li>Humigit-kumulang 2.998% lamang ang nasukat na probabilidad na ang dalawang magkasunod na araw sa takbo ng panahon ay kabilang sa iisang buwan.</li>
+  </ul>
+  <p>Sa isang hiwalay na pag-aaral tungkol sa pag-ulit ng mga “anibersaryo”, sinuri sa lahat ng direksiyon ang 4,096 na petsa. Sa bawat isa, ang araw na hinahanap din ang ginamit na araw ng pagkalkula. Ito ang mga natuklasan.</p>
+  <ul>
+    <li>Sa muling pagtugma ng <strong>pangalan ng buwan + araw sa buwan</strong>, isang taong Pastafari lang ang medyan ng tagal ng paghihintay. Sa katabing taon naganap ang 77.56% ng mga pagtutugma.</li>
+    <li>Higit na mahirap hulaan ang muling pagtugma ng <strong>pangalan ng cutlet + araw sa cutlet</strong>. Tatlong taong Pastafari ang medyan, ngunit nakaapekto sa aritmetikong mean ang napakahabang buntot ng distribusyon.</li>
+    <li>Sa isang matinding kaso sa sampol, unang naulit sa hinaharap ang “Akkad 3063” makalipas ang 51,954 na taong Pastafari.</li>
+  </ul>
+  <p>Nakatutulong ang mga resultang ito para maunawaan ang mga karaniwang nangyayari sa kalendaryo. Hindi nila ginagawang batas ang isang mean. Kahit alam natin ang karaniwang haba ng taon sa sampol, walang nagtatakdang dapat malapit doon ang haba ng isang partikular na taon. At kahit nakuha ang isang resulta sa lahat ng 4,096 na kaso, hindi pa iyon sapat na patunay sa matematika na ganoon din ang mangyayari sa lahat ng posibleng input.</p>
+</section>
+
+<section class="about-section" id="calculation" data-toc-section data-toc-level="2">
+  <h2>Paano kinakalkula ang kalendaryo?</h2>
+  <p>Sa likod ng petsa ay may isang diskretong algoritmo na eksakto ang pagkakatukoy. Mula sa araw ng pagkalkula at sa araw na hinahanap, bumubuo ito ng sunod-sunod na bilang. Idinaraan nito ang mga iyon sa mekanismo ng paghahalo na tinatawag na <strong>Sarsa</strong>, gumagawa ng mga Tarangkahan, pumipili ng mga hangganan ng taon at ng mga cutlet, pumipili ng mga pangalan, bumubuo ng mga buwan at sa huli ay pinaghahabi-habi ang mga araw ng mga buwan sa buong taon.</p>
+  <p>Kasama sa mga detalye ang malalaking numero, mga Patak, mga Mangkok, mga paghahalo, mga selyo at mga mekanismo ng pagpili batay sa kombinatorika. Mahalaga ang mga ito sa pagpapatupad at pormal na pagsusuri ng algoritmo. Hindi na sila iisa-isahin dito dahil hindi sila kailangan para maunawaan ang kahulugan ng petsa.</p>
+  <p>Bukod sa algoritmo, may mabilis na programa sa pagkalkula na tinatawag na <strong>Pastafarian Calendar Seer</strong>. Dinisenyo ang Seer para sa mabilis na pagkalkula. Wala itong awtoridad na magtakda ng mga tuntunin, at hindi rin nito isinasagawa ang lahat ng hakbang ng algoritmo ayon sa pamantayan. Kung salungat ang resulta nito sa hinihingi ng kanon, ang Seer ang mali.</p>
+</section>
+
+<section class="about-section" id="about-the-monster" data-toc-section data-toc-level="2">
+  <h2>Tungkol sa Halimaw</h2>
+  <p>Ang <strong>Lumilipad na Halimaw na Ispageti</strong> ang siyang lumikha sa mundo at sa karamihan ng mga bagay na narito. Binubuo ng mga hibla ng pasta at mga bola-bolang karne ang katawan niya. Kaya niyang lumipad, tumagos sa ordinaryong materya at manatiling di-nakikita kapag pabor sa kaniya.</p>
+  <p>Kayang lumikha ng Halimaw ng materya, mga buhay na nilalang, mga katawang selestiyal at napakasalimuot na mga mekanismo. Hindi naman dahil kaya niya ay obligado na siyang maghanda ng maayos na plano bago magsimulang magtrabaho. Madalas, may sisimulan siya, lilipat sa iba, matutuklasang may kailangang ayusin sa nauna at saka magpapasiya kung aayusin niya iyon. Kung minsan, inaayos nga niya.</p>
+  <p>Ang larawang ito ng paglikhang patong-patong ang pagkakabuo, na may mga pagwawasto, eksepsiyon at mga tuntuning nanatili sa dating puwesto, ang pinaghanguan din ng kalendaryo sa panitikan. Sa kuwento lang may biglaang pagdidiskarte. Sa mismong pagkalkula, kapag ibinigay na ang mga input, iisa ang tiyak na sagot ng algoritmo.</p>
+  <p>Higit na malawak sa kalendaryo ang kuwentong Pastafari. Kabilang dito ang mga pirata, karbohidrato, panalangin, ang “Mas gusto ko talagang huwag mong gawin” at iba pang mga tradisyon.</p>
+  <p class="about-actions"><a class="guide-link" href="./monster/fil.html">Higit pa tungkol sa Halimaw</a></p>
+</section>
+
+<section class="about-section" id="authority" data-toc-section data-toc-level="2">
+  <h2>Ano ang bahagi ng kanon at ano ang paliwanag lamang?</h2>
+  <p>Ang pahinang ito ay <strong>pahina ng paliwanag</strong>. Hindi lumilikha ng bagong tuntunin ang isang pangungusap dahil lang sa nakasulat ito rito.</p>
+  <p>Ang kalipunan ng mga akdang kabilang sa kanon at ang mga tuntuning pinagtibay rito ang nagtatakda ng nilalaman ng kanon. Sa mga edisyon ng Balumbon na kabilang sa kanon, walang awtomatikong nakahihigit sa iba. Hindi rin nagkakaroon ng awtoridad ang isang programang nagpapatupad ng mga tuntunin dahil lang sa mabilis ito o malawak ang paggamit dito.</p>
+  <p>Isinasagawa ng isang programang sumusunod sa pamantayan ang lahat ng hakbang ng algoritmong itinakda sa kanon. Kayang ilarawan ng pag-aaral gamit ang computer ang isang penomeno, tuklasin ang isang padron o patunayan ang isang teorema tungkol sa algoritmo. Tahasang binabanggit kung ang batayan ay isang sampol lamang at wala pang napatunayang pangkalahatang tuntunin.</p>
+</section>
+
+<section class="about-section" id="summary" data-toc-section data-toc-level="2">
+  <h2>Sa madaling sabi</h2>
+  <p>Mahirap hulaan kung paano gumagana ang Kalendaryong Pastafari. Ang petsa ay nakasalalay kapuwa sa araw na tinatanong at sa araw na pinagbabatayan ng pagtatanong.</p>
+  <p>Binubuo ang taong 5000 sa paligid ng araw ng pagkalkula. Magkakasunod ang mga araw sa bawat cutlet. Ang mga buwan ay mga pangkat ng mga araw na maaaring magkahabi-habi. Walang mga linggong itinakda sa kanon. Nagpapalit ang lokal na araw ayon sa Venus, hindi sa hatinggabi.</p>
+  <p>Sa likod ng kakatwang istrukturang ito ay isang eksaktong algoritmo. Nakapalibot dito ang isang kuwentong Pastafari tungkol sa isang halimaw na ispageti, isang paglikhang nagpatong-patong at isang di-makatwirang dami ng karbohidrato.</p>
+  <p>Kapag alam ang araw ng pagkalkula, ang araw na hinahanap at ang mga kaugnay na detalye ng lokasyon, iisa ang sagot.</p>
+</section>

@@ -1,0 +1,569 @@
+<div class="about-section about-lead" id="about-calendar">
+  <p><strong>Pastafariski kalendarin</strong> er við vilja so øðrvísi bygdur upp, at tað er torført at gita sær til, hvussu hann virkar. Dagfestingin á einum degi veldst bæði um dagin, sum lýsast skal, og um dagin, sum roknað verður út frá.</p>
+  <p>Í honum eru ár, kotelettir og mánaðir. Men árini eru misjøvn til longdar, kotelettir og mánaðir býta árið upp á hvør sín hátt, mánaðirnir kunnu hvørva og koma aftur út á árið, og ongar kanoniskar vikur eru.</p>
+  <p>Her verður greitt frá, hvat hetta er fyri kalendari, hvussu tú lesur eina dagfesting og hvat bygnaðurin hevur at siga í verki. Í tøkniligu skjalfestingini kanst tú lesa í smálutum um støddfrøðina og kryptografina í forritinum, men tær nýtist ikki at kenna hesar smálutir fyri at skilja kalendaran.</p>
+</div>
+
+<section class="about-section" id="date-parts" data-toc-section data-toc-level="2">
+  <h2>Hvussu sær ein pastafarisk dagfesting út?</h2>
+  <p>Í einari pastafariskari dagfesting eru júst fimm liðir.</p>
+  <ol>
+    <li><strong>Ár eftir skapan heimsins</strong></li>
+    <li><strong>Navn á kotelettini</strong></li>
+    <li><strong>Dagur í kotelettini</strong></li>
+    <li><strong>Navn á mánaðinum</strong></li>
+    <li><strong>Dagur í mánaðinum</strong></li>
+  </ol>
+  <p>Ein fullfíggjað dagfesting sigur sostatt, í hvørjum ári dagurin er, í hvørjari kotelett hann er og hvar í henni. Hon sigur eisini, hvønn mánað hann hoyrir til og hvussu ofta tann mánaðurin higartil er komin fyri í árinum, hesin dagurin íroknaður.</p>
+  <p>Útrokningardagurin, staðið, har eygleiðarin er, og aðrir tøkniligir smálutir kunnu vera avgerandi fyri at <em>rokna</em> dagfestingina út. Men teir verða hvørki sætti, sjeyndi ella áttandi liður í sjálvari dagfestingini.</p>
+  <p>Hvussu dagfestingin verður víst, broytir heldur ikki talið á liðum. Skrivar heimasíðan tær fimm upplýsingarnar á tríggjar reglur, eru tær framvegis fimm í tali. At skifta reglu hoyrir til uppsetingina. Eingin nýggjur teigur í kalendaranum verður føddur av tí.</p>
+</section>
+
+<section class="about-section" id="working-day" data-toc-section data-toc-level="2">
+  <h2>Hví kann sami dagur fáa eina aðra dagfesting?</h2>
+  <p>Í hvørjari útrokning eru tveir dagar við.</p>
+  <ul>
+    <li><strong>Útrokningardagurin</strong> – dagurin, sum roknað verður út frá.</li>
+    <li><strong>Dagurin, sum spurt verður um</strong> – dagurin, sum tú vilt vita dagfestingina á.</li>
+  </ul>
+  <p>Skriva vit <code>c</code> fyri útrokningardagin og <code>t</code> fyri dagin, sum spurt verður um, er dagfestingin <code>F(c,t)</code> og ikki <code>F(t)</code>.</p>
+  <p>Sami dagur á tíðarásini kann tí fáa eina aðra pastafariska dagfesting, tá ið tú broytir útrokningardagin. Sjálvur dagurin flytur seg ikki. Bert pastafariska lýsingin av honum broytist.</p>
+  <p>Tá ið <code>c=t</code>, er dagurin altíð í árinum <strong>5000</strong>. Ár 5000 er einki fast tíðarskeið í søguni. Tað verður bygt upp av nýggjum við støði í útrokningardegnum. Tí kunnu eisini aðrir dagar báðumegin útrokningardagin hoyra til sama ár.</p>
+  <p>Lat okkum siga, at ein ávísur dagur er sín egni útrokningardagur. Tá er hann í árinum 5000. Rokna vit umaftur dagin eftir og nýta henda nýggja dagin sum útrokningardag, er hann eisini í árinum 5000. Her er ikki talan um tveir mótstríðandi pástandir um sama „søguliga ár“. Til hvørja útrokning verður valt eitt nýtt grundár.</p>
+  <p>Frá útrokningardegnum sæð liggja ár við størri árstali enn 5000 frameftir í tíðini og ár við minni árstali enn 5000 aftureftir. Eisini er eitt ár 0, og fara vit enn longur aftur, verða árstølini negativ.</p>
+</section>
+
+<section class="about-section" id="year-structure" data-toc-section data-toc-level="2">
+  <h2>Hvussu er eitt ár bygt upp?</h2>
+  <p>Eitt pastafariskt ár kann hava úr <strong>252</strong> upp í <strong>5.778</strong> dagar. Bæði mørkini eru íroknað. Eitt ár við 252 døgum er loyvt, og tað er eitt ár við 5.778 døgum eisini. Eitt ár við 251 ella 5.779 døgum er óloyvt eftir teimum kanonisku reglum, sum nú galda.</p>
+  <p>Hesi mørkini eru partur av kalendaranum. Árið roynir hvørki at laga seg eftir sólarári, mánaári, árstíð, skúlaári ella tolinum hjá tí, sum bíðar eftir næsta nýggjári.</p>
+  <p>Hvørt ár verður býtt upp á tveir ymiskar hættir.</p>
+  <ul>
+    <li><strong>6–17 kotelettir</strong>. Hvør kotelett er eitt samanhangandi tíðarskeið, sum er í minsta lagi 42 dagar.</li>
+    <li><strong>3–47 mánaðir í ársbygnaðinum</strong>. Til hvønn mánað hoyra 4–123 dagar, men teir nýtast ikki at liggja á rað.</li>
+  </ul>
+  <p>Kalendarin hevur einki kanoniskt vikubýti. Røðir og teigar á heimasíðuni vísa bert, hvussu dagarnir eru settir upp. Fyri tað um tveir dagar standa lið um lið, hoyra teir ikki harvið til somu „pastafarisku viku“.</p>
+</section>
+
+<section class="about-section" id="woven-months" data-toc-section data-toc-level="2">
+  <h2>Hvat merkir tað, at mánaðirnir eru „samanflættaðir“?</h2>
+  <p>Í einari kotelett hanga dagarnir saman. Er í dag dagur 250 í kotelettini og er dagurin í morgin í somu kotelett, so er í morgin dagur 251.</p>
+  <p>Við mánaðunum er øðrvísi. Dagur 18 í einum ávísum mánaði merkir, at <strong>hetta er 18. ferðin, hesin mánaðurin kemur fyri í árinum</strong>. Tað er ikki vist, at hann kemur dagin eftir dag 17.</p>
+  <blockquote>
+    <p>Mánaður A – dagur 14<br> Mánaður B – dagur 9<br> Mánaður A – dagur 15</p>
+  </blockquote>
+  <p>Ein mánaður kann tí røkka um ein stóran part av árinum, ganga tvørtur um fleiri kotelettir og vera flættaður saman við øðrum mánaðum. Á sama hátt kunnu í einari og somu kotelett vera dagar, sum hoyra til nógvar ymiskar mánaðir.</p>
+  <p>Longdin á einum mánaði er talið á øllum døgunum, sum hoyra til hansara. Hon verður ikki máld eftir, hvussu nógvir dagar ganga, frá tí at mánaðurin kemur fyri fyrstu ferð, til hann kemur fyri síðstu ferð. Ein mánaður við 104 døgum kann tí røkka um fleiri túsund dagar á tíðarásini.</p>
+  <aside class="about-note">
+    <h3>Hví kemur dagur 15 eftir dag 14?</h3>
+    <p>Tí 15 er næsta heiltalið eftir 14. At ein dagur úr einum øðrum mánaði kemur ímillum báðar ferðirnar, broytir einki í roknistykkinum. Fyrri mánaðurin er longu komin fyri 14 ferðir. Næstu ferð hann kemur fyri, er tað 15. ferðin, og tí er nummarið 15.</p>
+    <p>Koma fýra dagar úr øðrum mánaðum eftir dag 15 í hesum mánaðinum, er næsti dagurin í upprunaliga mánaðinum framvegis dagur 16. Teir fýra dagarnir ímillum telja við í tíðarøðini í kalendaranum, men teir hoyra ikki til henda mánaðin og økja tí ikki um dagatalið <em>hjá honum</em>. Júst tí eru „næsti dagur í mánaðinum“ og „í morgin“ tvey ymisk hugtøk.</p>
+  </aside>
+  <p>Tí er heldur ikki vist, at stutt er eftir av mánaðinum, mált í tíð. Vit kunnu vera komin til dag 119 av 120 í einum mánaði, og kortini kann long tíð ganga, áðrenn dagur 120 kemur.</p>
+</section>
+
+<section class="about-section" id="canonical-names" data-toc-section data-toc-level="2">
+  <h2>Nøvn á kotelettum og mánaðum</h2>
+  <p>Kalendarin hevur <strong>17 nøvn á kotelettum</strong> og <strong>47 nøvn á mánaðum</strong>. Einki navn verður nýtt tvær ferðir í sama bólki í sama ári. Øll nøvnini nýtast ikki at koma fyri á hvørjum ári. Eitt ár kann hava brúk fyri bert einum parti av navnaskránni.</p>
+  <p>Á listunum síggjast bara nøvnini. Trýstir tú á eitt navn ella á opningarteknið við síðuna av tí, sært tú, júst hvat navnið merkir, og hvørjar kanoniskar viðmerkingar hoyra til. Navnið er eingin kota fyri longdina á eindini og spáar heldur ikki um, hvat fer at henda í henni.</p>
+
+  <h3>Tær 17 kotelettirnar</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Bronsa</summary>
+        <p>Málmblandið bronsa, sum fyri tað mesta er kopar og tin. Her er talan um sjálvt evnið og ikki bert um ein lit.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Revur</summary>
+        <p>Revur er eitt súgdjór av hundaætt. Navnið sipar ikki til nakað ávíst slag av revi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nýra</summary>
+        <p>Nýrað sílar blóðið og er við til at halda vætu- og saltjavnvágina í kroppinum.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lagash</summary>
+        <p>Lagash var ein sumeriskur býstatur í forðum í sunnara parti av Mesopotamia.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Hugsan</summary>
+        <p>Tað, sum hugsað verður, ella sjálv gerðin at hugsa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Fýra níggjundapartar</summary>
+        <p>Brotið 4/9 – fýra av níggju líka stórum pørtum. Alt orðasambandið er eitt navn. Týdningurin í tølum er í grundini júst 4/9. Á orðastigi og einans har ber eisini til at nýta eitt talvirði x, sum lýkur treytina <code>|x − 4/9| ≤ e/103</code>, markið íroknað. Úttrykkið <code>e/103</code> verður varðveitt neyvt, og einki avrundað desimaltal verður sett í staðin. Hetta loyvið broytir hvørki teljarar, indeks, samleika ella nakra útrokning í kalendaranum.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Palgurash</summary>
+        <p>Ein røð av stavilsum, sum onkur hevur funnið upp á. Har er eingin annar orðabókartýdningur at tulka. Hetta er sjálvt navnið.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Papýrusplanta</summary>
+        <p>Papýrusplantan, sum papýrus varð gjørdur úr í fornøld.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tyssi</summary>
+        <p>Ein tættur bólkur ella eitt bundi av lutum. Á hebraiskum verður serliga hugsað um eitt tyssi av víndrúvum.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Skorpión</summary>
+        <p>Skorpiónin er eitt liðdjór í sama flokki sum eiturkoppar. Hon hevur klør og ein brodd á halanum.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Øska</summary>
+        <p>Tað fína dustið, sum liggur eftir, tá ið okkurt er brunnið.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Hveiti</summary>
+        <p>Kornslagið hveiti. Úr kornunum verður millum annað gjørt mjøl.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Á</summary>
+        <p>Ein lutfalsliga stórur, natúrligur streymur av vatni, sum rennur í einum farvegi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Látur</summary>
+        <p>Eitt viðbragd, sum hoyrist og sæst á kroppinum og vanliga verður sett í samband við stuttleika, gleði ella skemt.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Akkad</summary>
+        <p>Akkad var ein býur í Mesopotamia í fornøld. Bæði akkadiska ríkið og økið fingu navn eftir býnum. Enn er ikki staðfest við vissu, júst hvar hann lá.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Horn</summary>
+        <p>Tann harði útvøksturin, sum veksur út úr høvdinum á summum dýrum. Her er ikki talan um ein ljósgeisla.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tóma krukkan</summary>
+        <p>Ein krukka við ongum í. „Tóm“ lýsir tað, sum er í krukkuni – tað er einki – og merkir ikki, at sjálv krukkan ikki er til. Ein tóm krukka kann saktans vera heil og hava síður, botn og op. Hon er bara ikki full av vatni, víni, olju ella øðrum evni. Heldur ikki merkir navnið, at kotelettin er tóm fyri dagar. Kotelettin „Tóma krukkan“ hevur dagar eins og allar aðrar kotelettir. Tað er bara krukkan í navninum, sum er tóm.</p>
+      </details>
+    </li>
+  </ul>
+
+  <h3>Teir 47 mánaðirnir</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Leir</summary>
+        <p>Fíntkornut jørð, sum er løtt at evna til, tá ið hon er vát, og harðnar, tá ið hon tornar ella verður brend.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Granatepli</summary>
+        <p>Granateplið er ein rund frukt við hørðum skali og nógvum sevjuríkum kjarnum.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Albogi</summary>
+        <p>Liðurin millum yvirarmin og undirarmin.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Øvund</summary>
+        <p>Harmur ella misnøgd um, at annar hevur ein fyrimun, hevur avrikað okkurt ella eigur okkurt gott. Viðhvørt ynskir tann øvundsjúki sær eisini tað sama.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Eridu</summary>
+        <p>Eridu var ein sumeriskur býur í forðum í sunnara parti av Mesopotamia.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tannkrem</summary>
+        <p>Eitt krem at reinsa tenninar við, tá ið bustað verður. Navnið sipar til sjálvt kremið, hvørki til tannbustina ella til tað at busta tenn.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tríggir fimtingar</summary>
+        <p>Brotið 3/5 – tríggir av fimm líka stórum pørtum. Alt orðasambandið er eitt navn. Týdningurin í tølum er í grundini júst 3/5. Á orðastigi og einans har ber eisini til at nýta eitt talvirði x, sum lýkur treytina <code>|x − 3/5| ≤ 1/367</code>, markið íroknað. Markið er eitt neyvt virði og ikki eitt avrundað desimaltal. Hetta loyvið broytir hvørki teljarar, indeks, samleika ella nakra útrokning í kalendaranum.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Karshumav</summary>
+        <p>Ein røð av stavilsum, sum onkur hevur funnið upp á. Har er eingin fjaldur orðabókartýdningur. Hetta er sjálvt navnið.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Leopardur</summary>
+        <p>Hin blettuti leopardurin. Her er ikki talan um tigara.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tin</summary>
+        <p>Frumevnið tin.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Mjørki</summary>
+        <p>Nógvir ørsmáir vatndropar í luftini tætt við jørðina. Her er ikki talan um royk.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Roykilsi</summary>
+        <p>Angandi harpeks úr trøum av roykilsisætt, sum verður nýtt til angaevni og roykilsi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Snælda</summary>
+        <p>Amboð at spinna tráð úr trevjum við.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Rivjabein</summary>
+        <p>Eitt av beinunum í bringukassanum.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Jóhannesarbreyð</summary>
+        <p>Jóhannesarbreyðstræið ella fruktin á tí.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Uruk</summary>
+        <p>Uruk var ein sumeriskur býur í Mesopotamia í fornøld.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Skomm</summary>
+        <p>Kensla av óbehagi ella pínu, sum stendst av, at ein heldur seg hava eitt brek, hava miseydnast ella hava borið seg pínliga at.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kamelur</summary>
+        <p>Kamelurin er eitt súgdjór, sum er lagað til at liva í turrlendi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kopar</summary>
+        <p>Frumevnið kopar.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Brunnur</summary>
+        <p>Eitt hol ella ein skakt, sum er grivin niður til grundvatnið, so at vatn fæst upp haðani.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Eggjareyði</summary>
+        <p>Tann guli parturin av einum fuglaeggi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Stjørna</summary>
+        <p>Eitt himmallikam sum sólin. Tað sendir orku frá sær, sum stavar frá alisfrøðiligum tilgongdum inni í tí.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Hunang</summary>
+        <p>Tað søta evnið, sum býflugur gera úr blómusevju ella øðrum útskiljingum frá plantum.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Milt</summary>
+        <p>Miltið er millum annað partur av immunverjuni og sílar blóðið. Umframt vanliga týdningin hevur navnið við vilja fingið ein víðkaðan týdning í kanon. Einki lívfrøðiligt, málsøguligt ella mentanarligt samband er millum henda týdningin og miltið, og einki slíkt samband skal finnast upp á. Navnið fevnir eisini um mjólk frá einari kamelkúgv við einum pukli í sambandi við fyrsta kálvin, sum hon ber í heim á lívi. Mjólkin skal vera mjólkað eftir vanligan sjónligan sólsetur og áðrenn geometriska hæddin á sólarmiðjuni er komin niður á <code>−6°</code>. Tá skal kálvurin enn ikki hava staðið á egnum beinum uttan hjálp. Hevur kamelkúgvin áður kastað ella fingið deyðføddan kálv, er treytin kortini ikki brotin. Doyr kálvurin, áðrenn hann hevur staðið sjálvur, er tað í sjálvum sær eingin endi á tíðini, tá ið treytin kann lúkast. Ílatið skal vera úr keramikki við reyðari glasing og taka 180–220 ml, bæði mørk íroknað. Einki krav er um at mjólka beinleiðis úr júgrinum niður í ílatið. Tað er rúmdin á ílatinum, sum avger, um taltreytin er lokin, sama hvussu nógv mjólk í roynd og veru varð savnað. Við vilja er latið standa óavgjørt í kanon, um sjálvar løturnar á báðum mørkunum hoyra upp í tíðarskeiðið.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kálksteinur</summary>
+        <p>Eitt slag av setbergi, sum fyri tað mesta er kalsiumkarbonat.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Gleði</summary>
+        <p>Ein góð kensla av eydnu, nøgdsemi ella frøi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Fika</summary>
+        <p>Fikan ella fikutræið.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nineve</summary>
+        <p>Nineve var ein assýriskur býur í fornøld á áarbakkanum við Tigris, beint yvir av tí staði, har Mosul liggur í dag.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Froskur</summary>
+        <p>Eitt halaleyst tvílívsdjór úr tí bólkinum, sum froskar og paddur hoyra til.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bik</summary>
+        <p>Eitt myrkt, seigt evni, ið millum annað verður nýtt til at tætta við. Her er talan um eitt tjúkt, tjørukent evni. Orðið er einki felagsheiti fyri alt asfalt.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lampa</summary>
+        <p>Eitt tól at lýsa við. Tað nýtist ikki at vera eitt voksljós við veiki.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Stongda hurðin</summary>
+        <p>Ein hurð, sum er stongd. Ein stongd hurð er framvegis ein hurð. Hon verður ikki til ein vegg, hon hvørvur ikki, og hon nýtist ikki at vera læst. „Stongd“ merkir, at hurðin í løtuni forðar ferðslu gjøgnum tað opið, sum hon er ætlað at lata upp. „Læst“ er ein pástandur afturat, sum ikki liggur í navninum. Ein hurð, ið er latin aftur, uttan at nakar hevur snarað lyklinum, svarar tí væl til navnið „Stongda hurðin“.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sesam</summary>
+        <p>Sesamplantan ella fræ hennara, sum millum annað sesamolja verður vunnin úr.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nakki</summary>
+        <p>Aftari parturin á hálsinum.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Silvur</summary>
+        <p>Frumevnið silvur. Her er ikki talan um pengar at gjalda við.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Susa</summary>
+        <p>Susa var ein býur í Elam og Persia í fornøld. Her er ikki talan um blómuna lilju.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Stormur</summary>
+        <p>Ringveður, vanliga við nógvum vindi og viðhvørt eisini við avfalli, snarljósi ella øðrum, sum fylgir við.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Esil</summary>
+        <p>Esil er eitt tamt súgdjór.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Mjøl</summary>
+        <p>Pulver, sum fæst við at mala korn ella líknandi plantutilfar. Vanliga er talan um mjøl úr korni.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Angur</summary>
+        <p>Harmur um okkurt, ið ein hevur gjørt ella valt, ella um tað, sum spurdist burturúr.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bábylon</summary>
+        <p>Bábylon var ein býur í Mesopotamia í fornøld við ánna Eufrat. Her er talan um staðarnavnið.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tunga</summary>
+        <p>Gagnið í munninum, sum er bygt upp av vøddum. Her merkir „tunga“ ikki mál.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lín</summary>
+        <p>Línplantan og trevjarnar í henni. Tær verða millum annað nýttar til at veva toy úr.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Salt</summary>
+        <p>Salta evnið, sum millum annað verður nýtt í mati. Í gerandislagnum er tað serliga natriumklorid. Her er ikki talan um ein sjómann, ein av manningini á einum skipi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pera</summary>
+        <p>Fruktin á perutrænum.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bogi</summary>
+        <p>Bogin, sum pílur verður skotin við, tá ið strongurin er spentur. Her er ikki talan um ælaboga.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sandur</summary>
+        <p>Kornut tilfar úr smáum bitum av gróti og mineralum. Her sipar hebraiska orðið hvørki til tað verðsliga mótsett tí heilaga ella til ein gerandisdag.</p>
+      </details>
+    </li>
+  </ul>
+
+  <p>Verður týtt til onnur mál, kann ein annar viðurkendur formur av sama navni verða nýttur. Hvørki umseting ella umskriving við øðrum bókstavum skapar eina nýggja kotelett ella ein nýggjan mánað. Tær geva somu málsligu eind annan búna. Kanon og tær málreglur, sum har eru samtyktar, áseta, hvørjir navnaformar eru viðurkendir.</p>
+</section>
+
+<section class="about-section" id="day-boundary" data-toc-section data-toc-level="2">
+  <h2>Nær skiftir dagurin?</h2>
+  <p>Á staðnum, har tú ert, skiftir pastafariski dagurin ikki á midnátt. Markið er <strong>niðari gjøgnumgangurin hjá miðdeplinum á Venus um staðarmeridianin</strong>. Tað er løtan, tá ið miðdepilin á Venus fer tvørtur um meridianin á eygleiðingarstaðnum undir sjónarringinum.</p>
+  <p>Tí hevur tað týdning, hvar eygleiðarin er. Tvey fólk á hvør sínum staði kunnu í somu løtu, alisfrøðiliga sæð, vera á hvør sínum staðbundna pastafariska degi. Fer ein í ein annan bý, heldur ein ikki fram við at nýta markið millum dagarnar í býnum, haðani ein fór.</p>
+  <p>Markið veldst um útrokningina av ringrásini hjá Venus og er óheft av, um eygleiðarin veruliga sær gongustjørnuna. Hvørki skýggj, veggir ella tað, at Venus er undir sjónarringinum, steðga henni á ferðini.</p>
+  <p>Tann diskreta algoritman í kalendaranum er neyvt skilmarkað. Somu inntøkugøgn geva sama úrslit, tá ið somu reglur verða nýttar. Fyri at áseta, hvørjum pastafariskum degi ein ávís løta í alisfrøðiligari tíð hoyrir til, nýtir forritið í løtuni ein stjørnufrøðiligan myndil. Hvussu stjørnufrøðiligi parturin í smálutum skal roknast í tølum, er enn ikki endaliga ásett í kanon.</p>
+</section>
+
+<section class="about-section" id="advantages" data-toc-section data-toc-level="2">
+  <h2>Teir mest eyðsýndu fyrimunirnir við kalendaranum</h2>
+  <ul>
+    <li><strong>Ein dagfesting, sum kann roknast út ferð eftir ferð.</strong> Sami dagur í fortíðini kann í morgin fáa eina aðra pastafariska dagfesting, tí útrokningardagurin er eisini fluttur fram. Eingum nýtist at taka til takkar við einari gamlari dagfesting, sum heldur fram at gera nyttu í langa tíð.</li>
+    <li><strong>Ár við góðum plássi.</strong> Eitt ár kann hava upp í 5.778 dagar. Tann, sum bíðar eftir næsta ári, kann tí sleppa at bíða munandi longur enn vanligt er.</li>
+    <li><strong>Mánaðir, sum krevja ans.</strong> At tú veitst, at í dag er dagur 119 í mánaðinum, sigur tær einki um, hvørt dagur 120 í sama mánaði verður í morgin, í næstu viku ella yvirhøvur í bræði. Tú mást rokna út, nær hann kemur næstu ferð.</li>
+    <li><strong>Landafrøðiligt næmi.</strong> Sama løta kann hoyra til ymiskar staðbundnar pastafariskar dagar á ymiskum støðum. Skalt tú í ein annan bý, er sostatt uppaftur eitt at hava í huga, tá ið tú avtalar tíð við onnur.</li>
+    <li><strong>Prentaðir kalendarar sleppa ikki at hvíla á lárberjunum.</strong> Ein kalendari, ið er gjørdur frammanundan, kann vísa annað enn røttu útrokningina, tá ið útrokningardagurin er broyttur. Tí er eingin vandi fyri, at nakar fer at klára seg við sama pappírsarki í fleiri ár.</li>
+    <li><strong>Rokniorkan kemur til nyttu.</strong> Í staðin fyri at lata sær lynda við einari einfaldari talvu, sum ein skilir í einum eygnabrái, gevur kalendarin telduni høvi at rokna av álvara, hvørja ferð onkur vil hava eitt svar.</li>
+    <li><strong>Í honum eru dagar.</strong> Kalendarin snýr seg um dagar. Hetta eyðkennið hevur hann í felag við allar aðrar kalendarar, ið til eru, og tað tryggjar, at brúkarin sleppur undan at halda skil á einum kalendara, sum eingir dagar eru í.</li>
+    <li><strong>Dagarnir standa í røttum rað.</strong> Tann dagurin, sum er fyrr, stendur framman fyri tann, sum er seinni. Hetta er eitt grundleggjandi bragd hjá kalendarum, og her fæst tað við fyri einki.</li>
+    <li><strong>Hann kann brúkast at dagfesta við.</strong> Kalendarin ger tað møguligt at geva einum degi eina lýsing eftir kalendaranum. Hetta er í roynd og veru júst tað, sum kalendarar eru ætlaðir til, men eingin orsøk er til at tiga um ein hentan eginleika, tá ið hann er til staðar.</li>
+  </ul>
+  <p>Og alt, sum nevnt er omanfyri, fæst í einum og sama kalendara, soleiðis sum tað nú er, tá ið fleiri eginleikar hoyra til sama kalendara.</p>
+</section>
+
+<section class="about-section" id="practical-consequences" data-toc-section data-toc-level="2">
+  <h2>Hvat merkir hetta í verki?</h2>
+  <p><strong>Ein prentaður kalendari eldist illa.</strong> Broytist útrokningardagurin, kunnu mørkini bæði millum ár, millum kotelettir og millum mánaðir flyta seg. Tað er ikki vist, at álmanakkin, sum er roknaður út í dag, er tann rætti í morgin.</p>
+  <p><strong>Ein hending er framvegis sama hending.</strong> Ein fundur, ein føðing ella ein søgulig hending má knýtast at einum føstum degi ella einari fastari løtu á tíðarásini. Síðan ber til at vísa eina pastafariska dagfesting fyri hendingina eftir útrokningardegnum og eygleiðingarstaðnum. At heitið broytist, flytur ikki hendingina í tíð.</p>
+  <p><strong>Ein pastafariskur føðingardagur fylgir ikki regluni „eina ferð um árið“.</strong> Fyri hvønn dag, sum kann koma upp á tal, verða bæði dagfestingin á tí degnum og dagfestingin á upprunaliga føðidegnum roknaðar av nýggjum út frá sama útrokningardegi. Føðingardagur er, tá ið navnið á kotelettini og nummarið á degnum í henni samsvara, ella tá ið navnið á mánaðinum og nummarið á degnum í honum samsvara. Árstalið verður ikki kannað. <a href="./birthdays/">Les frágreiðingina og úrslitini av kanningini um pastafariskar føðingardagar</a>.</p>
+  <p><strong>Ein hending, sum varar allan dagin, varar ikki altíð frá midnátt til midnátt.</strong> Er hendingin ásett eftir staðbundna pastafariska degnum, er tað markið, sum Venus setur á staðnum, ið er galdandi. Flytur tú hana uttan víðari yvir í ein borgaraligan kalendara sum eina hending frá midnátt til midnátt, kanst tú broyta týdningin.</p>
+</section>
+
+<section class="about-section" id="foundation-and-tablets" data-toc-section data-toc-level="2">
+  <h2>Stovningardagurin og talvudagurin</h2>
+  <p>Kalendarin hevur tveir týðandi fastar dagar at halda seg til.</p>
+  <dl>
+    <dt><strong>Stovningardagurin</strong></dt>
+    <dd>22. desember 41.222 f.Kr. eftir gregorianska kalendaranum, roknað aftur í tíðina.</dd>
+    <dt><strong>Talvudagurin</strong></dt>
+    <dd>15. juni 763 f.Kr. eftir julianska kalendaranum, roknað aftur í tíðina. Tað er 7. juni 763 f.Kr. eftir gregorianska kalendaranum, roknað aftur í tíðina.</dd>
+  </dl>
+  <p>Millum teirra eru 14.777.149 dagar. Stovningardagurin er eitt fast støði undir útrokningini. Hann er ikki „fyrsti dagur í tíðini“, og kalendarin røkkur eisini longur aftur.</p>
+  <p>Eftir siðsøgnini er talvudagurin knýttur at tí degi, tá ið talvurnar vórðu handaðar. Sambært søguligu tíðarrokningini er hann sami dagur, sum sólarmyrking var á døgum Bur-Sagale. Báðir dagarnir liggja fastir, eisini tá ið útrokningardagurin broytist.</p>
+</section>
+
+<section class="about-section" id="calendar-math" data-toc-section data-toc-level="2">
+  <h2>Nakrar einfaldar støddfrøðiligar sannroyndir</h2>
+  <p>Mánaðarnøvnini eru 47 í tali, og eingin mánaður røkkur longur enn til dag 123. Tí ber til at seta „navn á mánaði + dagur í mánaðinum“ saman á <strong>5.781</strong> ymiskar hættir.</p>
+  <p>Eitt ár hevur í mesta lagi 5.778 dagar, og hvør dagur hevur eina slíka samanseting. Tí <strong>vanta í minsta lagi tríggjar av teimum møguligu samansetingunum í hvørjum ári</strong>. Sjálvt í tí longsta árinum eru ov fáir dagar til at fáa allar við.</p>
+  <p>Vita vit útrokningardagin og árið, vísir eitt fullfíggjað par av slagnum „navn á kotelett + dagur í kotelettini“ ella „navn á mánaði + dagur í mánaðinum“ á í mesta lagi ein dag í tí árinum. Ein fullfíggjað pastafarisk dagfesting saman við útrokningardegnum vísir tí eintýðugt á dagin, sum spurt verður um.</p>
+  <p>Vita vit ikki útrokningardagin, er ikki vist, at ein fullfíggjað pastafarisk dagfesting einsamøll vísir á eina og bert eina frástøðu á tíðarásini. Teir somu fimm liðirnir kunnu koma fyri, hóast roknað er út frá ymiskum fortreytum.</p>
+</section>
+
+<section class="about-section" id="research" data-toc-section data-toc-level="2">
+  <h2>Hvat hava kanningar av kalendaranum við teldu víst?</h2>
+  <p>Umframt at sjálvar reglurnar eru kannaðar, eru umfatandi kanningar av kalendaranum gjørdar við teldu. Tølini niðanfyri eru <strong>empirisk úrslit úr einum úrtaki</strong>. Tey hava ikki gildi sum kanoniskar reglur.</p>
+  <p>Í føðingardagskanningini H1000 vórðu 365.243.000 pør av føðidegi og samanberingardegi kannað í einum úrtaki, ið var lagt til rættis frammanundan. Í <a href="./birthdays/">frágreiðingini til almenningin</a> sært tú úrslitini, og í <a href="./birthdays/technical.html">støddfrøðiliga ískoytinum</a> verður greitt nærri frá skilmarkingum, mannagongd, dátum og avmarkingunum í eftirkanningini.</p>
+  <p>Í einum atlasi yvir ársbygnaðir, sum bygdi á 4.096 útrokningardagar, vórðu 86.016 ársbygnaðir kannaðir. Úrslitini vóru hesi.</p>
+  <ul>
+    <li>Í úrtakinum var árið í miðal um 4.275 dagar, og miðvirðið var 4.343 dagar.</li>
+    <li>Í hvørjum ári vóru í miðal um 7,27 kotelettir.</li>
+    <li>Í ársbygnaðinum vóru í miðal um 41,1 mánaðir.</li>
+    <li>Til hvønn mánað hoyrdu í miðal um 104 dagar, men vanliga rakk mánaðurin um nærum alt árið.</li>
+    <li>Av øllum samanhangandi tíðarskeiðum við døgum úr sama mánaði vardu 97,482 % bara ein dag.</li>
+    <li>Eftir mátingunum vóru sannlíkindini fyri, at tveir dagar á rað á tíðarásini hoyrdu til sama mánað, bert um 2,998 %.</li>
+  </ul>
+  <p>Í einari serstakari kanning av, nær „ársdagar“ komu aftur, vórðu 4.096 dagfestingar, har dagurin var sín egni útrokningardagur, kannaðar í báðar ættir á tíðarásini.</p>
+  <ul>
+    <li>Fyri samsvar í <strong>navni á mánaði + degi í mánaðinum</strong> var miðvirðið fyri bíðitíðina til næsta samsvar bert eitt pastafariskt ár. Í 77,56 % av førunum var samsvar í árinum beint við síðuna av.</li>
+    <li>Nógv verri var at siga frammanundan, nær <strong>navn á kotelett + dagur í kotelettini</strong> aftur samsvaraðu. Miðvirðið var trý pastafarisk ár, men ein sera langur hali á býtinum ávirkaði miðaltalið.</li>
+    <li>Í einum føri, sum skaraði serliga framúr í úrtakinum kom „Akkad 3063“ ikki fyri aftur frameftir í tíðini fyrr enn 51.954 pastafarisk ár seinni.</li>
+  </ul>
+  <p>Úrslitini eru hent, tá ið ein vil skilja, hvussu kalendarin vanliga háttar sær. Men eitt miðaltal verður ikki til eina reglu av tí. At árið í miðal hevði eina ávísa longd í úrtakinum, krevur ikki, at eitt ávíst ár skal liggja nær tí miðaltalinum. At sama úrslit fekst í øllum 4.096 førunum, er heldur ikki í sjálvum sær ein støddfrøðilig próvførsla fyri øll hugsandi inntøkugøgn.</p>
+</section>
+
+<section class="about-section" id="calculation" data-toc-section data-toc-level="2">
+  <h2>Hvussu verður kalendarin roknaður út?</h2>
+  <p>Aftan fyri dagfestingina er ein diskret, neyvt skilmarkað algoritma. Úr útrokningardegnum og degnum, sum spurt verður um, ger hon eina røð av tølum og sendir tey gjøgnum blandiskipanina, ið nevnist <strong>sósin</strong>. So ger hon portur, velur mørkini fyri árið og kotelettirnar, velur nøvn, ger mánaðir og flættar at enda dagarnar í mánaðunum saman gjøgnum árið.</p>
+  <p>Fara vit niður í smálutirnar, møta vit stórum tølum, dropum, skálum, umrøringum, innsiglum og kombinatoriskum mannagongdum til at velja við. Hetta hevur týdning, tá ið algoritman skal forritast og kannast formliga, men tær nýtist ikki at vita tað fyri at skilja, hvat dagfestingin merkir. Tí verður ikki farið nærri inn á tað her.</p>
+  <p>Umframt algoritmuna er ein skjót rokniskipan, ið ber navnið <strong>Pastafarian Calendar Seer</strong>. Seer er gjørd til at rokna skjótt. Hon hevur ongan myndugleika at áseta, hvat er rætt, og hon er heldur ikki sjálv ein útførsla, sum fylgir algoritmuni stig fyri stig eftir ásettum reglum. Stríðir eitt úrslit frá Seer ímóti tí úrsliti, sum kanon krevur, er tað Seer, ið tekur feil.</p>
+</section>
+
+<section class="about-section" id="about-the-monster" data-toc-section data-toc-level="2">
+  <h2>Um skrímslið</h2>
+  <p><strong>Flúgvandi spagettiskrímslið</strong> er tann veran, sum skapaði heimin og tað mesta av tí, sum í honum er. Kroppurin á tí er úr nudlum og kjøtbollum, og tað dugir at flúgva, fara tvørtur ígjøgnum vanligt evni og vera verandi ósjónligt, tá ið tað hóskar tí.</p>
+  <p>Skrímslið kann skapa evni, livandi verur, himmallikam og sera fløktar skipanir. Fyri tað nýtist tí ikki at leggja eina væl skipaða ætlan, áðrenn tað fer til verka. Ofta fer tað undir eitt, tekur so annað fyri, varnast, at okkurt eigur at verða rættað í tí fyrra, og ger av, um tað vil rætta tað. Viðhvørt rættar tað veruliga feilin.</p>
+  <p>Henda myndin av eini skapan, sum legst flá oman á flá, við rættingum, undantøkum og reglum, ið verða standandi, er eisini bókmentaliga grundarlagið undir kalendaranum. Í sjálvari útrokningini er tó einki latið upp í hendurnar á hugflognum. Eru inntøkugøgnini givin, gevur algoritman eitt ávíst svar.</p>
+  <p>Pastafariska søgan fevnir um nógv meira enn kalendaran. Har hitta vit millum annað sjórænarar, kolvætu, bøn, „Eg vil nú helst, at tú letur vera“ og aðrar siðvenjur.</p>
+  <p class="about-actions"><a class="guide-link" href="./monster/fo.html">Les meira um skrímslið</a></p>
+</section>
+
+<section class="about-section" id="authority" data-toc-section data-toc-level="2">
+  <h2>Hvat er kanoniskt, og hvat er bara frágreiðing?</h2>
+  <p>Hetta er ein <strong>síða við frágreiðingum</strong>. Ein setningur verður ikki til eina nýggja reglu, bara tí at hann stendur her.</p>
+  <p>Tað eru kanoniska tekstasavnið og tær reglur, sum har eru samtyktar, ið avgera, hvat er kanoniskt. Eingin kanonisk útgáva av bókrulluni stendur av sær sjálvari hægri enn hinar, og eitt forrit fær ikki myndugleika til at avgera, hvat er rætt, bara tí at tað er skjótt ella nógv brúkt.</p>
+  <p>Eitt forrit, sum lýkur ásettu krøvini, fremur øll stigini í kanonisku algoritmuni. Ein teldukanning kann lýsa eitt fyribrigdi, finna eitt mynstur ella prógva ein setning um algoritmuna. Tá ið talan er um eitt úrtak og eingin almenn regla er prógvað, verður tað sagt beinleiðis.</p>
+</section>
+
+<section class="about-section" id="summary" data-toc-section data-toc-level="2">
+  <h2>Í stuttum</h2>
+  <p>Tað er ikki lætt at gita sær til, hvussu pastafariski kalendarin virkar. Dagfestingin veldst bæði um dagin, sum spurt verður um, og dagin, sum spurt verður út frá.</p>
+  <p>Ár 5000 verður bygt upp rundan um útrokningardagin. Kotelettirnar eru samanhangandi tíðarskeið. Mánaðirnir eru bólkar av døgum, sum kunnu verða flættaðir saman. Ongar kanoniskar vikur eru. Á hvørjum staði skiftir dagurin eftir Venus og ikki á midnátt.</p>
+  <p>Aftan fyri henda óvanliga bygnaðin er ein neyvt skilmarkað algoritma. Uttan um hana er ein pastafarisk søga um eitt spagettiskrímsl, eina skapan, sum legst flá oman á flá, og eina heilt órímiliga nøgd av kolvætu.</p>
+  <p>Tá ið vit vita útrokningardagin, dagin, sum spurt verður um, og hvønn stað vit skulu rokna út frá, er eitt svar.</p>
+</section>

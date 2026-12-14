@@ -1,0 +1,569 @@
+<div class="about-section about-lead" id="about-calendar">
+  <p>O <strong>calendario pastafari</strong> é un calendario pouco intuitivo cunha estrutura deliberadamente insólita. A data dun día depende tanto do día que se quere describir como do día desde o que se fai o cálculo.</p>
+  <p>Ten anos, costeletas e meses, pero os anos non teñen unha duración fixa, as costeletas e os meses constitúen dúas divisións distintas, os meses poden desaparecer e volver aparecer ao longo do ano e non hai semanas canónicas.</p>
+  <p>Nesta páxina explícase en que consiste o calendario, como se le unha data e que consecuencias prácticas ten a súa estrutura. A documentación técnica recolle os detalles matemáticos e criptográficos da implementación, pero pódese entender o calendario sen coñecelos.</p>
+</div>
+
+<section class="about-section" id="date-parts" data-toc-section data-toc-level="2">
+  <h2>Como é unha data pastafari?</h2>
+  <p>Unha data pastafari consta exactamente de cinco elementos.</p>
+  <ol>
+    <li><strong>Ano desde a creación do mundo</strong></li>
+    <li><strong>Nome da costeleta</strong></li>
+    <li><strong>Día da costeleta</strong></li>
+    <li><strong>Nome do mes</strong></li>
+    <li><strong>Día do mes</strong></li>
+  </ol>
+  <p>É dicir, unha data completa indica en que ano cae o día, a que costeleta pertence e que lugar ocupa nela, así como a que mes corresponde e cantas veces apareceu ese mes ata ese día incluído.</p>
+  <p>O día de traballo, a localización de quen observa e outros detalles técnicos poden ser imprescindibles para <em>calcular</em> a data, pero non constitúen un sexto, un sétimo nin un oitavo elemento da propia data.</p>
+  <p>A maneira de presentar a data tampouco cambia o número de elementos. Se o sitio amosa os cinco datos en tres liñas, segue a haber cinco datos. Un salto de liña é unha operación tipográfica e non dá nacemento a un novo campo do calendario.</p>
+</section>
+
+<section class="about-section" id="working-day" data-toc-section data-toc-level="2">
+  <h2>Por que un mesmo día pode ter outra data?</h2>
+  <p>En cada cálculo interveñen dous días.</p>
+  <ul>
+    <li>O <strong>día de traballo</strong> é o día desde o que se fai o cálculo.</li>
+    <li>O <strong>día consultado</strong> é o día do que se quere saber a data.</li>
+  </ul>
+  <p>Se representamos o día de traballo por <code>c</code> e o día consultado por <code>t</code>, a data é <code>F(c,t)</code> e non <code>F(t)</code>.</p>
+  <p>Por iso, ao cambiar o día de traballo, un mesmo día cronolóxico pode ter outra representación pastafari. O día non se move. O único que cambia é a súa descrición pastafari.</p>
+  <p>Cando <code>c=t</code>, o día sempre cae no ano <strong>5000</strong>. O ano 5000 non é un período histórico fixo. Constrúese de novo tomando como referencia o día de traballo, polo que tamén poden pertencer a ese ano outros días próximos ao día de traballo.</p>
+  <p>Por exemplo, se un día é o seu propio día de traballo, cae no ano 5000. Se ao día seguinte repetimos o cálculo tomando ese novo día como día de traballo, tamén ese día cae no ano 5000. Non hai aquí dúas afirmacións contraditorias sobre un mesmo «ano histórico». En cada cálculo escóllese un novo ano de referencia.</p>
+  <p>A partir do día de traballo, os anos con números maiores ca 5000 quedan cara ao futuro e os anos con números menores ca 5000, cara ao pasado. Tamén hai un ano 0 e, se seguimos cara atrás, anos con números negativos.</p>
+</section>
+
+<section class="about-section" id="year-structure" data-toc-section data-toc-level="2">
+  <h2>Como se estrutura un ano?</h2>
+  <p>Un ano pastafari pode ter entre <strong>252</strong> e <strong>5.778</strong> días, ambos os límites incluídos. Tan válido é un ano de 252 días como un de 5.778. Segundo as regras canónicas vixentes, un ano de 251 ou de 5.779 días non é válido.</p>
+  <p>Estes límites forman parte do calendario. O ano non pretende axustarse ao ano solar, ao ano lunar, a unha estación, ao curso escolar nin á paciencia de quen agarda polo vindeiro Aninovo.</p>
+  <p>Cada ano divídese segundo dous sistemas distintos.</p>
+  <ul>
+    <li><strong>De 6 a 17 costeletas</strong>. Cada costeleta é un tramo continuo de polo menos 42 días.</li>
+    <li><strong>De 3 a 47 meses estruturais</strong>. A cada mes perténcenlle entre 4 e 123 días, que non teñen por que ser consecutivos.</li>
+  </ul>
+  <p>O calendario carece dun sistema canónico de semanas. As filas e as columnas que aparecen no sitio só serven para presentar os datos. Que dous días aparezan un a carón do outro non os converte en membros dunha mesma «semana pastafari».</p>
+</section>
+
+<section class="about-section" id="woven-months" data-toc-section data-toc-level="2">
+  <h2>Que significa «mes entrelazado»?</h2>
+  <p>Unha costeleta é unha sucesión de días sen interrupcións. Se hoxe é o día 250 da costeleta e mañá seguimos na mesma costeleta, mañá será o día 251.</p>
+  <p>Un mes funciona doutro xeito. O día 18 dun mes é <strong>a 18.ª vez que ese mes aparece ao longo do ano</strong>. Non ten por que caer ao día seguinte do día 17.</p>
+  <blockquote>
+    <p>Mes A – día 14<br> Mes B – día 9<br> Mes A – día 15</p>
+  </blockquote>
+  <p>Así, un mes pode estenderse ao longo de boa parte do ano, pasar por varias costeletas e entrelazarse con outros meses. Do mesmo xeito, unha soa costeleta pode conter días de moitos meses distintos.</p>
+  <p>A duración dun mes mídese polo número total de días que lle pertencen, con independencia de cantos días transcorran entre a súa primeira aparición e a última. Así pois, un mes de 104 días pode abranguer un período de miles de días.</p>
+  <aside class="about-note">
+    <h3>Por que o día 15 vén despois do día 14?</h3>
+    <p>Porque o 15 é o número enteiro que vén xusto despois do 14. Que entre dúas aparicións do mes se intercale un día doutro mes non altera a conta. O primeiro mes xa apareceu 14 veces. A súa seguinte aparición é a 15.ª e por iso leva o número 15.</p>
+    <p>Do mesmo xeito, se despois do día 15 dese mes aparecen catro días doutros meses, a seguinte aparición do mes orixinal seguirá sendo o seu día 16. Os catro días intermedios contan na sucesión cronolóxica do calendario, pero non pertencen a ese mes e, polo tanto, non fan avanzar <em>o seu</em> contador de días. Precisamente por iso, «o seguinte día do mes» e «mañá» son dous conceptos distintos.</p>
+  </aside>
+  <p>De aí que a fin do mes non estea necesariamente preto. Podemos ir polo día 119 dun mes de 120 días e, con todo, pode que o día 120 dese mes tarde moito en aparecer.</p>
+</section>
+
+<section class="about-section" id="canonical-names" data-toc-section data-toc-level="2">
+  <h2>Nomes das costeletas e dos meses</h2>
+  <p>O calendario ten <strong>17 nomes de costeletas</strong> e <strong>47 nomes de meses</strong>. Nun mesmo ano non se repite ningún nome dentro da mesma familia. Non teñen por que aparecer todos os nomes todos os anos. Un ano pode empregar só unha parte do catálogo.</p>
+  <p>Nas listas só aparecen os nomes. Preme nun nome ou no símbolo que ten ao lado para ver o seu significado exacto e as observacións canónicas pertinentes. O nome non codifica a duración da unidade nin predí o que vai ocorrer nela.</p>
+
+  <h3>As 17 costeletas</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Bronce</summary>
+        <p>O bronce, aliaxe metálica composta principalmente de cobre e estaño. Aquí o nome designa o material e non só unha cor.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Raposo</summary>
+        <p>O raposo, mamífero da familia dos cánidos. O nome non designa ningunha especie concreta de raposo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ril</summary>
+        <p>O ril, órgano que filtra o sangue e intervén na regulación do equilibrio de líquidos e sales no organismo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lagash</summary>
+        <p>Lagash, antiga cidade-estado sumeria do sur de Mesopotamia.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pensamento</summary>
+        <p>Un pensamento, é dicir, o contido do que se pensa ou o propio acto de pensar.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Catro partes de nove</summary>
+        <p>A fracción 4/9, catro partes iguais de entre nove. A expresión enteira constitúe un único nome. O seu significado numérico central é exactamente 4/9. Só no plano léxico se admite tamén un valor numérico x que cumpra <code>|x − 4/9| ≤ e/103</code>, incluído o límite. Consérvase a expresión exacta <code>e/103</code> sen substituíla por unha aproximación decimal. Esta licenza non altera os contadores, os índices, a identidade nin cálculo ningún do calendario.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Palgurash</summary>
+        <p>Unha sucesión de sílabas inventada. Non ten ningún outro significado léxico que haxa que interpretar. É o nome en si.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Papiro</summary>
+        <p>O papiro, a planta coa que se fabricaba o papiro na Antigüidade.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Acio</summary>
+        <p>Grupo compacto ou feixe de elementos. En hebreo, a palabra asóciase especialmente co acio de uvas.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Escorpión</summary>
+        <p>O escorpión, artrópodo da clase dos arácnidos con pinzas e un aguillón na cola.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Cinza</summary>
+        <p>O residuo en forma de po que queda despois da combustión.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Trigo</summary>
+        <p>O trigo, cereal de cuxos grans se obtén, entre outras cousas, fariña.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Río</summary>
+        <p>Corrente natural de auga de tamaño relativamente grande que discorre por un leito.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Risa</summary>
+        <p>Reacción vocal e corporal que adoita asociarse coa diversión, a alegría ou o humor.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Akkad</summary>
+        <p>Akkad, antiga cidade de Mesopotamia que deu nome tamén ao Imperio acadio e á rexión. Aínda non se puido determinar con certeza a localización exacta da cidade.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Corno</summary>
+        <p>O corno, protuberancia dura que lles sae da cabeza a certos animais. O nome exclúe outro sentido da palabra hebrea, o de raio de luz.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>O cántaro baleiro</summary>
+        <p>Un cántaro que non contén nada. «Baleiro» describe o que hai dentro do cántaro, é dicir, nada, sen por iso negar a existencia do cántaro. Un cántaro baleiro ben pode ser un cántaro enteiro, con paredes, fondo e boca. Simplemente non está cheo de auga, viño, aceite nin ningunha outra substancia. Do mesmo xeito, o nome tampouco significa que a costeleta estea baleira de días. A costeleta chamada «O cántaro baleiro» ten días coma calquera outra costeleta. O único que está baleiro é o cántaro do nome.</p>
+      </details>
+    </li>
+  </ul>
+
+  <h3>Os 47 meses</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Arxila</summary>
+        <p>Material terroso de gran fino que se volve plástico ao humedecelo e endurece ao secar ou ao cocelo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Granada</summary>
+        <p>A granada, froito redondo de casca dura e numerosos grans zumarentos.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Cóbado</summary>
+        <p>Articulación que une o brazo co antebrazo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Envexa</summary>
+        <p>Pesar ou malestar ante unha vantaxe, un logro ou un ben do que goza outra persoa, ás veces acompañado do desexo de telo tamén.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Eridu</summary>
+        <p>Eridu, antiga cidade sumeria do sur de Mesopotamia.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pasta de dentes</summary>
+        <p>Substancia pastosa coa que se limpan os dentes ao cepillalos. O nome refírese á pasta en si. Non designa o cepillo de dentes nin a acción de cepillar.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tres partes de cinco</summary>
+        <p>A fracción 3/5, tres partes iguais de entre cinco. A expresión enteira constitúe un único nome. O seu significado numérico central é exactamente 3/5. Só no plano léxico se admite tamén un valor numérico x que cumpra <code>|x − 3/5| ≤ 1/367</code>, incluído o límite. O límite é un valor exacto e non unha aproximación decimal. Esta licenza non altera os contadores, os índices, a identidade nin cálculo ningún do calendario.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Karshumav</summary>
+        <p>Unha sucesión de sílabas inventada. Non ten ningún significado léxico oculto. É o nome en si.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Leopardo</summary>
+        <p>O leopardo, o felino de pelaxe con manchas. Non se refire ao tigre.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Estaño</summary>
+        <p>O elemento químico estaño.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Néboa</summary>
+        <p>Concentración de pingas de auga diminutas no aire, preto da superficie do chan. Non se trata de fume.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Olíbano</summary>
+        <p>Resina aromática que se extrae da familia de árbores produtoras de olíbano e se emprega en perfumaría e como incenso.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Fuso</summary>
+        <p>Utensilio co que se torcen as fibras para facer fío.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Costela</summary>
+        <p>Un dos ósos da caixa torácica.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Alfarroba</summary>
+        <p>A alfarrobeira ou o seu froito.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Uruk</summary>
+        <p>Uruk, antiga cidade sumeria de Mesopotamia.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Vergoña</summary>
+        <p>Sensación de malestar ou de dor ao percibir un defecto, un fracaso ou unha conduta embarazosa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Camelo</summary>
+        <p>O camelo, mamífero adaptado á vida nas rexións áridas.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Cobre</summary>
+        <p>O elemento químico cobre.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pozo</summary>
+        <p>Burato ou conduto vertical escavado ata chegar a unha fonte de auga subterránea para tirar auga dela.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Xema</summary>
+        <p>A parte amarela do ovo dunha ave.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Estrela</summary>
+        <p>Astro, coma o Sol, que emite enerxía procedente de procesos físicos que se desenvolven no seu interior.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Mel</summary>
+        <p>Substancia doce que producen as abellas a partir do néctar ou de secrecións vexetais.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bazo</summary>
+        <p>O bazo, órgano que forma parte do sistema inmunitario e que, entre outras funcións, filtra o sangue. O canon amplía deliberadamente o significado habitual do nome. Esta ampliación non garda relación biolóxica, etimolóxica nin cultural co bazo e tampouco se debe inventar tal relación. O nome abrangue tamén o leite dunha camela dunha soa xiba correspondente á súa primeira cría nacida con vida. A muxidura debe ter lugar despois do solpor aparente ordinario e antes de que o centro do Sol acade unha altura xeométrica de <code>−6°</code>, sen que a cría se puxese aínda en pé polos seus propios medios. As xestacións anteriores que rematasen nun aborto ou no nacemento dunha cría morta non invalidan esta condición. Se a cría morre antes de se poñer en pé polos seus propios medios, a condición non deixa de cumprirse por ese feito. O recipiente debe ser de cerámica, con vidrado vermello e unha capacidade de 180–220 ml, ambos os límites incluídos. Non se esixe que o leite pase directamente do ubre ao recipiente. O criterio numérico aplícase á capacidade do recipiente, con independencia da cantidade de leite que se recollese de feito. O canon deixa deliberadamente sen resolver se se inclúen os propios instantes que delimitan o intervalo de tempo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pedra calcaria</summary>
+        <p>Rocha sedimentaria composta principalmente de carbonato de calcio.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Alegría</summary>
+        <p>Emoción positiva de felicidade, satisfacción ou gozo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Figo</summary>
+        <p>O froito da figueira ou a propia figueira.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nínive</summary>
+        <p>Nínive, antiga cidade asiria situada á beira do Tigris, fronte á actual Mosul.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ra</summary>
+        <p>Anfibio sen cola do grupo que abrangue as ras e os sapos.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Brea</summary>
+        <p>Substancia escura e viscosa que se emprega, entre outras cousas, para impermeabilizar. O nome designa unha materia espesa e alcatranada e non é unha denominación xenérica para calquera tipo de asfalto.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Candil</summary>
+        <p>Utensilio de iluminación. Non ten por que ser unha candea de cera con mecha.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>A porta pechada</summary>
+        <p>Unha porta que está pechada. Unha porta pechada segue a ser unha porta. Nin se converte nunha parede, nin desaparece, nin ten por que estar pechada con chave. «Pechada» significa que a propia porta bloquea neste momento o paso que está destinada a abrir. «Con chave» sería unha afirmación adicional que non figura no nome. Así pois, unha porta que se pechou sen xirar chave ningunha responde perfectamente ao nome de «A porta pechada».</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sésamo</summary>
+        <p>A planta do sésamo ou as súas sementes, das que se obtén, entre outras cousas, aceite de sésamo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Caluga</summary>
+        <p>A parte posterior do pescozo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Prata</summary>
+        <p>O elemento químico prata. Non se refire ao diñeiro como medio de pagamento.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Susa</summary>
+        <p>Susa, a antiga cidade de Elam e de Persia. Non se refire á flor do lirio, outro significado da palabra hebrea.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Treboada</summary>
+        <p>Tempo revolto, xeralmente con ventos fortes e ás veces con precipitacións, lóstregos ou outros fenómenos asociados.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Burro</summary>
+        <p>O burro, mamífero domesticado.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Fariña</summary>
+        <p>Po que se obtén ao moer grans ou outra materia vexetal semellante. No contexto habitual, fariña de cereais.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Arrepentimento</summary>
+        <p>Pesar por un acto, unha escolla ou un resultado do pasado.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Babilonia</summary>
+        <p>Babilonia, antiga cidade de Mesopotamia á beira do Éufrates. Aquí trátase do nome do lugar.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lingua</summary>
+        <p>O órgano muscular da boca. O nome exclúe o sentido de «lingua» como idioma.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Liño</summary>
+        <p>A planta do liño e as súas fibras, que se empregan, entre outras cousas, para fabricar tecidos.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sal</summary>
+        <p>Substancia salgada que se emprega, entre outros usos, na alimentación e que na vida cotiá é principalmente cloruro de sodio. Exclúese a lectura da palabra hebrea co sentido de «mariñeiro», membro da tripulación dun barco.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pera</summary>
+        <p>O froito da pereira.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Arco</summary>
+        <p>O arco no sentido de arma de corda para lanzar frechas. Non se refire ao arco da vella.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Area</summary>
+        <p>Material granulado composto por pequenas partículas de rochas e minerais. Exclúense os sentidos da palabra hebrea que aluden ao profano en oposición ao sagrado ou a un día laborable.</p>
+      </details>
+    </li>
+  </ul>
+
+  <p>Ao traducir a outras linguas pódese empregar outra forma normativa do mesmo nome. Unha tradución ou unha transliteración presenta a mesma entidade lingüística doutro xeito, sen crear unha nova costeleta nin un novo mes. As formas normativas determínanse segundo o canon e as regras lingüísticas adoptadas nel.</p>
+</section>
+
+<section class="about-section" id="day-boundary" data-toc-section data-toc-level="2">
+  <h2>Cando cambia o día?</h2>
+  <p>O día pastafari local non cambia á medianoite. O seu límite vén dado polo <strong>tránsito inferior do centro de Venus polo meridiano local</strong>, o instante en que o centro de Venus cruza o meridiano do lugar de observación pola parte que queda por debaixo do horizonte.</p>
+  <p>De aí a importancia do lugar de observación. Nun mesmo instante físico, dúas persoas situadas en lugares distintos poden atoparse en días pastafaris locais distintos. Ao cambiar de cidade, déixase de empregar o límite do día da cidade anterior.</p>
+  <p>O límite depende do cálculo da traxectoria de Venus, tanto se o observador ve o planeta como se non. Nin as nubes, nin as paredes, nin o feito de estar por debaixo do horizonte deteñen o curso de Venus.</p>
+  <p>O algoritmo discreto do calendario está definido con precisión. Se aos mesmos datos de entrada se lles aplican as mesmas regras, obtense o mesmo resultado. Para converter un instante físico nun día pastafari emprégase, polo de agora, o modelo astronómico da implementación. O perfil numérico astronómico en si aínda non quedou definitivamente fixado no canon.</p>
+</section>
+
+<section class="about-section" id="advantages" data-toc-section data-toc-level="2">
+  <h2>As virtudes máis salientables do calendario</h2>
+  <ul>
+    <li><strong>Unha data que se pode calcular unha e outra vez.</strong> Un mesmo día do pasado pode ter mañá outra data pastafari, porque o día de traballo tamén avanzou. Non hai por que conformarse cunha data vella que segue a servir durante moito tempo.</li>
+    <li><strong>Anos folgados.</strong> Un ano pode chegar aos 5.778 días, de xeito que quen agarde polo ano que vén pode gozar dunha espera moito máis longa do habitual.</li>
+    <li><strong>Meses que requiren atención.</strong> Saber que hoxe é o día 119 do mes non significa que o seu día 120 vaia caer mañá, nin a semana que vén, nin sequera dentro de pouco. Hai que calcular cando lle toca volver.</li>
+    <li><strong>Sensibilidade xeográfica.</strong> Un mesmo instante pode pertencer a días pastafaris locais distintos en lugares distintos. Unha viaxe a outra cidade engade, pois, un detalle máis que convén lembrar á hora de poñerse de acordo.</li>
+    <li><strong>Os calendarios impresos non se dormen nos loureiros.</strong> Un calendario preparado de antemán pode deixar de reflectir o cálculo correcto en canto cambia o día de traballo. Así non hai perigo de que ninguén se conforme coa mesma folla de papel durante anos.</li>
+    <li><strong>Un bo aproveitamento da capacidade de cálculo.</strong> No canto de se conformar cunha táboa sinxela que se entende dunha ollada, o calendario dálle ao ordenador a oportunidade de facer un cálculo de verdade cada vez que se quere unha resposta.</li>
+    <li><strong>Ten días.</strong> O calendario ocúpase dos días. É unha característica que comparte con todos os calendarios habidos e por haber e que garante que ninguén se vexa na obriga de levar un calendario sen días.</li>
+    <li><strong>Os días aparecen por orde.</strong> Un día anterior vén antes ca un día posterior. É un logro fundamental dos calendarios e, neste caso, está dispoñible sen custo adicional.</li>
+    <li><strong>Serve para indicar datas.</strong> O calendario permite asignarlle a un día unha descrición en termos de calendario. Ben é certo que para iso precisamente se fixeron os calendarios, pero, se unha característica resulta útil, por que non mencionala?</li>
+  </ul>
+  <p>E todo o antedito vén xunto nun único calendario, como adoita ocorrer cando varias características pertencen ao mesmo calendario.</p>
+</section>
+
+<section class="about-section" id="practical-consequences" data-toc-section data-toc-level="2">
+  <h2>Que significa isto na práctica?</h2>
+  <p><strong>Un calendario impreso envellece mal.</strong> Ao cambiar o día de traballo poden cambiar os límites dos anos, das costeletas e dos meses. Un almanaque calculado hoxe non ten por que ser o almanaque correcto para mañá.</p>
+  <p><strong>Un acontecemento segue a ser o mesmo acontecemento.</strong> Unha reunión, un nacemento ou un feito histórico deben quedar vinculados a un día ou a un instante cronolóxico estable. Despois pódese indicar a súa data pastafari en función do día de traballo e do lugar de observación. Cambiar a etiqueta non despraza o acontecemento no tempo.</p>
+  <p><strong>O aniversario pastafari non se rexe pola regra de «unha vez ao ano».</strong> Para cada día candidato calcúlanse de novo a data dese día e a do día do nacemento, ambas co mesmo día de traballo. Hai aniversario se coinciden o nome da costeleta e o número do día nela, ou ben o nome do mes e o número do día nel. O número do ano non se comproba. <a href="./birthdays/">Explicación e resultados do estudo sobre os aniversarios pastafaris</a>.</p>
+  <p><strong>Un evento de día completo non ten por que ir de medianoite a medianoite.</strong> Se o evento se define segundo o día pastafari local, os seus límites son os que marca Venus nese lugar. Exportalo sen máis a unha axenda civil como evento de medianoite a medianoite pode alterar o seu significado.</p>
+</section>
+
+<section class="about-section" id="foundation-and-tablets" data-toc-section data-toc-level="2">
+  <h2>O día da fundación e o día das táboas</h2>
+  <p>O calendario ten dous puntos de referencia fixos de especial importancia.</p>
+  <dl>
+    <dt><strong>Día da fundación</strong></dt>
+    <dd>22 de decembro do ano 41.222 a. C. no calendario gregoriano prolongado cara ao pasado.</dd>
+    <dt><strong>Día das táboas</strong></dt>
+    <dd>15 de xuño do ano 763 a. C. no calendario xuliano prolongado cara ao pasado, que corresponde ao 7 de xuño do ano 763 a. C. no calendario gregoriano prolongado cara ao pasado.</dd>
+  </dl>
+  <p>Sepáraos unha distancia de 14.777.149 días. O día da fundación é un punto de referencia aritmético. Non é «o primeiro día do tempo» e o calendario tamén se estende cara atrás máis alá dese día.</p>
+  <p>A tradición vincula o día das táboas coa entrega das táboas e o cómputo histórico identifícao co día da eclipse de Sol en tempos de Bur-Sagale. Os dous puntos de referencia permanecen fixos mesmo cando cambia o día de traballo.</p>
+</section>
+
+<section class="about-section" id="calendar-math" data-toc-section data-toc-level="2">
+  <h2>Algúns feitos matemáticos sinxelos</h2>
+  <p>Hai 47 nomes de meses e cada mes pode chegar, como máximo, ao día 123. Polo tanto, hai <strong>5.781</strong> combinacións posibles da forma «nome do mes + día do mes».</p>
+  <p>Un ano pode ter como máximo 5.778 días e a cada día correspóndelle unha desas combinacións. Por iso, <strong>en cada ano faltan polo menos tres das combinacións posibles</strong>. Nin sequera o ano máis longo ten días dabondo para que se dean todas.</p>
+  <p>Se se coñecen o día de traballo e o ano, cada par completo «nome da costeleta + día da costeleta» ou «nome do mes + día do mes» sinala como máximo un día dese ano. Polo tanto, unha data pastafari completa, xunto co día de traballo, identifica de maneira unívoca o día consultado.</p>
+  <p>En cambio, se se descoñece o día de traballo, unha data pastafari completa por si soa non ten por que determinar unha única distancia no eixe temporal. A mesma quíntupla pode aparecer en distintos contextos de cálculo.</p>
+</section>
+
+<section class="about-section" id="research" data-toc-section data-toc-level="2">
+  <h2>Que revelaron os estudos computacionais sobre o calendario?</h2>
+  <p>Ademais de comprobar as propias regras, fixéronse estudos computacionais a grande escala sobre o calendario. Os datos que seguen son <strong>resultados empíricos obtidos dunha mostra</strong> e non teñen carácter de regras canónicas.</p>
+  <p>O estudo H1000 sobre os aniversarios examinou 365.243.000 pares nacemento–día nunha mostra deseñada de antemán. A <a href="./birthdays/">explicación para o público xeral</a> presenta os resultados e o <a href="./birthdays/technical.html">anexo matemático</a> detalla as definicións, o método, os datos e as limitacións da verificación.</p>
+  <p>Nun atlas estrutural elaborado a partir de 4.096 días de traballo examináronse 86.016 estruturas anuais.</p>
+  <ul>
+    <li>A duración media do ano na mostra foi duns 4.275 días e a mediana, de 4.343 días.</li>
+    <li>O número medio de costeletas por ano foi de arredor de 7,27.</li>
+    <li>O número medio de meses estruturais foi de arredor de 41,1.</li>
+    <li>A cada mes pertencíanlle, de media, uns 104 días, pero polo xeral o mes estendíase ao longo de case todo o ano.</li>
+    <li>O 97,482 % dos tramos continuos dun mes tiña unha duración de só un día.</li>
+    <li>A probabilidade observada de que dous días cronoloxicamente consecutivos pertencesen ao mesmo mes foi de apenas un 2,998 %.</li>
+  </ul>
+  <p>Noutro estudo sobre a repetición de «aniversarios» examináronse en todas as direccións 4.096 datas calculadas tomando cada día como o seu propio día de traballo.</p>
+  <ul>
+    <li>A mediana do tempo que tardou en volver coincidir o par <strong>nome do mes + día do mes</strong> foi de tan só un ano pastafari. O 77,56 % das coincidencias deuse no ano contiguo.</li>
+    <li>Era moito máis difícil predicir cando volvería coincidir o par <strong>nome da costeleta + día da costeleta</strong>. A mediana foi de tres anos pastafaris, pero na media influíu unha cola moi longa da distribución.</li>
+    <li>Na mostra deuse un caso extremo no que a primeira repetición futura de «Akkad 3063» se produciu ao cabo de 51.954 anos pastafaris.</li>
+  </ul>
+  <p>Estes resultados axudan a entender como tende a comportarse o calendario. Non converten unha media en lei. Que a duración media do ano na mostra fose unha determinada non obriga a que a duración dun ano concreto se achegue á media. E un resultado observado nos 4.096 casos non constitúe por si só unha demostración matemática para todos os datos de entrada posibles.</p>
+</section>
+
+<section class="about-section" id="calculation" data-toc-section data-toc-level="2">
+  <h2>Como se calcula o calendario?</h2>
+  <p>Detrás da data hai un algoritmo discreto definido con precisión. A partir do día de traballo e do día consultado obtén unha serie de cómputos, fainos pasar polo mecanismo de mestura coñecido como <strong>o Mollo</strong>, crea portas, escolle os límites do ano e das costeletas, escolle nomes, crea meses e, por último, entrelaza os días dos meses ao longo do ano.</p>
+  <p>Nos pormenores do cálculo entran números grandes, gotas, cuncas, remexeduras, selos e mecanismos de selección combinatoria. Son importantes para a implementación e a verificación formal, pero pódese entender o significado da data sen coñecelos e por iso non se detallan aquí.</p>
+  <p>Xunto co algoritmo hai un motor rápido chamado <strong>Pastafarian Calendar Seer</strong>. O Seer deseñouse para calcular axiña. Non é fonte de autoridade nin constitúe en si mesmo unha implementación normativa de todas as etapas do algoritmo. Se un resultado seu contradí o que esixe o canon, quen se equivoca é o Seer.</p>
+</section>
+
+<section class="about-section" id="about-the-monster" data-toc-section data-toc-level="2">
+  <h2>Sobre o Monstro</h2>
+  <p>O <strong>Monstro Voador de Espaguetes</strong> é o ser que creou o mundo e a maior parte do que hai nel. O seu corpo está feito de fideos e albóndegas. Pode voar, atravesar a materia ordinaria e permanecer invisible cando lle convén.</p>
+  <p>O Monstro pode crear materia, seres vivos, corpos celestes e mecanismos moi complexos. Esta capacidade non o obriga a trazar un plan ordenado antes de se poñer a traballar. Moitas veces empeza por unha cousa, pasa a outra, decátase de que a anterior precisa un arranxo e decide se a arranxa ou non. Ás veces ata a arranxa.</p>
+  <p>Esa imaxe dunha creación que se vai facendo capa a capa, con arranxos, excepcións e regras que quedan no seu sitio, é tamén o pano de fondo literario do calendario. A improvisación do relato non se estende ao cálculo. Para cada conxunto de datos de entrada, o algoritmo devolve unha única resposta ben definida.</p>
+  <p>O relato pastafari vai moito máis alá do calendario e abrangue, entre outras cousas, os piratas, os hidratos de carbono, a oración, os preceptos «A verdade é que preferiría que non» e outras tradicións.</p>
+  <p class="about-actions"><a class="guide-link" href="./monster/gl.html">Máis información sobre o Monstro</a></p>
+</section>
+
+<section class="about-section" id="authority" data-toc-section data-toc-level="2">
+  <h2>Que forma parte do canon e que é unha simple explicación?</h2>
+  <p>Esta é unha <strong>páxina explicativa</strong>. O mero feito de que nela apareza unha frase non crea unha regra nova.</p>
+  <p>O contido canónico vén determinado polo corpus canónico e polas regras adoptadas nel. Ningunha edición canónica do Pergamiño ten por defecto rango superior ás demais. Unha implementación informática tampouco se converte en fonte de autoridade polo simple feito de ser rápida ou de estar moi estendida.</p>
+  <p>Unha implementación normativa executa todas as etapas do algoritmo canónico. Un estudo computacional pode describir un fenómeno, atopar un patrón ou demostrar un teorema sobre o algoritmo. Cando se trata dunha mostra e a regra non está demostrada, indícase expresamente.</p>
+</section>
+
+<section class="about-section" id="summary" data-toc-section data-toc-level="2">
+  <h2>En resumo</h2>
+  <p>O calendario pastafari é un calendario pouco intuitivo no que a data depende tanto do día polo que se pregunta como do día desde o que se pregunta.</p>
+  <p>O ano 5000 constrúese arredor do día de traballo. As costeletas son tramos continuos. Os meses son conxuntos de días que poden entrelazarse uns cos outros. Non hai semanas canónicas. O cambio de día local réxese por Venus e non pola medianoite.</p>
+  <p>Detrás desta estrutura insólita hai un algoritmo preciso. Arredor del hai un relato pastafari sobre un monstro de espaguetes, unha creación que se foi amoreando por capas e unha cantidade desatinada de hidratos de carbono.</p>
+  <p>Unha vez fixados o día de traballo, o día consultado e o contexto xeográfico, hai unha única resposta.</p>
+</section>

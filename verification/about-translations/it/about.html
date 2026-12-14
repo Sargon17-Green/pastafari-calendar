@@ -1,0 +1,569 @@
+<div class="about-section about-lead" id="about-calendar">
+  <p>Il <strong>calendario pastafariano</strong> è poco intuitivo e ha una struttura volutamente insolita. La data di un giorno dipende sia dal giorno che si vuole descrivere sia da quello da cui si parte per il calcolo.</p>
+  <p>Ci sono anni, cotolette e mesi, ma gli anni hanno durata variabile, le cotolette e i mesi suddividono l’anno in due modi diversi, i mesi possono sparire e ricomparire nel corso dell’anno e il canone non prevede settimane.</p>
+  <p>Questa pagina spiega che cos’è il calendario, come si legge una data e quali conseguenze pratiche ha la sua struttura. I dettagli matematici e crittografici dell’implementazione si trovano nella documentazione tecnica. Per capire il calendario se ne può fare a meno.</p>
+</div>
+
+<section class="about-section" id="date-parts" data-toc-section data-toc-level="2">
+  <h2>Com’è fatta una data pastafariana?</h2>
+  <p>Una data pastafariana si compone esattamente di cinque elementi.</p>
+  <ol>
+    <li><strong>Anno dalla Creazione del Mondo</strong></li>
+    <li><strong>Nome della cotoletta</strong></li>
+    <li><strong>Giorno nella cotoletta</strong></li>
+    <li><strong>Nome del mese</strong></li>
+    <li><strong>Giorno del mese</strong></li>
+  </ol>
+  <p>Una data completa indica dunque in quale anno cade il giorno, in quale cotoletta si trova e che posto vi occupa, a quale mese appartiene e quante volte quel mese è comparso nell’anno fino a quel giorno compreso.</p>
+  <p>Il giorno di lavoro, la posizione dell’osservatore e altri dettagli tecnici possono essere indispensabili per <em>calcolare</em> la data, ma non ne costituiscono il sesto, il settimo o l’ottavo elemento.</p>
+  <p>Nemmeno il modo in cui si visualizza la data incide sul numero degli elementi. Se il sito dispone i cinque dati su tre righe, i dati restano cinque. Andare a capo è un’operazione tipografica e non dà vita a un nuovo campo del calendario.</p>
+</section>
+
+<section class="about-section" id="working-day" data-toc-section data-toc-level="2">
+  <h2>Perché lo stesso giorno può avere una data diversa?</h2>
+  <p>In ogni calcolo entrano in gioco due giorni.</p>
+  <ul>
+    <li>Il <strong>giorno di lavoro</strong> è il giorno da cui si parte per il calcolo.</li>
+    <li>Il <strong>giorno cercato</strong> è quello di cui si vuole conoscere la data.</li>
+  </ul>
+  <p>Se indichiamo con <code>c</code> il giorno di lavoro e con <code>t</code> il giorno cercato, la data è <code>F(c,t)</code> e non <code>F(t)</code>.</p>
+  <p>Perciò, cambiando il giorno di lavoro, uno stesso giorno sulla linea del tempo può ricevere una data pastafariana diversa. Il giorno in sé resta fermo. Cambia solo il modo in cui lo descrive il calendario pastafariano.</p>
+  <p>Quando <code>c=t</code>, il giorno cade sempre nell’anno <strong>5000</strong>. L’anno 5000 non corrisponde a un periodo storico fisso. Si ricostruisce di volta in volta in funzione del giorno di lavoro e può quindi comprendere anche altri giorni che lo precedono o lo seguono.</p>
+  <p>Prendiamo per esempio un giorno come giorno di lavoro per calcolare la sua stessa data. Quel giorno cade nell’anno 5000. Se l’indomani ripetiamo il calcolo prendendo il nuovo giorno come giorno di lavoro, anche questo cadrà nell’anno 5000. Non stiamo facendo due affermazioni contraddittorie sullo stesso «anno storico». A ogni calcolo si sceglie un nuovo anno di riferimento.</p>
+  <p>Rispetto al giorno di lavoro, gli anni con un numero maggiore di 5000 si trovano nel futuro e quelli con un numero minore di 5000 nel passato. C’è anche un anno 0 e, risalendo ancora nel tempo, ci sono anni con numeri negativi.</p>
+</section>
+
+<section class="about-section" id="year-structure" data-toc-section data-toc-level="2">
+  <h2>Com’è strutturato un anno?</h2>
+  <p>Un anno pastafariano può avere da <strong>252</strong> a <strong>5.778</strong> giorni, estremi inclusi. Un anno di 252 giorni è valido, come lo è un anno di 5.778 giorni. Secondo le regole canoniche attuali, un anno di 251 o di 5.779 giorni non è valido.</p>
+  <p>Questi limiti fanno parte del calendario. L’anno non cerca di adeguarsi all’anno solare, all’anno lunare, a una stagione, all’anno scolastico o alla pazienza di chi aspetta il prossimo capodanno.</p>
+  <p>Ogni anno è suddiviso secondo due sistemi distinti.</p>
+  <ul>
+    <li><strong>Da 6 a 17 cotolette</strong>. Ogni cotoletta è un intervallo continuo di almeno 42 giorni.</li>
+    <li><strong>Da 3 a 47 mesi strutturali</strong>. A ciascun mese appartengono da 4 a 123 giorni, che possono anche non essere consecutivi.</li>
+  </ul>
+  <p>Il canone del calendario non prevede una suddivisione in settimane. Le righe e le colonne del sito servono solo a disporre i giorni sullo schermo. Il fatto che due giorni compaiano uno accanto all’altro non significa che appartengano alla stessa «settimana pastafariana».</p>
+</section>
+
+<section class="about-section" id="woven-months" data-toc-section data-toc-level="2">
+  <h2>Che cos’è un «mese intrecciato»?</h2>
+  <p>Una cotoletta è una successione ininterrotta di giorni. Se oggi è il giorno 250 di una cotoletta e domani siamo ancora nella stessa cotoletta, domani è il giorno 251.</p>
+  <p>Per i mesi il meccanismo è diverso. Il giorno 18 di un certo mese è <strong>la 18ª volta che quel mese compare nel corso dell’anno</strong>. Non deve per forza cadere l’indomani del giorno 17.</p>
+  <blockquote>
+    <p>Mese A – giorno 14<br> Mese B – giorno 9<br> Mese A – giorno 15</p>
+  </blockquote>
+  <p>Un mese può quindi estendersi su buona parte dell’anno, attraversare più cotolette e intrecciarsi con altri mesi. Allo stesso modo, una sola cotoletta può contenere giorni appartenenti a molti mesi.</p>
+  <p>La durata di un mese si misura contando tutti i giorni che gli appartengono, indipendentemente dal tempo che trascorre fra la prima e l’ultima comparsa. Un mese di 104 giorni può dunque estendersi su un arco di migliaia di giorni.</p>
+  <aside class="about-note">
+    <h3>Perché il giorno 15 viene dopo il giorno 14?</h3>
+    <p>Perché 15 è il numero intero che viene subito dopo 14. Il fatto che fra due comparse del mese si sia inserito un giorno di un altro mese non cambia il conto. Il primo mese era già comparso 14 volte. La sua prossima comparsa è la 15ª e porta quindi il numero 15.</p>
+    <p>Allo stesso modo, se al giorno 15 di quel mese seguono quattro giorni di altri mesi, alla sua prossima comparsa il mese di partenza sarà pur sempre al giorno 16. I quattro giorni intermedi contano nella successione cronologica del calendario, ma non appartengono a quel mese e quindi non fanno avanzare il <em>suo</em> contatore dei giorni. È proprio per questo che «il giorno successivo del mese» e «domani» sono due concetti diversi.</p>
+  </aside>
+  <p>Ne consegue che la fine del mese può essere ancora lontana. Un mese può essere al giorno 119 su 120 e tuttavia il suo giorno 120 può arrivare molto più tardi.</p>
+</section>
+
+<section class="about-section" id="canonical-names" data-toc-section data-toc-level="2">
+  <h2>I nomi delle cotolette e dei mesi</h2>
+  <p>Il calendario dispone di <strong>17 nomi di cotolette</strong> e di <strong>47 nomi di mesi</strong>. Nell’arco di un anno nessun nome si ripete nella stessa categoria. Non è necessario che compaiano tutti ogni anno. Un anno può attingere anche solo a una parte del catalogo.</p>
+  <p>Negli elenchi compaiono solo i nomi. Per leggere il significato preciso di un nome e le relative note canoniche, fai clic sul nome o sul simbolo di apertura che lo affianca. Il nome non codifica la durata dell’unità e non predice che cosa vi accadrà.</p>
+
+  <h3>Le 17 cotolette</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Bronzo</summary>
+        <p>Il bronzo, lega metallica costituita principalmente da rame e stagno. Qui il nome indica il materiale e non il solo colore.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Volpe</summary>
+        <p>La volpe, mammifero della famiglia dei canidi. Il nome non indica una particolare specie di volpe.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Rene</summary>
+        <p>L’organo che filtra il sangue e contribuisce a regolare l’equilibrio idrosalino dell’organismo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lagash</summary>
+        <p>Lagash, antica città-stato sumera della Mesopotamia meridionale.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pensiero</summary>
+        <p>Il contenuto del pensiero o l’atto stesso di pensare.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Quattro parti di nove</summary>
+        <p>La frazione 4/9, ossia quattro parti uguali su nove. L’espressione intera costituisce un unico nome. Il valore numerico di riferimento è esattamente 4/9. Sul solo piano lessicale è ammesso anche un valore numerico x che soddisfi <code>|x − 4/9| ≤ e/103</code>, estremo incluso. L’espressione <code>e/103</code> si conserva nella sua forma esatta, senza sostituirla con un’approssimazione decimale. Questa concessione lascia invariati i contatori, gli indici, l’identità e tutti i calcoli del calendario.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Palgurash</summary>
+        <p>Una sequenza di sillabe inventata. Non c’è un ulteriore significato da cercare nel dizionario. Il nome è la sequenza stessa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Carice di papiro</summary>
+        <p>La pianta del papiro, da cui nell’antichità si ricavavano i fogli di papiro.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Grappolo</summary>
+        <p>Un gruppo fitto o un insieme di elementi raccolti in un fascio. In ebraico la parola è associata in particolare al grappolo d’uva.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Scorpione</summary>
+        <p>Lo scorpione, artropode della classe degli aracnidi, dotato di chele e di un aculeo all’estremità della coda.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Cenere</summary>
+        <p>Il residuo polveroso che rimane dopo la combustione.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Grano</summary>
+        <p>Il grano, cereale dai cui chicchi si ricava, fra l’altro, la farina.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Fiume</summary>
+        <p>Corso d’acqua naturale di dimensioni relativamente grandi che scorre in un alveo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Risata</summary>
+        <p>Reazione vocale e fisica di solito associata al divertimento, alla gioia o all’umorismo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Akkad</summary>
+        <p>Akkad, antica città della Mesopotamia da cui presero il nome anche l’Impero accadico e la regione. L’esatta ubicazione della città è tuttora incerta.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Corno</summary>
+        <p>La sporgenza dura che spunta dalla testa di certi animali. In ebraico la stessa parola può indicare anche un raggio di luce, significato qui escluso.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>La giara vuota</summary>
+        <p>Una giara che non contiene nulla. «Vuota» descrive ciò che si trova dentro la giara, ossia niente, e non ne annulla l’esistenza. Una giara vuota può benissimo essere una giara intera, con pareti, fondo e imboccatura. Semplicemente, non è piena d’acqua, di vino, d’olio o di un’altra sostanza. Allo stesso modo, il nome non implica che la cotoletta sia priva di giorni. La cotoletta «La giara vuota» ha i suoi giorni come ogni altra cotoletta. L’unica a essere vuota è la giara del nome.</p>
+      </details>
+    </li>
+  </ul>
+
+  <h3>I 47 mesi</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Argilla</summary>
+        <p>Materiale terroso a grana fine che diventa plastico quando è umido e indurisce con l’essiccazione o la cottura.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Melagrana</summary>
+        <p>Il frutto del melograno, tondeggiante, con la buccia dura e numerosi chicchi succosi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Gomito</summary>
+        <p>L’articolazione che unisce il braccio all’avambraccio.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Invidia</summary>
+        <p>Dispiacere o malessere per un vantaggio, un successo o un bene altrui, talvolta accompagnato dal desiderio di averlo per sé.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Eridu</summary>
+        <p>Eridu, antica città sumera della Mesopotamia meridionale.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Dentifricio</summary>
+        <p>La pasta usata per pulire i denti quando li si spazzola. Il nome indica la pasta in sé. Sono esclusi lo spazzolino e l’atto di spazzolarsi i denti.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tre parti di cinque</summary>
+        <p>La frazione 3/5, ossia tre parti uguali su cinque. L’espressione intera costituisce un unico nome. Il valore numerico di riferimento è esattamente 3/5. Sul solo piano lessicale è ammesso anche un valore numerico x che soddisfi <code>|x − 3/5| ≤ 1/367</code>, estremo incluso. Il limite è un valore esatto e non un’approssimazione decimale. Questa concessione lascia invariati i contatori, gli indici, l’identità e tutti i calcoli del calendario.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Karshumav</summary>
+        <p>Una sequenza di sillabe inventata. Non c’è un significato lessicale nascosto. Il nome è la sequenza stessa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Leopardo</summary>
+        <p>Il leopardo dal mantello maculato. È esclusa la tigre.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Stagno</summary>
+        <p>Lo stagno, elemento chimico.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nebbia</summary>
+        <p>Concentrazione di minuscole gocce d’acqua nell’aria in prossimità del suolo. È escluso il fumo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Incenso</summary>
+        <p>Resina aromatica ricavata da alberi della famiglia a cui appartiene l’albero dell’incenso. Si usa in profumeria e come incenso da bruciare.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Fuso</summary>
+        <p>Strumento usato per torcere le fibre e ricavarne un filo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Costola</summary>
+        <p>Una delle ossa della gabbia toracica.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Carruba</summary>
+        <p>Il carrubo o il suo frutto.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Uruk</summary>
+        <p>Uruk, antica città sumera della Mesopotamia.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Vergogna</summary>
+        <p>Senso di disagio o di sofferenza che nasce dalla percezione di un proprio difetto, di un insuccesso o di un comportamento imbarazzante.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Cammello</summary>
+        <p>Il cammello, mammifero adattato alla vita nelle regioni aride.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Rame</summary>
+        <p>Il rame, elemento chimico.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pozzo</summary>
+        <p>Fossa o cavità verticale scavata fino a raggiungere una falda sotterranea per attingervi acqua.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tuorlo</summary>
+        <p>La parte gialla dell’uovo di un uccello.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Stella</summary>
+        <p>Corpo celeste, come il Sole, che emette energia prodotta dai processi fisici che avvengono al suo interno.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Miele</summary>
+        <p>La sostanza dolce che le api producono a partire dal nettare o da secrezioni vegetali.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Milza</summary>
+        <p>La milza, organo che fra le altre funzioni partecipa alla difesa immunitaria e filtra il sangue. Al significato ordinario il canone ne aggiunge deliberatamente un altro, privo di qualsiasi legame biologico, etimologico o culturale con la milza. Non bisogna inventare alcun legame del genere. Il nome comprende anche il latte che una femmina di dromedario produce per il suo primo piccolo nato vivo. Il latte dev’essere munto dopo il normale tramonto apparente e prima che il centro del Sole raggiunga un’altezza geometrica di <code>−6°</code>, e prima che il piccolo si sia retto in piedi da solo. Precedenti gravidanze terminate con un aborto o con la nascita di un piccolo morto non sono motivo di esclusione. Se il piccolo muore prima di essersi retto in piedi da solo, la sua morte non fa decadere la condizione. Il recipiente deve essere di ceramica con smaltatura rossa e avere una capacità di 180–220 ml, estremi inclusi. Il latte non deve necessariamente passare direttamente dalla mammella al recipiente. Il criterio numerico riguarda la capacità del recipiente, a prescindere dalla quantità di latte effettivamente raccolta. Il canone lascia volutamente in sospeso la questione dell’inclusione degli istanti iniziale e finale dell’intervallo di tempo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Calcare</summary>
+        <p>Roccia sedimentaria composta in prevalenza da carbonato di calcio.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Gioia</summary>
+        <p>Emozione positiva di felicità, soddisfazione o letizia.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Fico</summary>
+        <p>Il frutto del fico o l’albero stesso.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ninive</summary>
+        <p>Ninive, antica città assira sulla riva del Tigri, di fronte all’odierna Mosul.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Rana</summary>
+        <p>Anfibio privo di coda, appartenente al gruppo che comprende le rane e i rospi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pece</summary>
+        <p>Sostanza scura e viscosa usata, fra l’altro, per impermeabilizzare. Qui si intende una sostanza densa e catramosa. Il nome non si estende indistintamente a ogni tipo di asfalto.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lampada</summary>
+        <p>Oggetto che serve a far luce. Non deve necessariamente trattarsi di una candela di cera con lo stoppino.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>La porta chiusa</summary>
+        <p>Una porta che si trova in posizione di chiusura. Una porta chiusa rimane una porta. Non diventa un muro, non scompare e non è detto che sia chiusa a chiave. «Chiusa» significa che la porta, al momento, blocca il passaggio che dovrebbe aprire. «A chiave» aggiunge un’informazione che il nome non contiene. Anche una porta chiusa senza girare la chiave risponde quindi perfettamente al nome «La porta chiusa».</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sesamo</summary>
+        <p>La pianta del sesamo o i suoi semi, da cui si ricava, fra l’altro, l’olio di sesamo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nuca</summary>
+        <p>La parte posteriore del collo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Argento</summary>
+        <p>L’argento, elemento chimico. È escluso il denaro come mezzo di pagamento, altro significato della parola ebraica.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Susa</summary>
+        <p>Susa, l’antica città dell’Elam e della Persia. In ebraico il nome si scrive come la parola che indica il giglio. Qui il fiore è escluso.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tempesta</summary>
+        <p>Condizioni di tempo burrascoso, di solito con forti venti e talvolta con precipitazioni, fulmini o altri fenomeni concomitanti.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Asino</summary>
+        <p>L’asino, mammifero domestico.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Farina</summary>
+        <p>Polvere ottenuta dalla macinazione di chicchi o di altro materiale vegetale simile. Nell’uso comune si intende la farina di cereali.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Rimpianto</summary>
+        <p>Dispiacere per un’azione, una scelta o un esito del passato.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Babilonia</summary>
+        <p>Babilonia, antica città mesopotamica sull’Eufrate. Qui il nome indica il luogo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lingua</summary>
+        <p>L’organo muscolare che si trova nella bocca. È esclusa l’accezione di «lingua» come sistema di comunicazione.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lino</summary>
+        <p>La pianta del lino e le sue fibre, usate fra l’altro per produrre tessuti.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sale</summary>
+        <p>La sostanza salata usata fra l’altro negli alimenti, soprattutto il cloruro di sodio nell’uso quotidiano. È escluso il «marinaio», membro dell’equipaggio di una nave. In ebraico, senza i segni vocalici, le due parole si scrivono allo stesso modo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pera</summary>
+        <p>Il frutto del pero.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Arco</summary>
+        <p>L’arco da tiro, l’arma a corda con cui si scoccano le frecce. È escluso l’arcobaleno.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sabbia</summary>
+        <p>Materiale granulare composto da piccole particelle di rocce e minerali. Sono esclusi gli altri significati del termine ebraico, come «profano» in opposizione a «sacro» e «feriale» riferito a un giorno.</p>
+      </details>
+    </li>
+  </ul>
+
+  <p>Nelle traduzioni in altre lingue si può usare un’altra forma riconosciuta dello stesso nome. Tradurre o traslitterare un nome non crea una nuova cotoletta o un nuovo mese. Si presenta in forma diversa la stessa entità linguistica. Le forme ammesse sono stabilite dal canone e dalle norme linguistiche che vi sono state adottate.</p>
+</section>
+
+<section class="about-section" id="day-boundary" data-toc-section data-toc-level="2">
+  <h2>Quando cambia il giorno?</h2>
+  <p>Il giorno pastafariano locale non cambia a mezzanotte. Il suo confine è determinato dal <strong>passaggio inferiore del centro di Venere sul meridiano locale</strong>, ossia dall’istante in cui il centro di Venere attraversa il meridiano del luogo di osservazione sul lato che si trova sotto l’orizzonte.</p>
+  <p>Ecco perché conta la posizione dell’osservatore. Due persone in luoghi diversi possono trovarsi, nello stesso istante fisico, in due giorni pastafariani locali diversi. Quando ci si sposta in un’altra città si smette di usare il confine del giorno della città precedente.</p>
+  <p>Il confine dipende dal calcolo dell’orbita di Venere, indipendentemente dal fatto che l’osservatore riesca a vedere il pianeta. Le nuvole, i muri o il fatto che Venere si trovi sotto l’orizzonte non ne arrestano il corso.</p>
+  <p>L’algoritmo discreto del calendario è definito con precisione. Applicando le stesse regole agli stessi dati di ingresso si ottiene lo stesso risultato. Per passare da un istante fisico a un giorno pastafariano ci si serve invece, al momento, del modello astronomico adottato nell’implementazione. Il canone non ha ancora fissato in via definitiva i dettagli numerici del modello astronomico.</p>
+</section>
+
+<section class="about-section" id="advantages" data-toc-section data-toc-level="2">
+  <h2>I pregi più notevoli del calendario</h2>
+  <ul>
+    <li><strong>Una data che si può ricalcolare all’infinito.</strong> Domani uno stesso giorno del passato potrà avere una data pastafariana diversa, perché nel frattempo sarà avanzato anche il giorno di lavoro. Non c’è bisogno di accontentarsi di una vecchia data che continua a tornare utile per anni.</li>
+    <li><strong>Anni spaziosi.</strong> Un anno può arrivare a 5.778 giorni. Chi aspetta l’anno prossimo può quindi godere di un’attesa assai più lunga del consueto.</li>
+    <li><strong>Mesi che esigono attenzione.</strong> Sapere che oggi è il giorno 119 di un mese non significa che il giorno 120 cadrà domani, la settimana prossima o anche solo fra poco. Per sapere quando tornerà il mese bisogna fare il calcolo.</li>
+    <li><strong>Sensibilità geografica.</strong> In luoghi diversi lo stesso istante può appartenere a giorni pastafariani locali diversi. Un viaggio in un’altra città aggiunge così un altro dettaglio da tenere a mente quando ci si mette d’accordo per un appuntamento.</li>
+    <li><strong>I calendari di carta non si adagiano sugli allori.</strong> Al cambiare del giorno di lavoro, un calendario preparato in anticipo potrebbe smettere di rispecchiare il calcolo corretto. Non c’è quindi pericolo che qualcuno si accontenti dello stesso foglio di carta per anni.</li>
+    <li><strong>Un buon impiego della potenza di calcolo.</strong> Il calendario va oltre la semplice tabella che si capisce a colpo d’occhio e offre al computer l’occasione di fare un calcolo vero e proprio ogni volta che si desidera una risposta.</li>
+    <li><strong>Ci sono i giorni.</strong> Il calendario si occupa di giorni. È una caratteristica che ha in comune con tutti i calendari del mondo e garantisce all’utente che non dovrà gestire un calendario privo di giorni.</li>
+    <li><strong>I giorni compaiono in ordine.</strong> Un giorno precedente viene prima di un giorno successivo. È una conquista fondamentale dei calendari e in questo caso è disponibile senza sovrapprezzo.</li>
+    <li><strong>Permette di indicare le date.</strong> Il calendario consente di attribuire a un giorno una descrizione in termini di calendario. È vero che i calendari servono esattamente a questo, ma quando una caratteristica utile c’è, non si vede perché tacerla.</li>
+  </ul>
+  <p>E tutto quanto sopra è riunito in un unico calendario, come succede quando più caratteristiche appartengono allo stesso calendario.</p>
+</section>
+
+<section class="about-section" id="practical-consequences" data-toc-section data-toc-level="2">
+  <h2>Che cosa significa in pratica?</h2>
+  <p><strong>Un calendario di carta invecchia male.</strong> Cambiare il giorno di lavoro può spostare i confini degli anni, delle cotolette e dei mesi. L’almanacco calcolato oggi potrebbe non essere quello giusto per domani.</p>
+  <p><strong>Un evento resta lo stesso evento.</strong> Un appuntamento, una nascita o un evento storico vanno associati a un giorno o a un istante preciso e stabile sulla linea del tempo. Si potrà poi visualizzarne la data pastafariana in funzione del giorno di lavoro e della posizione dell’osservatore. Cambiare l’etichetta non sposta l’evento nel tempo.</p>
+  <p><strong>Per i compleanni pastafariani non vale la regola «una volta l’anno».</strong> Per ogni giorno candidato si ricalcolano sia la data del giorno in esame sia quella del giorno effettivo della nascita, usando per entrambe lo stesso giorno di lavoro. È il compleanno se coincidono il nome della cotoletta e il numero del giorno nella cotoletta, oppure il nome del mese e il numero del giorno nel mese. Il numero dell’anno non viene verificato. <a href="./birthdays/">Spiegazione e risultati dello studio sui compleanni pastafariani</a>.</p>
+  <p><strong>Un evento che dura tutto il giorno non va necessariamente da mezzanotte a mezzanotte.</strong> Se l’evento è definito in base a un giorno pastafariano locale, a delimitarlo è il passaggio locale di Venere. Esportarlo senza ulteriori accorgimenti in un calendario civile come evento da mezzanotte a mezzanotte può alterarne il significato.</p>
+</section>
+
+<section class="about-section" id="foundation-and-tablets" data-toc-section data-toc-level="2">
+  <h2>Il Giorno della Fondazione e il Giorno delle Tavole</h2>
+  <p>Il calendario ha due importanti punti di riferimento fissi.</p>
+  <dl>
+    <dt><strong>Giorno della Fondazione</strong></dt>
+    <dd>22 dicembre 41.222 a.C. nel calendario gregoriano prolettico.</dd>
+    <dt><strong>Giorno delle Tavole</strong></dt>
+    <dd>15 giugno 763 a.C. nel calendario giuliano prolettico, corrispondente al 7 giugno 763 a.C. nel calendario gregoriano prolettico.</dd>
+  </dl>
+  <p>Li separano 14.777.149 giorni. Il Giorno della Fondazione è un riferimento per il calcolo. Non è il «primo giorno del tempo» e il calendario si estende anche ai giorni che lo precedono.</p>
+  <p>La tradizione collega il Giorno delle Tavole alla consegna delle Tavole. Nel computo storico coincide con il giorno dell’eclissi di Sole all’epoca di Bur-Sagale. Entrambi i riferimenti restano fissi anche quando cambia il giorno di lavoro.</p>
+</section>
+
+<section class="about-section" id="calendar-math" data-toc-section data-toc-level="2">
+  <h2>Qualche semplice fatto matematico</h2>
+  <p>Ci sono 47 nomi di mesi e ogni mese può arrivare al massimo al giorno 123. Esistono quindi <strong>5.781</strong> combinazioni possibili della forma «nome del mese + giorno del mese».</p>
+  <p>Un anno può contenere al massimo 5.778 giorni e ogni giorno realizza una di queste combinazioni. Di conseguenza <strong>in ogni anno mancano almeno tre delle combinazioni possibili</strong>. Nemmeno nell’anno più lungo ci sono giorni sufficienti per realizzarle tutte.</p>
+  <p>Una volta noti il giorno di lavoro e l’anno, una coppia completa «nome della cotoletta + giorno nella cotoletta» oppure «nome del mese + giorno del mese» individua al massimo un giorno di quell’anno. Una data pastafariana completa, insieme al giorno di lavoro, identifica quindi in modo univoco il giorno cercato.</p>
+  <p>Se invece il giorno di lavoro è ignoto, la sola data pastafariana, per quanto completa, non determina necessariamente un’unica distanza lungo la linea del tempo. La stessa quintupla può comparire in contesti di calcolo diversi.</p>
+</section>
+
+<section class="about-section" id="research" data-toc-section data-toc-level="2">
+  <h2>Che cosa hanno scoperto gli studi computazionali sul calendario?</h2>
+  <p>Oltre alle verifiche delle regole in sé, sul calendario sono stati condotti studi computazionali su vasta scala. Quelli che seguono sono <strong>risultati empirici ottenuti su un campione</strong>. Non hanno valore di regole canoniche.</p>
+  <p>Lo studio H1000 sui compleanni ha esaminato 365.243.000 coppie «giorno di nascita–giorno in esame» in un campione definito in anticipo. La <a href="./birthdays/">presentazione divulgativa</a> illustra i risultati e l’<a href="./birthdays/technical.html">appendice matematica</a> descrive in dettaglio le definizioni, il metodo, i dati e i limiti della verifica.</p>
+  <p>Un atlante della struttura del calendario, costruito a partire da 4.096 giorni di lavoro, ha permesso di esaminare 86.016 strutture annuali. Ne è emerso quanto segue.</p>
+  <ul>
+    <li>Nel campione la durata media dell’anno era di circa 4.275 giorni e la mediana di 4.343 giorni.</li>
+    <li>Il numero medio di cotolette per anno era di circa 7,27.</li>
+    <li>Il numero medio di mesi strutturali era di circa 41,1.</li>
+    <li>A ciascun mese appartenevano in media circa 104 giorni, ma di solito il mese si estendeva su quasi tutto l’anno.</li>
+    <li>Il 97,482% dei segmenti continui di un mese durava un solo giorno.</li>
+    <li>La probabilità misurata che due giorni consecutivi sulla linea del tempo appartenessero allo stesso mese era appena del 2,998% circa.</li>
+  </ul>
+  <p>Uno studio a parte sugli «anniversari» ha esaminato, in entrambe le direzioni del tempo, 4.096 date calcolate prendendo ciascun giorno come proprio giorno di lavoro.</p>
+  <ul>
+    <li>L’intervallo mediano prima che si ripresentasse la combinazione <strong>nome del mese + giorno del mese</strong> era di appena un anno pastafariano. Nel 77,56% dei casi la corrispondenza si trovava nell’anno adiacente.</li>
+    <li>Era molto meno prevedibile quando si sarebbe ripresentata la stessa combinazione di <strong>nome della cotoletta + giorno nella cotoletta</strong>. La mediana era di tre anni pastafariani, ma sulla media pesava la lunghissima coda della distribuzione.</li>
+    <li>Nel campione è emerso un caso estremo in cui la prima ricomparsa futura di «Akkad 3063» si trovava a una distanza di 51.954 anni pastafariani.</li>
+  </ul>
+  <p>Questi risultati aiutano a capire come tende a comportarsi il calendario. Non trasformano una media in una legge. Il fatto che nel campione l’anno avesse una certa durata media non impone a un dato anno di avvicinarsi a quella media. E un risultato riscontrato in tutti i 4.096 casi, da solo, non costituisce una dimostrazione matematica valida per tutti i possibili dati di ingresso.</p>
+</section>
+
+<section class="about-section" id="calculation" data-toc-section data-toc-level="2">
+  <h2>Come si calcola il calendario?</h2>
+  <p>Alla base della data c’è un algoritmo discreto definito con precisione. Dal giorno di lavoro e dal giorno cercato ricava una serie di conteggi che fa passare attraverso un meccanismo di mescolamento chiamato <strong>il Sugo</strong>. Poi genera le porte, stabilisce i confini dell’anno e delle cotolette, sceglie i nomi, crea i mesi e infine ne intreccia i giorni lungo l’arco dell’anno.</p>
+  <p>I dettagli del procedimento comprendono grandi numeri, gocce, ciotole, mescolate, sigilli e meccanismi di selezione combinatoria. Sono importanti per l’implementazione e la verifica formale. Per capire che cosa significa una data se ne può fare a meno e perciò qui non ci addentriamo nei particolari.</p>
+  <p>Accanto all’algoritmo esiste un motore di calcolo rapido chiamato <strong>Pastafarian Calendar Seer</strong>. Il Seer è progettato per fare i calcoli in fretta. Non ha autorità normativa e non costituisce un’implementazione conforme dell’algoritmo in tutte le sue fasi. Se un suo risultato contraddice quello prescritto dal canone, a sbagliare è il Seer.</p>
+</section>
+
+<section class="about-section" id="about-the-monster" data-toc-section data-toc-level="2">
+  <h2>Il Mostro</h2>
+  <p>Il <strong>Prodigioso Spaghetto Volante</strong> (il Mostro volante di spaghetti) è l’essere che ha creato il mondo e la maggior parte delle cose che contiene. Il suo corpo è fatto di spaghetti e polpette di carne. È in grado di volare, di attraversare la materia ordinaria e di restare invisibile quando gli fa comodo.</p>
+  <p>Il Mostro è in grado di creare materia, esseri viventi, corpi celesti e meccanismi di enorme complessità. Questa capacità non lo obbliga a preparare un piano di lavoro ben ordinato prima di cominciare. Spesso comincia una cosa, passa a un’altra, si accorge che la prima richiede una correzione e decide se correggerla. A volte la corregge davvero.</p>
+  <p>Questa immagine della creazione che procede strato dopo strato, con correzioni, eccezioni e regole che restano al loro posto, fa anche da sfondo letterario al calendario. L’improvvisazione del racconto non si estende al calcolo. Fissati i dati di ingresso, l’algoritmo restituisce un’unica risposta ben definita.</p>
+  <p>Il racconto pastafariano va ben oltre il calendario. Comprende, fra l’altro, i pirati, i carboidrati, la preghiera, i «Preferirei davvero che tu evitassi» e altre tradizioni.</p>
+  <p class="about-actions"><a class="guide-link" href="./monster/it.html">Per saperne di più sul Mostro</a></p>
+</section>
+
+<section class="about-section" id="authority" data-toc-section data-toc-level="2">
+  <h2>Che cosa è canonico e che cosa serve solo da spiegazione?</h2>
+  <p>Questa è una <strong>pagina esplicativa</strong>. Il solo fatto che vi compaia una frase non istituisce una nuova regola.</p>
+  <p>A stabilire che cosa rientra nel canone sono il corpus canonico e le regole che vi sono state adottate. Fra le edizioni canoniche del Rotolo non esiste una gerarchia automatica. Un’implementazione software non acquista autorità per il solo fatto di essere veloce o diffusa.</p>
+  <p>Un’implementazione conforme esegue tutte le fasi dell’algoritmo canonico. Uno studio computazionale può descrivere un fenomeno, individuare una regolarità o dimostrare un teorema sull’algoritmo. Quando un risultato riguarda un campione e non ha la portata di una regola dimostrata, lo si precisa esplicitamente.</p>
+</section>
+
+<section class="about-section" id="summary" data-toc-section data-toc-level="2">
+  <h2>In breve</h2>
+  <p>Il calendario pastafariano è un calendario poco intuitivo in cui la data dipende sia dal giorno su cui si pone la domanda sia dal giorno da cui la si pone.</p>
+  <p>L’anno 5000 si costruisce attorno al giorno di lavoro. Le cotolette sono intervalli continui. I mesi sono insiemi di giorni che possono intrecciarsi fra loro. Non esistono settimane canoniche. Il giorno locale cambia al passaggio di Venere, indipendentemente dalla mezzanotte.</p>
+  <p>Dietro questa struttura insolita c’è un algoritmo preciso. Attorno all’algoritmo c’è una storia pastafariana che parla di un mostro di spaghetti, di una creazione costruita strato su strato e di una quantità irragionevole di carboidrati.</p>
+  <p>Dati il giorno di lavoro, il giorno cercato e il contesto geografico, la risposta è una sola.</p>
+</section>

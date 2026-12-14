@@ -1,0 +1,569 @@
+<div class="about-section about-lead" id="about-calendar">
+  <p><strong>Pastafarinen kalenteri</strong> toimii vastoin intuitiota. Sen rakenne on tarkoituksella poikkeava. Päivämäärä riippuu sekä siitä, minkä päivän päivämäärää kysytään, että siitä, mistä päivästä käsin laskenta tehdään.</p>
+  <p>Kalenterissa on vuosia, leikkeitä ja kuukausia. Vuodet ovat kuitenkin eripituisia, ja leikkeet ja kuukaudet jakavat vuoden kahdella eri tavalla. Kuukaudet voivat kadota ja palata vuoden mittaan. Kaanonin mukaisia viikkoja ei ole.</p>
+  <p>Tällä sivulla kerrotaan, millainen kalenteri on, miten päivämäärää luetaan ja mitä kalenterin rakenne käytännössä merkitsee. Toteutuksen matemaattiset ja kryptografiset yksityiskohdat löytyvät teknisestä dokumentaatiosta. Kalenterin ymmärtäminen ei edellytä niihin perehtymistä.</p>
+</div>
+
+<section class="about-section" id="date-parts" data-toc-section data-toc-level="2">
+  <h2>Miltä pastafarinen päivämäärä näyttää?</h2>
+  <p>Pastafarisessa päivämäärässä on täsmälleen viisi osaa.</p>
+  <ol>
+    <li><strong>Vuosi maailman luomisesta</strong></li>
+    <li><strong>Leikkeen nimi</strong></li>
+    <li><strong>Päivä leikkeessä</strong></li>
+    <li><strong>Kuukauden nimi</strong></li>
+    <li><strong>Päivä kuukaudessa</strong></li>
+  </ol>
+  <p>Täydellisestä päivämäärästä käy siis ilmi, mihin vuoteen päivä kuuluu, mihin leikkeeseen se kuuluu ja mikä on sen järjestysnumero leikkeessä sekä mihin kuukauteen se kuuluu ja monettako kertaa kyseinen kuukausi silloin esiintyy.</p>
+  <p>Laskentapäivä, havaitsijan sijainti ja muut tekniset tiedot voivat olla välttämättömiä päivämäärän <em>laskemiseksi</em>. Itse päivämäärä ei silti saa niistä kuudetta, seitsemättä eikä kahdeksatta osaa.</p>
+  <p>Esitystapakaan ei vaikuta osien määrään. Vaikka sivusto esittää viisi tietoa kolmella rivillä, tietoja on edelleen viisi. Rivinvaihto on typografinen toimenpide. Se ei synnytä kalenteriin uutta kenttää.</p>
+</section>
+
+<section class="about-section" id="working-day" data-toc-section data-toc-level="2">
+  <h2>Miksi sama päivä voi saada eri päivämäärän?</h2>
+  <p>Jokaisessa laskennassa on mukana kaksi päivää.</p>
+  <ul>
+    <li><strong>Laskentapäivä</strong> on päivä, josta käsin laskenta tehdään.</li>
+    <li><strong>Kysytty päivä</strong> on päivä, jonka päivämäärä halutaan tietää.</li>
+  </ul>
+  <p>Kun laskentapäivää merkitään kirjaimella <code>c</code> ja kysyttyä päivää kirjaimella <code>t</code>, päivämäärä on <code>F(c,t)</code> eikä <code>F(t)</code>.</p>
+  <p>Kun laskentapäivää vaihdetaan, sama päivä voi siis saada pastafarisessa kalenterissa eri päivämäärän. Itse päivä pysyy paikallaan aikajanalla. Vain sen pastafarinen esitystapa muuttuu.</p>
+  <p>Kun <code>c=t</code>, päivä kuuluu aina vuoteen <strong>5000</strong>. Vuosi 5000 ei ole kiinteä historiallinen ajanjakso. Se muodostetaan aina uudelleen suhteessa laskentapäivään, joten siihen voi kuulua muitakin päiviä laskentapäivän molemmin puolin.</p>
+  <p>Jos esimerkiksi jokin päivä on oma laskentapäivänsä, se kuuluu vuoteen 5000. Jos teemme laskelman huomenna uudestaan ja otamme huomisen uudeksi laskentapäiväksi, myös huominen kuuluu vuoteen 5000. Väitteet eivät ole keskenään ristiriidassa, sillä ne eivät koske samaa ”historiallista vuotta”. Kullekin laskelmalle valitaan uusi perusvuosi.</p>
+  <p>Vuodet, joiden numero on suurempi kuin 5000, sijoittuvat laskentapäivästä katsoen tulevaisuuteen ja vuodet, joiden numero on pienempi kuin 5000, menneisyyteen. On myös vuosi 0, ja siitä kauemmas menneisyyteen kuljettaessa vuosiluvut ovat negatiivisia.</p>
+</section>
+
+<section class="about-section" id="year-structure" data-toc-section data-toc-level="2">
+  <h2>Miten vuosi rakentuu?</h2>
+  <p>Pastafarisessa vuodessa voi olla <strong>252</strong>–<strong>5 778</strong> päivää. Molemmat rajat kuuluvat väliin. Sekä 252 päivän että 5 778 päivän mittainen vuosi on sallittu. Kaanonin nykyisten sääntöjen mukaan vuodessa ei saa olla 251 eikä 5 779 päivää.</p>
+  <p>Nämä rajat kuuluvat kalenteriin. Vuosi ei pyri mukautumaan aurinkovuoteen, kuuvuoteen, vuodenaikaan, lukuvuoteen eikä seuraavaa vuodenvaihdetta odottavan ihmisen kärsivällisyyteen.</p>
+  <p>Jokainen vuosi jaetaan osiin kahdella eri tavalla.</p>
+  <ul>
+    <li><strong>6–17 leikettä</strong>. Kukin leike on yhtenäinen, vähintään 42 päivän pituinen jakso.</li>
+    <li><strong>3–47 rakenteellista kuukautta</strong>. Kuhunkin kuukauteen kuuluu 4–123 päivää, joiden ei kuitenkaan tarvitse olla peräkkäisiä.</li>
+  </ul>
+  <p>Kalenterin kaanoniin ei kuulu viikkojakoa. Sivuston rivit ja sarakkeet palvelevat vain päivien asettelua. Vaikka kaksi päivää näkyy vierekkäin, ne eivät sillä perusteella kuulu samaan ”pastafariseen viikkoon”.</p>
+</section>
+
+<section class="about-section" id="woven-months" data-toc-section data-toc-level="2">
+  <h2>Mitä ”lomittuva kuukausi” tarkoittaa?</h2>
+  <p>Leikkeen päivät seuraavat toisiaan keskeytyksettä. Jos tänään on leikkeen 250. päivä ja huominen kuuluu yhä samaan leikkeeseen, huomenna on sen 251. päivä.</p>
+  <p>Kuukausi toimii toisin. Kuukauden 18. päivä on <strong>18. kerta, kun kyseinen kuukausi esiintyy vuoden aikana</strong>. Sen ei tarvitse olla 17. päivää välittömästi seuraava päivä.</p>
+  <blockquote>
+    <p>Kuukausi A – päivä 14<br> Kuukausi B – päivä 9<br> Kuukausi A – päivä 15</p>
+  </blockquote>
+  <p>Kuukausi voi siis ulottua suureen osaan vuotta, kulkea usean leikkeen läpi ja lomittua muihin kuukausiin. Vastaavasti samassa leikkeessä voi olla monen eri kuukauden päiviä.</p>
+  <p>Kuukauden pituus saadaan laskemalla kaikki siihen kuuluvat päivät yhteen. Ensimmäisen ja viimeisen esiintymän välillä kuluneiden päivien määrä on eri asia. Niinpä 104 päivän mittainen kuukausi voi aikajanalla ulottua tuhansien päivien ajalle.</p>
+  <aside class="about-note">
+    <h3>Miksi päivää 14 seuraa päivä 15?</h3>
+    <p>Koska lukua 14 seuraava kokonaisluku on 15. Laskutoimitusta ei muuta se, että kuukauden kahden esiintymän väliin osuu toisen kuukauden päivä. Ensimmäinen kuukausi oli esiintynyt jo 14 kertaa. Seuraavan kerran se esiintyy 15. kertaa, joten päivän numero on 15.</p>
+    <p>Jos saman kuukauden 15. päivän jälkeen tulee neljä muihin kuukausiin kuuluvaa päivää, alkuperäisen kuukauden seuraava esiintymä on aivan vastaavasti sen 16. päivä. Välissä olevat neljä päivää lasketaan kyllä kalenterissa mukaan ajan kulkuun. Koska ne eivät kuulu kyseiseen kuukauteen, ne eivät kasvata <em>sen</em> päivälaskurin lukemaa. Juuri siksi ”kuukauden seuraava päivä” ja ”huominen” ovat kaksi eri käsitettä.</p>
+  </aside>
+  <p>Tästä seuraa myös, ettei kuukauden loppu välttämättä ole ajallisesti lähellä. Vaikka 120 päivän kuukaudesta olisi menossa jo 119. päivä, sen 120. päivä saattaa koittaa vasta paljon myöhemmin.</p>
+</section>
+
+<section class="about-section" id="canonical-names" data-toc-section data-toc-level="2">
+  <h2>Leikkeiden ja kuukausien nimet</h2>
+  <p>Kalenterissa on <strong>17 leikkeen nimeä</strong> ja <strong>47 kuukauden nimeä</strong>. Sama nimi esiintyy omassa ryhmässään enintään kerran vuodessa. Kaikkien nimien ei tarvitse esiintyä joka vuosi, vaan käytössä voi olla vain osa nimistöstä.</p>
+  <p>Luetteloissa näkyvät aluksi vain nimet. Napsauttamalla nimeä tai sen vieressä olevaa avaussymbolia saat näkyviin nimen täsmällisen merkityksen ja siihen liittyvät kaanonin huomautukset. Nimeen ei ole koodattu yksikön pituutta, eikä se ennusta yksikön aikana sattuvia tapahtumia.</p>
+
+  <h3>Kalenterin 17 leikettä</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Pronssi</summary>
+        <p>Pronssi on metalliseos, joka koostuu pääasiassa kuparista ja tinasta. Tässä tarkoitetaan itse materiaalia eikä pelkästään väriä.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kettu</summary>
+        <p>Kettu on koiraeläinten heimoon kuuluva nisäkäs. Nimi ei viittaa mihinkään tiettyyn kettulajiin.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Munuainen</summary>
+        <p>Munuainen on elin, joka suodattaa verta ja osallistuu elimistön neste- ja suolatasapainon säätelyyn.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lagash</summary>
+        <p>Lagash oli muinainen sumerilainen kaupunkivaltio eteläisessä Mesopotamiassa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ajatus</summary>
+        <p>Ajatus voi tarkoittaa ajattelun sisältöä tai itse ajattelemista.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Neljä osaa yhdeksästä</summary>
+        <p>Murtoluku 4/9 eli neljä osaa yhdeksästä yhtä suuresta osasta. Koko ilmaus muodostaa yhden nimen. Nimen ensisijainen lukuarvo on täsmälleen 4/9. Vain sanaston tasolla hyväksytään myös lukuarvo x, joka täyttää ehdon <code>|x − 4/9| ≤ e/103</code>. Myös raja-arvo hyväksytään. Lauseke <code>e/103</code> säilytetään täsmällisessä muodossaan, eikä sitä korvata likimääräisellä desimaaliluvulla. Tämä sallittu poikkeama ei vaikuta laskureihin, indekseihin, yksikön identiteettiin eikä mihinkään kalenterin laskutoimitukseen.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Palgurash</summary>
+        <p>Keksitty tavujono. Sille ei tarvitse etsiä muuta merkitystä sanakirjasta. Se on itsessään nimi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Papyrussara</summary>
+        <p>Papyrussara on kasvi, josta antiikin aikana valmistettiin papyrusta.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Terttu</summary>
+        <p>Tiivis ryhmä tai kimppu. Hepreassa sana tuo mieleen erityisesti viinirypäletertun.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Skorpioni</summary>
+        <p>Skorpioni on hämähäkkieläimiin kuuluva niveljalkainen, jolla on sakset ja pyrstön päässä pistin.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tuhka</summary>
+        <p>Palamisen jälkeen jäljelle jäävä jauhemainen aines.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Vehnä</summary>
+        <p>Vehnä on viljakasvi, jonka jyvistä valmistetaan muun muassa jauhoja.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Joki</summary>
+        <p>Verraten suuri luonnollinen vesivirta, joka kulkee omassa uomassaan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nauru</summary>
+        <p>Äänellinen ja kehollinen reaktio, joka tavallisesti yhdistetään huvittuneisuuteen, iloon tai huumoriin.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Akkad</summary>
+        <p>Akkad oli muinainen mesopotamialainen kaupunki, jolta myös Akkadin valtakunta ja alue saivat nimensä. Kaupungin tarkkaa sijaintia ei ole vielä voitu varmistaa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sarvi</summary>
+        <p>Sarvi tarkoittaa tässä joidenkin eläinten päässä kasvavaa kovaa uloketta. Heprean sanan toinen merkitys, valonsäde, ei tässä tule kyseeseen.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tyhjä ruukku</summary>
+        <p>Ruukku, jossa ei ole mitään. Sana ”tyhjä” kuvaa ruukun sisältöä eli ei mitään. Se ei kumoa ruukun olemassaoloa. Tyhjä ruukku voi hyvinkin olla ehjä, ja sillä voi olla seinämät, pohja ja suuaukko. Sitä ei vain ole täytetty vedellä, viinillä, öljyllä eikä millään muullakaan aineella. Nimi ei liioin tarkoita, että leike olisi vailla päiviä. Leikkeessä ”Tyhjä ruukku” on päiviä siinä missä muissakin leikkeissä. Ainoastaan nimessä mainittu ruukku on tyhjä.</p>
+      </details>
+    </li>
+  </ul>
+
+  <h3>Kalenterin 47 kuukautta</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Savi</summary>
+        <p>Hienorakeinen maa-aines, joka on märkänä muovailtavaa ja kovettuu kuivuessaan tai poltettaessa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Granaattiomena</summary>
+        <p>Granaattiomenapuun pyöreä, kovakuorinen hedelmä, jossa on runsaasti mehukkaita siemeniä.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kyynärpää</summary>
+        <p>Olkavarren ja kyynärvarren yhdistävä nivel.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kateus</summary>
+        <p>Mielipaha tai tyytymättömyys, jota toisen etu, saavutus tai muu hyvä herättää. Joskus kadehtija myös haluaa saman itselleen.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Eridu</summary>
+        <p>Eridu oli muinainen sumerilainen kaupunki eteläisessä Mesopotamiassa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Hammastahna</summary>
+        <p>Tahnamaista ainetta, jolla hampaat puhdistetaan harjatessa. Nimellä tarkoitetaan itse tahnaa. Hammasharja ja hampaiden harjaaminen jäävät määritelmän ulkopuolelle.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kolme osaa viidestä</summary>
+        <p>Murtoluku 3/5 eli kolme osaa viidestä yhtä suuresta osasta. Koko ilmaus muodostaa yhden nimen. Nimen ensisijainen lukuarvo on täsmälleen 3/5. Vain sanaston tasolla hyväksytään myös lukuarvo x, joka täyttää ehdon <code>|x − 3/5| ≤ 1/367</code>. Myös raja-arvo hyväksytään. Raja-arvo on täsmällinen, eikä sen tilalla käytetä likimääräistä desimaalilukua. Tämä sallittu poikkeama ei vaikuta laskureihin, indekseihin, yksikön identiteettiin eikä mihinkään kalenterin laskutoimitukseen.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Karshumav</summary>
+        <p>Keksitty tavujono. Sillä ei ole piilevää sanakirjamerkitystä. Se on itsessään nimi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Leopardi</summary>
+        <p>Täplikäs leopardi. Tiikeriä tässä ei tarkoiteta.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tina</summary>
+        <p>Alkuaine tina.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sumu</summary>
+        <p>Suuri määrä pieniä vesipisaroita ilmassa lähellä maanpintaa. Kyse ei ole savusta.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Suitsuke</summary>
+        <p>Hyväntuoksuinen hartsi, jota saadaan suitsukepuiden kanssa samaan heimoon kuuluvista puista ja käytetään hajusteissa ja suitsukkeissa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Värttinä</summary>
+        <p>Väline, jolla kuituja kehrätään langaksi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kylkiluu</summary>
+        <p>Yksi rintakehän luista.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Johanneksenleipä</summary>
+        <p>Johanneksenleipäpuu tai sen hedelmä.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Uruk</summary>
+        <p>Uruk oli muinainen sumerilainen kaupunki Mesopotamiassa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Häpeä</summary>
+        <p>Epämukava tai tuskallinen tunne, jonka aiheuttaa kokemus omasta puutteesta, epäonnistumisesta tai nolosta käytöksestä.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kameli</summary>
+        <p>Kameli on kuiviin oloihin sopeutunut nisäkäs.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kupari</summary>
+        <p>Alkuaine kupari.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kaivo</summary>
+        <p>Kuoppa tai kuilu, joka on kaivettu maanalaisen vesilähteen luo veden nostamista varten.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Keltuainen</summary>
+        <p>Linnunmunan keltainen osa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tähti</summary>
+        <p>Auringon kaltainen taivaankappale, joka säteilee sisäisissä fysikaalisissa prosesseissaan vapautuvaa energiaa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Hunaja</summary>
+        <p>Makea aine, jota mehiläiset valmistavat medestä tai kasvien eritteistä.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Perna</summary>
+        <p>Perna on elin, joka osallistuu muun muassa elimistön immuunipuolustukseen ja veren suodattamiseen. Tavanomaisen merkityksen lisäksi kaanoniin on tarkoituksella otettu merkityslaajennus, jolla ei ole pernaan minkäänlaista biologista, etymologista eikä kulttuurista yhteyttä. Sellaista ei pidä keksiäkään. Nimi kattaa myös yksikyttyräisen kamelinaaraan maidon, joka liittyy sen ensimmäiseen elävänä syntyneeseen poikaseen. Maito on lypsettävä tavanomaisen näennäisen auringonlaskun jälkeen mutta ennen kuin Auringon keskipisteen geometrinen korkeuskulma saavuttaa arvon <code>−6°</code>. Poikanen ei myöskään saa vielä olla noussut omin voimin jaloilleen. Aiemmat tiineydet, jotka päättyivät keskenmenoon tai kuolleen poikasen syntymään, eivät estä ehdon täyttymistä. Jos poikanen kuolee ennen kuin se on noussut omin voimin jaloilleen, kuolema ei sinänsä sulje pois ehdon täyttymistä. Astian on oltava keraaminen ja punaiseksi lasitettu. Sen tilavuuden on oltava 180–220 ml, molemmat raja-arvot mukaan lukien. Maitoa ei tarvitse lypsää suoraan utareesta astiaan. Numeerinen ehto koskee astian tilavuutta riippumatta siitä, kuinka paljon maitoa todella kertyi. Kaanonissa on jätetty tarkoituksella ratkaisematta, kuuluvatko aikavälin päätehetket itse aikaväliin.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kalkkikivi</summary>
+        <p>Sedimenttikivi, joka koostuu pääosin kalsiumkarbonaatista.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ilo</summary>
+        <p>Myönteinen onnen, tyytyväisyyden tai riemun tunne.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Viikuna</summary>
+        <p>Viikunapuun hedelmä tai itse puu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ninive</summary>
+        <p>Ninive oli muinainen assyrialainen kaupunki Tigrisjoen rannalla nykyistä Mosulia vastapäätä.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sammakko</summary>
+        <p>Hännätön sammakkoeläin, joka kuuluu samaan ryhmään kuin sammakot ja konnat.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Piki</summary>
+        <p>Tumma, sitkeä aine, jota käytetään muun muassa tiivistämiseen. Tässä tarkoitetaan paksua tervamaista ainetta. Nimi ei ole yleisnimitys kaikille asfalttilaaduille.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lamppu</summary>
+        <p>Valaisin. Sen ei tarvitse olla sydänlangalla varustettu vahakynttilä.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Suljettu ovi</summary>
+        <p>Ovi, joka on kiinni. Suljettu ovi on edelleen ovi. Se ei muutu seinäksi, se ei katoa eikä sen tarvitse olla lukossa. ”Suljettu” tarkoittaa, että ovi tukkii tällä hetkellä aukon, jonka avaamista varten se on olemassa. ”Lukittu” olisi lisäväite, joka ei sisälly nimeen. Niinpä myös ovi, joka on pantu kiinni avainta kääntämättä, vastaa mainiosti nimeä ”Suljettu ovi”.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Seesami</summary>
+        <p>Seesamikasvi tai sen siemenet, joista valmistetaan muun muassa seesamiöljyä.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Niska</summary>
+        <p>Kaulan takaosa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Hopea</summary>
+        <p>Alkuaine hopea. Heprean sana ei tässä tarkoita rahaa maksuvälineenä.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Susa</summary>
+        <p>Susa oli muinainen kaupunki Elamissa ja Persiassa. Hepreankielinen nimi ei tässä viittaa liljaan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Myrsky</summary>
+        <p>Rajuilma, johon tavallisesti liittyy voimakasta tuulta ja toisinaan sateita, salamointia tai muita vastaavia ilmiöitä.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Aasi</summary>
+        <p>Aasi on kotieläimeksi kesytetty nisäkäs.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Jauho</summary>
+        <p>Jauhe, jota saadaan jauhamalla jyviä tai muuta vastaavaa kasviainesta. Tavallisesti tarkoitetaan viljasta valmistettua jauhoa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Katumus</summary>
+        <p>Mielipaha, jota jokin mennyt teko, valinta tai lopputulos aiheuttaa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Babylon</summary>
+        <p>Babylon oli muinainen mesopotamialainen kaupunki Eufratjoen varrella. Tässä sana on paikannimi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kieli</summary>
+        <p>Suussa oleva lihaksikas elin. Tässä ei tarkoiteta kieltä viestintäjärjestelmänä.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pellava</summary>
+        <p>Pellavakasvi ja sen kuidut, joista valmistetaan muun muassa kangasta.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Suola</summary>
+        <p>Muun muassa ruoassa käytettävä suolainen aine, arkikäytössä lähinnä natriumkloridi. Tässä ei tarkoiteta merimiestä eli laivan miehistön jäsentä, vaikka hepreassa sanat voidaan kirjoittaa samoin.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Päärynä</summary>
+        <p>Päärynäpuun hedelmä.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Jousi</summary>
+        <p>Jousiammunnassa käytettävä jousi. Heprean sana ei tässä tarkoita sateenkaarta.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Hiekka</summary>
+        <p>Rakeinen aines, joka koostuu pienistä kivi- ja mineraalihiukkasista. Heprean sana ei tässä tarkoita pyhän vastakohtaa eikä arkipäivää.</p>
+      </details>
+    </li>
+  </ul>
+
+  <p>Muilla kielillä voidaan käyttää saman nimen muita hyväksyttyjä muotoja. Kääntäminen tai nimen siirtäminen toiseen kirjoitusjärjestelmään ei synnytä uutta leikettä tai kuukautta. Sama kielellinen yksikkö vain esitetään toisessa muodossa. Hyväksytyt muodot määräytyvät kaanonin ja siinä omaksuttujen kielisääntöjen mukaan.</p>
+</section>
+
+<section class="about-section" id="day-boundary" data-toc-section data-toc-level="2">
+  <h2>Milloin päivä vaihtuu?</h2>
+  <p>Paikallinen pastafarinen päivä ei vaihdu keskiyöllä. Päivän rajan määrää <strong>Venuksen keskipisteen alakulminaatio paikallisella meridiaanilla</strong>. Se on hetki, jolloin Venuksen keskipiste ylittää havaintopaikan meridiaanin horisontin alapuolella.</p>
+  <p>Siksi havaitsijan sijainnilla on merkitystä. Kahdella eri paikassa olevalla ihmisellä voi täsmälleen samalla fysikaalisella hetkellä olla meneillään eri paikallinen pastafarinen päivä. Toiseen kaupunkiin siirryttäessä ei enää käytetä edellisen kaupungin mukaista päivän rajaa.</p>
+  <p>Päivän raja määräytyy Venuksen lasketun radan perusteella riippumatta siitä, näkeekö havaitsija Venuksen. Pilvet, seinät tai se, että Venus on horisontin alapuolella, eivät pysäytä sen kulkua.</p>
+  <p>Kalenterin diskreetti algoritmi on määritelty täsmällisesti. Kun samoihin syötteisiin sovelletaan samoja sääntöjä, tulos on aina sama. Fysikaalisen hetken muuntamiseen pastafariseksi päiväksi käytetään nykyisin ohjelmistototeutuksen tähtitieteellistä mallia. Tähtitieteellisen laskennan numeerisia määrityksiä ei ole vielä vahvistettu kaanonissa lopullisesti.</p>
+</section>
+
+<section class="about-section" id="advantages" data-toc-section data-toc-level="2">
+  <h2>Kalenterin huomattavimmat edut</h2>
+  <ul>
+    <li><strong>Päivämäärän voi laskea yhä uudelleen.</strong> Sama menneisyyden päivä voi huomenna saada uuden pastafarisen päivämäärän, koska laskentapäiväkin on siirtynyt eteenpäin. Ei tarvitse tyytyä vanhaan päivämäärään, joka säilyy käyttökelpoisena pitkään.</li>
+    <li><strong>Vuosissa on väljyyttä.</strong> Vuosi voi kestää jopa 5 778 päivää, joten seuraavaa vuotta odottavalle saattaa olla tarjolla huomattavasti tavallista pidempi odotusaika.</li>
+    <li><strong>Kuukaudet vaativat tarkkaavaisuutta.</strong> Vaikka tietäisi, että tänään on kuukauden 119. päivä, siitä ei seuraa, että 120. päivä koittaisi huomenna, ensi viikolla tai edes lähiaikoina. Sen ajankohta on laskettava.</li>
+    <li><strong>Kalenteri on maantieteellisesti herkkä.</strong> Sama hetki voi eri paikoissa kuulua eri paikallisiin pastafarisiin päiviin. Matka toiseen kaupunkiin tuo siis mukanaan vielä yhden muistettavan asian, kun sovitaan aikatauluista.</li>
+    <li><strong>Painetut kalenterit eivät pääse tuudittautumaan itsetyytyväisyyteen.</strong> Kun laskentapäivä vaihtuu, etukäteen laadittu kalenteri ei välttämättä enää vastaa oikeaa laskutulosta. Ei siis ole vaaraa, että joku pärjäisi samalla paperiarkilla vuosikausia.</li>
+    <li><strong>Laskentateholle löytyy hyödyllistä käyttöä.</strong> Kalenteri ei tyydy yksinkertaiseen taulukkoon, jonka voisi hahmottaa yhdellä silmäyksellä. Se antaa tietokoneelle tilaisuuden tehdä oikeita laskutoimituksia joka kerta, kun halutaan vastaus.</li>
+    <li><strong>Siinä on päiviä.</strong> Kalenteri käsittelee päiviä. Tämä ominaisuus sillä on yhteinen kaikkien muiden kalenterien kanssa. Se takaa, ettei käyttäjän tarvitse pitää kalenteria, jossa ei ole päiviä.</li>
+    <li><strong>Päivät ovat järjestyksessä.</strong> Aikaisempi päivä on ennen myöhempää päivää. Tämä on kalenterien perustavanlaatuisia saavutuksia, ja tässä tapauksessa se on saatavilla ilman lisämaksua.</li>
+    <li><strong>Sillä voi ilmaista päivämääriä.</strong> Kalenterin avulla päivälle voi antaa kalenterin mukaisen kuvauksen. Juuri tähän tarkoitukseen kalenterit tosin on tehty, mutta miksi jättää mainitsematta hyödyllinen ominaisuus, kun sellainen kerran on?</li>
+  </ul>
+  <p>Kaiken edellä mainitun saa samassa kalenterissa, kuten käy silloin, kun useampi ominaisuus kuuluu samaan kalenteriin.</p>
+</section>
+
+<section class="about-section" id="practical-consequences" data-toc-section data-toc-level="2">
+  <h2>Mitä tämä käytännössä tarkoittaa?</h2>
+  <p><strong>Painettu kalenteri kestää huonosti aikaa.</strong> Laskentapäivän vaihtaminen voi muuttaa vuosien, leikkeiden ja kuukausien rajoja. Tänään laskettu almanakka ei välttämättä enää huomenna pidä paikkaansa.</p>
+  <p><strong>Tapahtuma pysyy samana.</strong> Tapaaminen, syntymä tai historiallinen tapahtuma on kiinnitettävä tiettyyn pysyvään päivään tai hetkeen aikajanalla. Sen jälkeen tapahtumalle voidaan esittää pastafarinen päivämäärä laskentapäivän ja havaitsijan sijainnin mukaan. Päivämäärän vaihtaminen ei siirrä itse tapahtumaa ajassa.</p>
+  <p><strong>Pastafariseen syntymäpäivään ei päde sääntö ”kerran vuodessa”.</strong> Jokaisen ehdokaspäivän kohdalla lasketaan uudelleen sekä sen että alkuperäisen syntymäpäivän päivämäärä. Molempiin käytetään samaa laskentapäivää. Syntymäpäivää vietetään, jos leikkeen nimi ja päivän numero leikkeessä täsmäävät tai jos kuukauden nimi ja päivän numero kuukaudessa täsmäävät. Vuosilukua ei tarkisteta. <a href="./birthdays/">Lue lisää pastafarisista syntymäpäivistä ja niitä koskevan tutkimuksen tuloksista</a>.</p>
+  <p><strong>Koko päivän tapahtuma ei välttämättä kestä keskiyöstä keskiyöhön.</strong> Jos tapahtuma määritellään paikallisen pastafarisen päivän mukaan, sen rajat määräytyvät paikallisesti Venuksen mukaan. Jos tapahtuma viedään tavalliseen kalenteriin olettaen, että se kestää keskiyöstä keskiyöhön, sen merkitys voi muuttua.</p>
+</section>
+
+<section class="about-section" id="foundation-and-tablets" data-toc-section data-toc-level="2">
+  <h2>Perustamispäivä ja taulujen päivä</h2>
+  <p>Kalenterilla on kaksi tärkeää kiintopistettä.</p>
+  <dl>
+    <dt><strong>Perustamispäivä</strong></dt>
+    <dd>22. joulukuuta 41 222 eaa. ajassa taaksepäin jatketun gregoriaanisen kalenterin mukaan.</dd>
+    <dt><strong>Taulujen päivä</strong></dt>
+    <dd>15. kesäkuuta 763 eaa. ajassa taaksepäin jatketun juliaanisen kalenterin mukaan. Ajassa taaksepäin jatketun gregoriaanisen kalenterin mukaan sama päivä on 7. kesäkuuta 763 eaa.</dd>
+  </dl>
+  <p>Näiden päivien väli on 14 777 149 päivää. Perustamispäivä on laskennallinen kiintopiste. Se ei ole ”ajan ensimmäinen päivä”, vaan kalenteri ulottuu sitäkin kauemmas menneisyyteen.</p>
+  <p>Perimätiedossa taulujen päivä liittyy taulujen luovuttamiseen. Historiallisessa ajanlaskussa se samastetaan Bur-Sagalen aikana sattuneen auringonpimennyksen päivään. Molemmat kiintopisteet pysyvät samoina myös laskentapäivän vaihtuessa.</p>
+</section>
+
+<section class="about-section" id="calendar-math" data-toc-section data-toc-level="2">
+  <h2>Muutama yksinkertainen matemaattinen tosiasia</h2>
+  <p>Kuukausilla on 47 nimeä, ja kunkin kuukauden viimeinen mahdollinen päivä on päivä 123. Siksi muotoa ”kuukauden nimi + päivä kuukaudessa” olevia yhdistelmiä on <strong>5 781</strong>.</p>
+  <p>Vuodessa voi olla enintään 5 778 päivää, ja kukin päivä toteuttaa yhden tällaisen yhdistelmän. Siksi <strong>jokaisesta vuodesta puuttuu vähintään kolme mahdollista yhdistelmää</strong>. Pisimmässäkään vuodessa ei ole tarpeeksi päiviä niiden kaikkien toteuttamiseen.</p>
+  <p>Kun laskentapäivä ja vuosi tunnetaan, tietopari ”leikkeen nimi + päivä leikkeessä” viittaa enintään yhteen päivään kyseisenä vuonna. Sama pätee pariin ”kuukauden nimi + päivä kuukaudessa”. Täydellinen pastafarinen päivämäärä ja laskentapäivä yhdessä yksilöivät siis kysytyn päivän.</p>
+  <p>Jos laskentapäivä ei ole tiedossa, täydellinen pastafarinen päivämäärä ei yksinään välttämättä määrää yksikäsitteistä etäisyyttä aikajanalla. Sama viiden tiedon yhdistelmä voi esiintyä eri laskentatilanteissa.</p>
+</section>
+
+<section class="about-section" id="research" data-toc-section data-toc-level="2">
+  <h2>Mitä kalenterista on saatu selville laskennallisilla tutkimuksilla?</h2>
+  <p>Itse sääntöjen tarkistamisen lisäksi kalenterista on tehty laajoja laskennallisia tutkimuksia. Seuraavat tiedot ovat <strong>otokseen perustuvia empiirisiä havaintoja</strong>. Ne eivät kuulu kaanonin sääntöihin.</p>
+  <p>Syntymäpäivätutkimuksessa H1000 tarkasteltiin ennalta suunniteltua otosta, jossa oli 365 243 000 syntymäpäivän ja tarkastelupäivän muodostamaa paria. Tulokset esitellään <a href="./birthdays/">yleistajuisessa katsauksessa</a>. <a href="./birthdays/technical.html">Matemaattisessa liitteessä</a> selostetaan tarkemmin määritelmät, menetelmä, aineisto ja tulosten varmentamisen rajoitukset.</p>
+  <p>Vuosien rakenteesta koottiin kartasto 4 096 laskentapäivän perusteella. Siinä tarkasteltiin 86 016 vuoden rakennetta.</p>
+  <ul>
+    <li>Otoksessa vuoden keskipituus oli noin 4 275 päivää ja pituuden mediaani 4 343 päivää.</li>
+    <li>Vuodessa oli keskimäärin noin 7,27 leikettä.</li>
+    <li>Rakenteellisia kuukausia oli keskimäärin noin 41,1.</li>
+    <li>Kuukauteen kuului keskimäärin noin 104 päivää, mutta yleensä kuukausi ulottui lähes koko vuoden ajalle.</li>
+    <li>Saman kuukauden yhtenäisistä jaksoista 97,482 % kesti vain yhden päivän.</li>
+    <li>Mitattu todennäköisyys sille, että kaksi ajallisesti peräkkäistä päivää kuuluivat samaan kuukauteen, oli vain noin 2,998 %.</li>
+  </ul>
+  <p>Erillisessä tutkimuksessa selvitettiin ”vuosipäivien” toistumista. Tutkimuksessa laskettiin 4 096 päivälle päivämäärä käyttäen kutakin päivää omana laskentapäivänään. Toistumista tarkasteltiin aikajanan molempiin suuntiin.</p>
+  <ul>
+    <li>Yhdistelmä <strong>kuukauden nimi + päivä kuukaudessa</strong> toistui mediaanin perusteella jo yhden pastafarisen vuoden kuluttua. Osumista 77,56 % oli viereisessä vuodessa.</li>
+    <li>Yhdistelmän <strong>leikkeen nimi + päivä leikkeessä</strong> toistumista oli paljon vaikeampi ennustaa. Mediaani oli kolme pastafarista vuotta, mutta keskiarvoon vaikutti jakauman hyvin pitkä häntä.</li>
+    <li>Otoksessa oli ääritapaus, jossa ”Akkad 3063” toistui tulevaisuudessa ensimmäisen kerran vasta 51 954 pastafarisen vuoden päässä.</li>
+  </ul>
+  <p>Havainnot auttavat ymmärtämään, mikä kalenterille on tyypillistä. Ne eivät tee keskiarvosta sääntöä. Vaikka otoksen vuosilla oli tietty keskipituus, yksittäisen vuoden pituuden ei tarvitse olla lähelläkään sitä. Kaikissa 4 096 tapauksessa saatu tulos ei sekään vielä ole matemaattinen todistus siitä, että tulos pätee kaikilla mahdollisilla syötteillä.</p>
+</section>
+
+<section class="about-section" id="calculation" data-toc-section data-toc-level="2">
+  <h2>Miten kalenteri lasketaan?</h2>
+  <p>Päivämäärän taustalla on täsmällisesti määritelty diskreetti algoritmi. Se johtaa laskentapäivästä ja kysytystä päivästä joukon lukuja ja syöttää ne <strong>kastikkeeksi</strong> kutsuttuun sekoitusmekanismiin. Se muodostaa portit, valitsee vuoden ja leikkeiden rajat, valitsee nimet, muodostaa kuukaudet ja lopuksi punoo eri kuukausien päivät lomittain pitkin vuotta.</p>
+  <p>Yksityiskohtiin kuuluvat suuret luvut, pisarat, kulhot, sekoituskerrat, sinetit ja kombinatoriset valintamenetelmät. Ne ovat tärkeitä toteutuksen ja muodollisen todentamisen kannalta. Päivämäärän merkityksen ymmärtämiseen niitä ei tarvita, joten niihin ei tässä syvennytä.</p>
+  <p>Algoritmin rinnalla on käytössä nopea laskentamoottori nimeltä <strong>Pastafarian Calendar Seer</strong>. Seerin tehtävä on laskea nopeasti. Sillä ei ole valtaa määrätä, mikä on oikein, eikä se itse ole standardin mukainen toteutus algoritmin kaikista vaiheista. Jos Seerin tulos on ristiriidassa kaanonin edellyttämän tuloksen kanssa, virhe on Seerissä.</p>
+</section>
+
+<section class="about-section" id="about-the-monster" data-toc-section data-toc-level="2">
+  <h2>Tietoja Hirviöstä</h2>
+  <p><strong>Lentävä spagettihirviö</strong> on olento, joka loi maailman ja suurimman osan siitä, mitä maailmassa on. Sen ruumis koostuu nuudeleista ja lihapullista. Se osaa lentää, kulkea tavallisen aineen läpi ja pysyä näkymättömänä aina halutessaan.</p>
+  <p>Hirviö pystyy luomaan ainetta, eläviä olentoja, taivaankappaleita ja hyvin monimutkaisia mekanismeja. Tämä kyky ei velvoita sitä laatimaan kunnollista suunnitelmaa ennen työn aloittamista. Usein se aloittaa yhden asian, siirtyy toiseen, huomaa ensimmäisen kaipaavan korjausta ja päättää, korjaako sen. Joskus se jopa korjaa.</p>
+  <p>Tämä kuva kerros kerrokselta rakentuvasta luomakunnasta korjauksineen, poikkeuksineen ja voimaan jääneine sääntöineen on myös kalenterin kirjallinen tausta. Itse laskennassa ei improvisoida. Kun syötteet on annettu, algoritmi antaa yksikäsitteisen vastauksen.</p>
+  <p>Pastafarinen kertomus ulottuu paljon kalenteria laajemmalle. Siihen kuuluu muun muassa merirosvoja, hiilihydraatteja, rukouksia, ”Näkisin mieluiten, ettet” -ohjeita ja muita perinteitä.</p>
+  <p class="about-actions"><a class="guide-link" href="./monster/fi.html">Lue lisää Hirviöstä</a></p>
+</section>
+
+<section class="about-section" id="authority" data-toc-section data-toc-level="2">
+  <h2>Mikä kuuluu kaanoniin ja mikä on vain selitystä?</h2>
+  <p>Tämän sivun tehtävä on <strong>selittää kalenteria</strong>. Lauseesta ei tule uutta sääntöä pelkästään siksi, että se esiintyy tällä sivulla.</p>
+  <p>Kaanonin sisällön määräävät siihen kuuluvat tekstit ja niissä hyväksytyt säännöt. Mikään Käärön kaanoniin kuuluva laitos ei automaattisesti ole muita arvovaltaisempi, eikä ohjelmistototeutuksesta tule auktoriteettia pelkästään nopeuden tai yleisyyden perusteella.</p>
+  <p>Standardin mukainen toteutus suorittaa kaanonissa määritellyn algoritmin kaikkine vaiheineen. Laskennallinen tutkimus voi kuvata ilmiötä, löytää säännönmukaisuuden tai todistaa algoritmia koskevan lauseen. Erikseen mainitaan aina, kun kyse on otoksesta eikä todistetusta säännöstä.</p>
+</section>
+
+<section class="about-section" id="summary" data-toc-section data-toc-level="2">
+  <h2>Lyhyesti</h2>
+  <p>Pastafarinen kalenteri toimii vastoin intuitiota. Päivämäärä riippuu sekä päivästä, josta kysytään, että päivästä, josta käsin kysytään.</p>
+  <p>Vuosi 5000 rakentuu laskentapäivän ympärille. Leikkeet ovat yhtenäisiä jaksoja. Kuukaudet ovat päiväjoukkoja, jotka voivat lomittua toisiinsa. Kaanonin mukaisia viikkoja ei ole. Paikallinen päivä vaihtuu Venuksen mukaan, ei keskiyöllä.</p>
+  <p>Erikoisen rakenteen taustalla on täsmällinen algoritmi. Sen ympärille kietoutuu pastafarinen kertomus spagettihirviöstä, kerroksittain kasautuneesta luomakunnasta ja kohtuuttomasta määrästä hiilihydraatteja.</p>
+  <p>Kun laskentapäivä, kysytty päivä ja paikkatiedot on annettu, vastauksia on yksi.</p>
+</section>
