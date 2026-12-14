@@ -55,6 +55,7 @@ export function synchronizeCanonicalNameSummaries(article, locale) {
   for (const { summary, id, label } of changes) {
     summary.textContent = label;
     summary.dataset.canonicalNameId = id;
+    summary.translate = false;
     summary.lang = locale.code;
     summary.dir = locale.dir;
   }

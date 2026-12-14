@@ -17,6 +17,13 @@ const PACKAGE_BUDGET = Object.freeze({
   fileCount: 300,
 });
 const INTENTIONAL_PACKAGE_EXCLUSIONS = Object.freeze([
+  // Browser QA requires the full website checkout and is run in CI.
+  "scripts/run-i18n-support-smoke.mjs",
+  "scripts/run-i18n-lazy-loading-smoke.mjs",
+  "scripts/run-i18n-browser-audit.mjs",
+  "scripts/run-about-translations-smoke.mjs",
+  "scripts/serve-i18n-docs.mjs",
+  "scripts/run-pwa-offline-smoke.mjs",
   "src/ABSTRACT.txt",
   "types/soak-fast-engine.mjs",
 ]);

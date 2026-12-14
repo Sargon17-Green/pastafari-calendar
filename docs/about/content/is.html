@@ -1,0 +1,569 @@
+<div class="about-section about-lead" id="about-calendar">
+  <p><strong>Pastafaríska dagatalið</strong> er vísvitandi óvenjulegt að gerð og virkni þess liggur ekki í augum uppi. Dagsetning ræðst bæði af því hvaða degi á að lýsa og því hvaða dagur er lagður til grundvallar útreikningnum.</p>
+  <p>Í dagatalinu eru ár, kótelettur og mánuðir. Árin eru þó mislöng, kótelettur og mánuðir skipta árinu upp á tvo ólíka vegu, mánuðir geta horfið og birst aftur á árinu og engar vikur eru skilgreindar í hinu viðtekna regluverki.</p>
+  <p>Hér er útskýrt hvers konar dagatal þetta er, hvernig lesa á dagsetningu og hvað þessi uppbygging þýðir í reynd. Í tækniskjölunum er gerð grein fyrir stærðfræðinni og dulrituninni að baki útfærslunni. Það þarf þó ekki að kunna skil á þeim til að skilja dagatalið.</p>
+</div>
+
+<section class="about-section" id="date-parts" data-toc-section data-toc-level="2">
+  <h2>Hvernig lítur pastafarísk dagsetning út?</h2>
+  <p>Í pastafarískri dagsetningu eru nákvæmlega fimm liðir.</p>
+  <ol>
+    <li><strong>Ár frá sköpun heimsins</strong></li>
+    <li><strong>Nafn kótelettunnar</strong></li>
+    <li><strong>Númer dagsins í kótelettunni</strong></li>
+    <li><strong>Nafn mánaðarins</strong></li>
+    <li><strong>Númer dagsins í mánuðinum</strong></li>
+  </ol>
+  <p>Full dagsetning segir því til um á hvaða ári dagurinn er, hvaða kótelettu hann tilheyrir og hvar í henni hann er, hvaða mánuði hann tilheyrir og hversu oft sá mánuður hefur birst á árinu að þessum degi meðtöldum.</p>
+  <p>Reiknidagurinn, staðsetning áhorfandans og önnur tæknileg atriði geta verið nauðsynleg til að <em>reikna út</em> dagsetninguna. Þau verða samt ekki sjötti, sjöundi eða áttundi liður dagsetningarinnar sjálfrar.</p>
+  <p>Framsetningin breytir heldur engu um fjölda liðanna. Ef vefurinn birtir upplýsingarnar fimm í þremur línum eru þær enn fimm talsins. Línuskipti eru hluti af umbroti textans. Við þau fæðist enginn nýr reitur í dagatalinu.</p>
+</section>
+
+<section class="about-section" id="working-day" data-toc-section data-toc-level="2">
+  <h2>Hvers vegna getur sami dagurinn fengið aðra dagsetningu?</h2>
+  <p>Tveir dagar koma við sögu í hverjum útreikningi.</p>
+  <ul>
+    <li><strong>Reiknidagurinn</strong> er dagurinn sem útreikningurinn miðast við.</li>
+    <li><strong>Dagurinn sem spurt er um</strong> er sá dagur sem við viljum vita dagsetninguna á.</li>
+  </ul>
+  <p>Ef við táknum reiknidaginn með <code>c</code> og daginn sem spurt er um með <code>t</code> er dagsetningin <code>F(c,t)</code> en ekki <code>F(t)</code>.</p>
+  <p>Þess vegna getur einn og sami dagurinn á tímaásnum fengið aðra pastafaríska dagsetningu þegar skipt er um reiknidag. Dagurinn sjálfur færist ekki úr stað. Aðeins pastafaríska lýsingin á honum breytist.</p>
+  <p>Þegar <code>c=t</code> er dagurinn alltaf á árinu <strong>5000</strong>. Árið 5000 er ekki fast tímabil í sögunni. Það er byggt upp að nýju í hvert sinn út frá reiknideginum og því geta fleiri dagar í kringum hann tilheyrt því.</p>
+  <p>Sé tiltekinn dagur til dæmis bæði reiknidagurinn og dagurinn sem spurt er um er hann á árinu 5000. Ef við reiknum aftur á morgun og látum morgundaginn vera nýja reiknidaginn er morgundagurinn líka á árinu 5000. Hér er ekki um að ræða tvær mótsagnakenndar fullyrðingar um sama „sögulega árið“. Nýtt grunnár er valið í hverjum útreikningi.</p>
+  <p>Frá reiknideginum séð liggja ár með hærri ártölu en 5000 í framtíðinni og ár með lægri ártölu en 5000 í fortíðinni. Einnig er til ár 0 og ef lengra er farið aftur í tímann taka við ár með neikvæðum ártölum.</p>
+</section>
+
+<section class="about-section" id="year-structure" data-toc-section data-toc-level="2">
+  <h2>Hvernig er ári háttað?</h2>
+  <p>Pastafarískt ár getur verið frá <strong>252</strong> upp í <strong>5.778</strong> daga langt. Bæði endamörkin eru meðtalin. Bæði 252 daga ár og 5.778 daga ár eru gild. Samkvæmt gildandi regluverki má ár hvorki vera 251 né 5.779 dagar.</p>
+  <p>Þessi mörk eru hluti af dagatalinu. Árið gerir enga tilraun til að laga sig að sólarári, tunglári, árstíð, skólaári eða þolinmæði þess sem bíður eftir næstu áramótum.</p>
+  <p>Hverju ári er skipt upp á tvo ólíka vegu.</p>
+  <ul>
+    <li><strong>6–17 kótelettur</strong>. Hver kóteletta er samfellt tímabil sem nær yfir að minnsta kosti 42 daga.</li>
+    <li><strong>3–47 mánuðir í ársskipaninni</strong>. Hverjum mánuði tilheyra 4–123 dagar. Þeir þurfa þó ekki að vera samliggjandi.</li>
+  </ul>
+  <p>Engin vikuskipting er í viðteknu regluverki dagatalsins. Raðirnar og dálkarnir á vefnum eru eingöngu til að raða efninu upp. Þótt tveir dagar birtist hlið við hlið tilheyra þeir ekki þar með sömu „pastafarísku vikunni“.</p>
+</section>
+
+<section class="about-section" id="woven-months" data-toc-section data-toc-level="2">
+  <h2>Hvað merkir það að mánuðir séu samtvinnaðir?</h2>
+  <p>Dagar kótelettu mynda samfellda röð. Ef í dag er 250. dagur kótelettunnar og morgundagurinn tilheyrir sömu kótelettu verður hann 251. dagur hennar.</p>
+  <p>Öðru máli gegnir um mánuði. Á 18. degi tiltekins mánaðar <strong>birtist sá mánuður í 18. sinn á árinu</strong>. Það þarf ekki að gerast daginn eftir 17. dag mánaðarins.</p>
+  <blockquote>
+    <p>Mánuður A – dagur 14<br> Mánuður B – dagur 9<br> Mánuður A – dagur 15</p>
+  </blockquote>
+  <p>Mánuður getur því náð yfir stóran hluta árs, legið þvert á nokkrar kótelettur og fléttast saman við aðra mánuði. Á sama hátt geta dagar úr mörgum mánuðum verið í einni kótelettu.</p>
+  <p>Lengd mánaðar er heildarfjöldi daga sem tilheyra honum. Hún fæst ekki með því að telja dagana sem líða frá því að mánuðurinn birtist fyrst þar til hann birtist síðast. Þannig getur 104 daga mánuður teygt sig yfir þúsundir daga á tímaásnum.</p>
+  <aside class="about-note">
+    <h3>Af hverju kemur dagur 15 á eftir degi 14?</h3>
+    <p>Af því að 15 er næsta heiltala á eftir 14. Það breytir engu um reikninginn þótt dagur úr öðrum mánuði hafi skotist inn á milli. Fyrri mánuðurinn hafði þegar birst 14 sinnum. Næst birtist hann í 15. sinn og því er númer dagsins 15.</p>
+    <p>Ef fjórir dagar úr öðrum mánuðum koma á eftir 15. degi sama mánaðar verður næsti dagur upphaflega mánaðarins eftir sem áður 16. dagur hans. Dagarnir fjórir þar á milli teljast með í tímaröð dagatalsins. Þeir tilheyra hins vegar ekki þessum mánuði og hækka því ekki dagateljarann <em>hans</em>. Einmitt þess vegna eru „næsti dagur mánaðarins“ og „morgundagurinn“ tvö ólík hugtök.</p>
+  </aside>
+  <p>Af þessu leiðir líka að mánaðamótin eru ekki endilega á næsta leiti. Þótt kominn sé dagur 119 af 120 getur enn verið langt í 120. dag mánaðarins.</p>
+</section>
+
+<section class="about-section" id="canonical-names" data-toc-section data-toc-level="2">
+  <h2>Nöfn kótelettna og mánaða</h2>
+  <p>Í dagatalinu eru <strong>17 nöfn á kótelettum</strong> og <strong>47 nöfn á mánuðum</strong>. Ekkert nafn er notað tvisvar í sama flokki á sama ári. Ekki þurfa öll nöfnin að koma fyrir á hverju ári. Stundum er aðeins hluti nafnaskrárinnar notaður.</p>
+  <p>Í listunum sjást fyrst aðeins nöfnin. Smelltu á nafn eða opnunartáknið við hlið þess til að sjá nákvæma merkingu þess og viðeigandi athugasemdir úr regluverkinu. Nafnið er ekki dulmál um lengd einingarinnar og spáir engu um það sem mun gerast á tímabilinu.</p>
+
+  <h3>Kóteletturnar 17</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Brons</summary>
+        <p>Brons er málmblanda sem er aðallega gerð úr kopar og tini. Hér er átt við efnið sjálft en ekki eingöngu litinn.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Refur</summary>
+        <p>Refur er spendýr af hundaætt. Nafnið vísar ekki til neinnar tiltekinnar refategundar.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nýra</summary>
+        <p>Nýra er líffæri sem síar blóðið og á þátt í að stjórna vökva- og saltjafnvægi líkamans.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lagash</summary>
+        <p>Lagash var fornt borgríki Súmera í sunnanverðri Mesópótamíu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Hugsun</summary>
+        <p>Hugsun, það er að segja inntak hugsunar eða það að hugsa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Fjórir níundu hlutar</summary>
+        <p>Brotið 4/9, fjórir af níu jafnstórum hlutum. Orðasambandið í heild er eitt nafn. Grunngildi þess er nákvæmlega 4/9. Þegar eingöngu er litið til merkingar nafnsins má þó einnig nota tölugildi x sem uppfyllir skilyrðið <code>|x − 4/9| ≤ e/103</code>, að mörkunum meðtöldum. Stæðið <code>e/103</code> er varðveitt óbreytt og í stað þess má ekki setja nálgun í tugabroti. Þessi heimild hefur engin áhrif á teljara, vísa, auðkenni eða nokkurn útreikning í dagatalinu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Palgurash</summary>
+        <p>Uppspunnin röð atkvæða. Hún hefur enga frekari orðabókarmerkingu sem þarf að ráða í. Hún er nafnið sjálft.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Papýrusreyr</summary>
+        <p>Papýrusreyr er jurtin sem papýrus var unninn úr til forna.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Þyrping</summary>
+        <p>Þéttur hópur eða knippi af hlutum. Hebreska orðið er einkum tengt vínberjaklösum.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sporðdreki</summary>
+        <p>Sporðdreki er liðdýr af flokki áttfætlna með gripklær og sting á sporðinum.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Aska</summary>
+        <p>Duftkenndar leifar að bruna loknum.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Hveiti</summary>
+        <p>Hveiti er kornjurt og úr kornum hennar er meðal annars unnið mjöl.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Fljót</summary>
+        <p>Tiltölulega stórt náttúrulegt vatnsfall sem rennur í farvegi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Hlátur</summary>
+        <p>Viðbrögð sem birtast í hljóðum og líkamshreyfingum og tengjast yfirleitt skemmtun, gleði eða kímni.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Akkad</summary>
+        <p>Akkad var forn borg í Mesópótamíu sem bæði Akkadveldið og héraðið voru nefnd eftir. Ekki hefur enn tekist að staðsetja borgina nákvæmlega með vissu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Horn</summary>
+        <p>Hart útskot sem vex á höfði sumra dýra. Hér hefur hebreska orðið ekki merkinguna ljósgeisli.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tóma krukkan</summary>
+        <p>Krukka sem ekkert er í. Orðið „tóm“ lýsir því sem er inni í krukkunni, það er að segja engu. Það afnemur ekki tilvist krukkunnar. Tóm krukka getur verið heil og haft hliðar, botn og op. Það er einfaldlega ekki búið að fylla hana af vatni, víni, olíu eða öðru efni. Nafnið merkir heldur ekki að kótelettan sé tóm af dögum. Í kótelettunni „Tóma krukkan“ eru dagar eins og í hverri annarri kótelettu. Aðeins krukkan í nafninu er tóm.</p>
+      </details>
+    </li>
+  </ul>
+
+  <h3>Mánuðirnir 47</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Leir</summary>
+        <p>Fínkorna jarðefni sem verður mótanlegt þegar það blotnar og harðnar við þurrkun eða brennslu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Granatepli</summary>
+        <p>Ávöxtur granateplatrésins. Hann er hnöttóttur, með hörðu hýði og mörgum safaríkum fræjum.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Olnbogi</summary>
+        <p>Liðurinn milli upphandleggs og framhandleggs.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Öfund</summary>
+        <p>Hryggð eða vanlíðan vegna forskots, afreka eða annarra gæða sem einhver annar nýtur. Stundum fylgir þessu ósk um að eignast þau sjálfur.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Eridu</summary>
+        <p>Eridu var forn borg Súmera í sunnanverðri Mesópótamíu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tannkrem</summary>
+        <p>Krem sem er notað til að þrífa tennur við tannburstun. Nafnið á við kremið sjálft en hvorki tannburstann né burstunina.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Þrír fimmtu hlutar</summary>
+        <p>Brotið 3/5, þrír af fimm jafnstórum hlutum. Orðasambandið í heild er eitt nafn. Grunngildi þess er nákvæmlega 3/5. Þegar eingöngu er litið til merkingar nafnsins má þó einnig nota tölugildi x sem uppfyllir skilyrðið <code>|x − 3/5| ≤ 1/367</code>, að mörkunum meðtöldum. Mörkin eru nákvæm og ekki má nota nálgun í tugabroti í stað þeirra. Þessi heimild hefur engin áhrif á teljara, vísa, auðkenni eða nokkurn útreikning í dagatalinu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Karshumav</summary>
+        <p>Uppspunnin röð atkvæða. Hún hefur enga dulda orðabókarmerkingu. Hún er nafnið sjálft.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Hlébarði</summary>
+        <p>Blettóttur hlébarði. Ekki er átt við tígrisdýr.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tin</summary>
+        <p>Frumefnið tin.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Þoka</summary>
+        <p>Mergð örsmárra vatnsdropa í loftinu nærri jörðu. Ekki er átt við reyk.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Reykelsi</summary>
+        <p>Ilmandi trjákvoða sem unnin er úr trjám af sömu ætt og reykelsistré og notuð í ilmefni og reykelsi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Snælda</summary>
+        <p>Áhald sem notað er til að spinna þráð úr trefjum.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Rifbein</summary>
+        <p>Eitt af beinunum í brjóstkassanum.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Jóhannesarbrauð</summary>
+        <p>Jóhannesarbrauðstré eða aldin þess.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Uruk</summary>
+        <p>Uruk var forn borg Súmera í Mesópótamíu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Skömm</summary>
+        <p>Vanlíðan eða sársauki sem maður finnur til þegar maður telur sig hafa einhvern galla, hafa mistekist eitthvað eða hafa hegðað sér vandræðalega.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Úlfaldi</summary>
+        <p>Úlfaldinn er spendýr sem er aðlagað lífi á þurrkasvæðum.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kopar</summary>
+        <p>Frumefnið kopar.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Brunnur</summary>
+        <p>Hola eða stokkur grafinn niður að vatnsbóli neðanjarðar til að hægt sé að ausa upp vatni.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Eggjarauða</summary>
+        <p>Guli hluti fuglseggs.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Stjarna</summary>
+        <p>Himintungl á borð við sólina sem geislar frá sér orku vegna eðlisfræðilegra ferla í iðrum þess.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Hunang</summary>
+        <p>Sætt efni sem býflugur framleiða úr blómasafa eða seyti plantna.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Milta</summary>
+        <p>Líffærið milta, sem meðal annars gegnir hlutverki í ónæmiskerfinu og síar blóðið. Auk venjulegrar merkingar hefur nafninu vísvitandi verið gefin rýmri merking í regluverkinu. Hún á sér enga líffræðilega, orðsögulega eða menningarlega tengingu við miltað og slíka tengingu má ekki skálda. Nafnið nær líka yfir mjólk úr kvendýri úlfalda með einn kryppuhnúð, ef mjólkin tengist fyrsta afkvæmi þess sem fæðist lifandi. Mjólka þarf eftir venjulegt sýndarsólarlag en áður en rúmfræðileg hæð miðju sólar nær <code>−6°</code> og áður en afkvæmið hefur staðið á eigin fótum óstutt. Fyrri meðgöngur sem enduðu með fósturláti eða andvana fæðingu útiloka ekki að skilyrðinu sé fullnægt. Deyi afkvæmið áður en það hefur staðið óstutt lokar það eitt ekki fyrir þann möguleika. Ílátið á að vera úr keramiki með rauðum glerungi og rúma 180–220 ml, að báðum mörkum meðtöldum. Ekki þarf að mjólka beint úr júgrinu í ílátið. Tölulega viðmiðið er rúmtak ílátsins, óháð því hve mikil mjólk safnaðist í raun. Í regluverkinu er vísvitandi látið liggja milli hluta hvort upphafs- og lokaandartak tímabilsins séu sjálf meðtalin.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kalksteinn</summary>
+        <p>Setberg sem er að mestu úr kalsíumkarbónati.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Gleði</summary>
+        <p>Jákvæð tilfinning hamingju, ánægju eða kátínu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Fíkja</summary>
+        <p>Aldin fíkjutrés eða tréð sjálft.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Níníve</summary>
+        <p>Níníve var forn borg Assýringa á bakka Tígris, gegnt þeirri borg sem nú heitir Mósúl.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Froskur</summary>
+        <p>Skottlaust froskdýr af þeim hópi sem froskar og körtur tilheyra.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bik</summary>
+        <p>Dökkt, seigt efni sem meðal annars er notað til þéttingar. Átt er við þykkt tjörukennt efni. Nafnið er ekki samheiti yfir allar gerðir malbiks.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lampi</summary>
+        <p>Ljósfæri. Það þarf ekki endilega að vera vaxkerti með kveik.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lokaða hurðin</summary>
+        <p>Hurð sem er lokuð. Lokuð hurð er enn hurð. Hún verður ekki að vegg, hverfur ekki og þarf ekki að vera læst. „Lokuð“ merkir að hurðin lokar um þessar mundir fyrir það op sem henni er ætlað að opna. „Læst“ er viðbótarfullyrðing sem felst ekki í nafninu. Hurð sem hefur verið lokað án þess að lykli sé snúið hæfir því nafninu „Lokaða hurðin“ prýðilega.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sesam</summary>
+        <p>Sesamjurtin eða fræ hennar. Úr fræjunum er meðal annars unnin sesamolía.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Hnakki</summary>
+        <p>Aftanverður hálsinn.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Silfur</summary>
+        <p>Frumefnið silfur. Hér er ekki átt við peninga sem greiðslumiðil, en hebreska orðið getur líka haft þá merkingu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Susa</summary>
+        <p>Susa, hin forna borg í Elam og Persíu. Hér vísar hebreska nafnið ekki til liljunnar.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Stormur</summary>
+        <p>Óveður, yfirleitt með hvössum vindi og stundum úrkomu, eldingum eða öðrum fylgifiskum.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Asni</summary>
+        <p>Húsdýrið asni, sem er spendýr.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Mjöl</summary>
+        <p>Duft sem fæst við mölun korns eða sambærilegra plöntuefna. Í venjulegu samhengi er átt við kornmjöl.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Eftirsjá</summary>
+        <p>Sorg eða eftirsjá vegna fyrri gjörða, ákvarðana eða afleiðinga þeirra.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Babýlon</summary>
+        <p>Babýlon, forn borg í Mesópótamíu við Efrat. Hér er orðið staðarnafn.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tunga</summary>
+        <p>Vöðvaríka líffærið í munninum. Hér er ekki átt við tungu í merkingunni tungumál.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lín</summary>
+        <p>Línjurtin og trefjar hennar, sem meðal annars eru notaðar til að framleiða vefnað.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Salt</summary>
+        <p>Salta efnið sem meðal annars er notað í mat, í daglegu tali einkum natríumklóríð. Ekki er átt við sjómann, mann í áhöfn skips, þótt orðin tvö megi rita með sömu bókstöfum á hebresku.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pera</summary>
+        <p>Aldin perutrésins.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bogi</summary>
+        <p>Bogi eins og sá sem notaður er í bogfimi. Hebreska orðið merkir hér ekki regnboga.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sandur</summary>
+        <p>Kornótt efni úr smáum berg- og steindabrotum. Hér merkir hebreska orðið hvorki andstæðu þess sem heilagt er né hversdag.</p>
+      </details>
+    </li>
+  </ul>
+
+  <p>Á öðrum tungumálum má nota aðrar viðurkenndar myndir sama nafns. Með þýðingu eða umritun verður ekki til ný kóteletta eða nýr mánuður. Sama mállega einingin birtist einfaldlega í annarri mynd. Viðurkenndar myndir fara eftir hinu viðtekna regluverki og þeim málreglum sem þar hafa verið samþykktar.</p>
+</section>
+
+<section class="about-section" id="day-boundary" data-toc-section data-toc-level="2">
+  <h2>Hvenær verða dagaskil?</h2>
+  <p>Staðbundin pastafarísk dagaskil verða ekki á miðnætti. Þau miðast við <strong>neðri hábaugsgöngu miðju Venusar á athugunarstað</strong>. Það er augnablikið þegar miðja Venusar fer yfir hábaug athugunarstaðarins þeim megin sem er undir sjóndeildarhringnum.</p>
+  <p>Þess vegna skiptir staðsetning áhorfandans máli. Hjá tveimur manneskjum á sitt hvorum stað geta verið tveir ólíkir staðbundnir pastafarískir dagar á nákvæmlega sama augnabliki. Fari maður til annarrar borgar miðast dagaskilin ekki áfram við fyrri borgina.</p>
+  <p>Dagaskilin ráðast af útreikningum á braut Venusar óháð því hvort áhorfandinn sér hana í raun. Hvorki ský né veggir stöðva för Venusar og hún stöðvast ekki heldur við það að vera undir sjóndeildarhringnum.</p>
+  <p>Strjála reikniritið sem dagatalið byggist á er nákvæmlega skilgreint. Sömu inntaksgildi gefa alltaf sömu niðurstöðu þegar sömu reglum er beitt. Til að ákvarða hvaða pastafaríska degi tiltekið augnablik tilheyrir er hins vegar notað það stjarnfræðilega líkan sem nú er í hugbúnaðinum. Tölulegar forsendur stjarnfræðilegu útreikninganna hafa enn ekki verið festar í endanlega mynd í regluverkinu.</p>
+</section>
+
+<section class="about-section" id="advantages" data-toc-section data-toc-level="2">
+  <h2>Helstu kostir dagatalsins</h2>
+  <ul>
+    <li><strong>Hægt er að reikna dagsetningu aftur og aftur.</strong> Sami dagurinn í fortíðinni getur fengið aðra pastafaríska dagsetningu á morgun af því að reiknidagurinn hefur líka færst fram. Enginn þarf að sætta sig við gamla dagsetningu sem nýtist lengi.</li>
+    <li><strong>Rúmgóð ár.</strong> Ár getur orðið allt að 5.778 daga langt. Sá sem bíður eftir næsta ári getur því átt von á mun lengri bið en gengur og gerist.</li>
+    <li><strong>Mánuðir sem krefjast athygli.</strong> Þótt vitað sé að í dag sé 119. dagur mánaðarins er ekki þar með sagt að 120. dagurinn verði á morgun, í næstu viku eða einu sinni á næstunni. Reikna þarf út hvenær hann verður.</li>
+    <li><strong>Næmi fyrir staðháttum.</strong> Sama augnablikið getur tilheyrt ólíkum pastafarískum dögum eftir því hvar maður er staddur. Ferð til annarrar borgar bætir því einu atriði á listann yfir það sem hafa ber í huga þegar tímasetningar eru samræmdar.</li>
+    <li><strong>Prentuð dagatöl fá ekki að sofna á verðinum.</strong> Þegar reiknidagurinn breytist er ekki lengur víst að fyrirfram útbúið dagatal sýni rétta niðurstöðu. Því er engin hætta á að nokkur láti sér nægja sama pappírsblaðið árum saman.</li>
+    <li><strong>Gagnleg nýting reikniafls.</strong> Dagatalið lætur sér ekki nægja einfalda töflu sem hægt er að skilja í fljótu bragði. Það gefur tölvunni tækifæri til að reikna í alvöru í hvert sinn sem óskað er eftir svari.</li>
+    <li><strong>Í því eru dagar.</strong> Dagatalið fjallar um daga. Þennan eiginleika á það sameiginlegan með öllum öðrum dagatölum og hann tryggir að notandinn þurfi ekki að halda dagatal sem engir dagar eru í.</li>
+    <li><strong>Dagarnir birtast í réttri röð.</strong> Fyrri dagur er á undan síðari degi. Þetta er eitt af grundvallarafrekum dagatala og í þessu tilviki fylgir það með án aukagjalds.</li>
+    <li><strong>Hægt er að nota það til að tilgreina dagsetningar.</strong> Með dagatalinu má gefa degi lýsingu samkvæmt tímatali. Að vísu er þetta nákvæmlega það sem dagatölum er ætlað að gera, en hvers vegna ætti að láta hjá líða að nefna gagnlegan eiginleika þegar hann er fyrir hendi?</li>
+  </ul>
+  <p>Allt þetta fæst saman í einu og sama dagatalinu, eins og gerist þegar nokkrir eiginleikar tilheyra sama dagatalinu.</p>
+</section>
+
+<section class="about-section" id="practical-consequences" data-toc-section data-toc-level="2">
+  <h2>Hvað þýðir þetta í reynd?</h2>
+  <p><strong>Prentað dagatal eldist illa.</strong> Þegar skipt er um reiknidag geta mörk ára, kótelettna og mánaða breyst. Almanak sem reiknað er út í dag er ekki endilega rétta almanakið á morgun.</p>
+  <p><strong>Atburður er áfram sami atburðurinn.</strong> Fund, fæðingu eða sögulegan atburð þarf að festa við ákveðinn dag eða tiltekið augnablik á tímaásnum. Síðan má sýna pastafaríska dagsetningu atburðarins miðað við reiknidaginn og staðsetningu áhorfandans. Breytt dagsetning færir atburðinn ekki til í tíma.</p>
+  <p><strong>Reglan „einu sinni á ári“ gildir ekki um pastafarískan afmælisdag.</strong> Fyrir hvern dag sem kemur til greina eru dagsetning hans og dagsetning upphaflega fæðingardagsins reiknaðar upp á nýtt miðað við sama reiknidag. Afmæli er þegar nafn kótelettunnar og númer dagsins í henni fara saman eða þegar nafn mánaðarins og númer dagsins í honum fara saman. Ártalan er ekki borin saman. <a href="./birthdays/">Skýringar og niðurstöður rannsókna á pastafarískum afmælisdögum</a>.</p>
+  <p><strong>Heilsdagsatburður stendur ekki endilega frá miðnætti til miðnættis.</strong> Sé atburðurinn skilgreindur út frá staðbundnum pastafarískum degi miðast mörk hans við neðri hábaugsgöngu Venusar á viðkomandi stað. Ef hann er fluttur gagnrýnislaust yfir í venjulegt dagatal sem atburður frá miðnætti til miðnættis getur merking hans breyst.</p>
+</section>
+
+<section class="about-section" id="foundation-and-tablets" data-toc-section data-toc-level="2">
+  <h2>Stofndagurinn og dagur taflnanna</h2>
+  <p>Í dagatalinu eru tveir mikilvægir fastir viðmiðunardagar.</p>
+  <dl>
+    <dt><strong>Stofndagur</strong></dt>
+    <dd>22. desember 41.222 f.Kr. samkvæmt gregoríska tímatalinu framlengdu aftur í tímann.</dd>
+    <dt><strong>Dagur taflnanna</strong></dt>
+    <dd>15. júní 763 f.Kr. samkvæmt júlíanska tímatalinu framlengdu aftur í tímann. Það er 7. júní 763 f.Kr. samkvæmt gregoríska tímatalinu framlengdu á sama hátt.</dd>
+  </dl>
+  <p>Milli þessara daga eru 14.777.149 dagar. Stofndagurinn er viðmið í útreikningum. Hann er ekki „fyrsti dagur tímans“ og dagatalið nær líka til daga á undan honum.</p>
+  <p>Samkvæmt arfsögn tengist dagur taflnanna afhendingu þeirra. Í sögulegu tímatali er hann talinn sami dagur og sólmyrkvinn á dögum Bur-Sagale. Báðir viðmiðunardagarnir standa óhaggaðir þótt skipt sé um reiknidag.</p>
+</section>
+
+<section class="about-section" id="calendar-math" data-toc-section data-toc-level="2">
+  <h2>Nokkrar einfaldar stærðfræðilegar staðreyndir</h2>
+  <p>Nöfn mánaðanna eru 47 og enginn mánuður kemst lengra en að degi 123. Því eru til <strong>5.781</strong> mögulegar samsetningar af gerðinni „nafn mánaðar + númer dags í mánuði“.</p>
+  <p>Í ári geta verið í mesta lagi 5.778 dagar og hver dagur svarar til einnar slíkrar samsetningar. Því <strong>vantar í hvert ár að minnsta kosti þrjár af mögulegu samsetningunum</strong>. Jafnvel í lengsta árinu eru dagarnir ekki nógu margir til að allar komi fyrir.</p>
+  <p>Þegar reiknidagurinn og árið eru þekkt vísar parið „nafn kótelettu + númer dags í kótelettu“ í mesta lagi á einn dag innan þess árs. Sama gildir um parið „nafn mánaðar + númer dags í mánuði“. Full pastafarísk dagsetning ásamt reiknideginum tilgreinir því ótvírætt daginn sem spurt er um.</p>
+  <p>Sé reiknidagurinn hins vegar óþekktur ákvarðar full pastafarísk dagsetning ekki endilega ein og sér eina tiltekna fjarlægð á tímaásnum. Sömu fimm liðirnir geta komið fyrir við ólíkar forsendur útreiknings.</p>
+</section>
+
+<section class="about-section" id="research" data-toc-section data-toc-level="2">
+  <h2>Hvað hefur komið í ljós í tölvurannsóknum á dagatalinu?</h2>
+  <p>Auk þess sem reglurnar sjálfar hafa verið prófaðar hafa farið fram umfangsmiklar tölvurannsóknir á dagatalinu. Hér á eftir fara <strong>niðurstöður mælinga á úrtaki</strong>. Þær hafa ekki gildi formlegra reglna í dagatalinu.</p>
+  <p>Í afmælisrannsókninni H1000 voru skoðuð 365.243.000 pör fæðingardags og samanburðardags í fyrirfram skipulögðu úrtaki. Niðurstöðurnar eru kynntar í <a href="./birthdays/">skýringum fyrir almenning</a> og í <a href="./birthdays/technical.html">stærðfræðilega viðaukanum</a> er fjallað ítarlega um skilgreiningar, aðferð, gögn og takmarkanir á sannprófun.</p>
+  <p>Í kortasafni um byggingu dagatalsins, sem unnið var út frá 4.096 reiknidögum, var skipan 86.016 ára rannsökuð.</p>
+  <ul>
+    <li>Meðallengd árs í úrtakinu var um 4.275 dagar og miðgildið 4.343 dagar.</li>
+    <li>Að meðaltali voru um 7,27 kótelettur á ári.</li>
+    <li>Meðalfjöldi mánaða í ársskipaninni var um 41,1.</li>
+    <li>Hverjum mánuði tilheyrðu að meðaltali um 104 dagar en hann teygði sig yfirleitt yfir næstum allt árið.</li>
+    <li>Af samfelldum tímabilum innan sama mánaðar voru 97,482% aðeins einn dagur að lengd.</li>
+    <li>Mældar líkur á því að tveir samliggjandi dagar á tímaásnum tilheyrðu sama mánuði voru aðeins um 2,998%.</li>
+  </ul>
+  <p>Í sérstakri rannsókn á endurtekningu „ársdaga“ voru skoðaðar 4.096 dagsetningar í báðar áttir á tímaásnum. Hver dagsetning var reiknuð út með daginn sjálfan sem reiknidag.</p>
+  <ul>
+    <li>Miðgildi þess tíma sem leið þar til samsetningin <strong>nafn mánaðar + númer dags í mánuði</strong> endurtók sig var aðeins eitt pastafarískt ár. Í 77,56% tilvika var samsvörunin í næsta ári á undan eða eftir.</li>
+    <li>Miklu erfiðara var að sjá fyrir hvenær samsetningin <strong>nafn kótelettu + númer dags í kótelettu</strong> endurtæki sig. Miðgildið var þrjú pastafarísk ár en afar langur hali dreifingarinnar hafði áhrif á meðaltalið.</li>
+    <li>Í einu öfgatilviki í úrtakinu var fyrsta endurtekningin á „Akkad 3063“ í 51.954 pastafarískra ára fjarlægð í framtíðinni.</li>
+  </ul>
+  <p>Þessar niðurstöður hjálpa okkur að skilja hvernig dagatalið hegðar sér yfirleitt. Þær gera meðaltal ekki að reglu. Þótt meðallengd árs í úrtakinu hafi verið tiltekin tala þarf lengd eins ákveðins árs ekki að vera nálægt meðaltalinu. Niðurstaða sem fékkst í öllum 4.096 tilvikunum er heldur ekki ein og sér stærðfræðileg sönnun fyrir því að hún gildi fyrir öll möguleg inntaksgildi.</p>
+</section>
+
+<section class="about-section" id="calculation" data-toc-section data-toc-level="2">
+  <h2>Hvernig er dagatalið reiknað út?</h2>
+  <p>Að baki dagsetningunni er nákvæmlega skilgreint strjált reiknirit. Það leiðir röð talna af reiknideginum og deginum sem spurt er um og sendir þær í gegnum blöndunarkerfi sem nefnist <strong>sósan</strong>. Síðan myndar það hlið, velur mörk ársins og kótelettnanna, velur nöfn, býr til mánuði og fléttar loks daga mánaðanna saman yfir árið.</p>
+  <p>Í smáatriðunum koma við sögu stórar tölur, dropar, skálar, hræringar, innsigli og valaðferðir úr fléttufræði. Þau skipta máli við útfærslu og formlega sannprófun en eru óþörf til að skilja merkingu dagsetningarinnar. Því er ekki farið nánar út í þau hér.</p>
+  <p>Auk reikniritsins er til hraðvirkt reiknikerfi sem kallast <strong>Pastafarian Calendar Seer</strong>. Hlutverk Seer er að reikna hratt. Seer hefur ekki úrskurðarvald og er ekki sjálft stöðluð útfærsla á öllum skrefum reikniritsins. Ef niðurstaða Seer stangast á við þá niðurstöðu sem regluverkið krefst er skekkjan í Seer.</p>
+</section>
+
+<section class="about-section" id="about-the-monster" data-toc-section data-toc-level="2">
+  <h2>Um Skrímslið</h2>
+  <p><strong>Fljúgandi spagettískrímslið</strong> er veran sem skapaði heiminn og flest það sem í honum er. Líkaminn er gerður úr núðlum og kjötbollum. Skrímslið getur flogið, farið í gegnum venjulegt efni og verið ósýnilegt þegar því hentar.</p>
+  <p>Skrímslið getur skapað efni, lífverur, himintungl og afar flókin gangverk. Þessi hæfileiki skyldar það ekki til að gera skipulega áætlun áður en það byrjar að vinna. Oft byrjar það á einu, snýr sér að öðru, uppgötvar að það fyrra þarfnast viðgerðar og ákveður hvort það eigi að laga það. Stundum er raunar gert við.</p>
+  <p>Þessi mynd af sköpuninni, þar sem eitt lagið bætist ofan á annað með lagfæringum, undantekningum og reglum sem halda gildi sínu, er líka bókmenntalegur bakgrunnur dagatalsins. Í sjálfum útreikningnum er þó ekkert látið ráðast af augnablikinu. Þegar inntaksgildin liggja fyrir gefur reikniritið eitt ákveðið svar.</p>
+  <p>Pastafaríska sagan nær langt út fyrir dagatalið. Þar koma meðal annars við sögu sjóræningjar, kolvetni, bænir, „Ég vildi nú helst að þú létir það vera“ og ýmsar aðrar hefðir.</p>
+  <p class="about-actions"><a class="guide-link" href="./monster/is.html" hreflang="is">Nánar um Skrímslið</a></p>
+</section>
+
+<section class="about-section" id="authority" data-toc-section data-toc-level="2">
+  <h2>Hvað tilheyrir regluverkinu og hvað er aðeins til skýringar?</h2>
+  <p>Þetta er <strong>skýringarsíða</strong>. Ný regla verður ekki til við það eitt að setning birtist hér.</p>
+  <p>Inntak hins viðtekna regluverks ræðst af þeim ritum sem til þess teljast og þeim reglum sem þar hafa verið samþykktar. Engin viðurkennd útgáfa Bókrollunnar er sjálfkrafa rétthærri en önnur og hugbúnaður verður ekki mælikvarði á rétt og rangt við það eitt að vera hraðvirkur eða útbreiddur.</p>
+  <p>Stöðluð útfærsla framkvæmir öll skref reikniritsins eins og þau eru skilgreind í regluverkinu. Tölvurannsókn getur lýst fyrirbæri, leitt í ljós mynstur eða sannað setningu um reikniritið. Þegar um er að ræða niðurstöðu úr úrtaki en ekki sannaða reglu er það tekið sérstaklega fram.</p>
+</section>
+
+<section class="about-section" id="summary" data-toc-section data-toc-level="2">
+  <h2>Í stuttu máli</h2>
+  <p>Pastafaríska dagatalið virkar ekki eins og maður myndi ætla. Dagsetningin ræðst bæði af deginum sem spurt er um og deginum sem gengið er út frá þegar spurt er.</p>
+  <p>Árið 5000 er byggt upp í kringum reiknidaginn. Kótelettur eru samfelld tímabil. Mánuðir eru mengi daga sem geta fléttast saman. Engar vikur eru skilgreindar í regluverkinu. Staðbundin dagaskil ráðast af göngu Venusar og verða ekki á miðnætti.</p>
+  <p>Að baki þessari óvenjulegu uppbyggingu er nákvæmt reiknirit. Utan um það er ofin pastafarísk saga um spagettískrímsli, sköpun sem hlóðst upp lag fyrir lag og óhæfilega mikið af kolvetnum.</p>
+  <p>Þegar reiknidagurinn, dagurinn sem spurt er um og staðsetning áhorfandans liggja fyrir er svarið eitt.</p>
+</section>

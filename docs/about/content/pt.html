@@ -1,0 +1,569 @@
+<div class="about-section about-lead" id="about-calendar">
+  <p>O <strong>calendário pastafári</strong> é pouco intuitivo e tem uma estrutura incomum de propósito. A data de um dia depende tanto do dia que se quer descrever quanto do dia a partir do qual se faz o cálculo.</p>
+  <p>Há anos, almôndegas e meses. Só que os anos não têm duração fixa, as almôndegas e os meses são duas divisões diferentes, os meses podem sumir e reaparecer ao longo do ano e não há semanas canônicas.</p>
+  <p>Esta página explica o que é o calendário, como se lê uma data e o que sua estrutura implica na prática. Os detalhes matemáticos e criptográficos da implementação estão na documentação técnica, mas você não precisa conhecê-los para entender o calendário.</p>
+</div>
+
+<section class="about-section" id="date-parts" data-toc-section data-toc-level="2">
+  <h2>Como é uma data pastafári?</h2>
+  <p>Uma data pastafári tem exatamente cinco componentes.</p>
+  <ol>
+    <li><strong>Ano desde a Criação do Mundo</strong></li>
+    <li><strong>Nome da almôndega</strong></li>
+    <li><strong>Dia na almôndega</strong></li>
+    <li><strong>Nome do mês</strong></li>
+    <li><strong>Dia no mês</strong></li>
+  </ol>
+  <p>Ou seja, a data completa informa em que ano cai o dia, em que almôndega ele está e que posição ocupa nela, a que mês pertence e a qual ocorrência desse mês corresponde.</p>
+  <p>O dia de trabalho, a localização do observador e outros dados técnicos podem ser indispensáveis para <em>calcular</em> a data, mas não constituem um sexto, sétimo ou oitavo componente da data em si.</p>
+  <p>A forma de exibição tampouco muda a quantidade de componentes. Se o site exibir os cinco dados em três linhas, continuam sendo cinco dados. Uma quebra de linha é uma operação tipográfica e não dá origem a um novo campo do calendário.</p>
+</section>
+
+<section class="about-section" id="working-day" data-toc-section data-toc-level="2">
+  <h2>Por que um mesmo dia pode receber outra data?</h2>
+  <p>Todo cálculo envolve dois dias.</p>
+  <ul>
+    <li>O <strong>dia de trabalho</strong> é aquele a partir do qual se faz o cálculo.</li>
+    <li>O <strong>dia consultado</strong> é aquele cuja data se quer saber.</li>
+  </ul>
+  <p>Se representarmos o dia de trabalho por <code>c</code> e o dia consultado por <code>t</code>, a data será <code>F(c,t)</code>, e não <code>F(t)</code>.</p>
+  <p>Por isso, mudar o dia de trabalho pode dar ao mesmo dia cronológico outra representação pastafári. O dia em si não sai do lugar. Só muda a descrição pastafári dele.</p>
+  <p>Quando <code>c=t</code>, o dia sempre cai no ano <strong>5000</strong>. O ano 5000 não é um período histórico fixo. Ele é reconstruído a cada cálculo, tomando como referência o dia de trabalho. Por isso, outros dias próximos ao dia de trabalho também podem pertencer a esse ano.</p>
+  <p>Por exemplo, se um dia for seu próprio dia de trabalho, ele estará no ano 5000. Se amanhã você refizer o cálculo usando o dia de amanhã como novo dia de trabalho, amanhã também estará no ano 5000. Não há aqui duas afirmações contraditórias sobre o mesmo “ano histórico”. A cada cálculo, escolhe-se um novo ano-base.</p>
+  <p>Em relação ao dia de trabalho, os anos com número maior que 5000 ficam na direção do futuro e os de número menor que 5000, na direção do passado. Existe também o ano 0 e, se continuarmos voltando no tempo, há anos com números negativos.</p>
+</section>
+
+<section class="about-section" id="year-structure" data-toc-section data-toc-level="2">
+  <h2>Como se organiza um ano?</h2>
+  <p>Um ano pastafári pode ter de <strong>252</strong> a <strong>5.778</strong> dias, incluindo os dois extremos. Tanto um ano de 252 dias quanto um de 5.778 dias são válidos. Pelas regras canônicas atuais, um ano de 251 ou 5.779 dias é inválido.</p>
+  <p>Esses limites fazem parte do calendário. O ano não tenta se ajustar ao ano solar, ao ano lunar, a uma estação, ao ano letivo nem à paciência de quem espera pelo próximo Ano-Novo.</p>
+  <p>Cada ano tem dois sistemas de divisão.</p>
+  <ul>
+    <li><strong>De 6 a 17 almôndegas</strong>. Cada almôndega é um trecho contínuo de pelo menos 42 dias.</li>
+    <li><strong>De 3 a 47 meses estruturais</strong>. A cada mês pertencem de 4 a 123 dias, que não precisam ser consecutivos.</li>
+  </ul>
+  <p>Não existe um sistema canônico de semanas. As linhas e colunas do site servem apenas para organizar a exibição. O fato de dois dias aparecerem lado a lado não os torna membros da mesma “semana pastafári”.</p>
+</section>
+
+<section class="about-section" id="woven-months" data-toc-section data-toc-level="2">
+  <h2>O que significa “mês entrelaçado”?</h2>
+  <p>Uma almôndega é uma sequência ininterrupta. Se hoje é o dia 250 na almôndega e amanhã ainda estamos na mesma almôndega, amanhã é o dia 251.</p>
+  <p>Com os meses é diferente. O dia 18 de um mês é <strong>a 18ª vez que esse mês aparece ao longo do ano</strong>. Ele não precisa cair no dia seguinte ao dia 17.</p>
+  <blockquote>
+    <p>Mês A – dia 14<br> Mês B – dia 9<br> Mês A – dia 15</p>
+  </blockquote>
+  <p>Assim, um mês pode se estender por boa parte do ano, atravessar várias almôndegas e se entrelaçar com outros meses. Da mesma forma, uma só almôndega pode conter dias de muitos meses diferentes.</p>
+  <p>A duração de um mês é o total de dias que pertencem a ele, independentemente de quantos dias se passaram entre sua primeira e sua última ocorrência. Assim, um mês de 104 dias pode abranger um intervalo de milhares de dias.</p>
+  <aside class="about-note">
+    <h3>Por que o dia 15 vem depois do dia 14?</h3>
+    <p>Porque 15 é o número inteiro que vem logo depois de 14. O fato de um dia de outro mês se intrometer entre duas ocorrências do primeiro mês não muda a conta. O primeiro mês já apareceu 14 vezes. Sua próxima ocorrência é a 15ª, por isso leva o número 15.</p>
+    <p>Da mesma forma, se depois do dia 15 desse mês vierem quatro dias de outros meses, a próxima ocorrência do mês original continuará sendo o dia 16 dele. Os quatro dias intermediários entram na contagem cronológica do calendário, mas não pertencem àquele mês e, portanto, não fazem avançar o contador de dias <em>dele</em>. É justamente por isso que “o próximo dia do mês” e “amanhã” são dois conceitos diferentes.</p>
+  </aside>
+  <p>Daí também se conclui que o fim do mês não está necessariamente próximo. Podemos estar no dia 119 de um mês de 120 dias e, ainda assim, o dia 120 só aparecer muito tempo depois.</p>
+</section>
+
+<section class="about-section" id="canonical-names" data-toc-section data-toc-level="2">
+  <h2>Nomes das almôndegas e dos meses</h2>
+  <p>O calendário tem <strong>17 nomes de almôndegas</strong> e <strong>47 nomes de meses</strong>. Dentro de um ano, nenhum nome se repete na mesma família. Nem todos os nomes precisam aparecer todo ano. Um ano pode usar só parte do catálogo.</p>
+  <p>As listas mostram apenas os nomes. Clique em um nome ou no ícone de expansão ao lado dele para ver seu significado exato e as observações canônicas pertinentes. O nome não codifica a duração da unidade nem prevê o que vai acontecer no período.</p>
+
+  <h3>As 17 almôndegas</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Bronze</summary>
+        <p>O bronze, liga metálica composta principalmente de cobre e estanho. Aqui o nome designa o material, não apenas uma cor.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Raposa</summary>
+        <p>A raposa, mamífero da família dos canídeos. O nome não especifica uma espécie de raposa em particular.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Rim</summary>
+        <p>O rim, órgão que filtra o sangue e ajuda a regular o equilíbrio de líquidos e sais no organismo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lagash</summary>
+        <p>Lagash, antiga cidade-estado suméria no sul da Mesopotâmia.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pensamento</summary>
+        <p>Um pensamento, ou seja, o conteúdo do que se pensa ou o próprio ato de pensar.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Quatro partes de nove</summary>
+        <p>A fração 4/9, quatro partes iguais de um total de nove. A expressão inteira é um único nome. Seu significado numérico central é exatamente 4/9. Exclusivamente no plano lexical, admite-se também um valor numérico x que satisfaça <code>|x − 4/9| ≤ e/103</code>, inclusive no limite. Preserva-se a expressão exata <code>e/103</code> sem substituí-la por uma aproximação decimal. Essa permissão não altera contadores, índices, identidade nem qualquer cálculo do calendário.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Palgurash</summary>
+        <p>Uma sequência de sílabas inventada. Não há outro significado de dicionário a interpretar. Esse é o próprio nome.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Junco de papiro</summary>
+        <p>A planta da qual se fazia o papiro na Antiguidade.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Cacho</summary>
+        <p>Um agrupamento compacto ou feixe de elementos. Em hebraico, a palavra é associada especialmente a um cacho de uvas.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Escorpião</summary>
+        <p>O escorpião, artrópode da classe dos aracnídeos, com pinças e um ferrão na cauda.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Cinza</summary>
+        <p>O resíduo em pó que sobra após a combustão.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Trigo</summary>
+        <p>O trigo, cereal de cujos grãos se faz, entre outras coisas, farinha.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Rio</summary>
+        <p>Uma corrente natural de água de porte relativamente grande que corre em um leito.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Riso</summary>
+        <p>Uma reação vocal e corporal geralmente associada à diversão, à alegria ou ao humor.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Akkad</summary>
+        <p>Akkad, antiga cidade da Mesopotâmia que também deu nome ao Império Acádio e à região. A localização exata da cidade ainda não foi determinada com certeza.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Chifre</summary>
+        <p>O chifre, saliência dura que se projeta da cabeça de certos animais. Aqui a palavra hebraica não tem o sentido de “raio de luz”.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>O jarro vazio</summary>
+        <p>Um jarro sem conteúdo. “Vazio” descreve o que está dentro do jarro, ou seja, nada, sem que isso anule a existência do jarro. Um jarro vazio pode muito bem ser um jarro inteiro, com paredes, fundo e boca. Ele simplesmente não está cheio de água, vinho, óleo ou outra substância. Da mesma forma, o nome não significa que a almôndega esteja vazia de dias. A almôndega chamada “O jarro vazio” tem dias como qualquer outra. Só o jarro do nome está vazio.</p>
+      </details>
+    </li>
+  </ul>
+
+  <h3>Os 47 meses</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Argila</summary>
+        <p>Material terroso de granulação fina que se torna plástico quando molhado e endurece ao secar ou ao passar pela queima.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Romã</summary>
+        <p>A romã, fruto arredondado de casca dura com muitas sementes suculentas.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Cotovelo</summary>
+        <p>A articulação que liga o braço ao antebraço.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Inveja</summary>
+        <p>Desgosto ou incômodo diante de uma vantagem, conquista ou coisa boa que outra pessoa tem, às vezes acompanhado do desejo de ter o mesmo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Eridu</summary>
+        <p>Eridu, antiga cidade suméria no sul da Mesopotâmia.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Creme dental</summary>
+        <p>Substância pastosa usada para limpar os dentes durante a escovação. O nome se refere ao creme em si, sem incluir a escova de dentes nem o ato de escovar.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Três partes de cinco</summary>
+        <p>A fração 3/5, três partes iguais de um total de cinco. A expressão inteira é um único nome. Seu significado numérico central é exatamente 3/5. Exclusivamente no plano lexical, admite-se também um valor numérico x que satisfaça <code>|x − 3/5| ≤ 1/367</code>, inclusive no limite. O limite é um valor exato, não uma aproximação decimal. Essa permissão não altera contadores, índices, identidade nem qualquer cálculo do calendário.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Karshumav</summary>
+        <p>Uma sequência de sílabas inventada. Não há nenhum significado lexical oculto. Esse é o próprio nome.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Leopardo</summary>
+        <p>O leopardo, felino de pelagem manchada. O nome não se refere ao tigre.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Estanho</summary>
+        <p>O elemento químico estanho.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Névoa</summary>
+        <p>Concentração de minúsculas gotas de água no ar junto à superfície do solo. Não se trata de fumaça.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Olíbano</summary>
+        <p>Resina aromática obtida da família de árvores que produzem olíbano. É usada em perfumaria e como incenso.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Fuso</summary>
+        <p>Instrumento usado para torcer fibras e formar um fio.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Costela</summary>
+        <p>Um dos ossos da caixa torácica.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Alfarroba</summary>
+        <p>A alfarrobeira ou seu fruto.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Uruk</summary>
+        <p>Uruk, antiga cidade suméria na Mesopotâmia.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Vergonha</summary>
+        <p>Sensação de desconforto ou dor decorrente da percepção de um defeito, fracasso ou comportamento constrangedor.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Camelo</summary>
+        <p>O camelo, mamífero adaptado à vida em regiões áridas.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Cobre</summary>
+        <p>O elemento químico cobre.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Poço</summary>
+        <p>Buraco ou abertura vertical escavada até uma fonte de água subterrânea para retirar água dela.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Gema</summary>
+        <p>A parte amarela do ovo de uma ave.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Estrela</summary>
+        <p>Corpo celeste, como o Sol, que emite energia proveniente de processos físicos que ocorrem em seu interior.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Mel</summary>
+        <p>Substância doce produzida pelas abelhas a partir do néctar ou de secreções vegetais.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Baço</summary>
+        <p>O baço, órgão que integra o sistema imunológico e participa, entre outras funções, da filtragem do sangue. Além do sentido comum, há uma extensão canônica deliberada do significado. Ela não tem nenhuma relação biológica, etimológica ou cultural com o baço, e não se deve inventar uma. O nome também abrange o leite de uma camela de uma só corcova associado à sua primeira cria nascida viva. A ordenha deve ocorrer após o pôr do sol aparente normal, antes que o centro do Sol atinja uma altura geométrica de <code>−6°</code> e antes que a cria fique de pé por conta própria pela primeira vez. Gestações anteriores que terminaram em aborto ou no nascimento de uma cria morta não invalidam a condição. Se a cria morrer antes de ficar de pé sozinha, a condição não deixa de valer por esse motivo. O recipiente deve ser de cerâmica, com esmalte vermelho e capacidade de 180 a 220 mL, inclusive os dois extremos. Não é necessário ordenhar diretamente do úbere para o recipiente. O critério numérico é a capacidade do recipiente, independentemente da quantidade de leite de fato coletada. O cânone deixa deliberadamente em aberto se os instantes exatos de início e fim do intervalo de tempo estão incluídos.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Calcário</summary>
+        <p>Rocha sedimentar composta principalmente de carbonato de cálcio.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Alegria</summary>
+        <p>Emoção positiva de felicidade, satisfação ou júbilo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Figo</summary>
+        <p>O fruto da figueira ou a própria árvore.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nínive</summary>
+        <p>Nínive, antiga cidade assíria às margens do Tigre, em frente à atual Mossul.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Rã</summary>
+        <p>Anfíbio sem cauda do grupo que inclui as rãs e os sapos.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Piche</summary>
+        <p>Substância escura e viscosa usada, entre outras coisas, para impermeabilização. O nome indica um material espesso e alcatroado e não é uma designação genérica para qualquer asfalto.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lâmpada</summary>
+        <p>Utensílio de iluminação. Não precisa ser uma vela de cera com pavio.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>A porta fechada</summary>
+        <p>Uma porta em posição fechada. Uma porta fechada continua sendo uma porta. Ela não vira parede, não desaparece nem precisa estar trancada. “Fechada” significa que, neste momento, a própria porta bloqueia a passagem que ela se destina a abrir. “Trancada” seria uma afirmação adicional que o nome não faz. Assim, mesmo uma porta que alguém fechou sem girar a chave faz jus ao nome “A porta fechada”.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Gergelim</summary>
+        <p>A planta do gergelim ou suas sementes, das quais se extrai, entre outras coisas, o óleo de gergelim.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nuca</summary>
+        <p>A parte de trás do pescoço.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Prata</summary>
+        <p>O elemento químico prata. Aqui a palavra hebraica não tem o sentido de dinheiro como meio de pagamento.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Susa</summary>
+        <p>Susa, a antiga cidade de Elam e da Pérsia. O nome não se refere à flor do lírio, outro sentido da palavra hebraica.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tempestade</summary>
+        <p>Condição de tempo agitado, geralmente com ventos fortes e às vezes com precipitação, relâmpagos ou outros fenômenos associados.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Burro</summary>
+        <p>O burro, mamífero domesticado.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Farinha</summary>
+        <p>Pó obtido da moagem de grãos ou de matéria vegetal semelhante. No uso habitual, farinha de cereais.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Arrependimento</summary>
+        <p>Pesar por um ato, uma escolha ou um resultado do passado.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Babilônia</summary>
+        <p>Babilônia, antiga cidade da Mesopotâmia às margens do Eufrates. Aqui se trata do nome do lugar.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Língua</summary>
+        <p>O órgão muscular da boca. Não se trata de “língua” no sentido de idioma.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Linho</summary>
+        <p>A planta do linho e suas fibras, usadas, entre outras coisas, na fabricação de tecidos.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sal</summary>
+        <p>A substância salgada usada, entre outras coisas, na alimentação. No dia a dia, trata-se principalmente de cloreto de sódio. Aqui não cabe a leitura da palavra hebraica que significa “marinheiro”, tripulante de um navio.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pera</summary>
+        <p>O fruto da pereira.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Arco</summary>
+        <p>O arco no sentido de arma de corda para lançar flechas. Não se trata do arco-íris.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Areia</summary>
+        <p>Material granular composto de pequenas partículas de rochas e minerais. Excluem-se os sentidos da palavra hebraica que indicam o profano em oposição ao sagrado ou um dia comum da semana.</p>
+      </details>
+    </li>
+  </ul>
+
+  <p>Ao traduzir para outro idioma, pode-se usar outra forma padrão do mesmo nome. A tradução ou a transliteração apresenta a mesma entidade linguística de outra maneira, sem criar uma nova almôndega ou um novo mês. O cânone e as regras linguísticas nele adotadas determinam as formas padrão.</p>
+</section>
+
+<section class="about-section" id="day-boundary" data-toc-section data-toc-level="2">
+  <h2>Quando muda o dia?</h2>
+  <p>O dia pastafári local não muda à meia-noite. Seu limite é determinado pela <strong>passagem inferior do centro de Vênus pelo meridiano local</strong>, instante em que o centro de Vênus cruza o meridiano do local de observação pelo lado que fica abaixo do horizonte.</p>
+  <p>Por isso a localização do observador importa. No mesmo instante físico, duas pessoas em lugares diferentes podem estar em dias pastafáris locais distintos. Ao mudar de cidade, não se continua usando o limite do dia da cidade anterior.</p>
+  <p>O limite depende do cálculo da trajetória de Vênus, independentemente de o observador conseguir vê-lo. Nuvens, paredes e o fato de Vênus estar abaixo do horizonte não interrompem seu percurso.</p>
+  <p>O algoritmo discreto do calendário é definido com precisão. As mesmas entradas, submetidas às mesmas regras, produzem o mesmo resultado. Já a conversão de um instante físico em dia pastafári usa, por enquanto, o modelo astronômico da implementação. O cânone ainda não estabeleceu em definitivo o próprio perfil numérico astronômico.</p>
+</section>
+
+<section class="about-section" id="advantages" data-toc-section data-toc-level="2">
+  <h2>As grandes virtudes do calendário</h2>
+  <ul>
+    <li><strong>Uma data que se pode calcular quantas vezes quiser.</strong> Amanhã, o mesmo dia do passado pode ganhar outra data pastafári, porque o dia de trabalho também avançou. Não é preciso se contentar com uma data velha que continua útil por muito tempo.</li>
+    <li><strong>Anos espaçosos.</strong> Um ano pode chegar a 5.778 dias, de modo que quem aguarda o ano que vem pode ser contemplado com uma espera muito mais longa que a habitual.</li>
+    <li><strong>Meses que exigem atenção.</strong> Saber que hoje é o dia 119 do mês não significa que o dia 120 dele cairá amanhã, na semana que vem ou sequer em breve. É preciso calcular quando será a próxima ocorrência.</li>
+    <li><strong>Sensibilidade geográfica.</strong> Um mesmo instante pode pertencer a dias pastafáris locais diferentes em lugares diferentes. Uma viagem a outra cidade acrescenta, portanto, mais um detalhe que convém lembrar na hora de combinar um encontro.</li>
+    <li><strong>Calendários impressos não se acomodam.</strong> Um calendário preparado com antecedência pode deixar de refletir o cálculo correto assim que o dia de trabalho mudar. Não há, portanto, o risco de alguém se contentar com a mesma folha de papel por anos a fio.</li>
+    <li><strong>Bom uso do poder de processamento.</strong> Em vez de se contentar com uma tabela simples que se entende à primeira vista, o calendário dá ao computador a oportunidade de fazer um cálculo de verdade toda vez que se quer uma resposta.</li>
+    <li><strong>Tem dias.</strong> O calendário trata de dias. É uma característica que compartilha com todo e qualquer calendário e que garante que o usuário não tenha de administrar um calendário sem dias.</li>
+    <li><strong>Os dias aparecem em ordem.</strong> Um dia anterior vem antes de um dia posterior. É uma conquista fundamental dos calendários e, neste caso, está disponível sem custo adicional.</li>
+    <li><strong>Permite indicar datas.</strong> O calendário permite atribuir a um dia uma descrição em termos de calendário. É bem verdade que os calendários foram feitos exatamente para isso, mas, quando existe uma característica útil, por que deixar de mencioná-la?</li>
+  </ul>
+  <p>E tudo isso vem junto em um único calendário, como costuma acontecer quando várias características pertencem ao mesmo calendário.</p>
+</section>
+
+<section class="about-section" id="practical-consequences" data-toc-section data-toc-level="2">
+  <h2>O que isso significa na prática?</h2>
+  <p><strong>Calendários impressos envelhecem mal.</strong> Mudar o dia de trabalho pode alterar os limites dos anos, das almôndegas e dos meses. Um almanaque calculado hoje não é necessariamente o almanaque correto para amanhã.</p>
+  <p><strong>Um evento continua sendo o mesmo evento.</strong> Uma reunião, um nascimento ou um acontecimento histórico precisa estar vinculado a um dia ou instante cronológico estável. Depois, pode-se exibir a data pastafári correspondente de acordo com o dia de trabalho e a localização do observador. Mudar o rótulo não desloca o evento no tempo.</p>
+  <p><strong>O aniversário pastafári não segue a regra de “uma vez por ano”.</strong> Para cada dia candidato, recalculam-se tanto a data desse dia quanto a data do nascimento, usando o mesmo dia de trabalho para as duas. É aniversário quando coincidem o nome da almôndega e o número do dia nela ou o nome do mês e o número do dia nele. O número do ano não é verificado. <a href="./birthdays/">Explicação e resultados da pesquisa sobre aniversários pastafáris</a>.</p>
+  <p><strong>Um evento de dia inteiro não vai necessariamente da meia-noite à meia-noite.</strong> Se o evento for definido pelo dia pastafári local, seu limite será o determinado por Vênus naquele local. Exportá-lo sem mais cuidados para uma agenda civil como um evento da meia-noite à meia-noite pode alterar seu significado.</p>
+</section>
+
+<section class="about-section" id="foundation-and-tablets" data-toc-section data-toc-level="2">
+  <h2>Dia da Fundação e Dia das Tábuas</h2>
+  <p>O calendário tem dois pontos de referência fixos importantes.</p>
+  <dl>
+    <dt><strong>Dia da Fundação</strong></dt>
+    <dd>22 de dezembro de 41.222 a.C. no calendário gregoriano estendido retroativamente.</dd>
+    <dt><strong>Dia das Tábuas</strong></dt>
+    <dd>15 de junho de 763 a.C. no calendário juliano estendido retroativamente, equivalente a 7 de junho de 763 a.C. no calendário gregoriano estendido retroativamente.</dd>
+  </dl>
+  <p>A distância entre eles é de 14.777.149 dias. O Dia da Fundação é uma referência aritmética. Ele não é “o primeiro dia do tempo”, e o calendário também se estende para antes dele.</p>
+  <p>A tradição associa o Dia das Tábuas à entrega das tábuas. O cálculo histórico o identifica com o dia do eclipse solar na época de Bur-Sagale. Os dois pontos de referência permanecem fixos mesmo quando o dia de trabalho muda.</p>
+</section>
+
+<section class="about-section" id="calendar-math" data-toc-section data-toc-level="2">
+  <h2>Alguns fatos matemáticos simples</h2>
+  <p>Há 47 nomes de meses, e cada mês pode chegar, no máximo, ao dia 123. Portanto, existem <strong>5.781</strong> combinações possíveis da forma “nome do mês + dia no mês”.</p>
+  <p>Um ano pode ter no máximo 5.778 dias, e cada dia corresponde a uma dessas combinações. Portanto, <strong>em todo ano faltam pelo menos três das combinações possíveis</strong>. Nem o ano mais longo tem dias suficientes para que todas ocorram.</p>
+  <p>Conhecidos o dia de trabalho e o ano, um par completo “nome da almôndega + dia na almôndega” ou “nome do mês + dia no mês” aponta para no máximo um dia daquele ano. Assim, uma data pastafári completa, junto com o dia de trabalho, identifica o dia consultado sem ambiguidade.</p>
+  <p>Por outro lado, sem saber o dia de trabalho, a data pastafári completa por si só nem sempre determina uma distância única na linha do tempo. A mesma quíntupla pode aparecer em diferentes contextos de cálculo.</p>
+</section>
+
+<section class="about-section" id="research" data-toc-section data-toc-level="2">
+  <h2>O que as pesquisas computacionais descobriram sobre o calendário?</h2>
+  <p>Além da verificação das próprias regras, foram realizados estudos computacionais de grande escala sobre o calendário. Os dados a seguir são <strong>resultados empíricos obtidos de uma amostra</strong>. Eles não têm força de lei canônica.</p>
+  <p>A pesquisa H1000 sobre aniversários examinou 365.243.000 pares nascimento–dia em uma amostra planejada de antemão. A <a href="./birthdays/">explicação para o público geral</a> apresenta os resultados, e o <a href="./birthdays/technical.html">apêndice matemático</a> detalha as definições, o método, os dados e as limitações da verificação.</p>
+  <p>Em um atlas estrutural elaborado a partir de 4.096 dias de trabalho, foram examinadas 86.016 estruturas anuais.</p>
+  <ul>
+    <li>A duração média do ano na amostra foi de aproximadamente 4.275 dias, e a mediana foi de 4.343 dias.</li>
+    <li>O número médio de almôndegas por ano foi de aproximadamente 7,27.</li>
+    <li>O número médio de meses estruturais foi de aproximadamente 41,1.</li>
+    <li>Um mês tinha, em média, cerca de 104 dias próprios, mas em geral se estendia por quase todo o ano.</li>
+    <li>Em 97,482% dos casos, um trecho contínuo de um mês durava apenas um dia.</li>
+    <li>A probabilidade observada de dois dias cronologicamente consecutivos pertencerem ao mesmo mês foi de apenas cerca de 2,998%.</li>
+  </ul>
+  <p>Em um estudo separado sobre a recorrência de “aniversários”, foram examinadas em todas as direções 4.096 datas calculadas usando cada dia como seu próprio dia de trabalho.</p>
+  <ul>
+    <li>Para o par <strong>nome do mês + dia no mês</strong>, a mediana do tempo até a próxima coincidência foi de apenas um ano pastafári. Em 77,56% dos casos, a coincidência ocorreu no ano adjacente.</li>
+    <li>Era bem mais difícil prever quando voltaria a coincidir o par <strong>nome da almôndega + dia na almôndega</strong>. A mediana foi de três anos pastafáris, mas uma cauda muito longa da distribuição influenciou a média.</li>
+    <li>A amostra incluiu um caso extremo em que a primeira recorrência futura de “Akkad 3063” só se deu 51.954 anos pastafáris depois.</li>
+  </ul>
+  <p>Esses resultados ajudam a entender como o calendário tende a se comportar. Não transformam uma média em lei. O fato de a duração média do ano na amostra ter certo valor não obriga nenhum ano específico a ficar perto da média. E um resultado observado nos 4.096 casos não constitui, por si só, uma demonstração matemática para todas as entradas possíveis.</p>
+</section>
+
+<section class="about-section" id="calculation" data-toc-section data-toc-level="2">
+  <h2>Como se calcula o calendário?</h2>
+  <p>Por trás da data há um algoritmo discreto definido com precisão. Ele obtém uma série de contagens a partir do dia de trabalho e do dia consultado, passa essas contagens pelo mecanismo de mistura chamado <strong>Molho</strong>, cria portões, escolhe os limites do ano e das almôndegas, escolhe nomes, cria meses e, por fim, entrelaça os dias dos meses ao longo do ano.</p>
+  <p>Os detalhes envolvem números grandes, gotas, tigelas, mexidas, selos e mecanismos de seleção combinatória. São importantes para a implementação e a verificação formal, mas não são necessários para entender o significado da data. Por isso, não serão detalhados aqui.</p>
+  <p>Além do algoritmo, existe um motor de cálculo rápido chamado <strong>Pastafarian Calendar Seer</strong>. O Seer foi feito para calcular depressa. Ele não é fonte de autoridade e tampouco é uma implementação que segue todas as etapas do algoritmo como manda o cânone. Se um resultado dele contrariar o que o cânone exige, quem está errado é o Seer.</p>
+</section>
+
+<section class="about-section" id="about-the-monster" data-toc-section data-toc-level="2">
+  <h2>Sobre o Monstro</h2>
+  <p>O <strong>Monstro de Espaguete Voador</strong> é o ser que criou o mundo e a maior parte do que existe nele. Seu corpo é feito de fios de macarrão e almôndegas. Ele pode voar, atravessar a matéria comum e permanecer invisível quando lhe convém.</p>
+  <p>O Monstro pode criar matéria, seres vivos, corpos celestes e mecanismos muito complexos. Essa capacidade não o obriga a preparar um plano organizado antes de começar o trabalho. Muitas vezes ele começa uma coisa, passa para outra, descobre que a anterior precisa de conserto e decide se vai consertá-la. Às vezes, ele até conserta.</p>
+  <p>Essa imagem de uma criação que se faz camada por camada, com consertos, exceções e regras que ficam onde estão, também é o pano de fundo literário do calendário. O improviso da história não se estende ao cálculo. Para um dado conjunto de entradas, o algoritmo devolve uma única resposta bem definida.</p>
+  <p>A história pastafári vai muito além do calendário e inclui, entre outras coisas, piratas, carboidratos, orações, os preceitos “Eu realmente preferiria que você não fizesse isso” e outras tradições.</p>
+  <p class="about-actions"><a class="guide-link" href="./monster/pt.html" hreflang="pt">Saiba mais sobre o Monstro</a></p>
+</section>
+
+<section class="about-section" id="authority" data-toc-section data-toc-level="2">
+  <h2>O que é canônico e o que é só explicação?</h2>
+  <p>Esta é uma <strong>página explicativa</strong>. Uma frase não cria uma regra nova só por ter aparecido aqui.</p>
+  <p>O conteúdo canônico é determinado pelo corpus canônico e pelas regras nele adotadas. Não há hierarquia automática entre as edições canônicas do Pergaminho, e uma implementação de software não se torna fonte de autoridade só por ser rápida ou muito usada.</p>
+  <p>Uma implementação em conformidade com o cânone executa todas as etapas do algoritmo canônico. Uma pesquisa computacional pode descrever um fenômeno, descobrir um padrão ou demonstrar um teorema sobre o algoritmo. Quando se trata de uma amostra e não de uma regra demonstrada, isso é indicado expressamente.</p>
+</section>
+
+<section class="about-section" id="summary" data-toc-section data-toc-level="2">
+  <h2>Em resumo</h2>
+  <p>O calendário pastafári é um calendário pouco intuitivo em que a data depende tanto do dia sobre o qual se pergunta quanto do dia a partir do qual se faz a pergunta.</p>
+  <p>O ano 5000 é construído em torno do dia de trabalho. As almôndegas são trechos contínuos. Os meses são conjuntos de dias que podem se entrelaçar. Não há semanas canônicas. A mudança do dia local é determinada por Vênus, não pela meia-noite.</p>
+  <p>Por trás da estrutura incomum há um algoritmo preciso. Em torno dele há uma história pastafári sobre um monstro de espaguete, uma criação que foi se acumulando em camadas e uma quantidade absurda de carboidratos.</p>
+  <p>Dados o dia de trabalho, o dia consultado e o contexto geográfico, há uma única resposta.</p>
+</section>

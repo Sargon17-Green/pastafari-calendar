@@ -1,0 +1,569 @@
+<div class="about-section about-lead" id="about-calendar">
+  <p><strong>Kalender Pastafari</strong> sengaja disusun dengan cara yang tidak lazim dan sulit diterka secara intuitif. Tanggal suatu hari bergantung pada hari yang hendak kita nyatakan sekaligus pada hari yang kita jadikan acuan perhitungan.</p>
+  <p>Ada tahun, kotlet, dan bulan. Namun, panjang tahun tidak tetap, kotlet dan bulan membagi tahun dengan cara berbeda, bulan bisa menghilang lalu muncul lagi sepanjang tahun, dan tidak ada pekan dalam kanon kalender ini.</p>
+  <p>Halaman ini menjelaskan apa itu Kalender Pastafari, cara membaca tanggal, dan dampak praktis susunannya. Rincian matematika dan kriptografi yang digunakan dalam implementasinya tersedia di dokumentasi teknis. Anda tidak perlu menguasainya untuk memahami kalender ini.</p>
+</div>
+
+<section class="about-section" id="date-parts" data-toc-section data-toc-level="2">
+  <h2>Seperti apa tanggal Pastafari?</h2>
+  <p>Tanggal Pastafari terdiri atas tepat lima bagian.</p>
+  <ol>
+    <li><strong>Tahun sejak Penciptaan Dunia</strong></li>
+    <li><strong>Nama kotlet</strong></li>
+    <li><strong>Urutan hari dalam kotlet</strong></li>
+    <li><strong>Nama bulan</strong></li>
+    <li><strong>Urutan hari dalam bulan</strong></li>
+  </ol>
+  <p>Jadi, tanggal lengkap memberi tahu kita hari itu jatuh pada tahun berapa, dalam kotlet apa, dan di urutan keberapa dalam kotlet tersebut. Kita juga tahu hari itu termasuk bulan apa dan untuk keberapa kalinya bulan itu muncul sepanjang tahun.</p>
+  <p>Hari acuan, lokasi pengamat, dan rincian teknis lain bisa sangat penting untuk <em>menghitung</em> tanggal, tetapi bukan bagian keenam, ketujuh, atau kedelapan dari tanggal itu sendiri.</p>
+  <p>Cara menampilkan tanggal pun tidak mengubah jumlah bagiannya. Jika situs mencetak kelima keterangan itu dalam tiga baris, jumlahnya tetap lima. Berganti baris adalah urusan tipografi. Tidak serta-merta lahir kolom data baru dalam kalender.</p>
+</section>
+
+<section class="about-section" id="working-day" data-toc-section data-toc-level="2">
+  <h2>Mengapa satu hari bisa mendapat tanggal yang berbeda?</h2>
+  <p>Ada dua hari yang terlibat dalam setiap perhitungan.</p>
+  <ul>
+    <li><strong>Hari acuan</strong> – hari yang menjadi titik tolak perhitungan.</li>
+    <li><strong>Hari yang dicari</strong> – hari yang ingin diketahui tanggalnya.</li>
+  </ul>
+  <p>Jika hari acuan dilambangkan dengan <code>c</code> dan hari yang dicari dengan <code>t</code>, tanggalnya adalah <code>F(c,t)</code>, bukan <code>F(t)</code>.</p>
+  <p>Karena itu, hari yang sama dalam urutan waktu bisa mendapat tanggal Pastafari yang berbeda saat hari acuan berubah. Harinya sendiri tidak bergeser. Hanya cara kalender Pastafari menyatakannya yang berubah.</p>
+  <p>Bila <code>c=t</code>, hari itu selalu berada di tahun <strong>5000</strong>. Tahun 5000 tidak menempati kurun waktu yang tetap dalam sejarah. Tahun itu disusun ulang berdasarkan hari acuan, sehingga hari-hari lain di sekitar hari acuan pun bisa termasuk di dalamnya.</p>
+  <p>Misalnya, jika suatu hari dijadikan hari acuannya sendiri, hari itu berada di tahun 5000. Jika keesokan harinya kita menghitung lagi dengan hari esok itu sebagai hari acuan baru, hari esok pun berada di tahun 5000. Tidak ada dua pernyataan yang saling bertentangan tentang satu “tahun dalam sejarah”. Setiap perhitungan memakai tahun dasar yang baru.</p>
+  <p>Dilihat dari hari acuan, tahun bernomor di atas 5000 berada ke arah masa depan dan tahun bernomor di bawah 5000 ke arah masa lalu. Ada pula tahun 0, lalu tahun-tahun bernomor negatif jika kita terus mundur.</p>
+</section>
+
+<section class="about-section" id="year-structure" data-toc-section data-toc-level="2">
+  <h2>Bagaimana susunan satu tahun?</h2>
+  <p>Satu tahun Pastafari dapat memuat <strong>252</strong> hingga <strong>5.778</strong> hari. Kedua batas itu ikut dihitung. Tahun sepanjang 252 hari sah, begitu pula tahun sepanjang 5.778 hari. Tahun sepanjang 251 atau 5.779 hari tidak sah menurut aturan kanonis saat ini.</p>
+  <p>Batas-batas itu bagian dari kalender. Tahun tidak berusaha menyesuaikan diri dengan tahun surya, tahun kamariah, musim, tahun ajaran, atau kesabaran orang yang menanti Tahun Baru berikutnya.</p>
+  <p>Setiap tahun dibagi menurut dua sistem yang berbeda.</p>
+  <ul>
+    <li><strong>6–17 kotlet</strong>. Setiap kotlet berupa rangkaian hari berturut-turut dengan panjang sekurang-kurangnya 42 hari.</li>
+    <li><strong>3–47 bulan struktural</strong>. Setiap bulan memiliki 4–123 hari, tetapi hari-hari itu tidak harus berurutan.</li>
+  </ul>
+  <p>Kanon kalender ini tidak mengenal sistem pekan. Baris dan kolom di situs hanyalah cara menata tampilan. Dua hari yang ditampilkan berdampingan tidak lantas menjadi bagian dari satu “pekan Pastafari”.</p>
+</section>
+
+<section class="about-section" id="woven-months" data-toc-section data-toc-level="2">
+  <h2>Apa maksudnya bulan yang “saling terjalin”?</h2>
+  <p>Hari-hari dalam kotlet berurutan. Jika hari ini hari ke-250 dalam suatu kotlet dan besok masih dalam kotlet yang sama, besok adalah hari ke-251.</p>
+  <p>Lain halnya dengan bulan. Hari ke-18 dalam suatu bulan adalah <strong>kemunculan ke-18 bulan itu sepanjang tahun</strong>. Hari itu tidak harus jatuh tepat sehari setelah hari ke-17.</p>
+  <blockquote>
+    <p>Bulan A – hari ke-14<br> Bulan B – hari ke-9<br> Bulan A – hari ke-15</p>
+  </blockquote>
+  <p>Karena itu, satu bulan bisa membentang sepanjang sebagian besar tahun, melintasi beberapa kotlet, dan terjalin dengan bulan lain. Sebaliknya, satu kotlet pun bisa memuat hari-hari dari banyak bulan.</p>
+  <p>Panjang bulan adalah jumlah seluruh hari yang termasuk di dalamnya, bukan jumlah hari yang berlalu dari kemunculan pertama hingga terakhir. Jadi, bulan sepanjang 104 hari bisa membentang dalam rentang waktu ribuan hari.</p>
+  <aside class="about-note">
+    <h3>Mengapa hari ke-15 menyusul hari ke-14?</h3>
+    <p>Karena 15 adalah bilangan bulat berikutnya setelah 14. Terselipnya satu hari dari bulan lain di antara dua kemunculan suatu bulan tidak mengubah hitungan. Bulan pertama sudah muncul 14 kali. Kemunculan berikutnya adalah yang ke-15, jadi nomornya 15.</p>
+    <p>Begitu pula jika setelah hari ke-15 bulan itu muncul empat hari dari bulan lain. Kemunculan berikutnya dari bulan semula tetaplah hari ke-16 bulan tersebut. Keempat hari di antaranya dihitung dalam urutan waktu di kalender, tetapi tidak termasuk dalam bulan itu sehingga tidak menambah hitungan hari <em>bulan tersebut</em>. Itulah sebabnya “hari berikutnya dalam bulan ini” dan “besok” merupakan dua hal berbeda.</p>
+  </aside>
+  <p>Itu juga berarti akhir bulan belum tentu dekat. Hari ini bisa saja hari ke-119 dari total 120 hari dalam suatu bulan, tetapi hari ke-120 bulan itu mungkin baru muncul jauh kemudian.</p>
+</section>
+
+<section class="about-section" id="canonical-names" data-toc-section data-toc-level="2">
+  <h2>Nama kotlet dan bulan</h2>
+  <p>Kalender ini memiliki <strong>17 nama kotlet</strong> dan <strong>47 nama bulan</strong>. Dalam satu tahun, nama tidak berulang dalam kelompok yang sama. Tidak semua nama harus muncul setiap tahun. Satu tahun bisa saja hanya menggunakan sebagian dari daftar nama.</p>
+  <p>Daftar berikut hanya menampilkan nama. Klik nama atau ikon pembuka di sebelahnya untuk melihat arti persisnya dan catatan terkait dalam kanon. Nama tidak menyandikan panjang satuan waktu maupun meramalkan apa yang akan terjadi selama kurun itu.</p>
+
+  <h3>17 kotlet</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Perunggu</summary>
+        <p>Perunggu, paduan logam yang terutama terdiri atas tembaga dan timah. Di sini yang dimaksud adalah bahannya, bukan sekadar warnanya.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Rubah</summary>
+        <p>Rubah, mamalia dari keluarga anjing. Nama ini tidak merujuk pada spesies rubah tertentu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ginjal</summary>
+        <p>Organ yang menyaring darah dan turut mengatur keseimbangan cairan serta garam dalam tubuh.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lagash</summary>
+        <p>Lagash, negara-kota Sumeria kuno di Mesopotamia selatan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pikiran</summary>
+        <p>Isi pikiran atau kegiatan berpikir itu sendiri.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Empat Bagian dari Sembilan</summary>
+        <p>Pecahan 4/9, yakni empat dari sembilan bagian yang sama besar. Seluruh frasa ini merupakan satu nama. Nilai angka utamanya tepat 4/9. Khusus pada tataran leksikal, nilai x yang memenuhi <code>|x − 4/9| ≤ e/103</code> juga dibolehkan, termasuk nilai batasnya. Bentuk <code>e/103</code> dipertahankan persis dan tidak diganti dengan pendekatan desimal. Kelonggaran ini tidak mengubah pencacah, indeks, identitas, atau perhitungan apa pun dalam kalender.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Palgurash</summary>
+        <p>Rangkaian suku kata rekaan. Tidak ada makna kamus lain yang perlu ditafsirkan. Itulah namanya.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Teki Papirus</summary>
+        <p>Tumbuhan papirus, bahan untuk membuat papirus pada zaman dahulu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Gugus</summary>
+        <p>Sekumpulan benda yang berdekatan atau terikat menjadi satu. Dalam bahasa Ibrani, kata ini terutama dikaitkan dengan setandan anggur.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kalajengking</summary>
+        <p>Kalajengking, artropoda dari kelas Arachnida, bercapit dan memiliki sengat di ekor.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Abu</summary>
+        <p>Sisa pembakaran berupa serbuk.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Gandum</summary>
+        <p>Gandum, tanaman serealia yang bijinya antara lain digunakan untuk membuat tepung terigu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sungai</summary>
+        <p>Aliran air alami yang cukup besar dan mengalir dalam suatu alur.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tawa</summary>
+        <p>Respons berupa suara dan gerak tubuh yang biasanya berkaitan dengan rasa geli, kegembiraan, atau humor.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Akkad</summary>
+        <p>Akkad, kota kuno di Mesopotamia yang juga menjadi asal nama Kekaisaran Akkad dan wilayahnya. Letak persis kota itu belum diketahui dengan pasti.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tanduk</summary>
+        <p>Tonjolan keras yang tumbuh di kepala hewan tertentu. Kata Ibrani yang sama di sini tidak berarti berkas cahaya.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kendi Kosong</summary>
+        <p>Kendi yang tidak ada isinya. “Kosong” menerangkan apa yang ada di dalam kendi, yakni tidak ada apa-apa. Kata itu tidak meniadakan kendinya. Kendi kosong masih bisa berupa kendi utuh dengan dinding, dasar, dan mulut. Hanya saja tidak ada air, anggur, minyak, atau bahan lain di dalamnya. Demikian pula, namanya tidak berarti kotlet itu tak berisi hari. Kotlet “Kendi Kosong” punya hari seperti kotlet lainnya. Hanya kendi dalam namanya yang kosong.</p>
+      </details>
+    </li>
+  </ul>
+
+  <h3>47 bulan</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Tanah Liat</summary>
+        <p>Bahan tanah berbutir halus yang mudah dibentuk ketika basah dan mengeras jika dikeringkan atau dibakar.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Delima</summary>
+        <p>Buah delima, buah bulat berkulit keras dengan banyak biji bersalut daging buah yang berair.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Siku</summary>
+        <p>Sendi yang menghubungkan lengan atas dengan lengan bawah.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Iri</summary>
+        <p>Rasa sedih atau tidak senang melihat kelebihan, pencapaian, atau hal baik yang dimiliki orang lain, kadang disertai keinginan untuk memilikinya juga.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Eridu</summary>
+        <p>Eridu, kota Sumeria kuno di Mesopotamia selatan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pasta Gigi</summary>
+        <p>Bahan berbentuk pasta untuk membersihkan gigi saat menggosok gigi. Yang dimaksud adalah pastanya, bukan sikat gigi atau kegiatan menggosok gigi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tiga Bagian dari Lima</summary>
+        <p>Pecahan 3/5, yakni tiga dari lima bagian yang sama besar. Seluruh frasa ini merupakan satu nama. Nilai angka utamanya tepat 3/5. Khusus pada tataran leksikal, nilai x yang memenuhi <code>|x − 3/5| ≤ 1/367</code> juga dibolehkan, termasuk nilai batasnya. Nilai batas itu eksak, bukan pendekatan desimal. Kelonggaran ini tidak mengubah pencacah, indeks, identitas, atau perhitungan apa pun dalam kalender.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Karshumav</summary>
+        <p>Rangkaian suku kata rekaan. Tidak ada makna kamus yang tersembunyi. Itulah namanya.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Macan Tutul</summary>
+        <p>Macan tutul dengan corak bintik-bintik, bukan harimau.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Timah</summary>
+        <p>Unsur kimia timah.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kabut</summary>
+        <p>Kumpulan tetes air yang sangat kecil di udara dekat permukaan tanah. Yang dimaksud bukan asap.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kemenyan</summary>
+        <p>Getah resin beraroma dari pohon-pohon dalam keluarga penghasil kemenyan, digunakan sebagai pewangi dan dupa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Gelendong</summary>
+        <p>Alat untuk memintal serat menjadi benang.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tulang Rusuk</summary>
+        <p>Salah satu tulang penyusun rongga dada.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Karob</summary>
+        <p>Pohon karob atau buahnya.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Uruk</summary>
+        <p>Uruk, kota Sumeria kuno di Mesopotamia.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Malu</summary>
+        <p>Rasa tidak nyaman atau perih karena merasa ada kekurangan, kegagalan, atau perilaku yang memalukan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Unta</summary>
+        <p>Unta, mamalia yang beradaptasi dengan kehidupan di daerah kering.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tembaga</summary>
+        <p>Unsur kimia tembaga.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sumur</summary>
+        <p>Lubang atau liang yang digali hingga mencapai sumber air bawah tanah agar airnya bisa diambil.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kuning Telur</summary>
+        <p>Bagian kuning dari telur unggas.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bintang</summary>
+        <p>Benda langit seperti Matahari yang memancarkan energi dari proses fisika di dalamnya.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Madu</summary>
+        <p>Zat manis yang dihasilkan lebah dari nektar atau sekresi tumbuhan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Limpa</summary>
+        <p>Limpa, organ yang antara lain berperan dalam sistem kekebalan tubuh dan penyaringan darah. Di luar arti biasa, ada perluasan makna yang sengaja ditetapkan dalam kanon. Perluasan ini tidak berkaitan dengan limpa secara biologis, etimologis, maupun budaya. Jangan mengada-adakan kaitan semacam itu. Nama ini juga mencakup susu unta betina berpunuk satu yang berkaitan dengan anak pertamanya yang lahir hidup. Susu harus diperah setelah Matahari tampak terbenam dalam kondisi biasa, sebelum pusat Matahari mencapai ketinggian geometris <code>−6°</code>, dan sebelum anak unta itu berdiri sendiri. Kehamilan sebelumnya yang berakhir dengan keguguran atau kelahiran mati tidak menggugurkan syarat ini. Jika anak unta mati sebelum bisa berdiri sendiri, kematiannya tidak mengakhiri masa berlakunya syarat tersebut. Wadah harus terbuat dari keramik berglasir merah dengan kapasitas 180–220 mL, termasuk kedua batasnya. Susu tidak harus diperah langsung dari ambing ke dalam wadah. Tolok ukur angkanya ialah kapasitas wadah, bukan volume susu yang benar-benar terkumpul. Kanon sengaja membiarkan terbuka pertanyaan apakah saat tepat di awal dan akhir rentang waktu itu ikut dihitung.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Batu Kapur</summary>
+        <p>Batuan sedimen yang sebagian besar tersusun atas kalsium karbonat.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sukacita</summary>
+        <p>Perasaan positif berupa kebahagiaan, kepuasan, atau kegirangan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ara</summary>
+        <p>Buah ara atau pohonnya.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nineveh</summary>
+        <p>Nineveh, kota Asyur kuno di tepi Sungai Tigris, di seberang kota Mosul sekarang.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Katak</summary>
+        <p>Amfibi tanpa ekor dari kelompok yang mencakup katak dan kodok.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ter</summary>
+        <p>Bahan gelap dan kental yang antara lain dipakai untuk menutup celah agar kedap. Yang dimaksud ialah ter pekat, bukan sebutan umum bagi segala jenis aspal.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lampu</summary>
+        <p>Alat penerangan. Tidak harus berupa lilin bersumbu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pintu Tertutup</summary>
+        <p>Pintu dalam keadaan tertutup. Pintu tertutup tetaplah pintu. Pintu itu tidak berubah menjadi dinding, tidak hilang, dan belum tentu terkunci. “Tertutup” berarti jalan yang seharusnya bisa dibuka oleh pintu itu saat ini terhalang oleh pintunya. “Terkunci” adalah pernyataan tambahan yang tidak terkandung dalam nama. Karena itu, pintu yang ditutup tanpa memutar kunci pun cocok sekali dengan nama “Pintu Tertutup”.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Wijen</summary>
+        <p>Tanaman wijen atau bijinya, yang antara lain diolah menjadi minyak wijen.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tengkuk</summary>
+        <p>Bagian belakang leher.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Perak</summary>
+        <p>Unsur kimia perak. Kata Ibrani yang sama di sini tidak berarti uang sebagai alat pembayaran.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Susa</summary>
+        <p>Susa, kota kuno di Elam dan Persia. Nama Ibraninya di sini tidak merujuk pada bunga lili.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Badai</summary>
+        <p>Cuaca buruk, biasanya disertai angin kencang dan terkadang hujan atau bentuk presipitasi lain, kilat, atau gejala terkait.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Keledai</summary>
+        <p>Keledai, mamalia yang telah didomestikasi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tepung</summary>
+        <p>Serbuk hasil penggilingan biji-bijian atau bahan nabati serupa. Dalam konteks biasa, tepung dari biji serealia.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Penyesalan</summary>
+        <p>Rasa sedih atas perbuatan, pilihan, atau hasil di masa lalu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Babylon</summary>
+        <p>Babylon, kota kuno Mesopotamia di tepi Sungai Efrat. Di sini nama itu menunjuk pada tempat.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lidah</summary>
+        <p>Organ berotot di dalam mulut. “Lidah” di sini tidak berarti bahasa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Rami</summary>
+        <p>Tanaman flaks dan seratnya, yang antara lain dipakai untuk membuat kain.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Garam</summary>
+        <p>Bahan berasa asin yang antara lain digunakan dalam makanan. Dalam pemakaian sehari-hari terutama natrium klorida. Kata Ibrani yang mirip dan berarti pelaut, anggota awak kapal, tidak dimaksudkan di sini.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pir</summary>
+        <p>Buah pir.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Busur</summary>
+        <p>Busur bertali untuk melontarkan anak panah. Kata Ibraninya di sini tidak berarti pelangi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pasir</summary>
+        <p>Bahan berbutir yang terdiri atas partikel kecil batuan dan mineral. Kata Ibraninya di sini tidak berarti “duniawi” sebagai lawan “suci”, dan tidak pula berarti hari kerja biasa.</p>
+      </details>
+    </li>
+  </ul>
+
+  <p>Terjemahan ke bahasa lain boleh memakai bentuk baku lain dari nama yang sama. Penerjemahan atau alih aksara tidak menciptakan kotlet atau bulan baru. Keduanya menampilkan unsur bahasa yang sama dalam bentuk lain. Bentuk baku ditetapkan berdasarkan kanon dan kaidah bahasa yang diadopsinya.</p>
+</section>
+
+<section class="about-section" id="day-boundary" data-toc-section data-toc-level="2">
+  <h2>Kapan hari berganti?</h2>
+  <p>Hari Pastafari setempat tidak berganti pada tengah malam. Batasnya ditentukan oleh <strong>transit bawah pusat Venus di meridian setempat</strong>, yakni saat pusat Venus melintasi meridian lokasi pengamat di sisi yang berada di bawah cakrawala.</p>
+  <p>Itulah sebabnya lokasi pengamat penting. Pada saat fisik yang persis sama, dua orang di tempat berbeda bisa berada dalam dua hari Pastafari setempat yang berbeda. Jika pindah ke kota lain, kita tidak terus menggunakan batas hari kota sebelumnya.</p>
+  <p>Batas itu bergantung pada perhitungan lintasan Venus, terlepas dari apakah pengamat benar-benar bisa melihatnya. Awan, dinding, atau fakta bahwa Venus berada di bawah cakrawala tidak menghentikan geraknya.</p>
+  <p>Algoritma diskret kalender ini didefinisikan secara presisi. Masukan yang sama jika diproses dengan aturan yang sama akan menghasilkan keluaran yang sama. Sementara itu, untuk menentukan hari Pastafari dari suatu saat fisik, saat ini digunakan model astronomi yang dipilih dalam implementasi perangkat lunak. Spesifikasi numerik perhitungan astronominya sendiri belum ditetapkan secara final dalam kanon.</p>
+</section>
+
+<section class="about-section" id="advantages" data-toc-section data-toc-level="2">
+  <h2>Keunggulan utama kalender ini</h2>
+  <ul>
+    <li><strong>Tanggal yang bisa dihitung berulang kali.</strong> Besok, satu hari yang sama di masa lalu bisa mendapat tanggal Pastafari lain karena hari acuan pun sudah maju. Tak perlu puas dengan tanggal lama yang tetap berguna untuk waktu yang lama.</li>
+    <li><strong>Tahun yang lapang.</strong> Satu tahun bisa mencapai 5.778 hari. Jadi, mereka yang menanti tahun depan bisa memperoleh masa penantian yang jauh lebih panjang daripada biasanya.</li>
+    <li><strong>Bulan yang menuntut perhatian.</strong> Mengetahui bahwa hari ini hari ke-119 dalam suatu bulan tidak berarti hari ke-120 bulan itu akan jatuh besok, pekan depan, atau bahkan dalam waktu dekat. Kemunculan berikutnya harus dihitung.</li>
+    <li><strong>Peka terhadap geografi.</strong> Saat yang sama bisa termasuk dalam hari Pastafari setempat yang berbeda di tempat berbeda. Jadi, bepergian ke kota lain menambah satu hal lagi yang patut diingat saat membuat janji.</li>
+    <li><strong>Kalender cetak tidak bisa berpuas diri.</strong> Kalender yang disiapkan sebelumnya bisa berhenti mencerminkan perhitungan yang benar setelah hari acuan berubah. Dengan demikian, tak ada bahaya seseorang akan puas memakai selembar kertas yang sama bertahun-tahun.</li>
+    <li><strong>Pemanfaatan daya komputasi.</strong> Alih-alih merasa cukup dengan tabel sederhana yang bisa dipahami sekilas, kalender ini memberi komputer kesempatan untuk benar-benar menghitung setiap kali kita menginginkan jawaban.</li>
+    <li><strong>Ada harinya.</strong> Kalender ini membahas hari. Sifat yang juga dimiliki setiap kalender di dunia ini menjamin bahwa pengguna tak perlu mengelola kalender tanpa hari.</li>
+    <li><strong>Hari ditampilkan berurutan.</strong> Hari yang lebih awal berada sebelum hari yang lebih akhir. Ini pencapaian mendasar dunia perkalenderan dan di sini tersedia tanpa biaya tambahan.</li>
+    <li><strong>Bisa dipakai untuk menyatakan tanggal.</strong> Kalender ini memungkinkan kita memberi suatu hari keterangan menurut kalender. Memang persis itulah tujuan pembuatan kalender, tetapi tak ada alasan untuk tidak menyebutkan sifat yang berguna jika sifat itu ada.</li>
+  </ul>
+  <p>Dan semua itu tersedia sekaligus dalam satu kalender, sebagaimana lazimnya apabila beberapa sifat dimiliki oleh kalender yang sama.</p>
+</section>
+
+<section class="about-section" id="practical-consequences" data-toc-section data-toc-level="2">
+  <h2>Apa artinya dalam praktik?</h2>
+  <p><strong>Kalender cetak cepat usang.</strong> Perubahan hari acuan bisa mengubah batas tahun, kotlet, dan bulan. Almanak yang dihitung hari ini belum tentu almanak yang tepat untuk besok.</p>
+  <p><strong>Peristiwa tetaplah peristiwa yang sama.</strong> Pertemuan, kelahiran, atau peristiwa bersejarah perlu dikaitkan dengan hari atau saat yang tetap dalam urutan waktu. Sesudahnya kita bisa menampilkan tanggal Pastafari sesuai hari acuan dan lokasi pengamat. Mengganti label tidak menggeser waktu kejadian.</p>
+  <p><strong>Ulang tahun Pastafari tidak mengikuti aturan “setahun sekali”.</strong> Untuk setiap calon hari ulang tahun, tanggal hari itu dan tanggal hari kelahiran asli dihitung ulang dengan hari acuan yang sama. Ulang tahun jatuh ketika nama kotlet beserta nomor hari di dalamnya cocok, atau nama bulan beserta nomor hari di dalamnya cocok. Nomor tahun tidak diperiksa. <a href="./birthdays/">Penjelasan dan hasil penelitian tentang ulang tahun Pastafari</a>.</p>
+  <p><strong>Acara sehari penuh belum tentu berlangsung dari tengah malam sampai tengah malam.</strong> Jika acara ditentukan berdasarkan hari Pastafari setempat, batasnya mengikuti batas Venus setempat. Mengekspornya begitu saja ke kalender sipil sebagai acara dari tengah malam sampai tengah malam bisa mengubah maknanya.</p>
+</section>
+
+<section class="about-section" id="foundation-and-tablets" data-toc-section data-toc-level="2">
+  <h2>Hari Pendirian dan Hari Loh</h2>
+  <p>Kalender ini memiliki dua titik acuan tetap yang penting.</p>
+  <dl>
+    <dt><strong>Hari Pendirian</strong></dt>
+    <dd>22 Desember 41.222 SM menurut kalender Gregorian yang diberlakukan mundur ke masa sebelum kalender itu diterapkan.</dd>
+    <dt><strong>Hari Loh</strong></dt>
+    <dd>15 Juni 763 SM menurut kalender Julian yang diberlakukan mundur, bertepatan dengan 7 Juni 763 SM menurut kalender Gregorian yang juga diberlakukan mundur.</dd>
+  </dl>
+  <p>Jarak keduanya 14.777.149 hari. Hari Pendirian adalah titik acuan aritmetika. Hari itu bukan “hari pertama dalam waktu”. Kalender ini juga mencakup hari-hari sebelumnya.</p>
+  <p>Tradisi mengaitkan Hari Loh dengan penyerahan loh-loh itu. Menurut perhitungan sejarah, hari tersebut bertepatan dengan gerhana Matahari pada masa Bur-Sagale. Kedua titik acuan ini tetap meskipun hari acuan perhitungan berubah.</p>
+</section>
+
+<section class="about-section" id="calendar-math" data-toc-section data-toc-level="2">
+  <h2>Beberapa fakta matematika sederhana</h2>
+  <p>Ada 47 nama bulan dan setiap bulan paling jauh bisa mencapai hari ke-123. Jadi, ada <strong>5.781</strong> kemungkinan kombinasi “nama bulan + nomor hari dalam bulan”.</p>
+  <p>Satu tahun memuat paling banyak 5.778 hari. Setiap hari mewujudkan satu kombinasi seperti itu. Jadi, <strong>setiap tahun sekurang-kurangnya tiga kombinasi yang mungkin tidak muncul</strong>. Bahkan tahun terpanjang pun tidak memiliki cukup hari untuk memuat semuanya.</p>
+  <p>Jika hari acuan dan tahunnya diketahui, pasangan lengkap “nama kotlet + nomor hari dalam kotlet” atau “nama bulan + nomor hari dalam bulan” menunjuk paling banyak satu hari dalam tahun tersebut. Dengan demikian, tanggal Pastafari lengkap beserta hari acuan mengidentifikasi hari yang dicari tanpa ambiguitas.</p>
+  <p>Sebaliknya, tanpa mengetahui hari acuan, tanggal Pastafari lengkap saja belum tentu menentukan satu jarak unik pada garis waktu. Kelima nilai yang sama bisa muncul dalam konteks perhitungan yang berbeda.</p>
+</section>
+
+<section class="about-section" id="research" data-toc-section data-toc-level="2">
+  <h2>Apa temuan penelitian komputasional tentang kalender ini?</h2>
+  <p>Selain pemeriksaan terhadap aturannya sendiri, kalender ini juga menjadi objek penelitian komputasional berskala besar. Data di bawah ini merupakan <strong>temuan empiris dari sampel</strong>, bukan aturan kanonis.</p>
+  <p>Studi ulang tahun H1000 memeriksa 365.243.000 pasangan hari kelahiran dan hari uji dalam sampel yang dirancang sebelumnya. <a href="./birthdays/">Penjelasan untuk umum</a> menyajikan hasil kajian itu. <a href="./birthdays/technical.html">Lampiran matematika</a> memerinci definisi, metode, data, dan keterbatasan verifikasi.</p>
+  <p>Sebuah atlas struktur disusun dari 4.096 hari acuan. Pemeriksaan terhadap 86.016 struktur tahun di dalamnya menghasilkan temuan berikut.</p>
+  <ul>
+    <li>Dalam sampel itu, panjang tahun rata-rata sekitar 4.275 hari dan mediannya 4.343 hari.</li>
+    <li>Jumlah kotlet per tahun rata-rata sekitar 7,27.</li>
+    <li>Jumlah bulan struktural rata-rata sekitar 41,1.</li>
+    <li>Satu bulan memiliki rata-rata sekitar 104 hari, tetapi biasanya membentang hampir sepanjang tahun.</li>
+    <li>Sebanyak 97,482% dari semua rangkaian hari berurutan dalam bulan yang sama hanya terdiri atas satu hari.</li>
+    <li>Peluang terukur bahwa dua hari berurutan secara kronologis termasuk dalam bulan yang sama hanya sekitar 2,998%.</li>
+  </ul>
+  <p>Studi terpisah mengenai berulangnya “hari jadi” meneliti 4.096 tanggal yang dihitung dengan hari itu sendiri sebagai hari acuan. Pencarian ke segala arah menghasilkan temuan berikut.</p>
+  <ul>
+    <li>Untuk kemunculan kembali pasangan <strong>nama bulan + nomor hari dalam bulan</strong>, median selang waktunya hanya satu tahun Pastafari. Sebanyak 77,56% kecocokan terjadi pada tahun yang langsung bersebelahan.</li>
+    <li>Jauh lebih sulit memperkirakan kapan pasangan <strong>nama kotlet + nomor hari dalam kotlet</strong> akan terulang. Mediannya tiga tahun Pastafari, tetapi rata-rata dipengaruhi ekor distribusi yang sangat panjang.</li>
+    <li>Ada kasus ekstrem dalam sampel ketika “Akkad 3063” baru muncul lagi untuk pertama kalinya di masa depan setelah 51.954 tahun Pastafari.</li>
+  </ul>
+  <p>Temuan ini membantu kita memahami kecenderungan kalender. Rata-rata tidak lantas menjadi aturan. Berapa pun rata-rata panjang tahun dalam sampel, panjang tahun tertentu tidak harus mendekatinya. Hasil yang ditemukan pada seluruh 4.096 kasus pun belum dengan sendirinya menjadi bukti matematis untuk semua kemungkinan masukan.</p>
+</section>
+
+<section class="about-section" id="calculation" data-toc-section data-toc-level="2">
+  <h2>Bagaimana perhitungan kalender dilakukan?</h2>
+  <p>Di balik tanggal ada algoritma diskret yang didefinisikan secara presisi. Algoritma ini menghasilkan sederet bilangan dari hari acuan dan hari yang dicari, lalu mengolahnya lewat mekanisme pencampuran yang disebut <strong>Saus</strong>. Selanjutnya algoritma membentuk Gerbang, memilih batas tahun dan kotlet, memilih nama, membentuk bulan, dan akhirnya menjalin hari-hari dari berbagai bulan sepanjang tahun.</p>
+  <p>Rinciannya mencakup bilangan besar, Tetes, Mangkuk, pengadukan, segel, dan mekanisme pemilihan kombinatorial. Semuanya penting untuk implementasi dan pemeriksaan formal, tetapi tidak diperlukan untuk memahami arti tanggal sehingga tidak diuraikan di sini.</p>
+  <p>Di samping algoritma itu ada mesin hitung cepat bernama <strong>Pastafarian Calendar Seer</strong>. Seer dirancang untuk menghitung dengan cepat. Ia tidak berwenang menetapkan aturan dan bukan implementasi baku yang menjalankan setiap tahap algoritma. Jika hasilnya bertentangan dengan hasil yang diwajibkan kanon, yang salah adalah Seer.</p>
+</section>
+
+<section class="about-section" id="about-the-monster" data-toc-section data-toc-level="2">
+  <h2>Tentang Sang Monster</h2>
+  <p><strong>Monster Spageti Terbang</strong> adalah sosok yang menciptakan dunia dan sebagian besar isinya. Tubuhnya tersusun dari mi dan bakso. Ia mampu terbang, menembus materi biasa, dan tetap tak terlihat jika itu memudahkannya.</p>
+  <p>Sang Monster bisa menciptakan materi, makhluk hidup, benda langit, dan mekanisme yang sangat rumit. Kemampuan itu tidak mewajibkannya menyusun rencana yang rapi sebelum mulai bekerja. Sering kali ia mulai mengerjakan satu hal, beralih ke hal lain, mendapati bahwa yang pertama perlu diperbaiki, lalu memutuskan apakah akan memperbaikinya. Kadang ia betul-betul memperbaikinya.</p>
+  <p>Gambaran penciptaan yang berlapis-lapis, lengkap dengan perbaikan, pengecualian, dan aturan yang tetap di tempatnya, juga menjadi latar sastra kalender ini. Berbeda dari kisahnya, perhitungan itu sendiri tidak dibuat secara spontan. Begitu masukannya diberikan, algoritma mengembalikan satu jawaban pasti.</p>
+  <p>Kisah Pastafari jauh lebih luas daripada kalender ini. Ada pula bajak laut, karbohidrat, doa, “Aku Sungguh Lebih Suka Kalau Kau Tidak Melakukannya”, dan berbagai tradisi lain.</p>
+  <p class="about-actions"><a class="guide-link" href="./monster/id.html" hreflang="id">Baca lebih lanjut tentang Sang Monster</a></p>
+</section>
+
+<section class="about-section" id="authority" data-toc-section data-toc-level="2">
+  <h2>Mana yang kanonis dan mana yang sekadar penjelasan?</h2>
+  <p>Halaman ini adalah <strong>halaman penjelasan</strong>. Tidak lahir aturan baru hanya karena ada kalimat yang tertulis di sini.</p>
+  <p>Isi kanon ditentukan oleh kumpulan naskah kanonis dan aturan yang disahkan di dalamnya. Di antara edisi kanonis Naskah Gulungan, tidak ada yang otomatis lebih tinggi kedudukannya daripada yang lain. Implementasi perangkat lunak pun tidak menjadi sumber otoritatif hanya karena cepat atau banyak digunakan.</p>
+  <p>Implementasi baku menjalankan seluruh tahap algoritma kanonis. Penelitian komputasional bisa menggambarkan gejala, menemukan pola, atau membuktikan teorema tentang algoritma. Bila hasilnya berasal dari sampel dan bukan aturan umum yang telah terbukti, hal itu dinyatakan dengan jelas.</p>
+</section>
+
+<section class="about-section" id="summary" data-toc-section data-toc-level="2">
+  <h2>Singkatnya</h2>
+  <p>Kalender Pastafari sulit diterka secara intuitif. Tanggalnya bergantung pada hari yang ditanyakan sekaligus hari yang dijadikan acuan untuk bertanya.</p>
+  <p>Tahun 5000 dibentuk di sekitar hari acuan. Kotlet adalah rangkaian hari berurutan. Bulan adalah kumpulan hari yang bisa saling terjalin. Kanon tidak mengenal pekan. Hari setempat berganti mengikuti Venus, bukan pada tengah malam.</p>
+  <p>Di balik susunan yang tidak lazim itu ada algoritma yang presisi. Di sekelilingnya ada kisah Pastafari tentang monster spageti, penciptaan yang menumpuk lapis demi lapis, dan karbohidrat dalam jumlah yang tidak masuk akal.</p>
+  <p>Jika hari acuan, hari yang dicari, dan konteks lokasi diketahui, hanya ada satu jawaban.</p>
+</section>

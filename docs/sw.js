@@ -1,6 +1,6 @@
 "use strict";
 
-const VERSION = "pastafari-static-pwa-locales-20261214";
+const VERSION = "pastafari-static-pwa-reader-20261214";
 const CORE_CACHE = `${VERSION}-core`;
 const RUNTIME_CACHE = "pastafari-runtime-assets";
 const CACHE_PREFIX = "pastafari-static-";
@@ -10,13 +10,13 @@ const CACHE_PREFIX = "pastafari-static-";
 const CORE_ASSETS = [
   "./index.html",
   "./about/index.html",
-  "./about/about.js?v=20261214-locales",
-  "./about/canonical-names.js?v=20261113-multilingual",
-  "./about/content/registry.js?v=20261114-fr17",
+  "./about/about.js?v=20261214-reader",
+  "./about/canonical-names.js?v=20261214-names",
+  "./about/content/registry.js?v=20261214-reader",
   "./about/content/he.html?v=4-about-polish",
   "./styles.css?v=16-about-polish",
-  "./app.js?v=25-locales",
-  "./reverse-ui.js?v=21-locales",
+  "./app.js?v=26-articles",
+  "./reverse-ui.js?v=22-articles",
   "./reverse-search-controller.js",
   "./calendar-input-conventions.js?v=9-calendar-input-conventions",
   "./calendar-converters.js?v=9-canonical-names",
@@ -34,9 +34,9 @@ const CORE_ASSETS = [
   "./engine/pastafari-constraints.js",
   "./engine/pastafari-reverse-worker.js",
   "./i18n/calendar-identifiers.js?v=9-canonical-names",
-  "./i18n/registry.js?v=21-locales",
-  "./i18n/runtime.js?v=21-locales",
-  "./i18n/locales/en.js?v=21-locales"
+  "./i18n/registry.js?v=22-articles",
+  "./i18n/runtime.js?v=22-articles",
+  "./i18n/locales/en.js?v=22-articles"
 ];
 
 const OPTIONAL_ASSETS = Object.freeze([
@@ -78,6 +78,40 @@ const OPTIONAL_ASSETS = Object.freeze([
   "./about/monster/et.html",
   "./about/content/fr.html?v=20261114-fr17",
   "./about/monster/fr.html",
+  "./about/content/fa.html?v=20261214-reader",
+  "./about/monster/fa.html",
+  "./about/content/fi.html?v=20261214-reader",
+  "./about/monster/fi.html",
+  "./about/content/fil.html?v=20261214-reader",
+  "./about/monster/fil.html",
+  "./about/content/fo.html?v=20261214-reader",
+  "./about/monster/fo.html",
+  "./about/content/fy.html?v=20261214-reader",
+  "./about/monster/fy.html",
+  "./about/content/gl.html?v=20261214-reader",
+  "./about/monster/gl.html",
+  "./about/content/gu.html?v=20261214-reader",
+  "./about/monster/gu.html",
+  "./about/content/ha.html?v=20261214-reader",
+  "./about/monster/ha.html",
+  "./about/content/hi.html?v=20261214-reader",
+  "./about/monster/hi.html",
+  "./about/content/hr.html?v=20261214-reader",
+  "./about/monster/hr.html",
+  "./about/content/ht.html?v=20261214-reader",
+  "./about/monster/ht.html",
+  "./about/content/hu.html?v=20261214-reader",
+  "./about/monster/hu.html",
+  "./about/content/id.html?v=20261214-reader",
+  "./about/monster/id.html",
+  "./about/content/is.html?v=20261214-reader",
+  "./about/monster/is.html",
+  "./about/content/it.html?v=20261214-reader",
+  "./about/monster/it.html",
+  "./about/content/pt.html?v=20261214-reader",
+  "./about/monster/pt.html",
+  "./about/content/sr.html?v=20261214-reader",
+  "./about/monster/sr.html",
 ]);
 const OPTIONAL_LOCALE_PATH = /^\/i18n\/locales\/[A-Za-z0-9-]+\.js$/;
 const SCOPE_URL = new URL(self.registration.scope);

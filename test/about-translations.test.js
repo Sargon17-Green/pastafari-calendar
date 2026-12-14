@@ -2,11 +2,9 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { canonicalNameGroups } from "../docs/about/canonical-names.js";
-import { ARTICLE_LOCALES, resolveArticleLocale } from "../docs/about/content/registry.js";
+import { ANNOTATED_TRANSLATIONS, ARTICLE_LOCALES, resolveArticleLocale } from "../docs/about/content/registry.js";
 import { LOCALES, loadLocale } from "../docs/i18n/registry.js";
-import { candidates, readCandidate } from "../scripts/about-candidates.mjs";
 
-const drafts = await candidates();
 const read = (file) => readFile(new URL("../docs/" + file, import.meta.url), "utf8");
 const master = await read("about/content/he.html");
 const story = await read("about/monster/index.html");
@@ -19,7 +17,11 @@ const allIds = (s) => capture(s, /\bid="([^"]+)"/g);
 // Compare digits per paragraph. Group separators, decimal punctuation and word
 // order vary, but 5,781 possible pairs and the 5,778-day ceiling must stay apart.
 function numbers(s) {
-  const tokens = visible(s).match(/\d+(?:[.,\u202f\u00a0 ]\d+)*/g) ?? [];
+  const normalized = visible(s)
+    .replace(/[۰-۹]/g, (digit) => "۰۱۲۳۴۵۶۷۸۹".indexOf(digit))
+    .replaceAll("هجدهمین", "18")
+    .replaceAll("پانزدهم", "15");
+  const tokens = normalized.match(/\d+(?:[.,٬٫\u202f\u00a0 ]\d+)*/g) ?? [];
   return tokens.map((n) => n.replace(/\D/g, "")).sort();
 }
 
@@ -57,9 +59,9 @@ test("each UI locale has an explicit published article or a Hebrew fallback", ()
   }
 });
 
-for (const code of drafts) {
+for (const code of ANNOTATED_TRANSLATIONS) {
   test(code + " About preserves the source, labels, formulas, numbers and links", async () => {
-    const about = await readCandidate(code, "about.html");
+    const about = await read("about/content/" + code + ".html");
     const locale = await loadLocale(code);
     const labels = canonicalNameGroups(locale).flatMap((group) => group.names.map(({ label }) => label));
     const summaries = capture(about, /<summary>([^<]*)<\/summary>/g);
@@ -67,22 +69,23 @@ for (const code of drafts) {
     assert.equal(summaries.length, 64);
     assert.deepEqual(allIds(about), allIds(master));
     assert.equal(allIds(about).length, 16);
-    const template = master.replace('href="./monster/"', 'href="./monster/' + code + '.html"');
+    const template = master.replace('href="./monster/"', 'href="./monster/' + code + '.html" hreflang="' + code + '"');
     assert.deepEqual(markup(about), markup(template));
     assert.deepEqual(capture(about, /<code>(.*?)<\/code>/g), capture(master, /<code>(.*?)<\/code>/g));
     compareText(master, about, code);
   });
 
   test(code + " Monster preserves 39 anchors, 21 ordered notes and the return link", async () => {
-    const monster = await readCandidate(code, "monster.html");
+    const monster = await read("about/monster/" + code + ".html");
     const { dir } = await loadLocale(code);
-    const template = story.replace(/<script>[\s\S]*?<\/script>/, "")
+    const template = story.replace(/<script type="module">[\s\S]*?<\/script>/, "")
       .replace('lang="he" dir="rtl"', 'lang="' + code + '" dir="' + dir + '"')
       .replace('href="../"', 'href="../?lang=' + code + '"')
       .replace('href="../../styles.css"', 'href="../../styles.css?v=16-about-polish"');
-    const noindex = '<meta name="robots" content="noindex">';
-    assert.ok(monster.includes(noindex));
-    assert.deepEqual(markup(monster.replace(noindex, "")), markup(template));
+    const guard = '<meta name="google" content="notranslate">';
+    assert.ok(monster.includes(guard));
+    assert.doesNotMatch(monster, /noindex/i);
+    assert.deepEqual(markup(monster.replace(guard, "")), markup(template));
     assert.deepEqual(allIds(monster), allIds(story));
     assert.equal(allIds(monster).length, 39);
     const notes = capture(monster, /<details class="penguin-note"><summary>([^<]+)<\/summary>/g);
@@ -90,9 +93,10 @@ for (const code of drafts) {
     assert.equal(new Set(notes).size, 21);
     for (const [index, note] of notes.entries()) {
       assert.match(note, /\p{Letter}/u);
-      assert.ok(note.endsWith(" " + (index + 1)), note);
+      const number = code === "fa" ? (index + 1).toLocaleString("fa-IR") : String(index + 1);
+      assert.ok(note.endsWith(" " + number), note);
     }
-    const about = await readCandidate(code, "about.html");
+    const about = await read("about/content/" + code + ".html");
     const opening = about.slice(about.indexOf('id="about-the-monster"'));
     const paragraphs = (s) => capture(s, /<p>([\s\S]*?)<\/p>/g).slice(0, 2);
     assert.deepEqual(paragraphs(monster), paragraphs(opening), "Shared introduction");
@@ -100,3 +104,10 @@ for (const code of drafts) {
     compareText(story, monster, code);
   });
 }
+
+
+test("the Persian note retains the staff onboarding subject of the main paragraph", async () => {
+  const story = await read("about/monster/fa.html");
+  assert.match(story, /کارکنانِ تازه را بپذیرد/);
+  assert.match(story, /یادداشت ۱۴<\/summary><div class="penguin-note-content"><p>پذیرش کارکنانِ تازه،/);
+});

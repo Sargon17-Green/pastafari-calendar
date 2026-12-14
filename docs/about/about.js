@@ -3,19 +3,19 @@
 import {
   loadLocale,
   translate,
-} from "../i18n/registry.js?v=21-locales";
+} from "../i18n/registry.js?v=22-articles";
 import {
   applyDocumentLocale,
   persistLanguage,
   populateLanguageSelector,
   resolveBrowserLocale,
   urlWithLanguage,
-} from "../i18n/runtime.js?v=21-locales";
+} from "../i18n/runtime.js?v=22-articles";
 import {
   ARTICLE_FALLBACK_LOCALE,
   resolveArticleLocale,
-} from "./content/registry.js?v=20261114-fr17";
-import { synchronizeCanonicalNameSummaries } from "./canonical-names.js?v=20261113-multilingual";
+} from "./content/registry.js?v=20261214-reader";
+import { synchronizeCanonicalNameSummaries } from "./canonical-names.js?v=20261214-names";
 
 const elements = Object.fromEntries(
   [...document.querySelectorAll("[id]")].map((element) => [element.id, element]),
@@ -42,6 +42,10 @@ function applyActiveLocale() {
 
 async function loadArticleForLocale(localeCode) {
   const articleLocale = resolveArticleLocale(localeCode);
+  // Keep a requested translation intact while allowing browser translation of fallback prose.
+  const exact = articleLocale.code === activeLocale.code;
+  elements["article-content"].translate = !exact;
+  elements["article-content"].classList.toggle("notranslate", exact);
   if (articleLocale.code === activeArticleCode && elements["article-content"].childElementCount > 0) {
     synchronizeCanonicalNameSummaries(elements["article-content"], activeLocale);
     updateLanguageNotice(articleLocale.code);

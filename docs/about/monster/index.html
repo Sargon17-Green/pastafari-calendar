@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>אודות מפלצת הספגטי המעופפת</title>
   <link rel="stylesheet" href="../../styles.css">
-  <script>
-    (() => {
-      const code = new URLSearchParams(location.search).get("lang");
-      if (code && "en,af,ar,az,be,bg,bn,bs,ca,cs,da,de,el,eo,es,et,fr".split(",").includes(code)) {
-        location.replace(`./${code}.html${location.hash}`);
-      }
-    })();
+  <script type="module">
+    import { ARTICLE_LOCALES } from "../content/registry.js?v=20261214-reader";
+
+    const code = new URLSearchParams(location.search).get("lang");
+    if (code && code !== "he" && Object.hasOwn(ARTICLE_LOCALES, code)) {
+      location.replace(`./${code}.html${location.hash}`);
+    }
   </script>
   <style>
     /* Local controls for the penguin appendix and its independent notes. */

@@ -15,20 +15,17 @@ const MIME_TYPES = new Map([
 
 function contentType(filePath) { return MIME_TYPES.get(path.extname(filePath).toLowerCase()) ?? "application/octet-stream"; }
 
-export async function startServer(previews = new Map()) {
+export async function startServer() {
   const server = createServer(async (request, response) => {
     try {
       let pathname = decodeURIComponent(new URL(request.url ?? "/", "http://127.0.0.1").pathname);
-      if (pathname === "/" || pathname === "/about/") pathname += "index.html";
+      if (pathname === "/" || pathname === "/about/" || pathname === "/about/monster/") pathname += "index.html";
       const resolved = path.resolve(DOCS, pathname.replace(/^\/+/, ""));
       const relative = path.relative(DOCS, resolved);
       if (relative.startsWith("..") || path.isAbsolute(relative)) return response.writeHead(403).end("Forbidden");
-      let body = previews.get(pathname);
-      if (body === undefined) {
-        const info = await stat(resolved).catch(() => null);
-        if (!info?.isFile()) return response.writeHead(404).end("Not found");
-        body = await readFile(resolved);
-      }
+      const info = await stat(resolved).catch(() => null);
+      if (!info?.isFile()) return response.writeHead(404).end("Not found");
+      const body = await readFile(resolved);
       response.writeHead(200, { "Content-Type": contentType(resolved), "Content-Length": Buffer.byteLength(body), "Cache-Control": "no-store" });
       response.end(request.method === "HEAD" ? undefined : body);
     } catch (error) {

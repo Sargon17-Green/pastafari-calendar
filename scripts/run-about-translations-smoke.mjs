@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import { candidates, reviewAssets } from "./about-candidates.mjs";
+import { ANNOTATED_TRANSLATIONS } from "../docs/about/content/registry.js";
 import { startServer } from "./serve-i18n-docs.mjs";
 import { canonicalNameGroups } from "../docs/about/canonical-names.js";
 import { loadLocale } from "../docs/i18n/registry.js";
@@ -39,7 +39,7 @@ async function checkDisclosures(page, selector, expected) {
   }
 }
 
-async function checkCandidate(page, baseUrl, code) {
+async function checkArticle(page, baseUrl, code) {
   const locale = await loadLocale(code);
   const about = baseUrl + "about/?lang=" + code + "#canonical-names";
   const monster = baseUrl + "about/monster/" + code + ".html";
@@ -49,6 +49,7 @@ async function checkCandidate(page, baseUrl, code) {
   await page.waitForSelector(loaded);
   assert.equal(await page.evaluate(() => document.activeElement.id), "canonical-names");
   assert.equal(await page.locator("#about-toc-list a").count(), 16);
+  assert.equal(await page.locator("#article-content").getAttribute("translate"), "no");
   assert.equal(await page.locator("#about-language-notice").isVisible(), false);
   assert.deepEqual(await page.evaluate(() => [document.documentElement.lang, document.documentElement.dir,
     document.querySelector("#article-content").dir]), [code, locale.dir, locale.dir]);
@@ -89,11 +90,11 @@ async function checkCandidate(page, baseUrl, code) {
   }
 }
 
-const codes = await candidates();
+const codes = ANNOTATED_TRANSLATIONS;
 if (codes.length) {
   const browser = await chromium.launch();
   try {
-    const server = await startServer(await reviewAssets());
+    const server = await startServer();
     try {
       const page = await browser.newPage();
       const errors = [];
@@ -104,9 +105,9 @@ if (codes.length) {
       await page.reload();
       await page.waitForSelector('#article-content[lang="he"]');
       for (const code of codes) {
-        await checkCandidate(page, server.baseUrl, code);
+        await checkArticle(page, server.baseUrl, code);
         assert.deepEqual(errors, [], code);
-        console.log("[PASS] " + code + " About and Monster preview, 85 disclosures, reflow, navigation and offline reuse");
+        console.log("[PASS] " + code + " About and Monster, 85 disclosures, reflow, navigation and offline reuse");
       }
     } finally {
       await server.close();

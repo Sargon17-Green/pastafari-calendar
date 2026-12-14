@@ -149,7 +149,7 @@ try {
     await openLocale(page, server.baseUrl, metadata);
     await page.waitForSelector("#calendar-grid .day-card", { timeout: TIMEOUT_MS });
     const probe = await page.evaluate(async (code) => {
-      const i18n = await import("./i18n/registry.js?v=21-locales");
+      const i18n = await import("./i18n/registry.js?v=22-articles");
       const locale = await i18n.loadLocale(code);
       return {
         support: i18n.getLocale(code).support,

@@ -1,6 +1,13 @@
 "use strict";
 
+import { getLocale } from "../../i18n/registry.js?v=22-articles";
+
 export const ARTICLE_FALLBACK_LOCALE = "he";
+
+// These pairs share the same article layout, including all 21 appendix notes.
+export const ANNOTATED_TRANSLATIONS = Object.freeze(
+  "fa fi fil fo fy gl gu ha hi hr ht hu id is it pt sr".split(" "),
+);
 
 export const ARTICLE_LOCALES = Object.freeze({
   he: Object.freeze({
@@ -93,8 +100,15 @@ export const ARTICLE_LOCALES = Object.freeze({
     dir: "ltr",
     asset: "./content/fr.html?v=20261114-fr17",
   }),
+  ...Object.fromEntries(ANNOTATED_TRANSLATIONS.map((code) => [
+    code, Object.freeze({
+      code,
+      dir: getLocale(code).dir,
+      asset: `./content/${code}.html?v=20261214-reader`,
+    }),
+  ])),
 });
 
 export function resolveArticleLocale(code) {
-  return ARTICLE_LOCALES[code] ?? ARTICLE_LOCALES[ARTICLE_FALLBACK_LOCALE];
+  return ARTICLE_LOCALES[Object.hasOwn(ARTICLE_LOCALES, code) ? code : ARTICLE_FALLBACK_LOCALE];
 }

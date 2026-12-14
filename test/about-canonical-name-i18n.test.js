@@ -92,9 +92,9 @@ test("new multilingual About module is included in the offline core and versione
   const sw = await readFile(new URL("../docs/sw.js", import.meta.url), "utf8");
   const shell = await readFile(new URL("../docs/about/index.html", import.meta.url), "utf8");
   const about = await readFile(new URL("../docs/about/about.js", import.meta.url), "utf8");
-  assert.match(sw, /about\/canonical-names\.js\?v=20261113-multilingual/);
-  assert.match(sw, /about\/about\.js\?v=20261214-locales/);
-  assert.match(shell, /about\.js\?v=20261214-locales/);
+  assert.match(sw, /about\/canonical-names\.js\?v=20261214-names/);
+  assert.match(sw, /about\/about\.js\?v=20261214-reader/);
+  assert.match(shell, /about\.js\?v=20261214-reader/);
   assert.match(about, /synchronizeCanonicalNameSummaries\(elements\["article-content"\], activeLocale\)/);
 });
 

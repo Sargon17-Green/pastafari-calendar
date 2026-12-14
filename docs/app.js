@@ -17,7 +17,7 @@ import {
   loadLocale,
   messageTemplate,
   translate,
-} from "./i18n/registry.js?v=21-locales";
+} from "./i18n/registry.js?v=22-articles";
 import {
   KISURRA_OBSERVER,
   requestObserverLocation,
@@ -25,14 +25,14 @@ import {
   watchObserverPermission,
 } from "./observer-location.js?v=10-venus-day-boundary";
 import { currentDayAt } from "./venus-day-boundary.js?v=10-venus-day-boundary";
-import { createReverseSearchUi } from "./reverse-ui.js?v=21-locales";
+import { createReverseSearchUi } from "./reverse-ui.js?v=22-articles";
 import {
   applyDocumentLocale,
   persistLanguage,
   populateLanguageSelector,
   resolveBrowserLocale,
   urlWithLanguage,
-} from "./i18n/runtime.js?v=21-locales";
+} from "./i18n/runtime.js?v=22-articles";
 
 
 const ASSET_REVISION = "10-worker-recovery";

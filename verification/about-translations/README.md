@@ -1,27 +1,37 @@
-# Reading the proposed About translations
+# Multilingual About verification
 
-These are unpublished translations for [issue 33](https://github.com/Sargon17-Green/pastafari-calendar/issues/33). Each directory contains a complete article fragment and its matching standalone Monster page. Only the local preview server mounts these files at their intended URLs. The deployed site continues to resolve missing articles to Hebrew with a localized notice.
+[Issue 33](https://github.com/Sargon17-Green/pastafari-calendar/issues/33) tracks the calendar explanation and the Monster companion. Interface coverage and article coverage are separate. The public registry, website locale list and offline asset list are checked together.
 
-The source is the Hebrew [calendar article](https://github.com/Sargon17-Green/pastafari-calendar/blob/c2dbf4f3b125df32c1570590fd1b4493873d9803/docs/about/content/he.html) and [Monster page](https://github.com/Sargon17-Green/pastafari-calendar/blob/c2dbf4f3b125df32c1570590fd1b4493873d9803/docs/about/monster/index.html). The latter includes the 21 editorial responses in the penguin appendix. Translations were made directly from Hebrew with AI assistance. All candidates remain open for independent language review and human accessibility testing.
+## Acceptance
 
-## Review
+The owner removed mandatory human approval on 14 December 2026. This applies to the Persian candidate as well. The translations have AI-assisted linguistic review and automated QA. No native-speaker sign-off, manual screen-reader review or WCAG certification is claimed.
 
-From a checkout with the project dependencies installed, run `npm run preview:about` and open one of the printed local URLs. Select the language, review the 64 name explanations in order and follow the link to the Monster page. Expand the last section to read the 13 subsections and the numbered editorial responses. Stop the server with Ctrl+C.
+The translation sources are the Hebrew [calendar article](https://github.com/Sargon17-Green/pastafari-calendar/blob/c2dbf4f3b125df32c1570590fd1b4493873d9803/docs/about/content/he.html) and [Monster page](https://github.com/Sargon17-Green/pastafari-calendar/blob/c2dbf4f3b125df32c1570590fd1b4493873d9803/docs/about/monster/index.html). The latter includes the 21 editorial responses in the penguin appendix. The older 28-section translations were excluded.
 
-Run `node --test test/about-translations.test.js` for source structure and labels. With Playwright Chromium installed, `npm run test:about-candidates` also tests real keyboard input, accessible names, three viewport widths, language switching and offline reuse after an online visit. The preview adds draft routes to a loopback copy of the registry and service worker in memory. These tests do not establish semantic equivalence, human proofreading or screen reader acceptance.
+New article pairs covered in this change — fa, fi, fil, fo, fy, gl, gu, ha, hi, hr, ht, hu, id, is, it, pt, sr.
 
-For each language, check that 5,778 is the maximum year length and 5,781 counts possible pairs. The fractional tolerances apply only to names. Check the capacity and time conditions under the spleen entry, the distinction between a calculation day and the requested day, and the difference between admitting new staff and hiring them in the human resources section of the appendix.
+## Persian integration
+
+The two articles were brought forward from [the Persian branch](https://github.com/Sargon17-Green/pastafari-calendar/tree/1b9d1b5e20f7e71a86d71ed4a1e7469a48775b7e/docs/about). The latest interface translations and scripts remain in use. The shared opening now uses the Monster wording on both pages. The final month label is `ماسه` in both the article and the dictionary. In [the wording review](https://github.com/Sargon17-Green/pastafari-calendar/issues/46), D14 repeats M35's reception of new staff. The note uses `پذیرش کارکنانِ تازه` instead of `استخدام`, which means hiring. Numbered notes and the original section anchors are preserved. Review evidence for older snapshots remains historical.
+
+## Reproduce the checks
+
+Run `node --test test/about*.test.js` for the section structure, 17 cutlets and 47 months, links, equations, numeric checks and editorial note positions. Run `npm run test:about-translations` with the project's Playwright Chromium installed to check keyboard input, accessible names, three viewport widths, language switching and offline reuse after an online visit. Run `npm run test:i18n-support` for the combined site tests.
+
+Verify the distinction between 5,778 days per year and 5,781 possible pairs, the purely lexical fractional tolerances and the different endpoint rules for vessel capacity and the time interval in the spleen entry. Numeric tests compare groups of digits per block across punctuation and order differences. Such tests alone cannot establish a correct translation.
 
 ## Catalogue provenance
 
-The display labels come from the website's locale resources in the stable order of `docs/i18n/calendar-identifiers.js`. The separate implementation branches below provide comparison material. Each referenced source was verified against its branch's `CANONICAL_NAMES_LOCK.sha256`. Values below count label differences among 64 positions after case folding and NFC normalization. A difference may be a synonym, a spelling choice or a substantive discrepancy.
+Display labels come from website locale resources in the stable order of `docs/i18n/calendar-identifiers.js`. The implementation branches below provide comparison material. The source files were verified against each branch's `CANONICAL_NAMES_LOCK.sha256`. Counts are label differences among 64 positions after case folding and NFC normalization. A difference may be a synonym, a spelling choice or a substantive discrepancy.
 
 | Language | Implementation catalogue | Different display strings |
 | --- | --- | ---: |
 | fil | [PowerShell+Tagalog](https://github.com/Sargon17-Green/Pastafarian-Calendar/blob/d2f3cf5cdfb31264672e0c0164e1f8514a5d5890/src/SourceLanguageCatalog.ps1) | 15 |
 | gl | [Prolog+Galego](https://github.com/Sargon17-Green/Pastafarian-Calendar/blob/ce0367750da8d18070747d42fc18e6cfea4e7b6e/src/source_language_catalog.pl) | 6 |
+| gu | [Crystal+ગુજરાતી](https://github.com/Sargon17-Green/Pastafarian-Calendar/blob/4d9766c6868deab22c6b805ac2826cf89e343a74/src/source_language_catalog.cr) | 13 |
+| hr | [Oz+hrvatski](https://github.com/Sargon17-Green/Pastafarian-Calendar/blob/8719ca2b3808851a29b2a3dc256d1bfc3acee689/src/SourceLanguageCatalog.oz) | 6 |
+| ht | [Lua+Kreyòl-ayisyen](https://github.com/Sargon17-Green/Pastafarian-Calendar/blob/02c0489360fcdd7f3060652ef870c2dbaffb2c0d/src/source_language_catalog.lua) | 18 |
+| hu | [Nim+Magyar-nyelv](https://github.com/Sargon17-Green/Pastafarian-Calendar/blob/3ad62eb244e5cbe3b9d8bf3fbc83afdffb3a230e/src/source_language_catalog.nim) | 4 |
 | it | [Scala+Italiano](https://github.com/Sargon17-Green/Pastafarian-Calendar/blob/c3473080a8f5480ba3a408afdc5ea59a1532cbe8/src/main/scala/pastafari/catalog/SourceLanguageCatalog.scala) | 6 |
 
-At cutlet 8 the Galician implementation says *cana de azucre* (sugar cane). The Hebrew explanation concerns papyrus. The website's *Papiro* and the translated explanation preserve that meaning. No corresponding branch catalogue was identified for Finnish, Faroese or West Frisian in the branch search. No implementation catalogue has been edited.
-
-The separate [Persian candidate](https://github.com/Sargon17-Green/pastafari-calendar/pull/41) remains under [its own review](https://github.com/Sargon17-Green/pastafari-calendar/issues/42). Its version of the final month name agrees with its own UI change to `ماسه`. Copying only its HTML onto the current main branch would reintroduce a mismatch with `شن`. In [the open wording review](https://github.com/Sargon17-Green/pastafari-calendar/issues/46), the Hebrew note D14 repeats M35's reception of new staff. A suggested rendering for independent review is `پذیرش کارکنان تازه` in place of `استخدام`, which means hiring. The Persian files and review decisions remain unchanged.
+At cutlet 8 the Galician implementation says *cana de azucre* (sugar cane). The Hebrew explanation concerns papyrus. The site's *Papiro* and the translated explanation preserve that meaning. No implementation catalogue or calendar algorithm has been changed.

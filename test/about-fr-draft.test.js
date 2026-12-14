@@ -255,17 +255,17 @@ test("French release references and Service Worker optional assets are exactly v
     readFile(new URL("content/registry.js", ROOT), "utf8"),
     readFile(new URL("monster/index.html", ROOT), "utf8"),
   ]);
-  assert.match(aboutScript, /registry\.js\?v=20261114-fr17/);
-  assert.match(aboutShell, /about\.js\?v=20261214-locales/);
-  assert.match(worker, /const VERSION = "pastafari-static-pwa-locales-20261214";/);
+  assert.match(aboutScript, /registry\.js\?v=20261214-reader/);
+  assert.match(aboutShell, /about\.js\?v=20261214-reader/);
+  assert.match(worker, /const VERSION = "pastafari-static-pwa-reader-20261214";/);
   for (const asset of [
-    "./about/about.js?v=20261214-locales",
-    "./about/content/registry.js?v=20261114-fr17",
+    "./about/about.js?v=20261214-reader",
+    "./about/content/registry.js?v=20261214-reader",
     "./about/content/fr.html?v=20261114-fr17",
     "./about/monster/fr.html",
   ]) assert.ok(worker.includes('"' + asset + '"'), "missing PWA asset " + asset);
   assert.match(registry, /fr:\s*Object\.freeze\(\{/);
-  assert.match(monsterIndex, /en,af,ar,az,be,bg,bn,bs,ca,cs,da,de,el,eo,es,et,fr/);
+  assert.match(monsterIndex, /Object\.hasOwn\(ARTICLE_LOCALES, code\)/);
 });
 
 

@@ -1,6 +1,6 @@
 "use strict";
 
-import { LOCALES, getLocale, resolveLocale, translate } from "./registry.js?v=21-locales";
+import { LOCALES, getLocale, resolveLocale, translate } from "./registry.js?v=22-articles";
 
 export const LANGUAGE_STORAGE_KEY = "pastafari.language";
 

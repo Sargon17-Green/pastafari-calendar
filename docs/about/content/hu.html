@@ -1,0 +1,569 @@
+<div class="about-section about-lead" id="about-calendar">
+  <p><strong>A pastafari naptár</strong> szándékosan szokatlan felépítésű, és a működése korántsem magától értetődő. Egy nap dátuma attól is függ, hogy melyik napot szeretnénk leírni, és attól is, hogy melyik napból kiindulva végezzük a számítást.</p>
+  <p>Vannak benne évek, szeletek és hónapok. Az évek hossza azonban változó, a szeletek és a hónapok két különböző módon osztják fel az évet, a hónapok év közben eltűnhetnek, majd újra felbukkanhatnak, kanonikus hetek pedig nincsenek.</p>
+  <p>Ezen az oldalon arról olvashatsz, mi ez a naptár, hogyan kell értelmezni egy dátumot, és milyen gyakorlati következményei vannak a naptár felépítésének. A megvalósítás matematikai és kriptográfiai részletei a műszaki dokumentációban találhatók. A naptár megértéséhez nem kell ismerned őket.</p>
+</div>
+
+<section class="about-section" id="date-parts" data-toc-section data-toc-level="2">
+  <h2>Hogy néz ki egy pastafari dátum?</h2>
+  <p>A pastafari dátumnak pontosan öt része van.</p>
+  <ol>
+    <li><strong>A világ teremtése óta eltelt év sorszáma</strong></li>
+    <li><strong>A szelet neve</strong></li>
+    <li><strong>A nap sorszáma a szeletben</strong></li>
+    <li><strong>A hónap neve</strong></li>
+    <li><strong>A nap sorszáma a hónapban</strong></li>
+  </ol>
+  <p>A teljes dátumból tehát kiderül, hogy egy nap melyik évbe esik, melyik szeletnek hányadik napja, melyik hónaphoz tartozik, és az adott hónapnak ez a hányadik előfordulása az évben.</p>
+  <p>A művelet napja, a megfigyelő helye és más technikai adatok nélkülözhetetlenek lehetnek a dátum <em>kiszámításához</em>, de ettől még magának a dátumnak nincs hatodik, hetedik vagy nyolcadik része.</p>
+  <p>A megjelenítés módja sem változtat a részek számán. Ha az oldal három sorba írja ki az öt adatot, az továbbra is öt adat. A sortörés tipográfiai művelet, nem születik tőle új naptári mező.</p>
+</section>
+
+<section class="about-section" id="working-day" data-toc-section data-toc-level="2">
+  <h2>Miért kaphat ugyanaz a nap más dátumot?</h2>
+  <p>Minden számításban két nap szerepel.</p>
+  <ul>
+    <li><strong>A művelet napja</strong> az a nap, amelyből a számítás kiindul.</li>
+    <li><strong>A lekérdezett nap</strong> az a nap, amelynek a dátumát szeretnénk megtudni.</li>
+  </ul>
+  <p>Ha a művelet napját <code>c</code>-vel, a lekérdezett napot pedig <code>t</code>-vel jelöljük, a dátum <code>F(c,t)</code>, nem pedig <code>F(t)</code>.</p>
+  <p>Ha megváltoztatjuk a művelet napját, az időrendben ugyanott álló nap más pastafari dátumot kaphat. Maga a nap nem mozdul el, csak a pastafari leírása változik.</p>
+  <p>Ha <code>c=t</code>, a nap mindig az <strong>5000</strong>. évbe esik. Az 5000. év nem rögzített történelmi időszak. Minden alkalommal újra felépül a művelet napjához viszonyítva, így a környező napok közül mások is beletartozhatnak.</p>
+  <p>Ha például egy adott nap egyben a saját műveleti napja is, akkor az 5000. évbe esik. Ha holnap újra elvégezzük a számítást, és ezúttal a holnapot választjuk a művelet napjául, akkor a holnap is az 5000. évbe esik. Ezzel nem tettünk két ellentmondó állítást ugyanarról a „történelmi évről”. Minden számításkor új alapévet választunk.</p>
+  <p>A művelet napjához képest az 5000-nél nagyobb sorszámú évek a jövő, az 5000-nél kisebb sorszámúak a múlt felé esnek. Van 0. év is, és ha továbbhaladunk a múlt felé, negatív sorszámú évek következnek.</p>
+</section>
+
+<section class="about-section" id="year-structure" data-toc-section data-toc-level="2">
+  <h2>Hogyan épül fel egy év?</h2>
+  <p>Egy pastafari év <strong>252</strong>–<strong>5778</strong> napból állhat. Mindkét határérték megengedett. A 252 napos és az 5778 napos év egyaránt szabályos, a jelenlegi kanonikus szabályok azonban sem a 251 napos, sem az 5779 napos évet nem engedik meg.</p>
+  <p>Ezek a határok a naptár részét képezik. Az év nem igyekszik igazodni sem a napévhez, sem a holdévhez, sem az évszakokhoz, sem a tanévhez, sem annak a türelméhez, aki a következő újévet várja.</p>
+  <p>Minden évnek két különböző felosztása van.</p>
+  <ul>
+    <li><strong>6–17 szelet</strong>. Minden szelet egymást követő napokból álló, legalább 42 napos szakasz.</li>
+    <li><strong>3–47 szerkezeti hónap</strong>. Minden hónaphoz 4–123 nap tartozik, de ezeknek a napoknak nem kell közvetlenül követniük egymást.</li>
+  </ul>
+  <p>A naptárnak nincs kanonikus hétbeosztása. Az oldalon látható sorok és oszlopok csak a megjelenítést szolgálják. Attól, hogy két nap egymás mellett látható, még nem tartoznak ugyanahhoz a „pastafari héthez”.</p>
+</section>
+
+<section class="about-section" id="woven-months" data-toc-section data-toc-level="2">
+  <h2>Mit jelent az, hogy a hónapok összefonódnak?</h2>
+  <p>A szelet napjai megszakítás nélkül követik egymást. Ha ma a szelet 250. napja van, és a holnap még ugyanebbe a szeletbe esik, akkor holnap a 251. napja lesz.</p>
+  <p>A hónap másképp működik. Egy hónap 18. napja az a nap, amikor <strong>az adott hónap az év során 18. alkalommal fordul elő</strong>. Ez nem feltétlenül egy nappal a 17. nap után történik.</p>
+  <blockquote>
+    <p>„A” hónap – 14. nap<br> „B” hónap – 9. nap<br> „A” hónap – 15. nap</p>
+  </blockquote>
+  <p>Egy hónap tehát az év jelentős részén át húzódhat, több szeletet is érinthet, és más hónapokkal fonódhat össze. Ugyanígy egyetlen szeletbe is sok különböző hónap napjai eshetnek.</p>
+  <p>A hónap hosszát a hozzá tartozó napok összeszámolásával kapjuk meg. Az első és az utolsó előfordulása között eltelt napok száma ettől eltérhet. Így egy 104 napos hónap az időtengelyen akár több ezer napot is átfoghat.</p>
+  <aside class="about-note">
+    <h3>Miért a 15. nap következik a 14. nap után?</h3>
+    <p>Mert a 15 a 14 után következő egész szám. A számítást nem befolyásolja, hogy a hónap két előfordulása közé beékelődött egy másik hónap egyik napja. Az első hónap már 14 alkalommal előfordult. A következő előfordulása a 15. lesz, így a sorszáma 15.</p>
+    <p>Ugyanígy, ha ennek a hónapnak a 15. napja után négy olyan nap következik, amely más hónapokhoz tartozik, az eredeti hónap következő előfordulása továbbra is a 16. napja lesz. A közbeeső négy nap természetesen számít a naptár időrendjében, de mivel nem ehhez a hónaphoz tartozik, <em>ennek a hónapnak</em> a napszámlálóját nem lépteti előre. Pontosan ezért két különböző fogalom „a hónap következő napja” és a „holnap”.</p>
+  </aside>
+  <p>Ebből az is következik, hogy a hónap vége időben még messze lehet. Ha már a 119. napnál járunk a hónap 120 napjából, a 120. nap akkor is jóval később következhet.</p>
+</section>
+
+<section class="about-section" id="canonical-names" data-toc-section data-toc-level="2">
+  <h2>A szeletek és a hónapok neve</h2>
+  <p>A naptárban <strong>17 szeletnév</strong> és <strong>47 hónapnév</strong> van. Egy éven belül ugyanazt a nevet a saját csoportjában csak egyszer lehet kiosztani. Nem kell minden évben az összes névnek szerepelnie. Elég, ha az év a névjegyzéknek csak egy részét használja.</p>
+  <p>A listákon először csak a nevek látszanak. Kattints egy névre vagy a mellette lévő nyitóikonra, és megjelenik a név pontos jelentése a hozzá tartozó kanonikus megjegyzésekkel. A névbe nincs belekódolva az egység hossza, és azt sem jósolja meg, mi fog történni az adott időszakban.</p>
+
+  <h3>A 17 szelet</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Bronz</summary>
+        <p>A bronz főként rézből és ónból álló fémötvözet. A név itt magát az anyagot jelöli, nem csupán a színt.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Róka</summary>
+        <p>A róka a kutyafélék családjába tartozó emlős. A név nem utal egyetlen konkrét rókafajra sem.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Vese</summary>
+        <p>A vese az a szerv, amely megszűri a vért, és részt vesz a szervezet folyadék- és sóháztartásának szabályozásában.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lagas</summary>
+        <p>Lagas ókori sumer városállam volt Mezopotámia déli részén.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Gondolat</summary>
+        <p>A gondolat a gondolkodás tartalmát vagy magát a gondolkodást jelenti.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kilencből négy rész</summary>
+        <p>A 4/9 tört, vagyis kilenc egyenlő részből négy. A teljes kifejezés egyetlen név. Az elsődleges számértéke pontosan 4/9. Kizárólag a szójelentés szintjén olyan x számérték is megengedett, amelyre <code>|x − 4/9| ≤ e/103</code>, a határértéket is beleértve. Az <code>e/103</code> kifejezést pontosan ebben az alakban kell megtartani, tizedes közelítéssel nem helyettesíthető. Ez az engedmény nem érinti sem a számlálókat, sem az indexeket, sem az egység azonosságát, és a naptár egyetlen számítását sem.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Palgurash</summary>
+        <p>Kitalált szótagsor. Nincs mögötte további megfejtendő szótári jelentés. Ez maga a név.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Papiruszsás</summary>
+        <p>A papiruszsás az a növény, amelyből az ókorban a papiruszt készítették.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Fürt</summary>
+        <p>Szorosan egymás mellett elhelyezkedő dolgok csoportja vagy csomója. A héber szóról elsősorban a szőlőfürt jut az ember eszébe.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Skorpió</summary>
+        <p>A skorpió a pókszabásúak közé tartozó ízeltlábú. Ollói vannak, a farka végén pedig méregtövis.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Hamu</summary>
+        <p>Az égés után visszamaradó porszerű anyag.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Búza</summary>
+        <p>A búza gabonanövény, amelynek a szeméből többek között liszt készül.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Folyó</summary>
+        <p>Természetes eredetű, viszonylag nagy, mederben áramló vízfolyás.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nevetés</summary>
+        <p>Hanggal és testmozgással járó reakció, amelyet általában a jókedvvel, az örömmel vagy a humorral társítunk.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Akkád</summary>
+        <p>Akkád az az ókori mezopotámiai város, amelyről az Akkád Birodalom és a vidék is a nevét kapta. A város pontos helyét még nem sikerült kétséget kizáróan azonosítani.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Szarv</summary>
+        <p>Egyes állatok fejéből kinövő kemény nyúlvány. A héber szó itt nem fénysugarat jelent.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Az üres korsó</summary>
+        <p>Korsó, amelyben nincs semmi. Az „üres” szó arra utal, ami a korsóban van, vagyis a semmire. Ettől maga a korsó még létezik. Egy üres korsó lehet teljesen ép, lehet fala, feneke és szája. Egyszerűen nincs megtöltve vízzel, borral, olajjal vagy más anyaggal. A név ugyanígy nem jelenti azt sem, hogy a szeletben nincsenek napok. „Az üres korsó” nevű szeletnek éppúgy vannak napjai, mint bármelyik másiknak. Csak a nevében szereplő korsó üres.</p>
+      </details>
+    </li>
+  </ul>
+
+  <h3>A 47 hónap</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Agyag</summary>
+        <p>Finom szemcséjű földes anyag, amely nedvesen képlékeny, szárítás vagy égetés hatására pedig megkeményedik.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Gránátalma</summary>
+        <p>A gránátalma termése. Kerek, kemény héjú gyümölcs, sok lédús maggal.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Könyök</summary>
+        <p>A felkart az alkarral összekötő ízület.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Irigység</summary>
+        <p>Más előnye, sikere vagy valamilyen java miatt érzett bánat vagy rossz érzés. Néha azzal a vággyal is együtt jár, hogy az irigykedőnek is meglegyen, ami a másiknak megvan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Eridu</summary>
+        <p>Eridu ókori sumer város volt Mezopotámia déli részén.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Fogkrém</summary>
+        <p>Fogmosáskor a fogak tisztítására használt paszta. A név magára a krémre vonatkozik. A fogkefét és a fogmosás műveletét nem értjük bele.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ötből három rész</summary>
+        <p>A 3/5 tört, vagyis öt egyenlő részből három. A teljes kifejezés egyetlen név. Az elsődleges számértéke pontosan 3/5. Kizárólag a szójelentés szintjén olyan x számérték is megengedett, amelyre <code>|x − 3/5| ≤ 1/367</code>, a határértéket is beleértve. A határértéket pontos értéknek kell tekinteni, nem tizedes közelítésnek. Ez az engedmény nem érinti sem a számlálókat, sem az indexeket, sem az egység azonosságát, és a naptár egyetlen számítását sem.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Karshumav</summary>
+        <p>Kitalált szótagsor. Nincs rejtett szótári jelentése. Ez maga a név.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Leopárd</summary>
+        <p>A foltos leopárd. A tigrisre nem vonatkozik a név.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ón</summary>
+        <p>Az ón nevű kémiai elem.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Köd</summary>
+        <p>A talaj közelében a levegőben lebegő apró vízcseppek sokasága. Nem füstről van szó.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tömjén</summary>
+        <p>A tömjénfélék családjába tartozó fákból nyert illatos gyanta, amelyet illatosításra és füstölőszerként használnak.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Orsó</summary>
+        <p>Eszköz, amellyel szálakból fonalat fonnak.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Borda</summary>
+        <p>A mellkast alkotó csontok egyike.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Szentjánoskenyér</summary>
+        <p>A szentjánoskenyérfa vagy a termése.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Uruk</summary>
+        <p>Uruk ókori sumer város volt Mezopotámiában.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Szégyen</summary>
+        <p>Kellemetlen vagy fájdalmas érzés, amelyet az ember akkor él át, ha valamilyen hibát, kudarcot vagy kínos viselkedést vél felfedezni magán.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Teve</summary>
+        <p>A teve a száraz vidékek életkörülményeihez alkalmazkodott emlős.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Réz</summary>
+        <p>A réz nevű kémiai elem.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kút</summary>
+        <p>Felszín alatti vízforrásig ásott gödör vagy akna, amelyből vizet lehet meríteni.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tojássárgája</summary>
+        <p>A madártojás sárga része.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Csillag</summary>
+        <p>A Naphoz hasonló égitest, amely a belsejében zajló fizikai folyamatokból származó energiát sugároz ki.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Méz</summary>
+        <p>Az az édes anyag, amelyet a méhek nektárból vagy növényi váladékokból állítanak elő.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lép</summary>
+        <p>A lép nevű szerv, amely többek között az immunvédekezésben és a vér szűrésében vesz részt. A szokásos jelentést a kánon szándékosan kiterjeszti egy olyan esetre is, amelynek sem biológiai, sem etimológiai, sem kulturális kapcsolata nincs a léppel. Ilyen kapcsolatot kitalálni sem szabad. A név az egypúpú nőstény teve tejére is vonatkozik, ha az első élve született utódjához kapcsolódik. A tejet a szokásos látszólagos napnyugta után kell kifejni, még mielőtt a Nap középpontjának geometriai magassági szöge elérné a <code>−6°</code>-ot, és mielőtt az utód a maga erejéből lábra állna. A feltétel teljesülését nem zárja ki, ha valamelyik korábbi vemhesség vetéléssel vagy halvaszületéssel végződött. Ha az utód elpusztul, mielőtt a maga erejéből lábra állna, ezzel önmagában még nem zárul le a feltétel teljesítésének lehetősége. Az edénynek vörös mázas kerámiából kell készülnie, űrtartalma pedig 180–220 ml lehet, mindkét határértéket beleértve. Nem követelmény, hogy a tejet közvetlenül a tőgyből az edénybe fejjék. A számszerű feltétel az edény űrtartalmára vonatkozik, függetlenül a ténylegesen összegyűjtött tej mennyiségétől. A kánon szándékosan nyitva hagyja, hogy az időintervallum két határpillanata maga is beletartozik-e az intervallumba.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Mészkő</summary>
+        <p>Túlnyomórészt kalcium-karbonátból álló üledékes kőzet.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Öröm</summary>
+        <p>A boldogság, az elégedettség vagy a vidámság pozitív érzése.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Füge</summary>
+        <p>A fügefa termése vagy maga a fa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ninive</summary>
+        <p>Ninive ókori asszír város volt a Tigris partján, a mai Moszullal szemben.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Béka</summary>
+        <p>A békákat és varangyokat is magában foglaló csoportba tartozó farkatlan kétéltű.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Szurok</summary>
+        <p>Sötét, nyúlós anyag, amelyet többek között szigetelésre használnak. A szó itt sűrű, kátrányszerű anyagot jelöl, nem az aszfaltfélék általános elnevezése.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lámpa</summary>
+        <p>Világítóeszköz. Nem kell feltétlenül kanócos viaszgyertyának lennie.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>A zárt ajtó</summary>
+        <p>Olyan ajtó, amely be van csukva. A becsukott ajtó továbbra is ajtó. Nem válik fallá, nem tűnik el, és az sem szükséges, hogy kulcsra legyen zárva. A „zárt” itt annyit jelent, hogy az ajtó éppen elzárja azt a nyílást, amelynek a szabaddá tételére szolgál. Az, hogy „kulcsra van zárva”, már külön állítás, amelyet a név nem tartalmaz. Így az az ajtó is tökéletesen megfelel „A zárt ajtó” névnek, amelyet a kulcs elfordítása nélkül csuktak be.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Szezám</summary>
+        <p>A szezám nevű növény vagy a magjai, amelyekből többek között szezámolajat sajtolnak.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tarkó</summary>
+        <p>A nyak hátsó része.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ezüst</summary>
+        <p>Az ezüst nevű kémiai elem. A héber szó itt nem fizetőeszközként használt pénzt jelent.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Szúza</summary>
+        <p>Szúza, Elám és Perzsia ókori városa. A héber név itt nem a liliomra utal.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Vihar</summary>
+        <p>Viharos időjárás, rendszerint erős széllel, olykor csapadékkal, villámlással vagy más kísérőjelenségekkel.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Szamár</summary>
+        <p>A szamár nevű háziasított emlős.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Liszt</summary>
+        <p>Magvak vagy hasonló növényi anyagok őrlésével nyert por. A hétköznapi szóhasználatban általában gabonaliszt.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Megbánás</summary>
+        <p>Egy múltbeli tett, döntés vagy eredmény miatt érzett bánat.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Babilon</summary>
+        <p>Babilon, az Eufrátesz partján fekvő ókori mezopotámiai város. A szó itt helynév.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nyelv</summary>
+        <p>A szájban található izmos szerv. A „nyelv” itt nem az emberek közötti közlés eszközét jelenti.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Len</summary>
+        <p>A len nevű növény és a rostjai, amelyekből többek között szövetet készítenek.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Só</summary>
+        <p>Egyebek mellett az ételekben is használt sós anyag, a mindennapokban főként nátrium-klorid. Nem a tengerészről, a hajó legénységének tagjáról van szó, bár a két szó héberül azonos betűkkel is írható.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Körte</summary>
+        <p>A körtefa gyümölcse.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Íj</summary>
+        <p>Az íjászatban használt íj. A héber szó itt nem szivárványt jelent.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Homok</summary>
+        <p>Apró kőzet- és ásványdarabkákból álló szemcsés anyag. A héber szó itt sem a „szent” ellentétére, sem a hétköznapra nem utal.</p>
+      </details>
+    </li>
+  </ul>
+
+  <p>Más nyelveken ugyanannak a névnek más elfogadott alakja is használható. A fordítás vagy az átírás nem hoz létre új szeletet vagy hónapot. Ugyanazt a nyelvi egységet jeleníti meg más formában. Az elfogadott alakokat a kánon és a benne rögzített nyelvi szabályok határozzák meg.</p>
+</section>
+
+<section class="about-section" id="day-boundary" data-toc-section data-toc-level="2">
+  <h2>Mikor vált a nap?</h2>
+  <p>A helyi pastafari nap nem éjfélkor vált. A nap határát <strong>a Vénusz középpontjának alsó delelése a helyi délkörön</strong> jelöli ki. Ez az a pillanat, amikor a Vénusz középpontja áthalad a megfigyelőhely délkörének látóhatár alatti részén.</p>
+  <p>Ezért számít a megfigyelő helye. Két különböző helyen tartózkodó ember számára ugyanabban a fizikai pillanatban más-más helyi pastafari nap lehet érvényben. Ha átmegyünk egy másik városba, nem használjuk tovább az előző város naphatárát.</p>
+  <p>A naphatárt a Vénusz számított pályája határozza meg. Nem számít, hogy a megfigyelő ténylegesen látja-e a bolygót. Sem a felhők, sem a falak, sem az a tény nem állítja meg a Vénuszt a pályáján, hogy éppen a látóhatár alatt van.</p>
+  <p>A naptár diszkrét algoritmusa pontosan meghatározott. Ugyanazokra a bemeneti adatokra ugyanazokat a szabályokat alkalmazva mindig ugyanazt az eredményt kapjuk. Annak megállapítására viszont, hogy egy fizikai pillanat melyik pastafari napra esik, jelenleg a szoftverben megvalósított csillagászati modell szolgál. A csillagászati számítások numerikus előírásait a kánon még nem rögzítette végleges formában.</p>
+</section>
+
+<section class="about-section" id="advantages" data-toc-section data-toc-level="2">
+  <h2>A naptár kiemelkedő erényei</h2>
+  <ul>
+    <li><strong>A dátum újra és újra kiszámítható.</strong> Ugyanaz a múltbeli nap holnap más pastafari dátumot kaphat, hiszen a művelet napja is előrelépett. Nem kell beérnünk egy régi dátummal, amely hosszú ideig használható marad.</li>
+    <li><strong>Tágas évek.</strong> Egy év akár 5778 napig is tarthat, így aki a következő évre vár, a szokásosnál jóval hosszabb várakozási időt kaphat.</li>
+    <li><strong>Odafigyelést igénylő hónapok.</strong> Abból, hogy ma a hónap 119. napja van, nem következik, hogy a 120. napja holnap, a jövő héten vagy egyáltalán a közeljövőben lesz. A következő időpontot ki kell számítani.</li>
+    <li><strong>Földrajzi érzékenység.</strong> Ugyanaz a pillanat különböző helyeken más-más helyi pastafari naphoz tartozhat. Ha másik városba utazunk, máris van még egy dolog, amit időpont-egyeztetéskor érdemes észben tartani.</li>
+    <li><strong>A nyomtatott naptárak nem bízhatják el magukat.</strong> Ha megváltozik a művelet napja, az előre elkészített naptár már nem feltétlenül mutatja a helyes számítás eredményét. Így nem fenyeget az a veszély, hogy valaki éveken át beérje ugyanazzal a papírlappal.</li>
+    <li><strong>A számítási kapacitás hasznosítása.</strong> A naptár nem éri be egyetlen pillantással áttekinthető, egyszerű táblázattal. Minden alkalommal, amikor választ szeretnénk kapni, lehetőséget ad a számítógépnek, hogy valódi számításokat végezzen.</li>
+    <li><strong>Vannak benne napok.</strong> A naptár napokkal foglalkozik. Ebben minden más naptárral osztozik, és ez a tulajdonsága biztosítja, hogy a felhasználó ne kényszerüljön olyan naptárt vezetni, amelyben nincsenek napok.</li>
+    <li><strong>A napok sorban követik egymást.</strong> A korábbi nap megelőzi a későbbit. Ez a naptárak egyik alapvető vívmánya, és ebben az esetben felár nélkül jár.</li>
+    <li><strong>Dátumokat lehet megadni vele.</strong> A naptár lehetővé teszi, hogy egy naphoz naptári leírást rendeljünk. Igaz, a naptárakat pontosan erre találták ki, de ha egyszer van egy hasznos tulajdonságuk, miért ne említenénk meg?</li>
+  </ul>
+  <p>Mindezt együtt, egyetlen naptárban kapjuk meg, ahogy az lenni szokott, ha több tulajdonság ugyanahhoz a naptárhoz tartozik.</p>
+</section>
+
+<section class="about-section" id="practical-consequences" data-toc-section data-toc-level="2">
+  <h2>Mit jelent ez a gyakorlatban?</h2>
+  <p><strong>A nyomtatott naptár rosszul öregszik.</strong> A művelet napjának módosításával megváltozhatnak az évek, a szeletek és a hónapok határai. A ma kiszámított kalendárium holnap már nem feltétlenül lesz helyes.</p>
+  <p><strong>Egy esemény ugyanaz az esemény marad.</strong> A találkozókat, születéseket és történelmi eseményeket az időtengely egy rögzített napjához vagy pillanatához kell kötni. Ezután megjeleníthető a pastafari dátumuk a művelet napja és a megfigyelő helye szerint. A címke megváltoztatása nem mozdítja el az eseményt az időben.</p>
+  <p><strong>A pastafari születésnapra nem érvényes az „évente egyszer” szabály.</strong> Minden szóba jövő napon újraszámítjuk az adott nap és az eredeti születési nap dátumát, mindkettőt ugyanazzal a műveleti nappal. Akkor van születésnap, ha egyezik a szelet neve és a nap szeletbeli sorszáma, vagy ha egyezik a hónap neve és a nap hónapon belüli sorszáma. Az évszámot nem vizsgáljuk. <a href="./birthdays/">Bővebben a pastafari születésnapokról és a kutatás eredményeiről</a>.</p>
+  <p><strong>Az egész napos esemény nem feltétlenül éjféltől éjfélig tart.</strong> Ha az eseményt a helyi pastafari nap szerint határoztuk meg, akkor a határait a Vénusz helyi alsó delelése jelöli ki. Ha minden további nélkül éjféltől éjfélig tartó eseményként exportáljuk egy polgári naptárba, megváltozhat a jelentése.</p>
+</section>
+
+<section class="about-section" id="foundation-and-tablets" data-toc-section data-toc-level="2">
+  <h2>Az alapítás napja és a táblák napja</h2>
+  <p>A naptárnak két fontos, állandó viszonyítási pontja van.</p>
+  <dl>
+    <dt><strong>Az alapítás napja</strong></dt>
+    <dd>A visszamenőleg kiterjesztett Gergely-naptár szerint i. e. 41 222. december 22.</dd>
+    <dt><strong>A táblák napja</strong></dt>
+    <dd>A visszamenőleg kiterjesztett Julián-naptár szerint i. e. 763. június 15., ami a visszamenőleg kiterjesztett Gergely-naptárban i. e. 763. június 7.</dd>
+  </dl>
+  <p>A két nap távolsága 14 777 149 nap. Az alapítás napja számítási viszonyítási pont. Nem ez „az idő első napja”, a naptár ennél korábbra is visszanyúlik.</p>
+  <p>A táblák napját a hagyomány a táblák átadásához kapcsolja, a történeti időszámítás pedig a Bur-Szagale idején bekövetkezett napfogyatkozás napjával azonosítja. Mindkét viszonyítási pont változatlan marad akkor is, ha a művelet napja megváltozik.</p>
+</section>
+
+<section class="about-section" id="calendar-math" data-toc-section data-toc-level="2">
+  <h2>Néhány egyszerű matematikai tény</h2>
+  <p>A naptárban 47 hónapnév van, és minden hónap legfeljebb a 123. napig juthat el. Így a „hónap neve + nap sorszáma a hónapban” alakú pároknak <strong>5781</strong> lehetséges változatuk van.</p>
+  <p>Egy év legfeljebb 5778 napos lehet, és minden nap egy ilyen párt valósít meg. Ezért <strong>minden évből hiányzik legalább három lehetséges párosítás</strong>. Még a leghosszabb évben sincs elég nap ahhoz, hogy mindegyik előforduljon.</p>
+  <p>Ha ismerjük a művelet napját és az évet, akkor „a szelet neve + a nap sorszáma a szeletben” adatpár legfeljebb egyetlen napot jelöl ki az adott évben. Ugyanez igaz „a hónap neve + a nap sorszáma a hónapban” adatpárra is. A teljes pastafari dátum tehát a művelet napjával együtt egyértelműen azonosítja a lekérdezett napot.</p>
+  <p>Ha viszont nem ismerjük a művelet napját, a teljes pastafari dátum önmagában nem feltétlenül határoz meg egyetlen távolságot az időtengelyen. Ugyanaz az öt adat különböző számítási körülmények között is előfordulhat.</p>
+</section>
+
+<section class="about-section" id="research" data-toc-section data-toc-level="2">
+  <h2>Mit tártak fel a naptárról a számítógépes kutatások?</h2>
+  <p>A szabályok ellenőrzésén túl nagyszabású számítógépes vizsgálatok is készültek a naptárról. Az alábbiak <strong>mintán alapuló empirikus eredmények</strong>, nem kanonikus szabályok.</p>
+  <p>A születésnapokkal foglalkozó H1000 kutatásban előre megtervezett mintán 365 243 000 nappárt vizsgáltak. Minden pár egy születési napból és egy vele összevetett napból állt. Az eredményeket a <a href="./birthdays/">közérthető összefoglaló</a> ismerteti, a <a href="./birthdays/technical.html">matematikai melléklet</a> pedig részletesen bemutatja a definíciókat, a módszert, az adatokat és az ellenőrzés korlátait.</p>
+  <p>A naptár szerkezetét bemutató atlasz 4096 műveleti nap alapján készült, és 86 016 év szerkezetét vizsgálták benne.</p>
+  <ul>
+    <li>A mintában az évek átlagos hossza mintegy 4275 nap, a mediánja 4343 nap volt.</li>
+    <li>Egy évben átlagosan körülbelül 7,27 szelet volt.</li>
+    <li>A szerkezeti hónapok átlagos száma körülbelül 41,1 volt.</li>
+    <li>Egy hónaphoz átlagosan mintegy 104 nap tartozott, de a hónap jellemzően csaknem az egész évet átfogta.</li>
+    <li>Az azonos hónaphoz tartozó napokból álló folytonos szakaszok 97,482%-a mindössze egy napig tartott.</li>
+    <li>Annak a mért valószínűsége, hogy két időben szomszédos nap ugyanahhoz a hónaphoz tartozik, mindössze mintegy 2,998% volt.</li>
+  </ul>
+  <p>Egy külön kutatásban az „évfordulók” ismétlődését vizsgálták az időtengely mindkét irányában. A vizsgálatban 4096 olyan dátum szerepelt, amelynek kiszámításakor maga a lekérdezett nap volt a művelet napja.</p>
+  <ul>
+    <li>A <strong>hónap neve + nap sorszáma a hónapban</strong> párosítás ismétlődéséig eltelt idő mediánja mindössze egy pastafari év volt. Az egyezések 77,56%-a a szomszédos évre esett.</li>
+    <li>A <strong>szelet neve + nap sorszáma a szeletben</strong> párosítás ismétlődése sokkal kevésbé volt kiszámítható. A medián három pastafari év volt, az átlagot viszont erősen befolyásolta az eloszlás rendkívül hosszú farka.</li>
+    <li>A mintában akadt egy szélsőséges eset is. Az „Akkád 3063” első jövőbeli ismétlődéséig 51 954 pastafari évet kellett várni.</li>
+  </ul>
+  <p>Ezek az eredmények segítenek megérteni, mi jellemző a naptárra. Az átlagot azonban nem teszik szabállyá. Abból, hogy a mintában az évek átlagos hossza egy bizonyos érték volt, nem következik, hogy egy adott év hosszának közel kell lennie ehhez az értékhez. Az pedig, hogy egy eredmény mind a 4096 esetben érvényes volt, önmagában még nem matematikai bizonyíték arra, hogy minden lehetséges bemenetre érvényes.</p>
+</section>
+
+<section class="about-section" id="calculation" data-toc-section data-toc-level="2">
+  <h2>Hogyan számítjuk ki a naptárt?</h2>
+  <p>A dátum mögött pontosan meghatározott diszkrét algoritmus áll. A művelet napjából és a lekérdezett napból számsort állít elő, majd a számokat átvezeti a <strong>szósz</strong> nevű keverőmechanizmuson. Kapukat hoz létre, kiválasztja az év és a szeletek határait, neveket választ, létrehozza a hónapokat, végül pedig az egész év során összeszövi a hónapok napjait.</p>
+  <p>A részletek között nagy számok, cseppek, tálak, keverések, pecsétek és kombinatorikai kiválasztási eljárások is szerepelnek. A megvalósításhoz és a formális ellenőrzéshez fontosak, a dátum jelentésének megértéséhez viszont nem szükségesek, ezért itt nem térünk ki rájuk.</p>
+  <p>Az algoritmus mellett létezik egy gyors számítási motor is, a <strong>Pastafarian Calendar Seer</strong>. A Seer feladata, hogy gyorsan számoljon. Nem a Seer dönti el, mi a helyes eredmény. Maga a Seer sem minősül az algoritmus minden lépését végrehajtó szabványos megvalósításnak. Ha az eredménye ellentmond annak, amit a kánon előír, akkor a Seer téved.</p>
+</section>
+
+<section class="about-section" id="about-the-monster" data-toc-section data-toc-level="2">
+  <h2>A Szörnyről</h2>
+  <p><strong>A Repülő Spagettiszörny</strong> az a lény, aki a világot és a benne található dolgok többségét teremtette. Teste tésztaszálakból és húsgombócokból áll. Tud repülni, át tud hatolni a közönséges anyagon, és ha úgy kényelmes neki, láthatatlan tud maradni.</p>
+  <p>A Szörny képes anyagot, élőlényeket, égitesteket és rendkívül összetett szerkezeteket teremteni. Ez a képessége nem kötelezi arra, hogy a munka megkezdése előtt rendes tervet készítsen. Gyakran belekezd valamibe, áttér valami másra, észreveszi, hogy az előző dolog javításra szorul, majd eldönti, hogy kijavítja-e. Néha valóban kijavítja.</p>
+  <p>Ez a kép a rétegről rétegre épülő teremtésről, a javításokról, a kivételekről és az érvényben maradó szabályokról adja a naptár irodalmi hátterét is. Magában a számításban azonban nincs rögtönzés. Adott bemeneti értékekre az algoritmus egyetlen, pontosan meghatározott választ ad.</p>
+  <p>A pastafari történet jóval túlmutat a naptáron. Szó esik benne többek között kalózokról, szénhidrátokról, imáról, az „Igazán jobban szeretném, ha nem” kezdetű útmutatásokról és más hagyományokról.</p>
+  <p class="about-actions"><a class="guide-link" href="./monster/hu.html" hreflang="hu">Bővebben a Szörnyről</a></p>
+</section>
+
+<section class="about-section" id="authority" data-toc-section data-toc-level="2">
+  <h2>Mi kanonikus, és mi csupán magyarázat?</h2>
+  <p>Ez az oldal <strong>magyarázatul szolgál</strong>. Attól, hogy egy mondat megjelenik rajta, még nem keletkezik új szabály.</p>
+  <p>A kánon tartalmát a kanonikus szövegek összessége és az azokban elfogadott szabályok határozzák meg. A Tekercs kanonikus kiadásai között nincs eleve adott rangsor, és egy szoftveres megvalósítás sem válik mérvadóvá pusztán attól, hogy gyors vagy elterjedt.</p>
+  <p>A szabványos megvalósítás a kanonikus algoritmus minden lépését végrehajtja. Egy számítógépes kutatás leírhat egy jelenséget, feltárhat egy szabályszerűséget vagy bizonyíthat egy, az algoritmusra vonatkozó tételt. Ha egy állítás mintán alapul, és nem bizonyított szabály, azt külön jelezzük.</p>
+</section>
+
+<section class="about-section" id="summary" data-toc-section data-toc-level="2">
+  <h2>Röviden</h2>
+  <p>A pastafari naptár működése nem magától értetődő. A dátum attól is függ, hogy melyik napról kérdezünk, és attól is, hogy melyik napból kiindulva tesszük fel a kérdést.</p>
+  <p>Az 5000. év a művelet napja köré épül. A szeletek folytonos szakaszok. A hónapok olyan naphalmazok, amelyek összefonódhatnak egymással. Kanonikus hetek nincsenek. A helyi nap a Vénusz járásához igazodva vált, nem éjfélkor.</p>
+  <p>A szokatlan szerkezet mögött pontos algoritmus húzódik. Köré egy pastafari történet szövődik egy spagettiszörnyről, a rétegenként egymásra halmozódó teremtésről és észszerűtlenül sok szénhidrátról.</p>
+  <p>Ha adott a művelet napja, a lekérdezett nap és a megfigyelés helye, egyetlen válasz van.</p>
+</section>
