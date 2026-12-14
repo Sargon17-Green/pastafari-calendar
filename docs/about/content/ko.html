@@ -1,0 +1,569 @@
+<div class="about-section about-lead" id="about-calendar">
+  <p><strong>파스타파리 달력</strong>은 일부러 구조를 특이하게 만들어 직관에 어긋나는 달력입니다. 어떤 날의 날짜는 그날이 언제인지뿐 아니라 어느 날을 기준으로 계산하는지에 따라서도 달라집니다.</p>
+  <p>해와 커틀릿과 달이 있지만, 해마다 길이가 다르고 커틀릿과 달은 한 해를 서로 다르게 나눕니다. 한 해 동안 같은 달이 사라졌다가 다시 나타나기도 하며, 정전에서 정한 주 단위는 없습니다.</p>
+  <p>이 페이지에서는 파스타파리 달력이 무엇인지, 날짜를 어떻게 읽는지, 이 구조가 실제로 어떤 의미가 있는지 설명합니다. 수학과 암호학을 이용한 구체적인 구현 방법은 기술 문서에 나와 있지만, 달력을 이해하는 데 꼭 필요한 지식은 아닙니다.</p>
+</div>
+
+<section class="about-section" id="date-parts" data-toc-section data-toc-level="2">
+  <h2>파스타파리 날짜는 어떻게 생겼나요?</h2>
+  <p>파스타파리 날짜는 정확히 다섯 가지 요소로 이루어집니다.</p>
+  <ol>
+    <li><strong>세계 창조 이후의 연도</strong></li>
+    <li><strong>커틀릿 이름</strong></li>
+    <li><strong>커틀릿에서 몇 번째 날인지</strong></li>
+    <li><strong>달의 이름</strong></li>
+    <li><strong>그 달에서 몇 번째 날인지</strong></li>
+  </ol>
+  <p>즉, 날짜를 온전히 적으면 그날이 어느 해의 어느 커틀릿에 속하고 그 안에서 몇 번째 날인지, 또 어느 달에 속하고 그 달이 몇 번째로 나타난 날인지 알 수 있습니다.</p>
+  <p>작업일, 관측자의 위치, 그 밖의 기술적 정보는 날짜를 <em>계산</em>하는 데 꼭 필요할 수 있습니다. 그렇다고 해서 이런 정보가 날짜 자체의 여섯 번째, 일곱 번째, 여덟 번째 요소가 되는 것은 아닙니다.</p>
+  <p>표시 방식에 따라 요소의 수가 바뀌지도 않습니다. 사이트에서 다섯 항목을 세 줄에 걸쳐 표시해도 항목은 여전히 다섯 개입니다. 줄을 바꾸는 건 글자를 배치하는 일이지, 달력에 새 항목을 탄생시키는 일이 아니니까요.</p>
+</section>
+
+<section class="about-section" id="working-day" data-toc-section data-toc-level="2">
+  <h2>같은 날에 왜 다른 날짜가 붙을 수 있나요?</h2>
+  <p>계산할 때마다 두 날이 등장합니다.</p>
+  <ul>
+    <li><strong>작업일</strong>은 계산의 기준으로 삼는 날입니다.</li>
+    <li><strong>조회일</strong>은 날짜를 알고 싶은 날입니다.</li>
+  </ul>
+  <p>작업일을 <code>c</code>, 조회일을 <code>t</code>로 나타내면 날짜는 <code>F(c,t)</code>입니다. <code>F(t)</code>가 아닙니다.</p>
+  <p>따라서 시간의 흐름 속에서 같은 날이라도 작업일을 바꾸면 파스타파리 달력에서는 다르게 표시될 수 있습니다. 그날 자체가 옮겨 가는 일은 없습니다. 그날을 파스타파리식으로 표현하는 방식만 달라집니다.</p>
+  <p><code>c=t</code>이면 그날은 언제나 세계 창조 후 제<strong>5000</strong>년에 속합니다. 제5000년은 역사상 어느 한 시기로 고정되어 있지 않습니다. 작업일을 기준으로 매번 새로 구성되므로 작업일 전후의 다른 날들도 이 해에 속할 수 있습니다.</p>
+  <p>예를 들어 어떤 날을 그날 자체의 작업일로 삼으면 그날은 제5000년에 속합니다. 이튿날 다시 계산하면서 그 이튿날을 새 작업일로 삼으면 이튿날 역시 제5000년에 속합니다. 역사상 ‘같은 해’를 두고 서로 모순되는 주장을 하는 게 아닙니다. 계산할 때마다 기준 연도를 새로 정합니다.</p>
+  <p>연도가 5000보다 크면 작업일에서 미래 쪽에, 5000보다 작으면 과거 쪽에 놓입니다. 0년도 있으며, 더 거슬러 올라가면 음수로 표시하는 해도 있습니다.</p>
+</section>
+
+<section class="about-section" id="year-structure" data-toc-section data-toc-level="2">
+  <h2>한 해는 어떻게 구성되나요?</h2>
+  <p>파스타파리 달력에서 한 해의 길이는 <strong>252</strong>일에서 <strong>5,778</strong>일까지입니다. 양 끝값도 포함합니다. 252일인 해도, 5,778일인 해도 허용되지만 현행 정전의 규칙상 251일이나 5,779일인 해는 허용되지 않습니다.</p>
+  <p>이 범위 자체가 달력의 일부입니다. 한 해의 길이를 태양년이나 태음년, 계절이나 학년, 혹은 다음 설날을 기다리는 사람의 인내심에 맞출 생각은 없습니다.</p>
+  <p>한 해를 나누는 체계는 두 가지입니다.</p>
+  <ul>
+    <li><strong>커틀릿 6–17개</strong>. 커틀릿 하나는 날짜가 끊김 없이 이어지는 구간으로, 길이는 최소 42일입니다.</li>
+    <li><strong>구조상 구분되는 달 3–47개</strong>. 한 달에 속한 날은 4–123일이며, 이날들이 꼭 연이어 나타날 필요는 없습니다.</li>
+  </ul>
+  <p>정전에서 정한 주 단위 체계는 없습니다. 사이트의 행과 열은 화면에 표시하는 방식일 뿐입니다. 두 날이 나란히 표시된다고 해서 같은 ‘파스타파리 주’에 속하는 것은 아닙니다.</p>
+</section>
+
+<section class="about-section" id="woven-months" data-toc-section data-toc-level="2">
+  <h2>‘서로 얽힌 달’이란 무슨 뜻인가요?</h2>
+  <p>커틀릿은 끊기지 않고 이어집니다. 오늘이 어느 커틀릿의 250번째 날이고 내일도 같은 커틀릿에 속한다면 내일은 251번째 날입니다.</p>
+  <p>달은 다릅니다. 어느 달의 18일은 <strong>한 해 동안 그 달이 18번째로 나타난 날</strong>입니다. 꼭 17일 바로 다음 날이어야 하는 건 아닙니다.</p>
+  <blockquote>
+    <p>‘가’ 달 14일<br> ‘나’ 달 9일<br> ‘가’ 달 15일</p>
+  </blockquote>
+  <p>따라서 한 달이 한 해의 상당 부분에 걸쳐 여러 커틀릿을 지나며 다른 달들과 얽힐 수 있습니다. 마찬가지로 커틀릿 하나에 여러 달에 속한 날들이 들어갈 수 있습니다.</p>
+  <p>한 달의 길이는 그 달에 속한 날을 모두 합한 값입니다. 첫 등장부터 마지막 등장까지 흐른 일수를 세지 않습니다. 따라서 길이가 104일인 달이 시간상으로는 수천 일에 걸쳐 나타날 수도 있습니다.</p>
+  <aside class="about-note">
+    <h3>15일은 왜 14일 다음에 오나요?</h3>
+    <p>15가 14 다음에 오는 정수이기 때문입니다. 한 달이 두 번 나타나는 사이에 다른 달의 하루가 끼어들어도 셈은 달라지지 않습니다. 처음 달은 이미 14번 나타났습니다. 다음에 나타나면 15번째이므로 그날의 번호는 15입니다.</p>
+    <p>마찬가지로 그 달의 15일 뒤에 다른 달에 속한 날이 나흘 나타나더라도 원래 달이 다음에 나타나는 날은 여전히 16일입니다. 중간의 나흘도 달력에서 시간 순서에 따라 세지만 그 달에 속하지 않으므로 <em>그 달의</em> 일수는 늘지 않습니다. 바로 이 때문에 ‘같은 달의 다음 날’과 ‘내일’은 서로 다른 개념입니다.</p>
+  </aside>
+  <p>그러니 월말이 시간상으로도 가깝다고 장담할 수는 없습니다. 어느 달의 119일이고 그 달이 총 120일이라 해도 120일은 한참 뒤에야 나타날 수 있습니다.</p>
+</section>
+
+<section class="about-section" id="canonical-names" data-toc-section data-toc-level="2">
+  <h2>커틀릿과 달의 이름</h2>
+  <p>이 달력에는 <strong>커틀릿 이름 17개</strong>와 <strong>달 이름 47개</strong>가 있습니다. 한 해에 같은 종류의 단위에는 같은 이름을 두 번 쓰지 않습니다. 모든 이름이 해마다 등장할 필요는 없습니다. 어떤 해에는 목록의 일부만 쓸 수 있습니다.</p>
+  <p>목록에는 이름만 표시됩니다. 이름이나 그 옆의 펼치기 기호를 누르면 정확한 뜻과 정전의 관련 해설이 나타납니다. 이름에는 해당 단위의 길이가 암호로 들어 있지도 않고 그 기간에 벌어질 일이 예언되어 있지도 않습니다.</p>
+
+  <h3>커틀릿 17개</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>청동</summary>
+        <p>주로 구리와 주석으로 이루어진 합금인 청동입니다. 여기서는 색깔만이 아니라 재료 자체의 이름입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>여우</summary>
+        <p>갯과에 속하는 포유류인 여우입니다. 특정 종의 여우를 가리키지는 않습니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>신장</summary>
+        <p>피를 거르고 체내 수분과 염분의 균형 조절에 관여하는 장기인 콩팥입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>라가시</summary>
+        <p>메소포타미아 남부에 있던 고대 수메르의 도시 국가 라가시입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>생각</summary>
+        <p>생각하는 내용이나 생각하는 행위 자체를 뜻합니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>9분의 4</summary>
+        <p>똑같이 아홉으로 나눈 것 가운데 네 몫인 분수 4/9입니다. 이 표현 전체가 하나의 이름입니다. 수치상 기본 의미는 정확히 4/9입니다. 다만 어휘 차원에서만 경계값을 포함하여 <code>|x − 4/9| ≤ e/103</code> 조건을 만족하는 수치 x로도 표현할 수 있습니다. <code>e/103</code>이라는 식은 그대로 두며 소수 근삿값으로 바꾸지 않습니다. 이렇게 표현하더라도 계수기 값과 인덱스, 각 항목의 정체는 그대로이며 달력의 어떤 계산에도 영향이 없습니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>팔구라시</summary>
+        <p>지어낸 음절들의 나열입니다. 달리 풀이해야 할 사전적 의미는 없으며 이 자체가 이름입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>파피루스 사초</summary>
+        <p>고대에 파피루스를 만드는 데 쓴 식물인 파피루스 사초입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>송이</summary>
+        <p>여러 개가 빽빽이 모인 무리나 다발입니다. 히브리어에서는 특히 포도송이를 떠올리게 하는 말입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>전갈</summary>
+        <p>집게와 꼬리 끝의 독침이 있는 거미강의 절지동물인 전갈입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>재</summary>
+        <p>무언가 타고 난 뒤에 가루처럼 남는 물질입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>밀</summary>
+        <p>낟알을 빻아 밀가루 등을 만드는 곡식인 밀입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>강</summary>
+        <p>물길을 따라 흐르는 비교적 큰 자연적인 물줄기입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>웃음</summary>
+        <p>대개 재미나 기쁨, 유머와 관련된 소리와 몸의 반응입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>아카드</summary>
+        <p>아카드 제국과 그 지역에 이름을 준 메소포타미아의 고대 도시 아카드입니다. 정확한 위치는 아직 확실하게 밝혀지지 않았습니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>뿔</summary>
+        <p>일부 동물의 머리에서 돋아나는 단단한 돌출부를 뜻합니다. 히브리어의 같은 단어가 뜻하기도 하는 한 줄기 빛은 아닙니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>빈 항아리</summary>
+        <p>안에 아무것도 들지 않은 항아리입니다. ‘빈’은 항아리 속에 무엇이 있는지를 설명합니다. 즉, 아무것도 없다는 뜻이지 항아리의 존재를 부정하는 말은 아닙니다. 빈 항아리에도 옆면과 밑바닥과 아가리가 다 있어서 멀쩡한 항아리일 수 있습니다. 물이나 포도주, 기름이나 그 밖의 물질이 들어 있지 않을 뿐입니다. 마찬가지로 커틀릿에 날이 하나도 없다는 뜻도 아닙니다. ‘빈 항아리’라는 커틀릿에도 다른 커틀릿처럼 날이 들어 있습니다. 비어 있는 건 이름 속 항아리뿐입니다.</p>
+      </details>
+    </li>
+  </ul>
+
+  <h3>달 47개</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>점토</summary>
+        <p>입자가 고운 흙으로, 젖으면 모양을 빚을 수 있고 말리거나 구우면 단단해집니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>석류</summary>
+        <p>석류나무의 둥근 열매로, 껍질이 단단하고 안에는 즙이 많은 알갱이가 가득합니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>팔꿈치</summary>
+        <p>위팔과 아래팔을 잇는 관절입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>질투</summary>
+        <p>남이 지닌 장점이나 이룬 성과, 누리는 좋은 일 때문에 속상하거나 마음이 편치 않은 감정입니다. 때로는 자신도 그것을 갖고 싶은 마음이 따릅니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>에리두</summary>
+        <p>메소포타미아 남부에 있던 고대 수메르의 도시 에리두입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>치약</summary>
+        <p>이를 닦을 때 치아를 깨끗이 하는 데 쓰는 반죽 형태의 물질입니다. 이름은 치약 자체를 가리키며 칫솔이나 이를 닦는 행위를 뜻하지 않습니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>5분의 3</summary>
+        <p>똑같이 다섯으로 나눈 것 가운데 세 몫인 분수 3/5입니다. 이 표현 전체가 하나의 이름입니다. 수치상 기본 의미는 정확히 3/5입니다. 다만 어휘 차원에서만 경계값을 포함하여 <code>|x − 3/5| ≤ 1/367</code> 조건을 만족하는 수치 x로도 표현할 수 있습니다. 경계값은 정확한 수치이며 소수 근삿값이 아닙니다. 이렇게 표현하더라도 계수기 값과 인덱스, 각 항목의 정체는 그대로이며 달력의 어떤 계산에도 영향이 없습니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>카르슈마브</summary>
+        <p>지어낸 음절들의 나열입니다. 숨겨진 사전적 의미는 없으며 이 자체가 이름입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>표범</summary>
+        <p>반점 무늬가 있는 표범을 가리킵니다. 호랑이를 뜻하지 않습니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>주석</summary>
+        <p>화학 원소인 주석입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>안개</summary>
+        <p>지표면 가까이 공기 중에 아주 작은 물방울들이 모인 것입니다. 연기를 뜻하지 않습니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>유향</summary>
+        <p>감람과의 유향나무류에서 얻는 향기로운 수지로, 향을 내거나 향을 피우는 데 씁니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>물레가락</summary>
+        <p>섬유를 꼬아 실을 잣는 도구입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>갈비뼈</summary>
+        <p>가슴을 둘러싼 뼈 가운데 하나입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>캐롭</summary>
+        <p>캐롭나무나 그 열매입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>우루크</summary>
+        <p>메소포타미아에 있던 고대 수메르의 도시 우루크입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>수치</summary>
+        <p>결점이나 실패, 부끄러운 행동이 있었다고 여길 때 느끼는 불편함이나 괴로움입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>낙타</summary>
+        <p>건조한 지역에서 살기에 알맞게 적응한 포유류인 낙타입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>구리</summary>
+        <p>화학 원소인 구리입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>우물</summary>
+        <p>지하에 있는 수원에 닿도록 땅을 파서 물을 길어 올릴 수 있게 만든 구덩이나 수직 통로입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>노른자</summary>
+        <p>새알에서 노란 부분입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>별</summary>
+        <p>태양처럼 내부에서 일어나는 물리적 과정을 통해 에너지를 방출하는 천체입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>꿀</summary>
+        <p>벌이 꽃꿀이나 식물의 분비물을 원료로 만드는 단 물질입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>비장</summary>
+        <p>면역 기능과 혈액 여과 등에 관여하는 장기인 비장입니다. 이 일반적인 뜻 외에 정전에서 의도적으로 덧붙인 뜻도 있습니다. 이 뜻은 비장과 생물학적·어원적·문화적 관련이 전혀 없으며 그런 관련성을 지어내서도 안 됩니다. 단봉낙타 암컷의 새끼 가운데 처음으로 살아서 태어난 새끼와 관련된 젖도 이 이름에 포함됩니다. 통상적인 겉보기 일몰이 지난 뒤 태양 중심의 기하학적 고도가 <code>−6°</code>에 이르기 전, 그리고 새끼가 제 힘으로 일어서기 전에 짠 젖이어야 합니다. 이전에 유산이나 사산으로 끝난 임신이 있었어도 무방합니다. 새끼가 스스로 일어서기 전에 죽더라도 그로 인해 이 조건의 적용이 끝나지는 않습니다. 그릇은 붉은 유약을 바른 도자기여야 하며 용량은 양 끝값을 포함해 180–220mL여야 합니다. 젖을 유방에서 그릇에 바로 짜 받을 필요는 없습니다. 수치로 판정하는 대상은 실제로 모은 젖의 양이 아니라 그릇의 용량입니다. 시간 구간의 양 끝에 해당하는 바로 그 순간들을 포함할지는 정전에서 일부러 미정으로 남겨 두었습니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>석회암</summary>
+        <p>주성분이 탄산 칼슘인 퇴적암입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>기쁨</summary>
+        <p>행복이나 만족, 즐거움을 느끼는 긍정적인 감정입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>무화과</summary>
+        <p>무화과나무의 열매나 그 나무입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>니네베</summary>
+        <p>오늘날 모술의 맞은편 티그리스강 기슭에 있던 고대 아시리아의 도시 니네베입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>개구리</summary>
+        <p>개구리와 두꺼비가 속하는 무미목의 꼬리 없는 양서류입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>피치</summary>
+        <p>방수나 밀봉 등에 쓰이는 검고 끈적한 물질입니다. 걸쭉한 타르질 물질을 가리키며 모든 아스팔트를 통틀어 이르는 말은 아닙니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>등잔</summary>
+        <p>불을 밝혀 주는 기구입니다. 꼭 심지가 박힌 양초일 필요는 없습니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>닫힌 문</summary>
+        <p>닫힌 상태의 문입니다. 닫혀 있어도 문은 여전히 문입니다. 벽으로 변하지도, 사라지지도 않으며, 반드시 잠겨 있어야 하는 것도 아닙니다. ‘닫힌’이란 문을 열면 드나들 수 있는 자리를 지금은 문이 막고 있다는 뜻입니다. ‘잠긴’은 여기에 한 가지 주장을 더한 것으로, 이름에는 들어 있지 않습니다. 따라서 열쇠를 돌리지 않고 그냥 닫기만 한 문도 ‘닫힌 문’이라는 이름에 아주 잘 들어맞습니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>참깨</summary>
+        <p>참깨라는 식물이나 그 씨앗입니다. 씨앗으로는 참기름 등을 만듭니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>목덜미</summary>
+        <p>목의 뒷부분입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>은</summary>
+        <p>화학 원소인 은입니다. 히브리어로 같은 낱말인 지불 수단으로서의 돈을 뜻하지 않습니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>수사</summary>
+        <p>고대 엘람과 페르시아의 도시 수사입니다. 히브리어에서 같은 이름으로 불리는 백합꽃을 뜻하지 않습니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>폭풍</summary>
+        <p>대개 강한 바람이 불고 때로는 강수나 번개 등 여러 현상을 동반하는 거친 날씨입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>당나귀</summary>
+        <p>가축으로 길들인 포유류인 당나귀입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>밀가루</summary>
+        <p>낟알이나 그와 비슷한 식물성 재료를 빻아 얻는 가루로, 보통 곡물 가루를 가리킵니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>후회</summary>
+        <p>지나간 행동이나 선택, 그 결과를 두고 안타깝게 여기는 마음입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>바빌론</summary>
+        <p>유프라테스강 기슭에 있던 메소포타미아의 고대 도시 바빌론입니다. 여기서는 지명입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>혀</summary>
+        <p>입 안에 있는 근육질의 기관입니다. 히브리어로 ‘혀’가 뜻하기도 하는 언어를 가리키지는 않습니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>아마</summary>
+        <p>직물 등을 만드는 데 쓰이는 식물인 아마와 그 섬유입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>소금</summary>
+        <p>음식 등에 쓰는 짠맛이 나는 물질로, 일상에서는 주로 염화 나트륨을 가리킵니다. 히브리어에서 자음 표기가 같은 선원, 즉 배에서 일하는 사람을 뜻하지 않습니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>배</summary>
+        <p>배나무의 열매입니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>활</summary>
+        <p>시위가 달린 활, 곧 화살과 짝을 이루는 무기를 뜻합니다. 히브리어의 같은 단어가 뜻하기도 하는 무지개는 아닙니다.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>모래</summary>
+        <p>암석과 광물의 작은 알갱이로 이루어진 물질입니다. 히브리어의 같은 낱말이 지닌 다른 뜻인 ‘성스러움’의 반대 개념이나 평일을 가리키지 않습니다.</p>
+      </details>
+    </li>
+  </ul>
+
+  <p>다른 언어로 옮길 때는 같은 이름의 다른 표준형을 써도 됩니다. 번역이나 음역은 새로운 커틀릿이나 달을 만들어 내지 않습니다. 같은 언어적 대상을 다른 형태로 나타낼 뿐입니다. 표준형은 정전과 정전에서 채택한 각 언어의 규칙에 따라 정합니다.</p>
+</section>
+
+<section class="about-section" id="day-boundary" data-toc-section data-toc-level="2">
+  <h2>하루는 언제 바뀌나요?</h2>
+  <p>현지의 파스타파리 하루는 자정에 바뀌지 않습니다. 그 경계는 <strong>금성의 중심이 현지의 하방 자오선을 통과하는 시각</strong>으로 정합니다. 즉, 금성의 중심이 관측자가 있는 곳의 자오선 가운데 지평선 아래쪽을 지나는 순간입니다.</p>
+  <p>그래서 관측자의 위치가 중요합니다. 서로 다른 곳에 있는 두 사람에게는 물리적으로 같은 순간이 현지 파스타파리 달력상 서로 다른 날에 해당할 수 있습니다. 다른 도시로 이동하면 이전 도시에서 하루가 바뀌던 시각을 계속 적용하지 않습니다.</p>
+  <p>하루의 경계는 금성의 궤도를 계산해 정하며, 관측자에게 금성이 실제로 보이는지와는 무관합니다. 구름이나 벽이 있다고, 혹은 금성이 지평선 아래에 있다고 해서 금성이 궤도를 따라 움직이다 말지는 않습니다.</p>
+  <p>달력의 이산 알고리즘은 정밀하게 정의되어 있습니다. 같은 입력에 같은 규칙을 적용하면 같은 결과가 나옵니다. 한편 물리적 시각을 파스타파리 달력의 날로 변환할 때는 현재 구현에 쓰인 천문 모형을 사용합니다. 천문 계산의 구체적인 수치 규격 자체는 아직 정전의 일부로 확정되지 않았습니다.</p>
+</section>
+
+<section class="about-section" id="advantages" data-toc-section data-toc-level="2">
+  <h2>이 달력의 두드러진 장점</h2>
+  <ul>
+    <li><strong>계산하고 또 계산할 수 있는 날짜.</strong> 과거의 같은 날에도 내일은 다른 파스타파리 날짜가 붙을 수 있습니다. 작업일 역시 하루 앞으로 나아갔기 때문입니다. 두고두고 쓸 수 있는 낡은 날짜 하나로 만족할 필요가 없습니다.</li>
+    <li><strong>넉넉한 한 해.</strong> 한 해가 무려 5,778일에 이를 수 있어 새해를 기다리는 분께는 보통 때보다 훨씬 긴 대기 기간이 주어질 수 있습니다.</li>
+    <li><strong>한시도 방심할 수 없는 달.</strong> 오늘이 어느 달의 119일이라고 해서 그 달의 120일이 내일이나 다음 주, 심지어 조만간에라도 돌아온다는 보장은 없습니다. 다음 날짜가 언제인지는 계산해야 합니다.</li>
+    <li><strong>지리적 감수성.</strong> 같은 순간도 장소에 따라 현지 파스타파리 달력상 서로 다른 날에 해당할 수 있습니다. 다른 도시로 가면 약속을 잡을 때 기억해 둘 만한 사항이 하나 더 생깁니다.</li>
+    <li><strong>인쇄된 달력도 안주할 수 없습니다.</strong> 작업일이 바뀌면 미리 만들어 둔 달력이 더는 올바른 계산 결과를 보여 주지 못할 수 있습니다. 그러니 누군가 종이 한 장으로 몇 년씩 버틸 위험은 없습니다.</li>
+    <li><strong>계산 능력의 유용한 활용.</strong> 한눈에 이해할 수 있는 간단한 표에 만족하는 대신, 답이 필요할 때마다 컴퓨터에 진짜 계산을 해 볼 기회를 줍니다.</li>
+    <li><strong>날이 있습니다.</strong> 이 달력은 날을 다룹니다. 세상의 모든 달력과 공유하는 이 특징 덕분에 사용자가 날이 하나도 없는 달력을 관리해야 할 일은 없습니다.</li>
+    <li><strong>날이 순서대로 나옵니다.</strong> 이른 날이 늦은 날보다 앞에 옵니다. 달력의 기본적인 업적 중 하나로, 이 달력에서는 추가 요금 없이 이용하실 수 있습니다.</li>
+    <li><strong>날짜를 표시할 수 있습니다.</strong> 이 달력을 이용하면 어떤 날에 달력상의 표시를 붙일 수 있습니다. 애초에 달력을 만든 목적이 바로 그것이긴 하지만, 유용한 기능이 있는데 굳이 소개하지 않을 이유도 없습니다.</li>
+  </ul>
+  <p>위의 모든 장점이 달력 하나에 다 들어 있습니다. 여러 특징이 한 달력에 속하면 으레 그렇게 되지요.</p>
+</section>
+
+<section class="about-section" id="practical-consequences" data-toc-section data-toc-level="2">
+  <h2>실제로는 어떤 의미가 있나요?</h2>
+  <p><strong>종이 달력은 금세 쓸모가 없어집니다.</strong> 작업일이 바뀌면 해와 커틀릿과 달의 경계가 달라질 수 있습니다. 오늘 계산해서 만든 역서가 내일도 맞는다는 보장은 없습니다.</p>
+  <p><strong>사건은 여전히 같은 사건입니다.</strong> 약속이나 출생, 역사적 사건은 시간상 변하지 않는 날이나 순간에 고정해 두어야 합니다. 그다음 작업일과 관측자의 위치에 따라 파스타파리 날짜를 표시할 수 있습니다. 표시를 바꾼다고 사건이 시간축 위에서 움직이지는 않습니다.</p>
+  <p><strong>파스타파리 생일에는 ‘일 년에 한 번’이라는 규칙이 없습니다.</strong> 생일 후보가 되는 날마다 동일한 작업일을 기준으로 그날의 날짜와 실제로 태어난 날의 날짜를 모두 다시 계산합니다. 커틀릿 이름과 그 안에서 몇 번째 날인지가 일치하거나, 달 이름과 그 달에서 몇 번째 날인지가 일치하면 생일입니다. 연도는 따지지 않습니다. <a href="./birthdays/">파스타파리 생일에 관한 설명과 연구 결과 보기</a>.</p>
+  <p><strong>종일 일정이 꼭 자정부터 다음 자정까지인 것은 아닙니다.</strong> 현지 파스타파리 달력의 하루로 정한 일정이라면 그 경계는 현지에서 금성으로 정하는 하루의 경계입니다. 별생각 없이 일반 달력에 자정부터 다음 자정까지의 일정으로 내보내면 의미가 달라질 수 있습니다.</p>
+</section>
+
+<section class="about-section" id="foundation-and-tablets" data-toc-section data-toc-level="2">
+  <h2>창건일과 서판의 날</h2>
+  <p>이 달력에는 변하지 않는 중요한 기준점이 두 개 있습니다.</p>
+  <dl>
+    <dt><strong>창건일</strong></dt>
+    <dd>그레고리력을 과거로 연장하여 적용한 기원전 41,222년 12월 22일입니다.</dd>
+    <dt><strong>서판의 날</strong></dt>
+    <dd>율리우스력을 과거로 연장하여 적용한 기원전 763년 6월 15일로, 그레고리력을 과거로 연장하여 적용하면 기원전 763년 6월 7일입니다.</dd>
+  </dl>
+  <p>두 날의 간격은 14,777,149일입니다. 창건일은 계산의 기준점입니다. ‘시간이 시작된 첫날’이 아니므로 달력은 그 이전으로도 이어집니다.</p>
+  <p>전승에서는 서판의 날을 서판이 전해진 일과 연결하며, 역사적 계산에서는 부르사갈레 시대에 일식이 일어난 날로 봅니다. 작업일이 바뀌어도 이 두 기준점은 그대로입니다.</p>
+</section>
+
+<section class="about-section" id="calendar-math" data-toc-section data-toc-level="2">
+  <h2>간단한 수학적 사실 몇 가지</h2>
+  <p>달 이름은 47개이며 어느 달이든 최대 123일까지 있습니다. 따라서 가능한 ‘달 이름 + 그 달에서 몇 번째 날인지’의 조합은 <strong>5,781</strong>가지입니다.</p>
+  <p>한 해는 길어야 5,778일이고 하루에 그런 조합 하나가 실현됩니다. 따라서 <strong>어느 해든 가능한 조합 중 적어도 세 가지는 빠집니다</strong>. 가장 긴 해라도 모든 조합을 다 담을 만큼 날이 많지는 않습니다.</p>
+  <p>작업일과 연도를 알 때 ‘커틀릿 이름 + 커틀릿에서 몇 번째 날인지’나 ‘달 이름 + 그 달에서 몇 번째 날인지’ 중 어느 한 쌍을 온전히 지정하면 그해에 해당하는 날은 많아야 하루입니다. 따라서 완전한 파스타파리 날짜와 작업일이 있으면 조회일을 하나로 특정할 수 있습니다.</p>
+  <p>반면 작업일을 모르면 완전한 파스타파리 날짜만으로는 시간축 위의 거리가 하나로 정해지지 않을 수 있습니다. 서로 다른 계산 조건에서 똑같은 다섯 요소의 조합이 나타날 수 있습니다.</p>
+</section>
+
+<section class="about-section" id="research" data-toc-section data-toc-level="2">
+  <h2>달력을 계산으로 연구한 결과 무엇을 알아냈나요?</h2>
+  <p>규칙 자체를 검증하는 일 외에도 이 달력을 대상으로 대규모 계산 연구가 진행되었습니다. 다음 수치는 <strong>표본에서 얻은 경험적 연구 결과</strong>로, 정전의 규칙은 아닙니다.</p>
+  <p>생일 연구 H1000에서는 미리 설계한 표본에서 출생일과 비교 대상일의 쌍 365,243,000개를 조사했습니다. <a href="./birthdays/">일반 독자를 위한 해설</a>에서 결과를 소개하며, <a href="./birthdays/technical.html">수학 부록</a>에는 정의, 방법, 데이터, 검증의 한계를 자세히 설명해 두었습니다.</p>
+  <p>작업일 4,096개를 바탕으로 만든 구조 지도에서 한 해의 구조 86,016개를 조사한 결과는 다음과 같습니다.</p>
+  <ul>
+    <li>표본에서 한 해의 평균 길이는 약 4,275일이었고 중앙값은 4,343일이었습니다.</li>
+    <li>한 해의 커틀릿 수는 평균 약 7.27개였습니다.</li>
+    <li>구조상 구분되는 달의 수는 평균 약 41.1개였습니다.</li>
+    <li>한 달에 속한 날은 평균 약 104일이었지만, 대개 한 해 거의 전체에 걸쳐 나타났습니다.</li>
+    <li>같은 달이 연속해서 나타나는 구간의 97.482%는 길이가 단 하루였습니다.</li>
+    <li>시간상 이웃한 두 날이 같은 달에 속할 확률은 측정 결과 약 2.998%에 불과했습니다.</li>
+  </ul>
+  <p>‘기념일’이 다시 돌아오는 현상을 다룬 별도 연구에서는 각 날을 그날 자체의 작업일로 삼아 구한 날짜 4,096개를 대상으로 모든 방향을 살펴보았습니다.</p>
+  <ul>
+    <li><strong>달 이름 + 그 달에서 몇 번째 날인지</strong>가 다시 일치하기까지 걸린 시간은 중앙값으로 보면 파스타파리력으로 불과 한 해였습니다. 일치 사례의 77.56%는 바로 이웃한 해에 있었습니다.</li>
+    <li><strong>커틀릿 이름 + 커틀릿에서 몇 번째 날인지</strong>가 다시 일치할 때는 예측하기가 훨씬 어려웠습니다. 중앙값은 파스타파리력으로 세 해였지만 평균은 분포의 아주 긴 꼬리에 영향을 받았습니다.</li>
+    <li>표본에는 ‘아카드 3063’이 미래에 처음으로 다시 나타나기까지 파스타파리력으로 51,954년이 걸린 극단적인 사례도 있었습니다.</li>
+  </ul>
+  <p>이 결과들은 달력이 어떤 경향을 보이는지 이해하는 데 유용합니다. 그렇다고 평균이 법칙이 되지는 않습니다. 표본에서 한 해의 길이가 평균 얼마로 나왔다고 해서 특정한 해의 길이도 그 평균에 가까워야 하는 것은 아닙니다. 4,096개 사례 모두에서 같은 결과가 나와도 그 자체로 가능한 모든 입력에 대한 수학적 증명이 되지는 않습니다.</p>
+</section>
+
+<section class="about-section" id="calculation" data-toc-section data-toc-level="2">
+  <h2>달력은 어떻게 계산하나요?</h2>
+  <p>날짜 뒤에는 정밀하게 정의된 이산 알고리즘이 있습니다. 작업일과 조회일에서 일련의 수를 구해 <strong>소스</strong>라고 부르는 혼합 장치에 통과시키고, 문을 만들고, 해와 커틀릿의 경계를 정하고, 이름을 고르고, 달을 만든 뒤 마지막으로 각 달의 날들을 한 해에 걸쳐 엮습니다.</p>
+  <p>구체적인 절차에는 큰 수, 방울, 그릇, 젓기, 인장, 조합론적 선택 방식이 등장합니다. 구현과 형식 검증에는 중요한 세부 사항이지만 날짜의 의미를 이해하는 데 꼭 필요하지는 않으므로 여기서는 생략합니다.</p>
+  <p>이 알고리즘과 별도로 <strong>Pastafarian Calendar Seer</strong>라는 고속 계산 엔진이 있습니다. Seer의 목적은 빠른 계산입니다. 무엇이 옳은지 판정하는 기준이 아니며, 알고리즘의 모든 단계를 그대로 수행하는 표준 구현도 아닙니다. Seer의 결과가 정전에서 요구하는 결과와 다르다면 틀린 쪽은 Seer입니다.</p>
+</section>
+
+<section class="about-section" id="about-the-monster" data-toc-section data-toc-level="2">
+  <h2>괴물 소개</h2>
+  <p><strong>날아다니는 스파게티 괴물</strong>은 세상과 그 안에 있는 것 대부분을 창조한 존재입니다. 몸은 면발과 미트볼로 이루어져 있으며, 하늘을 날고 보통 물질을 통과할 수 있고, 그게 편할 때는 남의 눈에 보이지 않은 채 지낼 수도 있습니다.</p>
+  <p>괴물은 물질과 생명체, 천체, 아주 복잡한 장치를 창조할 수 있습니다. 그런 능력이 있다고 해서 일을 시작하기 전에 반드시 체계적인 계획을 세워야 하는 것은 아닙니다. 흔히 무언가를 시작했다가 다른 일로 넘어가고는, 앞서 하던 일에 손볼 데가 있다는 걸 발견하고 고칠지를 결정합니다. 가끔은 정말 고칩니다.</p>
+  <p>이렇게 한 층 한 층 쌓아 올린 창조물에 수정과 예외, 그대로 남은 규칙이 공존한다는 설정은 이 달력의 문학적 배경이기도 합니다. 이야기와 달리 계산 자체에는 임기응변이 없습니다. 입력이 주어지면 알고리즘은 명확하게 정해진 답 하나를 내놓습니다.</p>
+  <p>파스타파리 이야기는 달력보다 훨씬 방대합니다. 해적과 탄수화물, 기도, ‘난 정말이지 네가 이러지 않았으면 좋겠어’와 그 밖의 여러 전통도 등장합니다.</p>
+  <p class="about-actions"><a class="guide-link" href="./monster/ko.html?v=20261214-reader" hreflang="ko">괴물에 관한 자세한 해설 보기</a></p>
+</section>
+
+<section class="about-section" id="authority" data-toc-section data-toc-level="2">
+  <h2>어디까지가 정전이고 어디부터가 해설인가요?</h2>
+  <p>이 페이지는 <strong>해설 페이지</strong>입니다. 어떤 문장이 여기 실렸다는 이유만으로 새 규칙이 생기지는 않습니다.</p>
+  <p>정전의 내용은 정전 문헌 전체와 그 안에서 채택한 규칙으로 정합니다. 두루마리의 여러 정전 판본 사이에는 어느 한쪽이 다른 쪽보다 자동으로 우위에 서는 위계가 없습니다. 소프트웨어 구현도 빠르다거나 널리 쓰인다는 이유만으로 권위 있는 기준이 되지는 않습니다.</p>
+  <p>표준 구현은 정전의 알고리즘을 모든 단계에 걸쳐 수행합니다. 계산 연구를 통해 알고리즘에서 나타나는 현상을 기술하거나 패턴을 찾아내거나 정리를 증명할 수 있습니다. 증명된 규칙이 아니라 표본을 다루는 경우에는 그 사실을 분명히 밝힙니다.</p>
+</section>
+
+<section class="about-section" id="summary" data-toc-section data-toc-level="2">
+  <h2>요약</h2>
+  <p>파스타파리 달력은 어느 날을 묻는지와 어느 날을 기준으로 묻는지에 따라 날짜가 달라지는, 직관에 어긋나는 달력입니다.</p>
+  <p>제5000년은 작업일을 중심으로 구성됩니다. 커틀릿은 연속된 구간입니다. 달은 서로 얽힐 수 있는 날들의 집합입니다. 정전에서 정한 주 단위는 없습니다. 현지의 하루는 자정이 아니라 금성을 기준으로 바뀝니다.</p>
+  <p>이 특이한 구조 뒤에는 정밀한 알고리즘이 있고, 그 둘레에는 스파게티 괴물과 여러 층으로 쌓인 창조물, 터무니없이 많은 탄수화물이 등장하는 파스타파리 이야기가 있습니다.</p>
+  <p>작업일과 조회일, 관측 장소에 관한 조건이 주어지면 답은 하나입니다.</p>
+</section>

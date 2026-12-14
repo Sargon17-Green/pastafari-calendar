@@ -1,0 +1,569 @@
+<div class="about-section about-lead" id="about-calendar">
+  <p><strong>Kalendarz pastafariański</strong> jest nieintuicyjny i celowo ma nietypową budowę. Data zależy zarówno od dnia, który chcemy opisać, jak i od dnia, od którego zaczynamy obliczenia.</p>
+  <p>Są w nim lata, kotlety i miesiące. Lata mają jednak różną długość, kotlety i miesiące dzielą rok na dwa różne sposoby, miesiące mogą w ciągu roku znikać i pojawiać się ponownie, a kanonicznych tygodni w ogóle nie ma.</p>
+  <p>Na tej stronie wyjaśniamy, czym jest ten kalendarz, jak odczytać datę i co w praktyce wynika z jego budowy. Matematyczne i kryptograficzne szczegóły implementacji można znaleźć w dokumentacji technicznej. Żeby zrozumieć kalendarz, nie trzeba ich znać.</p>
+</div>
+
+<section class="about-section" id="date-parts" data-toc-section data-toc-level="2">
+  <h2>Jak wygląda data pastafariańska?</h2>
+  <p>Data pastafariańska składa się dokładnie z pięciu części.</p>
+  <ol>
+    <li><strong>Rok od Stworzenia Świata</strong></li>
+    <li><strong>Nazwa kotleta</strong></li>
+    <li><strong>Dzień w kotlecie</strong></li>
+    <li><strong>Nazwa miesiąca</strong></li>
+    <li><strong>Dzień miesiąca</strong></li>
+  </ol>
+  <p>Pełna data mówi zatem, w którym roku przypada dany dzień, w którym jest kotlecie i jakie zajmuje w nim miejsce, do którego miesiąca należy i po raz który w tym roku ów miesiąc się pojawia.</p>
+  <p>Dzień działania, położenie obserwatora i inne dane techniczne mogą być niezbędne, żeby <em>obliczyć</em> datę, ale nie stają się szóstą, siódmą ani ósmą częścią samej daty.</p>
+  <p>Sposób wyświetlania też nie zmienia liczby części. Jeśli strona wyświetla pięć wartości w trzech wierszach, wartości jest nadal pięć. Przejście do nowego wiersza to zabieg typograficzny. Nie rodzi się z niego nowe pole kalendarza.</p>
+</section>
+
+<section class="about-section" id="working-day" data-toc-section data-toc-level="2">
+  <h2>Dlaczego ten sam dzień może mieć inną datę?</h2>
+  <p>W każdym obliczeniu biorą udział dwa dni.</p>
+  <ul>
+    <li><strong>Dzień działania</strong> to dzień, który służy za punkt wyjścia obliczeń.</li>
+    <li><strong>Wyszukiwany dzień</strong> to dzień, którego datę chcemy poznać.</li>
+  </ul>
+  <p>Jeśli dzień działania oznaczymy przez <code>c</code>, a wyszukiwany dzień przez <code>t</code>, to datą jest <code>F(c,t)</code>, a nie <code>F(t)</code>.</p>
+  <p>Dlatego po zmianie dnia działania ten sam dzień na osi czasu może otrzymać inną datę pastafariańską. Sam dzień nigdzie się nie przesuwa. Zmienia się tylko jego pastafariański opis.</p>
+  <p>Gdy <code>c=t</code>, dzień zawsze przypada w roku <strong>5000</strong>. Rok 5000 nie odpowiada żadnemu stałemu okresowi w historii. Za każdym razem wyznacza się go od nowa względem dnia działania, więc mogą do niego należeć także inne dni po obu stronach dnia działania.</p>
+  <p>Załóżmy na przykład, że za dzień działania przyjmiemy ten sam dzień, którego datę obliczamy. Przypada on w roku 5000. Jeśli jutro powtórzymy obliczenie, przyjmując za nowy dzień działania dzień jutrzejszy, on też przypadnie w roku 5000. Nie są to dwa sprzeczne twierdzenia o tym samym „roku historycznym”. Do każdego obliczenia wybiera się na nowo rok bazowy.</p>
+  <p>Względem dnia działania lata o numerach większych od 5000 leżą w przyszłości, a lata o numerach mniejszych od 5000 w przeszłości. Istnieje też rok 0, a jeszcze dalej w przeszłości są lata o numerach ujemnych.</p>
+</section>
+
+<section class="about-section" id="year-structure" data-toc-section data-toc-level="2">
+  <h2>Jak zbudowany jest rok?</h2>
+  <p>Rok pastafariański może liczyć od <strong>252</strong> do <strong>5 778</strong> dni. Obie wartości graniczne są dozwolone. Prawidłowy jest zarówno rok liczący 252 dni, jak i rok liczący 5 778 dni. Obecne reguły kanoniczne nie dopuszczają roku, który miałby 251 lub 5 779 dni.</p>
+  <p>Te granice są częścią kalendarza. Rok nie próbuje dopasować się do roku słonecznego, roku księżycowego, pory roku, roku szkolnego ani cierpliwości kogoś, kto czeka na kolejny Nowy Rok.</p>
+  <p>Każdy rok dzieli się na dwa różne sposoby.</p>
+  <ul>
+    <li><strong>Od 6 do 17 kotletów</strong>. Każdy kotlet to nieprzerwany ciąg co najmniej 42 dni.</li>
+    <li><strong>Od 3 do 47 miesięcy strukturalnych</strong>. Do każdego miesiąca należy od 4 do 123 dni, ale nie muszą one następować bezpośrednio po sobie.</li>
+  </ul>
+  <p>Kalendarz nie przewiduje kanonicznego podziału na tygodnie. Wiersze i kolumny na stronie służą wyłącznie do rozmieszczenia dni na ekranie. To, że dwa dni wyświetlają się obok siebie, nie czyni ich częścią tego samego „tygodnia pastafariańskiego”.</p>
+</section>
+
+<section class="about-section" id="woven-months" data-toc-section data-toc-level="2">
+  <h2>Co to znaczy „przeplatany miesiąc”?</h2>
+  <p>Kotlet to ciąg kolejnych dni. Jeżeli dziś jest 250. dzień kotleta, a jutro nadal będziemy w tym samym kotlecie, jutro będzie jego 251. dzień.</p>
+  <p>Z miesiącem jest inaczej. Dzień 18 w danym miesiącu oznacza, że <strong>ten miesiąc pojawia się w ciągu roku po raz 18.</strong> Nie musi to być nazajutrz po dniu 17.</p>
+  <blockquote>
+    <p>Miesiąc A – dzień 14<br> Miesiąc B – dzień 9<br> Miesiąc A – dzień 15</p>
+  </blockquote>
+  <p>Miesiąc może więc rozciągać się na znaczną część roku, przebiegać przez kilka kotletów i przeplatać się z innymi miesiącami. Podobnie jeden kotlet może zawierać dni należące do wielu różnych miesięcy.</p>
+  <p>Długość miesiąca to łączna liczba należących do niego dni. Nie mierzy się jej liczbą dni, które upłynęły między pierwszym a ostatnim pojawieniem się miesiąca. Miesiąc liczący 104 dni może zatem rozciągać się na osi czasu na tysiące dni.</p>
+  <aside class="about-note">
+    <h3>Dlaczego dzień 15 następuje po dniu 14?</h3>
+    <p>Bo 15 to kolejna liczba całkowita po 14. Fakt, że między dwoma wystąpieniami miesiąca wcisnął się dzień innego miesiąca, niczego w rachunku nie zmienia. Pierwszy miesiąc pojawił się już 14 razy. Następnym razem pojawi się po raz 15. i dlatego ten dzień otrzyma numer 15.</p>
+    <p>Tak samo, jeśli po dniu 15 tego miesiąca nastąpią cztery dni innych miesięcy, przy kolejnym pojawieniu się pierwotnego miesiąca nadal będzie to jego dzień 16. Te cztery dni liczą się w porządku chronologicznym kalendarza, ale nie należą do tamtego miesiąca, więc nie zwiększają wskazania <em>jego</em> licznika dni. Właśnie dlatego „następny dzień miesiąca” i „jutro” to dwa różne pojęcia.</p>
+  </aside>
+  <p>Wynika z tego również, że do końca miesiąca może być jeszcze daleko. Nawet jeśli trwa już jego 119. dzień ze 120, na 120. dzień można jeszcze bardzo długo czekać.</p>
+</section>
+
+<section class="about-section" id="canonical-names" data-toc-section data-toc-level="2">
+  <h2>Nazwy kotletów i miesięcy</h2>
+  <p>W kalendarzu jest <strong>17 nazw kotletów</strong> i <strong>47 nazw miesięcy</strong>. W obrębie jednego roku żadna nazwa nie powtarza się w swojej grupie. Nie wszystkie nazwy muszą wystąpić w każdym roku. W danym roku można wykorzystać tylko część katalogu.</p>
+  <p>Na listach widać same nazwy. Kliknij nazwę lub znak rozwijania obok niej, aby poznać jej dokładne znaczenie i związane z nią uwagi kanoniczne. Nazwa nie koduje długości jednostki ani nie przepowiada, co się w tym czasie wydarzy.</p>
+
+  <h3>17 kotletów</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Brąz</summary>
+        <p>Brąz, stop metali złożony głównie z miedzi i cyny. Nazwa oznacza tu sam materiał, a nie tylko kolor.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lis</summary>
+        <p>Lis, ssak z rodziny psowatych. Nazwa nie wskazuje na żaden konkretny gatunek lisa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nerka</summary>
+        <p>Nerka, narząd filtrujący krew i uczestniczący w regulacji gospodarki wodno-elektrolitowej organizmu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lagasz</summary>
+        <p>Lagasz, starożytne sumeryjskie miasto-państwo w południowej Mezopotamii.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Myśl</summary>
+        <p>Myśl jako treść myślenia lub sam akt myślenia.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Cztery części z dziewięciu</summary>
+        <p>Ułamek 4/9, czyli cztery równe części z dziewięciu. Całe wyrażenie stanowi jedną nazwę. Podstawowa wartość liczbowa wynosi dokładnie 4/9. Wyłącznie na poziomie leksykalnym dopuszcza się również wartość liczbową x spełniającą warunek <code>|x − 4/9| ≤ e/103</code>, łącznie z przypadkiem równości. Wyrażenie <code>e/103</code> zachowuje się w dokładnej postaci i nie zastępuje się go przybliżeniem dziesiętnym. To odstępstwo nie zmienia liczników, indeksów ani tożsamości kotleta i nie wpływa na żadne obliczenia kalendarza.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Palgurash</summary>
+        <p>Wymyślony ciąg sylab. Nie trzeba doszukiwać się w nim dodatkowego znaczenia słownikowego. Nazwą jest sam ciąg.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Turzyca papirusowa</summary>
+        <p>Turzyca papirusowa, roślina, z której w starożytności wytwarzano papirus.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Grono</summary>
+        <p>Zwarta grupa lub kiść. W języku hebrajskim słowo to kojarzy się zwłaszcza z kiścią winogron.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Skorpion</summary>
+        <p>Skorpion, stawonóg z gromady pajęczaków, wyposażony w szczypce i kolec jadowy na końcu odwłoka.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Popiół</summary>
+        <p>Sypka pozostałość po spaleniu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pszenica</summary>
+        <p>Pszenica, roślina zbożowa, z której ziarna wytwarza się między innymi mąkę.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Rzeka</summary>
+        <p>Stosunkowo duży naturalny ciek wodny płynący korytem.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Śmiech</summary>
+        <p>Reakcja głosowa i cielesna kojarzona zwykle z rozbawieniem, radością lub humorem.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Akkad</summary>
+        <p>Akkad, starożytne miasto w Mezopotamii, od którego wzięły nazwę także imperium akadyjskie i region. Dokładnego położenia miasta dotąd nie ustalono z całą pewnością.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Róg</summary>
+        <p>Twardy wyrostek na głowie niektórych zwierząt. Po hebrajsku to samo słowo może oznaczać również promień światła, ale tutaj ma inne znaczenie.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pusty dzban</summary>
+        <p>Dzban, w którym nic nie ma. Słowo „pusty” opisuje to, co znajduje się w dzbanie, czyli nic, i nie przekreśla istnienia samego dzbana. Pusty dzban wciąż może być całym dzbanem ze ściankami, dnem i otworem. Po prostu nie jest napełniony wodą, winem, oliwą ani żadną inną substancją. Podobnie z nazwy nie wynika, że w kotlecie nie ma dni. Kotlet „Pusty dzban” ma dni jak każdy inny kotlet. Pusty jest tylko dzban w nazwie.</p>
+      </details>
+    </li>
+  </ul>
+
+  <h3>47 miesięcy</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Glina</summary>
+        <p>Drobnoziarnisty materiał ziemisty, który po zwilżeniu staje się plastyczny, a po wysuszeniu lub wypaleniu twardnieje.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Granat</summary>
+        <p>Owoc granatowca, okrągły, o twardej skórce i licznych soczystych nasionach.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Łokieć</summary>
+        <p>Staw łączący ramię z przedramieniem.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Zawiść</summary>
+        <p>Przykrość lub niezadowolenie z powodu cudzej przewagi, osiągnięcia lub dobra, które przypadło komuś innemu, czasem połączone z pragnieniem, by samemu też je mieć.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Eridu</summary>
+        <p>Eridu, starożytne sumeryjskie miasto w południowej Mezopotamii.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pasta do zębów</summary>
+        <p>Preparat w postaci pasty używany do czyszczenia zębów podczas szczotkowania. Nazwa oznacza samą pastę. Nie obejmuje szczoteczki do zębów ani czynności szczotkowania.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Trzy części z pięciu</summary>
+        <p>Ułamek 3/5, czyli trzy równe części z pięciu. Całe wyrażenie stanowi jedną nazwę. Podstawowa wartość liczbowa wynosi dokładnie 3/5. Wyłącznie na poziomie leksykalnym dopuszcza się również wartość liczbową x spełniającą warunek <code>|x − 3/5| ≤ 1/367</code>, łącznie z przypadkiem równości. Granicę podano jako wartość dokładną, bez przybliżenia dziesiętnego. To odstępstwo nie zmienia liczników, indeksów ani tożsamości miesiąca i nie wpływa na żadne obliczenia kalendarza.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Karshumav</summary>
+        <p>Wymyślony ciąg sylab. Nie ma ukrytego znaczenia słownikowego. Nazwą jest sam ciąg.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lampart</summary>
+        <p>Cętkowany lampart. Nie chodzi o tygrysa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Cyna</summary>
+        <p>Cyna jako pierwiastek chemiczny.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Mgła</summary>
+        <p>Skupisko maleńkich kropelek wody w powietrzu tuż nad ziemią. Nie chodzi o dym.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kadzidło</summary>
+        <p>Aromatyczna żywica pozyskiwana z drzew z rodziny, do której należy kadzidłowiec. Służy do nadawania zapachu i do okadzania.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Wrzeciono</summary>
+        <p>Przyrząd służący do przędzenia nici z włókien.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Żebro</summary>
+        <p>Jedna z kości klatki piersiowej.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Karob</summary>
+        <p>Szarańczyn strąkowy, czyli drzewo karobowe, lub jego owoc.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Uruk</summary>
+        <p>Uruk, starożytne sumeryjskie miasto w Mezopotamii.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Wstyd</summary>
+        <p>Uczucie dyskomfortu lub bólu wywołane dostrzeżeniem jakiejś wady, porażki lub krępującego zachowania.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Wielbłąd</summary>
+        <p>Wielbłąd, ssak przystosowany do życia na terenach suchych.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Miedź</summary>
+        <p>Miedź jako pierwiastek chemiczny.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Studnia</summary>
+        <p>Dół lub szyb wykopany do podziemnego źródła wody, aby można było z niego czerpać wodę.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Żółtko</summary>
+        <p>Żółta część ptasiego jaja.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Gwiazda</summary>
+        <p>Ciało niebieskie takie jak Słońce, które wypromieniowuje energię pochodzącą z procesów fizycznych zachodzących w jego wnętrzu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Miód</summary>
+        <p>Słodka substancja wytwarzana przez pszczoły z nektaru lub wydzielin roślinnych.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Śledziona</summary>
+        <p>Śledziona, narząd, który między innymi uczestniczy w pracy układu odpornościowego i w filtrowaniu krwi. Oprócz zwykłego znaczenia nazwa ma celowo wprowadzone rozszerzenie kanoniczne. Nie ma ono ze śledzioną żadnego związku biologicznego, etymologicznego ani kulturowego i nie należy takiego związku wymyślać. Nazwa obejmuje również mleko samicy wielbłąda jednogarbnego związane z jej pierwszym żywo urodzonym cielęciem. Mleko musi być wydojone po zwykłym pozornym zachodzie Słońca, zanim środek Słońca osiągnie wysokość geometryczną <code>−6°</code> i zanim cielę samodzielnie stanie na nogach. Wcześniejsze ciąże zakończone poronieniem lub urodzeniem martwego cielęcia nie wykluczają spełnienia warunku. Jeśli cielę umrze, zanim samodzielnie stanie na nogach, sama jego śmierć nie sprawia, że warunek przestaje być spełniony. Naczynie musi być ceramiczne, pokryte czerwonym szkliwem, o pojemności od 180 do 220 ml włącznie. Nie ma wymogu dojenia wprost z wymienia do tego naczynia. Kryterium liczbowe dotyczy pojemności naczynia, niezależnie od ilości rzeczywiście zebranego mleka. Kanon celowo pozostawia bez rozstrzygnięcia kwestię tego, czy do przedziału czasu wlicza się również same chwile graniczne.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Wapień</summary>
+        <p>Skała osadowa złożona głównie z węglanu wapnia.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Radość</summary>
+        <p>Pozytywna emocja, poczucie szczęścia, zadowolenia lub uciechy.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Figa</summary>
+        <p>Owoc figowca lub samo drzewo figowe.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Niniwa</summary>
+        <p>Niniwa, starożytne miasto asyryjskie nad Tygrysem, naprzeciwko dzisiejszego Mosulu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Żaba</summary>
+        <p>Płaz bezogonowy z grupy obejmującej żaby i ropuchy.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Smoła</summary>
+        <p>Ciemna, lepka substancja używana między innymi do uszczelniania. Chodzi o gęstą substancję smolistą. Nazwa nie obejmuje ogólnie wszystkich rodzajów asfaltu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lampa</summary>
+        <p>Przyrząd do oświetlania. Niekoniecznie musi to być woskowa świeca z knotem.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Zamknięte drzwi</summary>
+        <p>Drzwi, które są zamknięte. Zamknięte drzwi nadal są drzwiami. Nie stają się ścianą, nie znikają i wcale nie muszą być zamknięte na klucz. „Zamknięte” oznacza, że drzwi w tej chwili blokują przejście, które mają otwierać. „Na klucz” to dodatkowa informacja, której nazwa nie zawiera. Dlatego drzwi zamknięte bez przekręcenia klucza również doskonale pasują do nazwy „Zamknięte drzwi”.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sezam</summary>
+        <p>Sezam jako roślina lub jego nasiona, z których wytwarza się między innymi olej sezamowy.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kark</summary>
+        <p>Tylna część szyi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Srebro</summary>
+        <p>Srebro jako pierwiastek chemiczny. Nie chodzi o pieniądze jako środek płatniczy, co stanowi drugie znaczenie tego samego hebrajskiego słowa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Suza</summary>
+        <p>Suza, starożytne miasto w Elamie i Persji. Nie chodzi o kwiat lilii, którego nazwę po hebrajsku zapisuje się tak samo jak nazwę miasta.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Burza</summary>
+        <p>Gwałtowna pogoda, zwykle z silnym wiatrem, a niekiedy także z opadami, błyskawicami lub innymi zjawiskami towarzyszącymi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Osioł</summary>
+        <p>Osioł, udomowiony ssak.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Mąka</summary>
+        <p>Proszek otrzymany ze zmielenia ziaren lub podobnego surowca roślinnego. Zwykle chodzi o mąkę zbożową.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Żal</summary>
+        <p>Smutek z powodu czynu, wyboru lub wyniku jakiegoś zdarzenia w przeszłości.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Babilon</summary>
+        <p>Babilon, starożytne miasto w Mezopotamii nad Eufratem. Tutaj jest to nazwa miejsca.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Język</summary>
+        <p>Narząd mięśniowy w jamie ustnej. Nie chodzi o język w znaczeniu systemu porozumiewania się.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Len</summary>
+        <p>Len jako roślina oraz jego włókna, z których wytwarza się między innymi tkaniny.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sól</summary>
+        <p>Słona substancja stosowana między innymi w żywności. Na co dzień jest to przede wszystkim chlorek sodu. Nie chodzi o marynarza, członka załogi statku. Po hebrajsku bez znaków samogłoskowych oba słowa zapisuje się tak samo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Gruszka</summary>
+        <p>Owoc gruszy.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Łuk</summary>
+        <p>Łuk, broń z cięciwą służąca do strzelania strzałami. Nie chodzi o tęczę.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Piasek</summary>
+        <p>Materiał sypki złożony z drobnych cząstek skał i minerałów. Wykluczone są tu inne znaczenia hebrajskiego słowa, takie jak „świeckość” w przeciwstawieniu do „świętości” oraz „dzień powszedni”.</p>
+      </details>
+    </li>
+  </ul>
+
+  <p>W przekładzie na inny język można się posłużyć inną poprawną formą tej samej nazwy. Tłumaczenie lub transliteracja nie tworzą nowego kotleta ani miesiąca. Przedstawiają tę samą jednostkę językową w innej postaci. O dopuszczalnych formach decydują kanon i przyjęte w nim zasady językowe.</p>
+</section>
+
+<section class="about-section" id="day-boundary" data-toc-section data-toc-level="2">
+  <h2>Kiedy zaczyna się nowy dzień?</h2>
+  <p>Lokalny dzień pastafariański nie zmienia się o północy. Jego granicę wyznacza <strong>dolne przejście środka Wenus przez lokalny południk</strong>. To chwila, w której środek Wenus przechodzi przez południk miejsca obserwacji po stronie znajdującej się pod horyzontem.</p>
+  <p>Dlatego tak ważne jest położenie obserwatora. W tej samej fizycznej chwili dla dwóch osób w różnych miejscach mogą trwać dwa różne lokalne dni pastafariańskie. Po przeniesieniu się do innego miasta przestajemy stosować granicę dnia z poprzedniego miasta.</p>
+  <p>Granica zależy od obliczonego położenia Wenus na jej torze, bez względu na to, czy obserwator rzeczywiście ją widzi. Ani chmury, ani ściany, ani nawet to, że Wenus jest pod horyzontem, nie wstrzymują jej ruchu.</p>
+  <p>Algorytm dyskretny kalendarza jest ściśle określony. Te same dane wejściowe przetworzone według tych samych reguł dają ten sam wynik. Do przeliczania fizycznej chwili na dzień pastafariański służy obecnie model astronomiczny przyjęty w implementacji. Sam profil numeryczny obliczeń astronomicznych pozostaje jeszcze otwartą kwestią w kanonie.</p>
+</section>
+
+<section class="about-section" id="advantages" data-toc-section data-toc-level="2">
+  <h2>Największe zalety kalendarza</h2>
+  <ul>
+    <li><strong>Datę można obliczać wciąż od nowa.</strong> Ten sam dzień z przeszłości może jutro otrzymać inną datę pastafariańską, bo dzień działania też się przesunął. Nie trzeba zadowalać się starą datą, która przez długi czas zachowuje przydatność.</li>
+    <li><strong>Lata z rozmachem.</strong> Rok może mieć nawet 5 778 dni. Kto więc czeka na przyszły rok, może liczyć na znacznie dłuższe oczekiwanie niż zwykle.</li>
+    <li><strong>Miesiące wymagają uwagi.</strong> Z tego, że dziś jest 119. dzień miesiąca, wcale nie wynika, że jego 120. dzień przypadnie jutro, w przyszłym tygodniu czy choćby w najbliższym czasie. Trzeba obliczyć, kiedy nastąpi.</li>
+    <li><strong>Wrażliwość na położenie geograficzne.</strong> Ta sama chwila może w różnych miejscach należeć do różnych lokalnych dni pastafariańskich. Wyjazd do innego miasta to zatem jeszcze jeden szczegół, o którym warto pamiętać przy uzgadnianiu terminów.</li>
+    <li><strong>Drukowane kalendarze nie spoczywają na laurach.</strong> Po zmianie dnia działania kalendarz przygotowany z wyprzedzeniem może przestać odpowiadać prawidłowym obliczeniom. Nie grozi nam więc, że ktoś przez lata zadowoli się tą samą kartką papieru.</li>
+    <li><strong>Pożyteczne wykorzystanie mocy obliczeniowej.</strong> Zamiast poprzestać na prostej tabeli, którą można ogarnąć jednym spojrzeniem, kalendarz przy każdej prośbie o odpowiedź daje komputerowi okazję do wykonania prawdziwych obliczeń.</li>
+    <li><strong>Są w nim dni.</strong> Kalendarz zajmuje się dniami. Tę właściwość dzieli ze wszystkimi kalendarzami na świecie. Dzięki niej użytkownik nie będzie musiał prowadzić kalendarza, w którym nie ma dni.</li>
+    <li><strong>Dni występują po kolei.</strong> Dzień wcześniejszy znajduje się przed późniejszym. To jedno z podstawowych osiągnięć kalendarzy, w tym przypadku dostępne bez dopłaty.</li>
+    <li><strong>Można w nim podawać daty.</strong> Kalendarz pozwala przypisać dniowi opis kalendarzowy. Wprawdzie kalendarze właśnie do tego służą, ale skoro już mamy tak użyteczną funkcję, nie ma powodu o niej nie wspomnieć.</li>
+  </ul>
+  <p>A wszystko to razem dostajemy w jednym kalendarzu, jak to zwykle bywa, kiedy kilka cech należy do tego samego kalendarza.</p>
+</section>
+
+<section class="about-section" id="practical-consequences" data-toc-section data-toc-level="2">
+  <h2>Co z tego wynika w praktyce?</h2>
+  <p><strong>Drukowany kalendarz źle się starzeje.</strong> Zmiana dnia działania może przesunąć granice lat, kotletów i miesięcy. Almanach obliczony dziś niekoniecznie będzie poprawny jutro.</p>
+  <p><strong>Zdarzenie pozostaje tym samym zdarzeniem.</strong> Spotkanie, narodziny czy wydarzenie historyczne trzeba powiązać z ustalonym dniem lub chwilą na osi czasu. Potem można wyświetlić datę pastafariańską zdarzenia zależnie od dnia działania i położenia obserwatora. Zmiana etykiety nie przesuwa zdarzenia w czasie.</p>
+  <p><strong>Do pastafariańskich urodzin nie stosuje się zasada „raz w roku”.</strong> Dla każdego rozpatrywanego dnia oblicza się na nowo zarówno jego datę, jak i datę faktycznych narodzin, przyjmując ten sam dzień działania. Urodziny przypadają wtedy, gdy zgadzają się nazwa kotleta i numer dnia w kotlecie albo nazwa miesiąca i numer dnia miesiąca. Numeru roku się nie sprawdza. <a href="./birthdays/">Wyjaśnienie i wyniki badań nad pastafariańskimi urodzinami</a>.</p>
+  <p><strong>Wydarzenie całodniowe niekoniecznie trwa od północy do północy.</strong> Jeżeli o czasie trwania wydarzenia decyduje lokalny dzień pastafariański, jego granice wyznacza lokalnie Wenus. Bezrefleksyjne wyeksportowanie go do kalendarza cywilnego jako wydarzenia od północy do północy może zmienić jego znaczenie.</p>
+</section>
+
+<section class="about-section" id="foundation-and-tablets" data-toc-section data-toc-level="2">
+  <h2>Dzień Założenia i Dzień Tablic</h2>
+  <p>Kalendarz ma dwa ważne stałe punkty odniesienia.</p>
+  <dl>
+    <dt><strong>Dzień Założenia</strong></dt>
+    <dd>22 grudnia 41 222 r. p.n.e. w proleptycznym kalendarzu gregoriańskim.</dd>
+    <dt><strong>Dzień Tablic</strong></dt>
+    <dd>15 czerwca 763 r. p.n.e. w proleptycznym kalendarzu juliańskim, czyli 7 czerwca 763 r. p.n.e. w proleptycznym kalendarzu gregoriańskim.</dd>
+  </dl>
+  <p>Dzieli je 14 777 149 dni. Dzień Założenia to punkt odniesienia w obliczeniach. Nie jest „pierwszym dniem czasu”. Kalendarz sięga też dalej w przeszłość.</p>
+  <p>Tradycja wiąże Dzień Tablic z przekazaniem tablic. W rachubie historycznej utożsamia się go z dniem zaćmienia Słońca za czasów Bur-Sagale. Oba punkty odniesienia pozostają stałe również po zmianie dnia działania.</p>
+</section>
+
+<section class="about-section" id="calendar-math" data-toc-section data-toc-level="2">
+  <h2>Kilka prostych faktów matematycznych</h2>
+  <p>Mamy 47 nazw miesięcy, a każdy miesiąc może mieć co najwyżej 123 dni. Istnieje więc <strong>5 781</strong> możliwych kombinacji postaci „nazwa miesiąca + dzień miesiąca”.</p>
+  <p>Rok może liczyć co najwyżej 5 778 dni, a każdemu dniowi odpowiada jedna taka kombinacja. Dlatego <strong>w każdym roku brakuje co najmniej trzech spośród możliwych kombinacji</strong>. Nawet najdłuższy rok ma za mało dni, by mogły się w nim pojawić wszystkie.</p>
+  <p>Gdy znamy dzień działania i rok, pełna para „nazwa kotleta + dzień w kotlecie” lub „nazwa miesiąca + dzień miesiąca” wskazuje najwyżej jeden dzień tego roku. Zatem pełna data pastafariańska wraz z dniem działania jednoznacznie określa wyszukiwany dzień.</p>
+  <p>Jeśli jednak nie znamy dnia działania, sama pełna data pastafariańska nie zawsze wyznacza jednoznacznie odległość na osi czasu. Ta sama piątka wartości może wystąpić w różnych kontekstach obliczeniowych.</p>
+</section>
+
+<section class="about-section" id="research" data-toc-section data-toc-level="2">
+  <h2>Co wykazały badania obliczeniowe kalendarza?</h2>
+  <p>Oprócz sprawdzenia samych reguł przeprowadzono na dużą skalę badania obliczeniowe kalendarza. Poniżej przedstawiamy <strong>wyniki empiryczne uzyskane na próbie</strong>. Nie mają one rangi reguł kanonicznych.</p>
+  <p>W badaniu urodzin H1000 przeanalizowano 365 243 000 par „dzień narodzin – rozpatrywany dzień” w zaplanowanej z góry próbie. Wyniki przedstawia <a href="./birthdays/">opracowanie dla szerokiego grona odbiorców</a>, a definicje, metodę, dane i ograniczenia weryfikacji szczegółowo opisuje <a href="./birthdays/technical.html">aneks matematyczny</a>.</p>
+  <p>W atlasie struktur sporządzonym na podstawie 4 096 dni działania zbadano 86 016 struktur roku i uzyskano następujące wyniki.</p>
+  <ul>
+    <li>Średnia długość roku w próbie wyniosła około 4 275 dni, a mediana 4 343 dni.</li>
+    <li>Średnia liczba kotletów w roku wyniosła około 7,27.</li>
+    <li>Średnia liczba miesięcy strukturalnych wyniosła około 41,1.</li>
+    <li>Do miesiąca należało średnio około 104 dni, ale na ogół rozciągał się on na niemal cały rok.</li>
+    <li>W 97,482% przypadków nieprzerwany ciąg dni jednego miesiąca liczył zaledwie jeden dzień.</li>
+    <li>Zmierzone prawdopodobieństwo, że dwa kolejne dni na osi czasu będą należeć do tego samego miesiąca, wyniosło zaledwie około 2,998%.</li>
+  </ul>
+  <p>W osobnym badaniu powtarzalności „rocznic” prześledzono w obu kierunkach osi czasu 4 096 dat obliczonych dla dnia działania jako wyszukiwanego dnia.</p>
+  <ul>
+    <li>Dla powtórzeń pary <strong>nazwa miesiąca + dzień miesiąca</strong> mediana czasu oczekiwania wyniosła zaledwie jeden rok pastafariański. W 77,56% przypadków powtórzenie przypadało w sąsiednim roku.</li>
+    <li>O wiele trudniej było przewidzieć, kiedy powtórzy się para <strong>nazwa kotleta + dzień w kotlecie</strong>. Mediana wyniosła trzy lata pastafariańskie, ale na średnią wpłynął bardzo długi ogon rozkładu.</li>
+    <li>W próbie trafił się skrajny przypadek, w którym na pierwsze przyszłe powtórzenie daty „Akkad 3063” trzeba było czekać 51 954 lata pastafariańskie.</li>
+  </ul>
+  <p>Te wyniki pomagają zrozumieć typowe zachowanie kalendarza. Nie zmieniają średniej w regułę. To, że w próbie średnia długość roku była taka a taka, nie oznacza, że długość konkretnego roku musi być bliska średniej. Sam wynik uzyskany we wszystkich 4 096 przypadkach nie jest dowodem matematycznym dla wszystkich możliwych danych wejściowych.</p>
+</section>
+
+<section class="about-section" id="calculation" data-toc-section data-toc-level="2">
+  <h2>Jak się oblicza daty w tym kalendarzu?</h2>
+  <p>Za datą stoi ściśle określony algorytm dyskretny. Z dnia działania i wyszukiwanego dnia wyprowadza szereg wartości liczbowych, przepuszcza je przez mechanizm mieszający zwany <strong>Sosem</strong>, tworzy bramy, wyznacza granice roku i kotletów, dobiera nazwy, tworzy miesiące, a na koniec przeplata ze sobą dni poszczególnych miesięcy na przestrzeni roku.</p>
+  <p>W szczegółowym opisie występują wielkie liczby, krople, miski, ruchy łyżką, pieczęcie i kombinatoryczne mechanizmy wyboru. Ma to znaczenie dla implementacji i weryfikacji formalnej, ale nie jest konieczne do zrozumienia daty, więc nie wchodzimy tu w szczegóły.</p>
+  <p>Obok algorytmu istnieje szybki silnik obliczeniowy o nazwie <strong>Pastafarian Calendar Seer</strong>. Seer ma szybko liczyć. Nie ma mocy rozstrzygającej i sam nie jest implementacją zgodną ze standardem, która realizuje wszystkie etapy algorytmu. Jeżeli jego wynik jest sprzeczny z wynikiem wymaganym przez kanon, to Seer się myli.</p>
+</section>
+
+<section class="about-section" id="about-the-monster" data-toc-section data-toc-level="2">
+  <h2>O Potworze</h2>
+  <p><strong>Latający Potwór Spaghetti</strong> to istota, która stworzyła świat i większość tego, co się na nim znajduje. Ciało Potwora składa się z nitek makaronu i mięsnych pulpetów. Potwór potrafi latać, przenikać przez zwykłą materię i pozostawać niewidzialny, kiedy mu tak wygodnie.</p>
+  <p>Potwór potrafi stwarzać materię, żywe istoty, ciała niebieskie i niezwykle skomplikowane mechanizmy. Ta umiejętność nie zobowiązuje go do sporządzania porządnego planu przed przystąpieniem do pracy. Często zaczyna od jednej rzeczy, przechodzi do następnej, odkrywa, że poprzednia wymaga poprawki, i zastanawia się, czy ją poprawić. Czasem rzeczywiście poprawia.</p>
+  <p>Ten obraz stworzenia, które powstaje warstwa po warstwie, z poprawkami, wyjątkami i regułami pozostającymi w mocy, stanowi też literackie tło kalendarza. W odróżnieniu od opowieści w samych obliczeniach nie ma miejsca na improwizację. Dla określonych danych wejściowych algorytm daje jedną określoną odpowiedź.</p>
+  <p>Opowieść pastafariańska wykracza daleko poza kalendarz. Mowa w niej między innymi o piratach, węglowodanach, modlitwie, zasadach „Naprawdę wolałbym, żebyś nie…” i innych tradycjach.</p>
+  <p class="about-actions"><a class="guide-link" href="./monster/pl.html?v=20261214-reader" hreflang="pl">Więcej o Potworze</a></p>
+</section>
+
+<section class="about-section" id="authority" data-toc-section data-toc-level="2">
+  <h2>Co jest kanonem, a co tylko wyjaśnieniem?</h2>
+  <p>To <strong>strona informacyjna</strong>. Samo zamieszczenie na niej jakiegoś zdania nie ustanawia nowej reguły.</p>
+  <p>Treść kanonu określają korpus tekstów kanonicznych i przyjęte w nim reguły. Żadne z kanonicznych wydań Zwoju nie ma automatycznie pierwszeństwa przed innym. Implementacja programowa nie zyskuje mocy rozstrzygającej tylko dlatego, że jest szybka lub popularna.</p>
+  <p>Implementacja zgodna ze standardem wykonuje wszystkie etapy algorytmu kanonicznego. Badanie obliczeniowe może opisać zjawisko, wykryć prawidłowość lub dowieść twierdzenia dotyczącego algorytmu. Jeśli mowa o próbie, a nie o udowodnionej regule, wyraźnie to zaznaczamy.</p>
+</section>
+
+<section class="about-section" id="summary" data-toc-section data-toc-level="2">
+  <h2>W skrócie</h2>
+  <p>Kalendarz pastafariański to nieintuicyjny kalendarz, w którym data zależy zarówno od dnia, o który pytamy, jak i od dnia, z którego pytamy.</p>
+  <p>Rok 5000 powstaje wokół dnia działania. Kotlety są nieprzerwanymi ciągami dni. Miesiące to zbiory dni, które mogą się ze sobą przeplatać. Nie ma kanonicznych tygodni. O zmianie lokalnego dnia decyduje Wenus, a nie północ.</p>
+  <p>Za tą niezwykłą budową stoi ścisły algorytm. Otacza go pastafariańska opowieść o potworze spaghetti, stworzeniu piętrzącym się warstwa po warstwie i niedorzecznej ilości węglowodanów.</p>
+  <p>Gdy znamy dzień działania, wyszukiwany dzień i okoliczności związane z miejscem, odpowiedź jest jedna.</p>
+</section>

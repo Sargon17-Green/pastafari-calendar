@@ -1,0 +1,569 @@
+<div class="about-section about-lead" id="about-calendar">
+  <p><strong>Pastafari kalendāram</strong> tīšām piešķirta neparasta uzbūve, tāpēc ar intuīciju vien te grūti iztikt. Dienas datums ir atkarīgs gan no tā, kuru dienu gribam aprakstīt, gan no tā, kuru dienu ņemam par aprēķina atskaites punktu.</p>
+  <p>Kalendārā ir gadi, kotletes un mēneši. Taču gadi nav vienāda garuma, kotletes un mēneši gadu sadala atšķirīgi, mēneši gada gaitā var pazust un atkal parādīties, un kanonisku nedēļu te vispār nav.</p>
+  <p>Šajā lapā skaidrots, kas tas ir par kalendāru, kā lasīt datumu un ko kalendāra uzbūve nozīmē praksē. Īstenošanā izmantotie matemātiskie un kriptogrāfiskie paņēmieni sīki aprakstīti tehniskajā dokumentācijā. Lai saprastu kalendāru, tie nav jāpārzina.</p>
+</div>
+
+<section class="about-section" id="date-parts" data-toc-section data-toc-level="2">
+  <h2>Kā izskatās Pastafari datums?</h2>
+  <p>Pastafari datumam ir tieši piecas daļas.</p>
+  <ol>
+    <li><strong>Gads kopš Pasaules radīšanas</strong></li>
+    <li><strong>Kotletes nosaukums</strong></li>
+    <li><strong>Dienas numurs kotletē</strong></li>
+    <li><strong>Mēneša nosaukums</strong></li>
+    <li><strong>Dienas numurs mēnesī</strong></li>
+  </ol>
+  <p>Tātad pilns datums pasaka, kurā gadā un kurā kotletē ir attiecīgā diena, kura pēc kārtas tā ir šajā kotletē, kuram mēnesim tā pieder un kuru reizi gada gaitā šis mēnesis todien parādās.</p>
+  <p>Lai datumu <em>aprēķinātu</em>, var būt svarīgi zināt aprēķina dienu, novērotāja atrašanās vietu un citus tehniskus datus. Taču tāpēc vien tie nekļūst par paša datuma sesto, septīto vai astoto daļu.</p>
+  <p>Arī attēlojums nemaina daļu skaitu. Ja vietnē piecas vērtības izkārtotas trijās rindās, vērtības joprojām ir piecas. Pāreja jaunā rindā ir teksta noformēšanas paņēmiens. Jauns kalendāra lauks no tās nepiedzimst.</p>
+</section>
+
+<section class="about-section" id="working-day" data-toc-section data-toc-level="2">
+  <h2>Kāpēc viena un tā pati diena var iegūt citu datumu?</h2>
+  <p>Katrā aprēķinā ir iesaistītas divas dienas.</p>
+  <ul>
+    <li><strong>Aprēķina diena</strong> — diena, ko ņem par aprēķina atskaites punktu.</li>
+    <li><strong>Vaicātā diena</strong> — diena, kuras datumu vēlamies uzzināt.</li>
+  </ul>
+  <p>Ja aprēķina dienu apzīmē ar <code>c</code> un vaicāto dienu ar <code>t</code>, datums ir <code>F(c,t)</code>, nevis <code>F(t)</code>.</p>
+  <p>Tāpēc, mainot aprēķina dienu, vienu un to pašu dienu uz laika ass Pastafari kalendārā var attēlot citādi. Pati diena nekur nepārvietojas. Mainās tikai tās apraksts Pastafari kalendārā.</p>
+  <p>Ja <code>c=t</code>, diena vienmēr ir <strong>5000</strong>. gadā. 5000. gads nav nemainīgs vēstures posms. To ikreiz veido no jauna attiecībā pret aprēķina dienu, tāpēc tajā var ietilpt arī citas dienas ap aprēķina dienu.</p>
+  <p>Piemēram, ja par aprēķina dienu izvēlas pašu vaicāto dienu, tā ir 5000. gadā. Ja rīt rēķināsim vēlreiz un par jauno aprēķina dienu izvēlēsimies rītdienu, arī rītdiena būs 5000. gadā. Te nav divu pretrunīgu apgalvojumu par vienu un to pašu “vēsturisko gadu”. Katrā aprēķinā izraugās jaunu atskaites gadu.</p>
+  <p>No aprēķina dienas raugoties, gadi, kuru numurs ir lielāks par 5000, ir nākotnē, bet gadi, kuru numurs ir mazāks par 5000, — pagātnē. Ir arī 0. gads, un, dodoties vēl tālāk pagātnē, sākas gadi ar negatīviem numuriem.</p>
+</section>
+
+<section class="about-section" id="year-structure" data-toc-section data-toc-level="2">
+  <h2>Kā veidots gads?</h2>
+  <p>Pastafari gadā var būt no <strong>252</strong> līdz <strong>5 778</strong> dienām. Abas robežas ir ieskaitītas. Ir pieļaujams gan gads ar 252 dienām, gan gads ar 5 778 dienām. Gadu ar 251 vai 5 779 dienām pašreizējie kanoniskie noteikumi nepieļauj.</p>
+  <p>Šīs robežas ir kalendāra sastāvdaļa. Gads necenšas pieskaņoties ne Saules gadam, ne Mēness gadam, ne gadalaikam, ne mācību gadam, ne tā cilvēka pacietībai, kurš gaida nākamo Jauno gadu.</p>
+  <p>Katru gadu iedala divos dažādos veidos.</p>
+  <ul>
+    <li><strong>6–17 kotletes</strong>. Katra kotlete ir nepārtraukts posms, kas ilgst vismaz 42 dienas.</li>
+    <li><strong>3–47 strukturālie mēneši</strong>. Katram mēnesim pieder 4–123 dienas, bet tām nav obligāti jāseko citai aiz citas.</li>
+  </ul>
+  <p>Kalendārā nav kanoniska dalījuma nedēļās. Rindas un kolonnas vietnē ir tikai veids, kā izkārtot informāciju. Ja divas dienas attēlotas līdzās, tas vēl nenozīmē, ka tās pieder vienai “Pastafari nedēļai”.</p>
+</section>
+
+<section class="about-section" id="woven-months" data-toc-section data-toc-level="2">
+  <h2>Ko nozīmē “savīts mēnesis”?</h2>
+  <p>Kotletes dienas seko cita citai bez pārtraukuma. Ja šodien ir kotletes 250. diena un arī rītdiena pieder tai pašai kotletei, rīt būs tās 251. diena.</p>
+  <p>Ar mēnesi ir citādi. Konkrēta mēneša 18. diena ir <strong>18. reize, kad šis mēnesis gada gaitā parādās</strong>. Tai nav obligāti jāpienāk jau nākamajā dienā pēc 17. dienas.</p>
+  <blockquote>
+    <p>A mēnesis — 14. diena<br> B mēnesis — 9. diena<br> A mēnesis — 15. diena</p>
+  </blockquote>
+  <p>Tāpēc mēnesis var aptvert lielu gada daļu, iesniegties vairākās kotletēs un savīties ar citiem mēnešiem. Tāpat vienā kotletē var būt dienas no daudziem dažādiem mēnešiem.</p>
+  <p>Mēneša garums ir kopējais tam piederīgo dienu skaits. To nenosaka pēc tā, cik dienu pagājis no mēneša pirmās parādīšanās līdz pēdējai. Tāpēc 104 dienas garš mēnesis uz laika ass var stiepties tūkstošiem dienu.</p>
+  <aside class="about-note">
+    <h3>Kāpēc 15. diena seko 14. dienai?</h3>
+    <p>Tāpēc, ka 15 ir nākamais veselais skaitlis aiz 14. Tas, ka starp divām mēneša parādīšanās reizēm iespraukusies cita mēneša diena, aritmētiku nemaina. Pirmais mēnesis jau parādījies 14 reižu. Nākamā reize būs 15., tāpēc arī dienas numurs būs 15.</p>
+    <p>Tāpat, ja pēc šā mēneša 15. dienas sekos četras citu mēnešu dienas, nākamreiz, kad parādīsies sākotnējais mēnesis, tajā joprojām būs 16. diena. Četras starpā esošās dienas kalendārā skaita hronoloģiskā secībā, bet tās nepieder šim mēnesim un tāpēc nepalielina <em>tā</em> dienu skaitītāja rādījumu. Tieši tāpēc “nākamā diena šajā mēnesī” un “rītdiena” ir divi atšķirīgi jēdzieni.</p>
+  </aside>
+  <p>Tātad līdz mēneša beigām vēl var būt tālu. Pat ja pienākusi mēneša 119. diena no 120, tā 120. diena var parādīties krietni vēlāk.</p>
+</section>
+
+<section class="about-section" id="canonical-names" data-toc-section data-toc-level="2">
+  <h2>Kotlešu un mēnešu nosaukumi</h2>
+  <p>Kalendārā ir <strong>17 kotlešu nosaukumi</strong> un <strong>47 mēnešu nosaukumi</strong>. Viena gada laikā vienā grupā nosaukums divreiz neatkārtojas. Visiem nosaukumiem nav jāparādās katru gadu. Var pietikt ar daļu no saraksta.</p>
+  <p>Sarakstos redzami tikai nosaukumi. Noklikšķinot uz nosaukuma vai uz izvēršanas simbola tam līdzās, var izlasīt tā precīzo nozīmi un attiecīgās kanoniskās piezīmes. Nosaukumā nav iekodēts vienības garums, un tas neparedz, kas šajā laikā notiks.</p>
+
+  <h3>Visas 17 kotletes</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Bronza</summary>
+        <p>Bronza ir metālu sakausējums, ko galvenokārt veido varš un alva. Te domāts pats materiāls, ne tikai krāsa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lapsa</summary>
+        <p>Lapsa ir suņu dzimtas zīdītājs. Nosaukums neapzīmē kādu noteiktu lapsu sugu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Niere</summary>
+        <p>Orgāns, kas filtrē asinis un piedalās šķidruma un sāļu līdzsvara regulēšanā organismā.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lagaša</summary>
+        <p>Lagaša — sena šumeru pilsētvalsts Mezopotāmijas dienvidos.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Doma</summary>
+        <p>Doma ir domāšanas saturs vai pati domāšana.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Četras daļas no deviņām</summary>
+        <p>Daļskaitlis 4/9 jeb četras no deviņām vienādām daļām. Visa vārdkopa kopā veido vienu nosaukumu. Skaitliskā pamatvērtība ir tieši 4/9. Tikai nosaukuma leksiskās nozīmes ietvaros pieļaujama arī tāda skaitliskā vērtība x, kurai izpildās nosacījums <code>|x − 4/9| ≤ e/103</code>, robežu ieskaitot. Izteiksmi <code>e/103</code> saglabā precīzu un neaizstāj ar tuvinātu decimāldaļu. Šī atkāpe nemaina ne skaitītājus, ne indeksus, ne identitāti, ne kādu no kalendāra aprēķiniem.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Palgurašs</summary>
+        <p>Izdomāta zilbju virkne. Tai nav nekādas papildu vārdnīcas nozīmes, kas būtu jāskaidro. Šī virkne pati ir nosaukums.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Papirusa grīslis</summary>
+        <p>Papirusa grīslis ir augs, no kura senatnē izgatavoja papirusu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kopa</summary>
+        <p>Cieši cits pie cita saliktu priekšmetu grupa vai saišķis. Ebreju valodā šis vārds īpaši saistās ar vīnogu ķekaru.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Skorpions</summary>
+        <p>Skorpions ir zirnekļveidīgo klases posmkājis ar spīlēm un dzeloni astes galā.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pelni</summary>
+        <p>Pulverveida atliekas, kas paliek pāri pēc sadegšanas.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kvieši</summary>
+        <p>Kvieši ir graudaugi. No to graudiem cita starpā maļ miltus.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Upe</summary>
+        <p>Samērā liela dabiska ūdens straume, kas plūst pa gultni.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Smiekli</summary>
+        <p>Reakcija, kas izpaužas skaņās un ķermeņa kustībās un ko parasti saista ar uzjautrinājumu, prieku vai humoru.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Akada</summary>
+        <p>Akada — sena Mezopotāmijas pilsēta, kuras vārdā nosaukta arī Akadas impērija un apgabals. Pilsētas precīza atrašanās vieta joprojām nav droši zināma.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Rags</summary>
+        <p>Ciets izaugums uz dažu dzīvnieku galvas. Ebreju vārds šeit nenozīmē gaismas staru.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tukšā krūka</summary>
+        <p>Krūka, kurā nekā nav. Vārds “tukša” raksturo to, kas ir krūkā, proti, neko. Pati krūka tāpēc nebeidz pastāvēt. Tukša krūka joprojām var būt gluži vesela, ar sienām, dibenu un atveri. Tā vienkārši nav piepildīta ar ūdeni, vīnu, eļļu vai ko citu. Tāpat nosaukums nenozīmē, ka kotletē nav dienu. Kotletē “Tukšā krūka” ir dienas, tāpat kā jebkurā citā kotletē. Tukša ir tikai nosaukumā minētā krūka.</p>
+      </details>
+    </li>
+  </ul>
+
+  <h3>Visi 47 mēneši</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Māls</summary>
+        <p>Smalkgraudains zemes materiāls, kas mitrumā kļūst plastisks, bet žāvējot vai apdedzinot sacietē.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Granātābols</summary>
+        <p>Granātkoka auglis. Tas ir apaļš, ar cietu mizu un daudzām sulīgām sēklām.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Elkonis</summary>
+        <p>Locītava, kas savieno augšdelmu ar apakšdelmu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Skaudība</summary>
+        <p>Sarūgtinājums vai nepatika par cita cilvēka priekšrocībām, sasniegumiem vai kādu viņam piederošu labumu, reizēm arī vēlme pašam to iegūt.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Eridu</summary>
+        <p>Eridu — sena šumeru pilsēta Mezopotāmijas dienvidos.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Zobu pasta</summary>
+        <p>Pastveida līdzeklis, ar kuru tīra zobus. Nosaukums attiecas uz pašu pastu, nevis uz zobu suku vai zobu tīrīšanu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Trīs daļas no piecām</summary>
+        <p>Daļskaitlis 3/5 jeb trīs no piecām vienādām daļām. Visa vārdkopa kopā veido vienu nosaukumu. Skaitliskā pamatvērtība ir tieši 3/5. Tikai nosaukuma leksiskās nozīmes ietvaros pieļaujama arī tāda skaitliskā vērtība x, kurai izpildās nosacījums <code>|x − 3/5| ≤ 1/367</code>, robežu ieskaitot. Robežvērtība ir precīza, tā nav tuvināta decimāldaļa. Šī atkāpe nemaina ne skaitītājus, ne indeksus, ne identitāti, ne kādu no kalendāra aprēķiniem.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Karšumavs</summary>
+        <p>Izdomāta zilbju virkne. Tai nav apslēptas vārdnīcas nozīmes. Šī virkne pati ir nosaukums.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Leopards</summary>
+        <p>Plankumainais leopards. Tīģeris te nav domāts.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Alva</summary>
+        <p>Ķīmiskais elements alva.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Migla</summary>
+        <p>Sīku ūdens pilieniņu sakopojums gaisā pie zemes virsmas. Te nav runas par dūmiem.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Vīraks</summary>
+        <p>Aromātiski sveķi, ko iegūst no vīrakkoku dzimtas kokiem un izmanto smaržvielu gatavošanai un kvēpināšanai.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Vārpsta</summary>
+        <p>Rīks, ar kuru no šķiedrām vērpj pavedienu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Riba</summary>
+        <p>Viens no krūškurvja kauliem.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ceratonija</summary>
+        <p>Ceratonijas koks vai tā auglis.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Urūka</summary>
+        <p>Urūka — sena šumeru pilsēta Mezopotāmijā.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kauns</summary>
+        <p>Neērtības sajūta vai sāpīgs pārdzīvojums, apzinoties kādu trūkumu, neveiksmi vai mulsinošu rīcību.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kamielis</summary>
+        <p>Kamielis ir dzīvei sausos apvidos pielāgojies zīdītājs.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Varš</summary>
+        <p>Ķīmiskais elements varš.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Aka</summary>
+        <p>Bedre vai šahta, kas izrakta līdz pazemes ūdeņiem, lai no tās smeltu ūdeni.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Olas dzeltenums</summary>
+        <p>Putna olas dzeltenā daļa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Zvaigzne</summary>
+        <p>Tāds debess ķermenis kā Saule, kas izstaro enerģiju, kura rodas tajā norisošajos fizikālajos procesos.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Medus</summary>
+        <p>Salda viela, ko bites ražo no nektāra vai augu izdalījumiem.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Liesa</summary>
+        <p>Liesa ir orgāns, kas cita starpā piedalās imūnsistēmas darbībā un filtrē asinis. Līdztekus parastajai nozīmei kanonā apzināti paredzēta arī plašāka nozīme. Tai nav ne bioloģiskas, ne etimoloģiskas, ne kultūras saistības ar liesu, un šādu saistību nedrīkst izdomāt. Nosaukums attiecas arī uz vienkupra kamieļmātes pienu, kas saistīts ar tās pirmo mazuli, kas piedzimis dzīvs. Pienam jābūt izslauktam pēc parastā redzamā saulrieta, pirms Saules centra ģeometriskais augstums sasniedz <code>−6°</code> un pirms mazulis pats saviem spēkiem nostājies kājās. Iepriekšējas grūsnības, kas beigušās ar spontānu abortu vai nedzīva mazuļa piedzimšanu, netraucē izpildīt šo nosacījumu. Ja mazulis nomirst, pirms paguvis pats nostāties kājās, nosacījums tāpēc vien nepārstāj būt spēkā. Traukam jābūt no keramikas, ar sarkanu glazūru un 180–220 ml tilpumu, abas robežvērtības ieskaitot. Piens nav obligāti jāslauc tieši no tesmeņa traukā. Skaitliskais kritērijs attiecas uz trauka tilpumu neatkarīgi no faktiski izslauktā piena daudzuma. Jautājums, vai laika intervālā ietilpst arī paši tā sākuma un beigu brīži, kanonā apzināti atstāts neatbildēts.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kaļķakmens</summary>
+        <p>Nogulumiezis, ko galvenokārt veido kalcija karbonāts.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Prieks</summary>
+        <p>Pozitīvas emocijas, kas izpaužas kā laime, gandarījums vai līksme.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Vīģe</summary>
+        <p>Vīģes koka auglis vai pats koks.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nīnive</summary>
+        <p>Nīnive — sena asīriešu pilsēta Tigras krastā iepretī mūsdienu Mosulai.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Varde</summary>
+        <p>Bezastes abinieks no grupas, kurā ietilpst vardes un krupji.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Piķis</summary>
+        <p>Tumša, viskoza viela, ko cita starpā izmanto blīvēšanai. Te domāta bieza, darvai līdzīga viela. Tas nav visu asfalta veidu kopīgs apzīmējums.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lampa</summary>
+        <p>Gaismeklis. Tam nav obligāti jābūt vaska svecei ar dakti.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Aizvērtās durvis</summary>
+        <p>Durvis, kas ir aizvērtas. Aizvērtas durvis paliek durvis. Tās nekļūst par sienu, nepazūd un ne vienmēr ir aizslēgtas. “Aizvērtas” nozīmē, ka ailu, kuru ar šīm durvīm var atvērt, pašlaik aizsedz durvis. “Aizslēgtas” būtu papildu apgalvojums, kura nosaukumā nav. Tāpēc arī durvis, ko kāds aizvēris, nepagriežot atslēgu, pilnībā atbilst nosaukumam “Aizvērtās durvis”.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sezams</summary>
+        <p>Sezama augs vai tā sēklas, no kurām cita starpā iegūst sezama eļļu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sprands</summary>
+        <p>Kakla mugurējā daļa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sudrabs</summary>
+        <p>Ķīmiskais elements sudrabs. Ebreju vārds šeit nenozīmē naudu kā maksāšanas līdzekli.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sūzas</summary>
+        <p>Sūzas — sena pilsēta Elamā un Persijā. Ebreju nosaukums te neapzīmē lilijas ziedu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Vētra</summary>
+        <p>Vētraini laikapstākļi, parasti ar stipru vēju, dažkārt arī ar nokrišņiem, zibeni vai citām pavadošām parādībām.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ēzelis</summary>
+        <p>Mājas ēzelis, pieradināts zīdītājs.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Milti</summary>
+        <p>Pulveris, ko iegūst, samaļot graudus vai līdzīgas augu valsts izejvielas. Parasti domāti graudaugu milti.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nožēla</summary>
+        <p>Sarūgtinājums par kādreizēju rīcību, izvēli vai iznākumu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Babilona</summary>
+        <p>Babilona — sena Mezopotāmijas pilsēta Eifratas krastā. Šeit tas ir vietvārds.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Mēle</summary>
+        <p>Muskuļots orgāns mutē. Ebreju vārds te nav lietots ar nozīmi “valoda”.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lini</summary>
+        <p>Linu augs un tā šķiedras, ko izmanto arī auduma izgatavošanai.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sāls</summary>
+        <p>Sāļa viela, ko izmanto arī pārtikā. Ikdienā parasti domāts nātrija hlorīds. Te nav runas par matrozi, kuģa apkalpes locekli, lai gan ebreju valodā abus vārdus var rakstīt ar vieniem un tiem pašiem burtiem.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bumbieris</summary>
+        <p>Bumbieres auglis.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Loks</summary>
+        <p>Loks, ar kādu šauj loka šaušanas sportā. Ebreju vārds šeit nenozīmē varavīksni.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Smiltis</summary>
+        <p>Graudains materiāls, ko veido sīkas iežu un minerālu daļiņas. Ebreju vārds te nenozīmē nedz pretstatu svētajam, nedz darbdienu.</p>
+      </details>
+    </li>
+  </ul>
+
+  <p>Citā valodā var lietot citu tā paša nosaukuma normatīvo formu. Tulkojot vai atveidojot nosaukumu citā rakstībā, nerodas jauna kotlete vai jauns mēnesis. To pašu valodas vienību vienkārši izsaka citā formā. Normatīvās formas nosaka kanons un tajā pieņemtie valodas noteikumi.</p>
+</section>
+
+<section class="about-section" id="day-boundary" data-toc-section data-toc-level="2">
+  <h2>Kad sākas jauna diena?</h2>
+  <p>Vietējā Pastafari diena nemainās pusnaktī. Tās robežu nosaka <strong>Veneras centra apakšējā kulminācija vietējā meridiānā</strong>. Tas ir brīdis, kad Veneras centrs šķērso novērotāja atrašanās vietas meridiānu zem horizonta.</p>
+  <p>Tāpēc ir svarīgi, kur atrodas novērotājs. Vienā un tajā pašā fiziskajā laika brīdī diviem cilvēkiem dažādās vietās var būt divas dažādas vietējās Pastafari dienas. Pārceļoties uz citu pilsētu, vairs neizmanto iepriekšējās pilsētas diennakts robežu.</p>
+  <p>Robeža ir atkarīga no aprēķinātās Veneras trajektorijas neatkarīgi no tā, vai novērotājs Veneru patiešām redz. Ne mākoņi, ne sienas, ne tas, ka Venera ir zem horizonta, neaptur tās kustību.</p>
+  <p>Kalendāra diskrētais algoritms ir definēts precīzi. Piemērojot vienus un tos pašus noteikumus vieniem un tiem pašiem ievaddatiem, iegūst vienu un to pašu rezultātu. Savukārt, lai noteiktu, kurai Pastafari dienai pieder konkrēts fizisks laika brīdis, pašlaik izmanto programmā īstenotu astronomisko modeli. Pašu astronomisko aprēķinu skaitliskie parametri kanonā vēl nav galīgi noteikti.</p>
+</section>
+
+<section class="about-section" id="advantages" data-toc-section data-toc-level="2">
+  <h2>Kalendāra izcilākās priekšrocības</h2>
+  <ul>
+    <li><strong>Datums, ko var aprēķināt atkal un atkal.</strong> Viena un tā pati diena pagātnē rīt var iegūt citu Pastafari datumu, jo arī aprēķina diena būs pavirzījusies uz priekšu. Nav jāiztiek ar vecu datumu, kas ilgi saglabājas derīgs.</li>
+    <li><strong>Plaši gadi.</strong> Gadā var būt līdz pat 5 778 dienām, tāpēc tam, kurš gaida nākamo gadu, var laimēties gaidīt krietni ilgāk, nekā ierasts.</li>
+    <li><strong>Mēneši, kas prasa uzmanību.</strong> Ja zināt, ka šodien ir mēneša 119. diena, tas vēl nenozīmē, ka 120. diena būs rīt, nākamnedēļ vai vispār drīzumā. Kad tā pienāks, ir jāaprēķina.</li>
+    <li><strong>Ģeogrāfiska jutība.</strong> Viens un tas pats brīdis dažādās vietās var piederēt dažādām vietējām Pastafari dienām. Tātad, vienojoties par laiku, jāatceras vēl viens apstāklis — brauciens uz citu pilsētu.</li>
+    <li><strong>Drukātie kalendāri nevar gulēt uz lauriem.</strong> Mainoties aprēķina dienai, iepriekš sagatavots kalendārs var vairs neatspoguļot pareizo aprēķinu. Tāpēc nedraud briesmas, ka kāds gadiem ilgi iztiks ar vienu un to pašu papīra lapu.</li>
+    <li><strong>Lietderīgi izmantota skaitļošanas jauda.</strong> Kalendārs neaprobežojas ar vienkāršu tabulu, ko var saprast no pirmā acu uzmetiena. Ikreiz, kad vajadzīga atbilde, dators saņem iespēju pa īstam kaut ko aprēķināt.</li>
+    <li><strong>Tajā ir dienas.</strong> Kalendārs ir domāts dienām. Šī īpašība tam ir kopīga ar jebkuru citu kalendāru un nodrošina, ka lietotājam nebūs jāuztur kalendārs, kurā nav dienu.</li>
+    <li><strong>Dienas parādās pareizā secībā.</strong> Agrāka diena ir pirms vēlākas. Tas ir viens no kalendāru būtiskākajiem sasniegumiem, un šajā gadījumā par to nav jāpiemaksā.</li>
+    <li><strong>Ar to var norādīt datumus.</strong> Kalendārs ļauj katru dienu aprakstīt kalendāra vienībās. Tiesa, kalendāri tieši tam arī domāti, bet kāpēc gan nepieminēt derīgu īpašību, ja tāda ir?</li>
+  </ul>
+  <p>Un to visu jūs saņemat vienā kalendārā, kā jau tas notiek, ja vairākas īpašības piemīt vienam un tam pašam kalendāram.</p>
+</section>
+
+<section class="about-section" id="practical-consequences" data-toc-section data-toc-level="2">
+  <h2>Ko tas nozīmē praksē?</h2>
+  <p><strong>Drukāts kalendārs slikti panes novecošanu.</strong> Mainot aprēķina dienu, var mainīties gadu, kotlešu un mēnešu robežas. Šodien aprēķināts almanahs rītdienai var izrādīties nepareizs.</p>
+  <p><strong>Notikums paliek tas pats.</strong> Tikšanās, piedzimšana vai vēsturisks notikums jāpiesaista nemainīgai dienai vai brīdim uz laika ass. Pēc tam notikumam var parādīt Pastafari datumu atbilstoši aprēķina dienai un novērotāja atrašanās vietai. Cits apzīmējums nepārvieto notikumu laikā.</p>
+  <p><strong>Uz Pastafari dzimšanas dienu neattiecas princips “reizi gadā”.</strong> Katrā iespējamajā dzimšanas dienā no jauna aprēķina gan šīs dienas, gan īstās piedzimšanas dienas datumu. Abiem izmanto vienu un to pašu aprēķina dienu. Dzimšanas diena ir tad, ja sakrīt kotletes nosaukums un dienas numurs tajā vai arī mēneša nosaukums un dienas numurs tajā. Gada numuru nepārbauda. <a href="./birthdays/">Skaidrojums un Pastafari dzimšanas dienu pētījuma rezultāti (ivritā)</a>.</p>
+  <p><strong>Visas dienas pasākums ne vienmēr ilgst no pusnakts līdz pusnaktij.</strong> Ja pasākuma ilgumu nosaka pēc vietējās Pastafari dienas, tā robežas nosaka vietējā Veneras apakšējā kulminācija. Neapdomīgi eksportējot to uz civilo kalendāru kā pasākumu no pusnakts līdz pusnaktij, var mainīties tā nozīme.</p>
+</section>
+
+<section class="about-section" id="foundation-and-tablets" data-toc-section data-toc-level="2">
+  <h2>Dibināšanas diena un Plākšņu diena</h2>
+  <p>Kalendāram ir divi svarīgi pastāvīgi atskaites punkti.</p>
+  <dl>
+    <dt><strong>Dibināšanas diena</strong></dt>
+    <dd>41 222. gada p. m. ē. 22. decembris pēc Gregora kalendāra, to attiecinot arī uz laiku pirms tā ieviešanas.</dd>
+    <dt><strong>Plākšņu diena</strong></dt>
+    <dd>763. gada p. m. ē. 15. jūnijs pēc Jūlija kalendāra, to attiecinot arī uz laiku pirms tā ieviešanas. Pēc tāpat pagātnē paplašināta Gregora kalendāra tas ir 763. gada p. m. ē. 7. jūnijs.</dd>
+  </dl>
+  <p>Šīs dienas šķir 14 777 149 dienas. Dibināšanas diena ir aprēķinu atskaites punkts. Tā nav “laika pirmā diena”, un kalendārs aptver arī agrākas dienas.</p>
+  <p>Tradīcija Plākšņu dienu saista ar plākšņu nodošanu, bet vēsturiskajos aprēķinos to identificē ar Saules aptumsuma dienu Bur-Sagales laikā. Abi atskaites punkti paliek nemainīgi arī tad, kad mainās aprēķina diena.</p>
+</section>
+
+<section class="about-section" id="calendar-math" data-toc-section data-toc-level="2">
+  <h2>Daži vienkārši matemātiski fakti</h2>
+  <p>Ir 47 mēnešu nosaukumi, un nevienā mēnesī dienas numurs nevar pārsniegt 123. Tātad iespējama <strong>5 781</strong> kombinācija “mēneša nosaukums + dienas numurs mēnesī”.</p>
+  <p>Gadā var būt ne vairāk par 5 778 dienām, un katrai dienai atbilst viena šāda kombinācija. Tāpēc <strong>ik gadu trūkst vismaz triju iespējamo kombināciju</strong>. Pat visgarākajā gadā nepietiek dienu, lai visas kombinācijas varētu parādīties.</p>
+  <p>Ja zināma aprēķina diena un gads, pilns pāris “kotletes nosaukums + dienas numurs kotletē” vai “mēneša nosaukums + dienas numurs mēnesī” norāda ne vairāk kā uz vienu šā gada dienu. Tātad pilns Pastafari datums kopā ar aprēķina dienu ļauj viennozīmīgi noteikt vaicāto dienu.</p>
+  <p>Turpretī, ja aprēķina diena nav zināma, ar pilnu Pastafari datumu vien ne vienmēr pietiek, lai viennozīmīgi noteiktu attālumu uz laika ass. Viens un tas pats piecinieks var parādīties dažādos aprēķina apstākļos.</p>
+</section>
+
+<section class="about-section" id="research" data-toc-section data-toc-level="2">
+  <h2>Ko par kalendāru atklājuši pētījumi ar datoru?</h2>
+  <p>Līdztekus pašu noteikumu pārbaudei veikti plaši kalendāra pētījumi, izmantojot datoraprēķinus. Turpmāk sniegti <strong>empīriski izlases pētījuma rezultāti</strong>. Tie nav kanoniski likumi.</p>
+  <p>Dzimšanas dienu pētījumā H1000 iepriekš izplānotā izlasē pārbaudīja 365 243 000 pāru, ko veidoja piedzimšanas diena un ar to salīdzināmā diena. <a href="./birthdays/">Plašākai sabiedrībai domātajā skaidrojumā (ivritā)</a> izklāstīti rezultāti, bet <a href="./birthdays/technical.html">matemātiskajā pielikumā (ivritā)</a> sīki aprakstītas definīcijas, metode, dati un pārbaudes ierobežojumi.</p>
+  <p>Kalendāra uzbūves atlasa izveidē izmantoja 4 096 aprēķina dienas un pārbaudīja 86 016 gadu struktūras.</p>
+  <ul>
+    <li>Izlasē gada vidējais garums bija aptuveni 4 275 dienas, bet mediāna — 4 343 dienas.</li>
+    <li>Vidējais kotlešu skaits gadā bija aptuveni 7,27.</li>
+    <li>Vidējais strukturālo mēnešu skaits bija aptuveni 41,1.</li>
+    <li>Mēnesim piederēja vidēji ap 104 dienām, bet parasti tās bija izkliedētas gandrīz visa gada garumā.</li>
+    <li>No visiem viena mēneša nepārtrauktajiem posmiem 97,482 % bija tikai vienu dienu gari.</li>
+    <li>Izmērītā varbūtība, ka divas blakus esošas dienas uz laika ass piederēs vienam mēnesim, bija tikai ap 2,998 %.</li>
+  </ul>
+  <p>Atsevišķā pētījumā par “gadadienu” atkārtošanos abos laika virzienos pārbaudīja 4 096 datumus, kuru aprēķinā par aprēķina dienu izraudzījās pašu vaicāto dienu.</p>
+  <ul>
+    <li>Laika mediāna līdz nākamajai kombinācijas <strong>mēneša nosaukums + dienas numurs mēnesī</strong> sakritībai bija tikai viens Pastafari gads. 77,56 % gadījumu sakritība bija jau tuvākajā gadā attiecīgajā virzienā.</li>
+    <li>To, kad atkal sakritīs <strong>kotletes nosaukums + dienas numurs kotletē</strong>, paredzēt bija krietni grūtāk. Mediāna bija trīs Pastafari gadi, bet vidējo vērtību ietekmēja ļoti gara sadalījuma aste.</li>
+    <li>Izlasē gadījās arī galējība, kad “Akada 3063” nākotnē pirmoreiz atkārtojās tikai pēc 51 954 Pastafari gadiem.</li>
+  </ul>
+  <p>Šie rezultāti palīdz saprast, kas kalendāram raksturīgs. Tie nepārvērš vidējo vērtību par likumu. Tas, ka izlasē iegūts noteikts vidējais gada garums, nenozīmē, ka kādam konkrētam gadam garuma ziņā jābūt tuvu vidējam. Arī rezultāts, kas novērots visos 4 096 gadījumos, pats par sevi nav matemātisks pierādījums, ka tas būs spēkā visiem iespējamiem ievaddatiem.</p>
+</section>
+
+<section class="about-section" id="calculation" data-toc-section data-toc-level="2">
+  <h2>Kā aprēķina kalendāru?</h2>
+  <p>Datuma pamatā ir precīzi definēts diskrēts algoritms. No aprēķina dienas un vaicātās dienas tas iegūst skaitļu virkni un apstrādā to ar sajaukšanas mehānismu, ko dēvē par <strong>mērci</strong>. Tad tas izveido vārtus, izraugās gada un kotlešu robežas, izvēlas nosaukumus, izveido mēnešus un visbeidzot savij mēnešu dienas visa gada garumā.</p>
+  <p>Sīkākajā aprakstā ir lieli skaitļi, pilieni, bļodas, maisīšanas darbības, zīmogi un kombinatoriskas atlases mehānismi. Šīs nianses ir svarīgas, lai algoritmu īstenotu un formāli pārbaudītu. Lai saprastu datuma nozīmi, tās nav jāzina, tāpēc šeit tās neiztirzājam.</p>
+  <p>Līdzās algoritmam ir arī ātra aprēķinu programma <strong>Pastafarian Calendar Seer</strong>. “Seer” uzdevums ir ātri rēķināt. Tā nenosaka, kas ir pareizi, un pati neīsteno visus algoritma soļus atbilstoši standartam. Ja tās rezultāts ir pretrunā ar kanonā prasīto, kļūdās “Seer”.</p>
+</section>
+
+<section class="about-section" id="about-the-monster" data-toc-section data-toc-level="2">
+  <h2>Par Briesmoni</h2>
+  <p><strong>Lidojošais spageti briesmonis</strong> ir būtne, kas radījusi pasauli un lielāko daļu no tā, kas tajā atrodams. Viņa ķermenis sastāv no nūdelēm un gaļas bumbiņām. Viņš spēj lidot, iziet cauri parastai vielai un palikt neredzams, kad viņam tā ērtāk.</p>
+  <p>Briesmonis spēj radīt vielu, dzīvas būtnes, debess ķermeņus un ļoti sarežģītus mehānismus. Šī spēja neuzliek viņam pienākumu pirms darba sākšanas izstrādāt kārtīgu plānu. Bieži viņš sāk vienu darbu, ķeras pie cita, pamana, ka iepriekšējais jālabo, un izlemj, vai labot. Reizēm viņš patiešām izlabo.</p>
+  <p>Šis tēls — pasaule, kas top kārtu pa kārtai ar labojumiem, izņēmumiem un spēkā atstātiem noteikumiem — ir arī kalendāra literārais pamats. Pašā aprēķinā improvizācijas nav. Ja ievaddati ir zināmi, algoritms dod vienu noteiktu atbildi.</p>
+  <p>Pastafari stāsts sniedzas daudz tālāk par kalendāru. Tajā cita starpā ir pirāti, ogļhidrāti, lūgšanas, “Man tiešām labāk patiktu, ja tu tā nedarītu” un citas tradīcijas.</p>
+  <p class="about-actions"><a class="guide-link" href="./monster/lv.html?v=20261214-reader" hreflang="lv">Vairāk par Briesmoni</a></p>
+</section>
+
+<section class="about-section" id="authority" data-toc-section data-toc-level="2">
+  <h2>Kas ir kanonisks, un kas ir tikai skaidrojums?</h2>
+  <p>Šī ir <strong>skaidrojoša lapa</strong>. Teikums nekļūst par jaunu noteikumu tikai tāpēc, ka šeit uzrakstīts.</p>
+  <p>Kanonisko saturu nosaka kanonisko tekstu kopums un tajā pieņemtie noteikumi. Neviens kanoniskais Rakstu ruļļa izdevums pats par sevi nav pārāks par citiem, un programma nekļūst par autoritāti tikai tāpēc, ka ir ātra vai plaši lietota.</p>
+  <p>Standartam atbilstoša programma izpilda visus kanoniskā algoritma soļus. Pētījumā ar datoraprēķiniem var aprakstīt parādību, atklāt likumsakarību vai pierādīt kādu teorēmu par algoritmu. Ja runa ir par izlases rezultātu, nevis pierādītu likumu, tas skaidri norādīts.</p>
+</section>
+
+<section class="about-section" id="summary" data-toc-section data-toc-level="2">
+  <h2>Īsumā</h2>
+  <p>Pastafari kalendārā ar intuīciju vien nepietiek. Datums ir atkarīgs gan no dienas, par kuru jautā, gan no dienas, kuru ņem par atskaites punktu.</p>
+  <p>5000. gadu veido ap aprēķina dienu. Kotletes ir nepārtraukti posmi. Mēneši ir dienu kopas, kas var būt savstarpēji savītas. Kanonisku nedēļu nav. Vietējā diena mainās pēc Veneras, nevis pusnaktī.</p>
+  <p>Neparastās uzbūves pamatā ir precīzs algoritms. Ap to vijas Pastafari stāsts par spageti briesmoni, kārtu pa kārtai sakrautu pasauli un nesaprātīgi lielu ogļhidrātu daudzumu.</p>
+  <p>Ja zināma aprēķina diena, vaicātā diena un novērotāja atrašanās vieta, atbilde ir viena.</p>
+</section>

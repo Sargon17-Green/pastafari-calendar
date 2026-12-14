@@ -1,0 +1,569 @@
+<div class="about-section about-lead" id="about-calendar">
+  <p><strong>Pastafarijanski koledar</strong> je neintuitiven koledar z namenoma nenavadno zgradbo. Datum dneva je odvisen tako od dneva, ki ga želimo opisati, kot od dneva, iz katerega izhajamo pri izračunu.</p>
+  <p>Ima leta, kotlete in mesece. Vendar leta niso enako dolga, kotleti in meseci pomenijo dve različni delitvi leta, meseci lahko med letom izginejo in se znova pojavijo, kanoničnih tednov pa ni.</p>
+  <p>Na tej strani je pojasnjeno, kaj je ta koledar, kako preberemo datum in kaj zgradba koledarja pomeni v praksi. Matematične in kriptografske podrobnosti izvedbe najdete v tehnični dokumentaciji, vendar jih za razumevanje koledarja ni treba poznati.</p>
+</div>
+
+<section class="about-section" id="date-parts" data-toc-section data-toc-level="2">
+  <h2>Kakšen je pastafarijanski datum?</h2>
+  <p>Pastafarijanski datum ima natanko pet sestavin.</p>
+  <ol>
+    <li><strong>Leto od stvarjenja sveta</strong></li>
+    <li><strong>Ime kotleta</strong></li>
+    <li><strong>Dan v kotletu</strong></li>
+    <li><strong>Ime meseca</strong></li>
+    <li><strong>Dan v mesecu</strong></li>
+  </ol>
+  <p>Celoten datum torej pove, v katero leto spada dan, v katerem kotletu je in katero mesto zaseda v njem, kateremu mesecu pripada in za katero zaporedno pojavitev tega meseca gre.</p>
+  <p>Dan delovanja, položaj opazovalca in drugi tehnični podatki so lahko nujni za <em>izračun</em> datuma, niso pa šesta, sedma ali osma sestavina samega datuma.</p>
+  <p>Tudi način prikaza ne spremeni števila sestavin. Če stran izpiše pet podatkov v treh vrsticah, je to še vedno pet podatkov. Prelom vrstice je tipografski poseg, pri katerem se ne rodi novo koledarsko polje.</p>
+</section>
+
+<section class="about-section" id="working-day" data-toc-section data-toc-level="2">
+  <h2>Zakaj ima lahko isti dan drugačen datum?</h2>
+  <p>Pri vsakem izračunu nastopata dva dneva.</p>
+  <ul>
+    <li><strong>Dan delovanja</strong> je dan, iz katerega izhajamo pri izračunu.</li>
+    <li><strong>Iskani dan</strong> je dan, katerega datum želimo izvedeti.</li>
+  </ul>
+  <p>Če dan delovanja označimo s <code>c</code>, iskani dan pa s <code>t</code>, je datum <code>F(c,t)</code> in ne <code>F(t)</code>.</p>
+  <p>Zato ima lahko isti dan na časovni osi drugačen pastafarijanski zapis, če spremenimo dan delovanja. Dan sam se nikamor ne premakne. Spremeni se le njegov pastafarijanski opis.</p>
+  <p>Kadar je <code>c=t</code>, je dan vedno v letu <strong>5000</strong>. Leto 5000 ni stalno zgodovinsko obdobje. Vsakič se na novo oblikuje glede na dan delovanja, zato lahko vanj spadajo tudi drugi dnevi v bližini dneva delovanja.</p>
+  <p>Če je na primer neki dan sam svoj dan delovanja, je v letu 5000. Če jutri ponovimo izračun in za novi dan delovanja vzamemo jutrišnji dan, je tudi jutrišnji dan v letu 5000. To nista nasprotujoči si trditvi o istem »zgodovinskem letu«. Pri vsakem izračunu izberemo novo izhodiščno leto.</p>
+  <p>Od dneva delovanja so leta s številkami nad 5000 v smeri prihodnosti, leta s številkami pod 5000 pa v smeri preteklosti. Obstaja tudi leto 0, za njim pa, če gremo še dlje v preteklost, leta z negativnimi številkami.</p>
+</section>
+
+<section class="about-section" id="year-structure" data-toc-section data-toc-level="2">
+  <h2>Kako je sestavljeno leto?</h2>
+  <p>Pastafarijansko leto ima lahko od <strong>252</strong> do <strong>5.778</strong> dni. Obe mejni vrednosti sta vključeni. Veljavno je tako leto z 252 dnevi kot leto s 5.778 dnevi. Leto z 251 ali s 5.779 dnevi po sedanjih kanoničnih pravilih ni veljavno.</p>
+  <p>Te meje so del koledarja. Leto se ne skuša prilagoditi sončevemu ali luninemu letu, letnemu času, šolskemu letu ali potrpežljivosti človeka, ki čaka na naslednje novo leto.</p>
+  <p>Vsako leto je razdeljeno na dva različna načina.</p>
+  <ul>
+    <li><strong>Od 6 do 17 kotletov</strong>. Vsak kotlet je neprekinjen niz vsaj 42 dni.</li>
+    <li><strong>Od 3 do 47 strukturnih mesecev</strong>. Vsakemu mesecu pripada od 4 do 123 dni, ki si ne sledijo nujno brez prekinitve.</li>
+  </ul>
+  <p>Koledar nima kanoničnega sistema tednov. Vrstice in stolpci na strani so le način prikaza. Če sta dva dneva prikazana drug ob drugem, zaradi tega še ne spadata v isti »pastafarijanski teden«.</p>
+</section>
+
+<section class="about-section" id="woven-months" data-toc-section data-toc-level="2">
+  <h2>Kaj pomeni »prepleten mesec«?</h2>
+  <p>Kotlet je neprekinjeno zaporedje. Če je danes 250. dan v kotletu in smo jutri še vedno v istem kotletu, je jutri 251. dan.</p>
+  <p>Mesec deluje drugače. Dan številka 18 v nekem mesecu je <strong>18. pojavitev tega meseca v letu</strong>. Ni nujno, da nastopi dan po 17. dnevu.</p>
+  <blockquote>
+    <p>Mesec A – dan 14<br> Mesec B – dan 9<br> Mesec A – dan 15</p>
+  </blockquote>
+  <p>Mesec se torej lahko razteza čez velik del leta, sega čez več kotletov in se prepleta z drugimi meseci. Prav tako lahko en sam kotlet vsebuje dneve, ki pripadajo številnim mesecem.</p>
+  <p>Dolžina meseca je skupno število dni, ki mu pripadajo, ne glede na to, koliko dni je preteklo od njegove prve do zadnje pojavitve. Mesec s 104 dnevi se tako lahko na časovni osi razteza čez več tisoč dni.</p>
+  <aside class="about-note">
+    <h3>Zakaj 15. dan pride za 14. dnem?</h3>
+    <p>Ker je 15 prvo celo število za številom 14. To, da se je med dve pojavitvi meseca vrinil dan drugega meseca, ne spremeni računa. Prvi mesec se je pojavil že 14-krat. Naslednja pojavitev je 15. po vrsti, zato ima številko 15.</p>
+    <p>Če se po 15. dnevu istega meseca pojavijo štirje dnevi drugih mesecev, bo naslednja pojavitev prvotnega meseca še vedno njegov 16. dan. Štirje vmesni dnevi se v koledarju štejejo po časovnem zaporedju, vendar ne pripadajo temu mesecu in zato ne povečajo vrednosti <em>njegovega</em> števca dni. Prav zato sta »naslednji dan v mesecu« in »jutri« dva različna pojma.</p>
+  </aside>
+  <p>Iz tega sledi tudi, da konec meseca ni nujno blizu. Lahko smo že pri 119. dnevu od skupno 120, pa se 120. dan istega meseca pojavi šele veliko pozneje.</p>
+</section>
+
+<section class="about-section" id="canonical-names" data-toc-section data-toc-level="2">
+  <h2>Imena kotletov in mesecev</h2>
+  <p>Koledar ima <strong>17 imen kotletov</strong> in <strong>47 imen mesecev</strong>. V posameznem letu se ime znotraj iste skupine ne ponovi. Ni treba, da se vsako leto pojavijo vsa imena. Leto lahko uporabi le del kataloga.</p>
+  <p>Na seznamih so samo imena. S klikom na ime ali na znak za razširitev ob njem prikažete natančen pomen in ustrezne kanonične opombe. V imenu ni zakodirana dolžina enote, niti ime ne napoveduje, kaj se bo v tem času zgodilo.</p>
+
+  <h3>Vseh 17 kotletov</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Bron</summary>
+        <p>Bron, kovinska zlitina, sestavljena predvsem iz bakra in kositra. Tu gre za ime snovi, ne le za barvo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lisica</summary>
+        <p>Lisica, sesalec iz družine psov. Ime ne označuje posamezne vrste lisice.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ledvica</summary>
+        <p>Ledvica, organ, ki filtrira kri in sodeluje pri uravnavanju ravnovesja tekočin in soli v telesu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lagaš</summary>
+        <p>Lagaš, starodavna sumerska mestna država na jugu Mezopotamije.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Misel</summary>
+        <p>Misel, torej vsebina mišljenja ali sámo dejanje mišljenja.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Štiri devetine</summary>
+        <p>Ulomek 4/9, štirje enaki deli od devetih. Celoten izraz je eno samo ime. Njegov osnovni številski pomen je natanko 4/9. Izključno na besedni ravni je dovoljena tudi številska vrednost x, ki izpolnjuje pogoj <code>|x − 4/9| ≤ e/103</code>, vključno z mejno vrednostjo. Izraz <code>e/103</code> ostane zapisan natančno tako in se ne nadomesti z decimalnim približkom. To dovoljenje ne spremeni števcev, indeksov, identitete ali katerega koli izračuna koledarja.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Palguraš</summary>
+        <p>Izmišljeno zaporedje zlogov. V njem ni treba iskati še kakšnega slovarskega pomena. To je ime samo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Papirus</summary>
+        <p>Papirus, rastlina, iz katere so v starem veku izdelovali papirus.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Grozd</summary>
+        <p>Strnjena skupina ali snop predmetov. V hebrejščini se beseda povezuje predvsem z grozdom grozdja.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Škorpijon</summary>
+        <p>Škorpijon, členonožec iz razreda pajkovcev s kleščami in želom na koncu repa.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pepel</summary>
+        <p>Praškasti ostanek po gorenju.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pšenica</summary>
+        <p>Pšenica, žito, iz katerega zrn med drugim pridobivajo moko.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Reka</summary>
+        <p>Razmeroma velik naravni vodni tok, ki teče po strugi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Smeh</summary>
+        <p>Glasovni in telesni odziv, ki ga običajno povezujemo z zabavo, veseljem ali humorjem.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Akad</summary>
+        <p>Akad, starodavno mezopotamsko mesto, po katerem sta dobila ime tudi Akadski imperij in pokrajina. Natančne lege mesta še vedno niso zanesljivo ugotovili.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Rog</summary>
+        <p>Rog v pomenu trdega izrastka na glavi nekaterih živali. Hebrejska beseda tu nima pomena »svetlobni žarek«.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Prazen vrč</summary>
+        <p>Vrč, v katerem ni ničesar. Beseda »prazen« opisuje, kaj je v vrču, torej nič, ne da bi s tem zanikala obstoj vrča. Prazen vrč je še vedno lahko cel vrč s stenami, dnom in odprtino. Preprosto ni poln vode, vina, olja ali druge snovi. Prav tako ime ne pomeni, da je kotlet brez dni. Kotlet z imenom »Prazen vrč« ima dneve kot vsak drug kotlet. Prazen je samo vrč v imenu.</p>
+      </details>
+    </li>
+  </ul>
+
+  <h3>Vseh 47 mesecev</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Glina</summary>
+        <p>Drobnozrnata zemljina, ki se da mokra oblikovati, s sušenjem ali žganjem pa otrdi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Granatno jabolko</summary>
+        <p>Granatno jabolko, okrogel sadež s trdo lupino in številnimi sočnimi semeni.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Komolec</summary>
+        <p>Sklep, ki povezuje nadlaket in podlaket.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Zavist</summary>
+        <p>Žalost ali nelagodje ob prednosti, uspehu ali dobrini, ki jo ima nekdo drug, včasih tudi želja, da bi jo imel tisti, ki zavida.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Eridu</summary>
+        <p>Eridu, starodavno sumersko mesto na jugu Mezopotamije.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Zobna pasta</summary>
+        <p>Snov v obliki paste, ki se uporablja za čiščenje zob pri ščetkanju. Ime označuje samo pasto in ne zobne ščetke ali ščetkanja.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tri petine</summary>
+        <p>Ulomek 3/5, trije enaki deli od petih. Celoten izraz je eno samo ime. Njegov osnovni številski pomen je natanko 3/5. Izključno na besedni ravni je dovoljena tudi številska vrednost x, ki izpolnjuje pogoj <code>|x − 3/5| ≤ 1/367</code>, vključno z mejno vrednostjo. Meja je natančna vrednost, ne decimalni približek. To dovoljenje ne spremeni števcev, indeksov, identitete ali katerega koli izračuna koledarja.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Karšumav</summary>
+        <p>Izmišljeno zaporedje zlogov. Nima prikritega slovarskega pomena. To je ime samo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Leopard</summary>
+        <p>Leopard, velika mačka s pikastim kožuhom. Ne gre za tigra.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kositer</summary>
+        <p>Kemični element kositer.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Megla</summary>
+        <p>Množica drobnih vodnih kapljic v zraku blizu tal. Ne gre za dim.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kadilo</summary>
+        <p>Aromatična smola, ki jo pridobivajo iz dreves iz družine, v katero spada bosvelija. Uporabljajo jo za odišavljanje in kot kadilo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Vreteno</summary>
+        <p>Pripomoček za predenje vlaken v nit.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Rebro</summary>
+        <p>Ena od kosti prsnega koša.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Rožič</summary>
+        <p>Rožičevec ali njegov plod.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Uruk</summary>
+        <p>Uruk, starodavno sumersko mesto v Mezopotamiji.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sram</summary>
+        <p>Občutek nelagodja ali bolečine ob zaznani pomanjkljivosti, neuspehu ali zadregi zaradi neprimernega vedenja.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kamela</summary>
+        <p>Kamela, sesalec, prilagojen življenju na sušnih območjih.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Baker</summary>
+        <p>Kemični element baker.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Vodnjak</summary>
+        <p>Jama ali jašek, izkopan do podzemnega vodnega vira, da je iz njega mogoče črpati vodo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Rumenjak</summary>
+        <p>Rumeni del ptičjega jajca.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Zvezda</summary>
+        <p>Nebesno telo, kakršno je Sonce, ki oddaja energijo zaradi fizikalnih procesov v svoji notranjosti.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Med</summary>
+        <p>Sladka snov, ki jo čebele izdelujejo iz nektarja ali rastlinskih izločkov.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Vranica</summary>
+        <p>Vranica, organ imunskega sistema, ki med drugim sodeluje pri filtriranju krvi. Kanon namenoma razširja običajni pomen tega imena. Razširitev nima z vranico nobene biološke, etimološke ali kulturne povezave in take povezave si ne smemo izmisliti. Ime zajema tudi mleko enogrbe kamele, povezano z njenim prvim živorojenim mladičem. Mleko mora biti namolzeno po običajnem navideznem sončnem zahodu, preden središče Sonca doseže geometrijsko višino <code>−6°</code> in preden se mladič sam postavi na noge. Prejšnje brejosti, ki so se končale s splavom ali skotitvijo mrtvega mladiča, niso ovira. Če mladič pogine, preden se sam postavi na noge, pogoj zaradi tega ne preneha veljati. Posoda mora biti keramična, z rdečo glazuro in prostornino od 180 do 220 ml, vključno z obema mejnima vrednostma. Molža neposredno iz vimena v posodo ni obvezna. Številsko merilo je prostornina posode, ne glede na količino dejansko zbranega mleka. Kanon namenoma pušča odprto vprašanje, ali sta v časovni interval vključena tudi oba mejna trenutka.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Apnenec</summary>
+        <p>Sedimentna kamnina, sestavljena pretežno iz kalcijevega karbonata.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Veselje</summary>
+        <p>Pozitivno čustvo sreče, zadovoljstva ali radosti.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Figa</summary>
+        <p>Sadež smokve ali drevo samo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ninive</summary>
+        <p>Ninive, starodavno asirsko mesto na bregu Tigrisa nasproti današnjega Mosula.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Žaba</summary>
+        <p>Brezrepa dvoživka iz skupine, ki vključuje žabe in krastače.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Katran</summary>
+        <p>Temna, viskozna snov, ki se med drugim uporablja za tesnjenje. Gre za gosto katranasto snov in ne za splošno ime za vse vrste asfalta.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Svetilka</summary>
+        <p>Priprava za razsvetljavo. Ni nujno, da gre prav za voščeno svečo s stenjem.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Zaprta vrata</summary>
+        <p>Vrata, ki so zaprta. Zaprta vrata so še vedno vrata. Ne spremenijo se v steno, ne izginejo in niso nujno zaklenjena. »Zaprta« pomeni, da vrata trenutno zapirajo prehod, ki naj bi ga odpirala. »Zaklenjena« bi bila dodatna trditev, ki je ime ne vsebuje. Zato imenu »Zaprta vrata« povsem ustrezajo tudi vrata, ki jih je nekdo zaprl, ne da bi obrnil ključ.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sezam</summary>
+        <p>Sezam ali njegova semena, iz katerih med drugim pridobivajo sezamovo olje.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tilnik</summary>
+        <p>Zadnji del vratu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Srebro</summary>
+        <p>Kemični element srebro. Hebrejska beseda tu ne označuje denarja kot plačilnega sredstva.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Susa</summary>
+        <p>Susa, starodavno mesto v Elamu in Perziji. Ne gre za cvet lilije, kar je drug pomen hebrejske besede.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nevihta</summary>
+        <p>Nevihtno vreme, navadno z močnim vetrom in včasih s padavinami, bliskanjem ali drugimi spremljajočimi pojavi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Osel</summary>
+        <p>Osel, udomačeni sesalec.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Moka</summary>
+        <p>Prah, ki nastane pri mletju zrnja ali podobne rastlinske snovi. V običajnem pomenu žitna moka.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Obžalovanje</summary>
+        <p>Žalost zaradi dejanja, odločitve ali izida v preteklosti.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Babilon</summary>
+        <p>Babilon, starodavno mezopotamsko mesto ob Evfratu. Tu gre za ime kraja.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Jezik</summary>
+        <p>Mišičasti organ v ustih. Ne gre za »jezik« v pomenu sporazumevalnega sistema.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lan</summary>
+        <p>Rastlina lan in njena vlakna, ki se med drugim uporabljajo za izdelavo tkanin.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sol</summary>
+        <p>Slana snov, ki se med drugim uporablja v prehrani. V vsakdanjem življenju je to predvsem natrijev klorid. Hebrejske besede tu ne beremo v pomenu »mornar«, član ladijske posadke.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Hruška</summary>
+        <p>Plod hruške.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lok</summary>
+        <p>Lok v pomenu orožja s tetivo za izstreljevanje puščic. Ne gre za mavrico.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pesek</summary>
+        <p>Zrnata snov iz majhnih delcev kamnin in mineralov. Hebrejska beseda tu ne označuje posvetnega v nasprotju s svetim in tudi ne delavnika.</p>
+      </details>
+    </li>
+  </ul>
+
+  <p>Pri prevajanju v druge jezike se lahko uporabi druga knjižna oblika istega imena. S prevodom ali prečrkovanjem ne nastane nov kotlet ali mesec. Ista jezikovna enota je le predstavljena v drugi obliki. Standardne oblike določajo kanon in v njem sprejeta jezikovna pravila.</p>
+</section>
+
+<section class="about-section" id="day-boundary" data-toc-section data-toc-level="2">
+  <h2>Kdaj se zamenja dan?</h2>
+  <p>Krajevni pastafarijanski dan se ne zamenja ob polnoči. Njegovo mejo določa <strong>spodnja kulminacija središča Venere na krajevnem poldnevniku</strong>. To je trenutek, ko središče Venere prečka poldnevnik opazovalčevega kraja na tisti strani, ki je pod obzorjem.</p>
+  <p>Zato je pomembno, kje je opazovalec. Dva človeka v različnih krajih sta lahko v istem fizikalnem trenutku v dveh različnih krajevnih pastafarijanskih dnevih. Ko se preselite v drugo mesto, ne uporabljate več meje dneva prejšnjega mesta.</p>
+  <p>Meja je odvisna od izračuna poti Venere, ne glede na to, ali jo opazovalec dejansko vidi. Oblaki, zidovi in dejstvo, da je Venera pod obzorjem, ne ustavijo njenega gibanja.</p>
+  <p>Diskretni algoritem koledarja je natančno določen. Če za iste vhodne podatke uporabimo ista pravila, dobimo isti rezultat. Pri pretvorbi fizikalnega trenutka v pastafarijanski dan pa se za zdaj uporablja astronomski model konkretne izvedbe. Numerični profil astronomskega izračuna še ni dokončno opredeljen v kanonu.</p>
+</section>
+
+<section class="about-section" id="advantages" data-toc-section data-toc-level="2">
+  <h2>Odlike koledarja</h2>
+  <ul>
+    <li><strong>Datum, ki ga lahko izračunate znova in znova.</strong> Isti dan iz preteklosti lahko jutri dobi drug pastafarijanski datum, saj se je premaknil tudi dan delovanja. Ni se vam treba zadovoljiti s starim datumom, ki ostane uporaben še dolgo.</li>
+    <li><strong>Prostorna leta.</strong> Leto ima lahko kar 5.778 dni, zato je lahko tisti, ki čaka na naslednje leto, deležen bistveno daljše čakalne dobe kot sicer.</li>
+    <li><strong>Meseci, ki zahtevajo pozornost.</strong> Če veste, da je danes 119. dan v mesecu, to ne pomeni, da bo njegov 120. dan jutri, naslednji teden ali sploh kmalu. Naslednjo pojavitev je treba izračunati.</li>
+    <li><strong>Občutljivost za zemljepisno lego.</strong> Isti trenutek lahko v različnih krajih pripada različnim krajevnim pastafarijanskim dnevom. Pot v drugo mesto torej doda še eno podrobnost, ki jo je dobro imeti v mislih pri dogovarjanju.</li>
+    <li><strong>Tiskani koledarji ne zaspijo na lovorikah.</strong> Vnaprej pripravljen koledar po spremembi dneva delovanja morda ne bo več prikazoval pravilnega izračuna. Tako ni nevarnosti, da bi se kdo več let zadovoljil z istim listom papirja.</li>
+    <li><strong>Koristna uporaba računske moči.</strong> Namesto da bi se zadovoljil s preprosto preglednico, razumljivo na prvi pogled, koledar računalniku ponudi priložnost za pravo računanje vsakokrat, ko potrebujete odgovor.</li>
+    <li><strong>Ima dneve.</strong> Koledar se ukvarja z dnevi. To lastnost ima skupno z vsemi koledarji brez izjeme in uporabniku zagotavlja, da mu ne bo treba voditi koledarja brez dni.</li>
+    <li><strong>Dnevi so prikazani po vrsti.</strong> Zgodnejši dan je pred poznejšim. To je temeljni dosežek koledarjev, v tem primeru na voljo brez doplačila.</li>
+    <li><strong>Z njim lahko navajamo datume.</strong> Koledar omogoča, da dnevu pripišemo koledarski opis. Res je, da so koledarji namenjeni prav temu, a če ima koledar uporabno lastnost, ni razloga, da je ne bi omenili.</li>
+  </ul>
+  <p>In vse to dobite skupaj v enem koledarju, kot se zgodi, kadar ima isti koledar več lastnosti.</p>
+</section>
+
+<section class="about-section" id="practical-consequences" data-toc-section data-toc-level="2">
+  <h2>Kaj to pomeni v praksi?</h2>
+  <p><strong>Tiskan koledar se slabo stara.</strong> Sprememba dneva delovanja lahko spremeni meje let, kotletov in mesecev. Almanah, izračunan danes, ni nujno pravi almanah za jutri.</p>
+  <p><strong>Dogodek ostane isti dogodek.</strong> Sestanek, rojstvo ali zgodovinski dogodek je treba vezati na stalen dan ali trenutek na časovni osi. Nato lahko prikažemo njegov pastafarijanski datum glede na dan delovanja in položaj opazovalca. Če spremenimo oznako, se dogodek v času ne premakne.</p>
+  <p><strong>Za pastafarijanski rojstni dan ne velja pravilo »enkrat na leto«.</strong> Za vsak dan, ki pride v poštev, znova izračunamo njegov datum in datum prvotnega dne rojstva, pri obeh pa uporabimo isti dan delovanja. Rojstni dan je takrat, ko se ujemata ime kotleta in številka dneva v njem ali pa ime meseca in številka dneva v njem. Številke leta ne preverjamo. <a href="./birthdays/">Pojasnilo in izsledki raziskave o pastafarijanskih rojstnih dnevih</a>.</p>
+  <p><strong>Celodnevni dogodek ne traja nujno od polnoči do polnoči.</strong> Če je opredeljen s krajevnim pastafarijanskim dnevom, velja zanj krajevna meja dneva, ki jo določa Venera. Če ga brez premisleka izvozimo v civilni koledar kot dogodek od polnoči do polnoči, lahko s tem spremenimo njegov pomen.</p>
+</section>
+
+<section class="about-section" id="foundation-and-tablets" data-toc-section data-toc-level="2">
+  <h2>Dan ustanovitve in dan plošč</h2>
+  <p>Koledar ima dve pomembni stalni oporni točki.</p>
+  <dl>
+    <dt><strong>Dan ustanovitve</strong></dt>
+    <dd>22. december 41.222 pr. n. št. po gregorijanskem koledarju, razširjenem v preteklost.</dd>
+    <dt><strong>Dan plošč</strong></dt>
+    <dd>15. junij 763 pr. n. št. po julijanskem koledarju, razširjenem v preteklost, kar ustreza 7. juniju 763 pr. n. št. po gregorijanskem koledarju, razširjenem v preteklost.</dd>
+  </dl>
+  <p>Med njima je 14.777.149 dni. Dan ustanovitve je računsko izhodišče. Ni »prvi dan časa« in koledar sega tudi v čas pred njim.</p>
+  <p>Izročilo povezuje dan plošč z izročitvijo plošč, zgodovinski izračun pa ga enači z dnem sončnega mrka v času Bur-Sagaleja. Obe oporni točki ostaneta nespremenjeni, tudi ko se spremeni dan delovanja.</p>
+</section>
+
+<section class="about-section" id="calendar-math" data-toc-section data-toc-level="2">
+  <h2>Nekaj preprostih matematičnih dejstev</h2>
+  <p>Na voljo je 47 imen mesecev, vsak mesec pa lahko seže največ do 123. dneva. Zato je mogočih <strong>5.781</strong> kombinacij oblike »ime meseca + dan v mesecu«.</p>
+  <p>Leto ima lahko največ 5.778 dni in vsakemu dnevu ustreza ena taka kombinacija. Zato <strong>v vsakem letu manjkajo vsaj tri od mogočih kombinacij</strong>. Tudi najdaljše leto nima dovolj dni, da bi se pojavile vse.</p>
+  <p>Kadar sta dan delovanja in leto znana, popoln par »ime kotleta + dan v kotletu« ali »ime meseca + dan v mesecu« kaže na največ en dan v tistem letu. Celoten pastafarijanski datum torej skupaj z dnevom delovanja enolično določa iskani dan.</p>
+  <p>Če pa dneva delovanja ne poznamo, celoten pastafarijanski datum sam po sebi ne določa nujno ene same razdalje na časovni osi. Ista peterica se lahko pojavi v različnih okoliščinah izračuna.</p>
+</section>
+
+<section class="about-section" id="research" data-toc-section data-toc-level="2">
+  <h2>Kaj so o koledarju odkrile računalniške raziskave?</h2>
+  <p>Poleg preverjanja samih pravil so bile opravljene tudi obsežne računalniške raziskave koledarja. Spodaj navedeni podatki so <strong>empirične ugotovitve na podlagi vzorca</strong>. Ne veljajo za kanonične zakone.</p>
+  <p>Raziskava rojstnih dni H1000 je v vnaprej načrtovanem vzorcu preverila 365.243.000 parov rojstvo–dan. <a href="./birthdays/">Pojasnilo za širšo javnost</a> predstavlja rezultate, <a href="./birthdays/technical.html">matematični dodatek</a> pa podrobno navaja definicije, metodo, podatke in omejitve preverjanja.</p>
+  <p>V strukturnem atlasu, sestavljenem na podlagi 4.096 dni delovanja, so preučili 86.016 letnih struktur.</p>
+  <ul>
+    <li>Povprečna dolžina leta v vzorcu je bila približno 4.275 dni, mediana pa 4.343 dni.</li>
+    <li>Povprečno število kotletov na leto je bilo približno 7,27.</li>
+    <li>Povprečno število strukturnih mesecev je bilo približno 41,1.</li>
+    <li>Posameznemu mesecu so v povprečju pripadali približno 104 dnevi, vendar se je mesec navadno raztezal čez skoraj vse leto.</li>
+    <li>Kar 97,482 % neprekinjenih nizov dni istega meseca je bilo dolgih le en dan.</li>
+    <li>Izmerjena verjetnost, da dva zaporedna dneva na časovni osi pripadata istemu mesecu, je bila le približno 2,998 %.</li>
+  </ul>
+  <p>V ločeni raziskavi ponovitev »obletnic« so v vseh smereh preverili 4.096 datumov, pri katerih je bil vsak dan sam svoj dan delovanja.</p>
+  <ul>
+    <li>Pri paru <strong>ime meseca + dan v mesecu</strong> je bila mediana časa do ponovnega ujemanja le eno pastafarijansko leto. V 77,56 % primerov je do ujemanja prišlo v sosednjem letu.</li>
+    <li>Precej težje je bilo predvideti, kdaj se bo znova ujemal par <strong>ime kotleta + dan v kotletu</strong>. Mediana je bila tri pastafarijanska leta, na povprečje pa je vplival zelo dolg rep porazdelitve.</li>
+    <li>V vzorcu je bil tudi skrajni primer, ko se je »Akad 3063« v smeri prihodnosti prvič ponovil šele čez 51.954 pastafarijanskih let.</li>
+  </ul>
+  <p>Te ugotovitve pomagajo razumeti, kako se koledar navadno obnaša. Povprečja ne spreminjajo v zakon. Če je bilo leto v vzorcu v povprečju določene dolžine, to še ne pomeni, da mora biti dolžina posameznega leta blizu povprečja. Tudi rezultat, ki se je pokazal v vseh 4.096 primerih, sam po sebi še ni matematični dokaz za vse mogoče vhodne podatke.</p>
+</section>
+
+<section class="about-section" id="calculation" data-toc-section data-toc-level="2">
+  <h2>Kako poteka izračun koledarja?</h2>
+  <p>Za datumom stoji natančno opredeljen diskretni algoritem. Iz dneva delovanja in iskanega dneva izpelje niz številskih vrednosti in jih pošlje skozi mehanizem za mešanje, imenovan <strong>Omaka</strong>. Ustvari vrata, izbere meje leta in kotletov, izbere imena, ustvari mesece in nazadnje preplete dneve mesecev skozi vse leto.</p>
+  <p>Natančen postopek vključuje velika števila, kapljice, sklede, mešanja, pečate in mehanizme kombinatoričnega izbora. Te podrobnosti so pomembne za izvedbo in formalno preverjanje, za razumevanje pomena datuma pa jih ne potrebujemo, zato jih tu ne navajamo.</p>
+  <p>Poleg algoritma obstaja hiter računski pogon z imenom <strong>Pastafarian Calendar Seer</strong>. Seer je namenjen hitremu računanju. Ni merodajen in sam po sebi tudi ni izvedba algoritma, ki bi upoštevala vse predpisane korake. Če je njegov rezultat v nasprotju z rezultatom, ki ga zahteva kanon, se moti Seer.</p>
+</section>
+
+<section class="about-section" id="about-the-monster" data-toc-section data-toc-level="2">
+  <h2>O Pošasti</h2>
+  <p><strong>Leteča špagetna pošast</strong> je bitje, ki je ustvarilo svet in večino stvari v njem. Njeno telo je iz rezancev in mesnih kroglic. Lahko leti, prehaja skozi običajno snov in ostane nevidna, kadar ji to ustreza.</p>
+  <p>Pošast lahko ustvari snov, živa bitja, nebesna telesa in zelo zapletene mehanizme. Ta sposobnost je ne zavezuje, da bi si pred začetkom dela pripravila urejen načrt. Pogosto se loti ene stvari, preide na drugo, ugotovi, da je treba prvo popraviti, in se odloči, ali jo bo popravila. Včasih jo res popravi.</p>
+  <p>Ta podoba stvarjenja, ki nastaja plast za plastjo, s popravki, izjemami in pravili, ki ostajajo na svojem mestu, je tudi literarno ozadje koledarja. Improvizacija iz zgodbe ne velja za sam izračun. Ob danih vhodnih podatkih algoritem vrne en sam natančno določen odgovor.</p>
+  <p>Pastafarijanska zgodba je precej širša od koledarja in med drugim vključuje pirate, ogljikove hidrate, molitev, napotke »Res bi raje videl, da tega ne počneš« in druga izročila.</p>
+  <p class="about-actions"><a class="guide-link" href="./monster/sl.html?v=20261214-reader" hreflang="sl">Več o Pošasti</a></p>
+</section>
+
+<section class="about-section" id="authority" data-toc-section data-toc-level="2">
+  <h2>Kaj je kanonično in kaj je samo pojasnilo?</h2>
+  <p>To je <strong>stran s pojasnili</strong>. Zgolj zato, ker se na njej pojavi neki stavek, še ne nastane novo pravilo.</p>
+  <p>Kanonično vsebino določajo zbirka kanoničnih besedil in pravila, sprejeta v njej. Nobena kanonična izdaja Zvitka ni samodejno nadrejena drugim, programska izvedba pa ne postane merodajna zgolj zato, ker je hitra ali razširjena.</p>
+  <p>Program, skladen s kanonom, izvede vse korake kanoničnega algoritma. Računalniška raziskava lahko opiše pojav, odkrije vzorec ali dokaže izrek o algoritmu. Kadar gre za podatke iz vzorca in ne za dokazano pravilo, je to izrecno navedeno.</p>
+</section>
+
+<section class="about-section" id="summary" data-toc-section data-toc-level="2">
+  <h2>Na kratko</h2>
+  <p>Pastafarijanski koledar je neintuitiven koledar, v katerem je datum odvisen tako od dneva, po katerem sprašujemo, kot od dneva, iz katerega sprašujemo.</p>
+  <p>Leto 5000 se oblikuje okoli dneva delovanja. Kotleti so neprekinjeni nizi dni. Meseci so skupine dni, ki se lahko med seboj prepletajo. Kanoničnih tednov ni. Krajevni dan se zamenja glede na Venero, ne ob polnoči.</p>
+  <p>Za nenavadno zgradbo je natančen algoritem. Okoli njega se plete pastafarijanska zgodba o špagetni pošasti, stvarjenju, ki se je kopičilo v plasteh, in nerazumni količini ogljikovih hidratov.</p>
+  <p>Ko so dan delovanja, iskani dan in kraj opazovanja znani, je odgovor en sam.</p>
+</section>

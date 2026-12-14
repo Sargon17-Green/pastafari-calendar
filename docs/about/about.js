@@ -12,7 +12,6 @@ import {
   urlWithLanguage,
 } from "../i18n/runtime.js?v=22-articles";
 import {
-  ARTICLE_FALLBACK_LOCALE,
   resolveArticleLocale,
 } from "./content/registry.js?v=20261214-reader";
 import { synchronizeCanonicalNameSummaries } from "./canonical-names.js?v=20261214-names";
@@ -23,6 +22,9 @@ const elements = Object.fromEntries(
 
 let activeLocale = await loadLocale(resolveBrowserLocale().locale.code);
 let activeArticleCode = null;
+// Back/Forward can supersede a language change while a module or an article
+// is still loading. Only the latest navigation may change the page.
+let navigation = 0;
 
 function t(key, values = {}) {
   return translate(activeLocale, key, values);
@@ -40,7 +42,7 @@ function applyActiveLocale() {
   syncCalendarLinks();
 }
 
-async function loadArticleForLocale(localeCode) {
+async function loadArticleForLocale(localeCode, request = navigation) {
   const articleLocale = resolveArticleLocale(localeCode);
   // Keep a requested translation intact while allowing browser translation of fallback prose.
   const exact = articleLocale.code === activeLocale.code;
@@ -50,6 +52,9 @@ async function loadArticleForLocale(localeCode) {
     synchronizeCanonicalNameSummaries(elements["article-content"], activeLocale);
     updateLanguageNotice(articleLocale.code);
     buildTableOfContents();
+    elements["article-content"].setAttribute("aria-busy", "false");
+    elements["about-load-error"].hidden = true;
+    focusHashTarget();
     return;
   }
 
@@ -61,6 +66,7 @@ async function loadArticleForLocale(localeCode) {
     const response = await fetch(url);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const html = await response.text();
+    if (request !== navigation) return;
     elements["article-content"].innerHTML = html;
     elements["article-content"].lang = articleLocale.code;
     elements["article-content"].dir = articleLocale.dir;
@@ -70,13 +76,15 @@ async function loadArticleForLocale(localeCode) {
     buildTableOfContents();
     focusHashTarget();
   } catch (error) {
+    if (request !== navigation) return;
+    activeArticleCode = null;
     console.error(error);
     elements["article-content"].replaceChildren();
     elements["about-load-error"].hidden = false;
     elements["about-load-error"].textContent = t("about.loadError");
     elements["about-toc-list"].replaceChildren();
   } finally {
-    elements["article-content"].setAttribute("aria-busy", "false");
+    if (request === navigation) elements["article-content"].setAttribute("aria-busy", "false");
   }
 }
 
@@ -131,14 +139,27 @@ function initializeResponsiveDisclosures() {
   if (matchMedia("(max-width: 860px)").matches) elements["about-toc"].open = false;
 }
 
-async function chooseLanguage(code) {
-  const locale = await loadLocale(code);
-  persistLanguage(locale.code);
-  const url = urlWithLanguage(location.href, locale.code);
-  history.pushState({ pastafariAbout: true }, "", url);
-  activeLocale = locale;
-  applyActiveLocale();
-  await loadArticleForLocale(locale.code);
+async function chooseLanguage(code, pushHistory) {
+  const request = ++navigation;
+  const select = elements["language-selector"];
+  select.disabled = true;
+  try {
+    const locale = await loadLocale(code);
+    if (request !== navigation) return;
+    if (pushHistory) {
+      persistLanguage(locale.code);
+      history.pushState({ pastafariAbout: true }, "", urlWithLanguage(location.href, locale.code));
+    }
+    activeLocale = locale;
+    applyActiveLocale();
+    await loadArticleForLocale(locale.code, request);
+  } catch (error) {
+    if (request !== navigation) return;
+    console.error(error);
+    populateLanguageSelector(select, activeLocale.code);
+  } finally {
+    if (request === navigation) select.disabled = false;
+  }
 }
 
 initializeResponsiveDisclosures();
@@ -146,30 +167,11 @@ applyActiveLocale();
 await loadArticleForLocale(activeLocale.code);
 
 elements["language-selector"].addEventListener("change", (event) => {
-  const select = event.currentTarget;
-  const requested = select.value;
-  select.disabled = true;
-  chooseLanguage(requested)
-    .catch((error) => {
-      console.error(error);
-      populateLanguageSelector(select, activeLocale.code);
-    })
-    .finally(() => { select.disabled = false; });
+  void chooseLanguage(event.currentTarget.value, true);
 });
 
 addEventListener("popstate", () => {
-  const resolved = resolveBrowserLocale();
-  if (resolved.locale.code === activeLocale.code) {
-    focusHashTarget();
-    return;
-  }
-  loadLocale(resolved.locale.code)
-    .then(async (locale) => {
-      activeLocale = locale;
-      applyActiveLocale();
-      await loadArticleForLocale(locale.code);
-    })
-    .catch((error) => console.error(error));
+  void chooseLanguage(resolveBrowserLocale().locale.code, false);
 });
 
 addEventListener("hashchange", focusHashTarget);
@@ -178,8 +180,4 @@ if ("serviceWorker" in navigator) {
   const registerServiceWorker = () => navigator.serviceWorker.register("../sw.js").catch(() => {});
   if (document.readyState === "complete") registerServiceWorker();
   else addEventListener("load", registerServiceWorker, { once: true });
-}
-
-if (activeArticleCode === null) {
-  activeArticleCode = ARTICLE_FALLBACK_LOCALE;
 }

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { canonicalNameGroups } from "../docs/about/canonical-names.js";
-import { ANNOTATED_TRANSLATIONS, ARTICLE_LOCALES, resolveArticleLocale } from "../docs/about/content/registry.js";
+import { ARTICLE_LOCALES, resolveArticleLocale } from "../docs/about/content/registry.js";
 import { LOCALES, loadLocale } from "../docs/i18n/registry.js";
 
 const read = (file) => readFile(new URL("../docs/" + file, import.meta.url), "utf8");
@@ -91,9 +91,11 @@ function notePositions(s) {
   return positions;
 }
 
+const earlierEditions = new Set("af ar az be bg bn bs ca cs da de el en eo es et fr".split(" "));
+
 for (const code of Object.keys(ARTICLE_LOCALES).filter((code) => code !== "he")) {
   // Earlier editions use independently formatted HTML and localized openings.
-  const parallelMarkup = ANNOTATED_TRANSLATIONS.includes(code);
+  const parallelMarkup = !earlierEditions.has(code);
   test(code + " About preserves the source, labels, formulas, numbers and links", async () => {
     const about = await read("about/content/" + code + ".html");
     const locale = await loadLocale(code);
@@ -103,7 +105,7 @@ for (const code of Object.keys(ARTICLE_LOCALES).filter((code) => code !== "he"))
     assert.equal(summaries.length, 64);
     assert.deepEqual(allIds(about), allIds(master));
     assert.equal(allIds(about).length, 16);
-    const href = 'href="./monster/' + code + '.html?v=20261214-reader"';
+    const href = 'href="' + ARTICLE_LOCALES[code].monster + '"';
     assert.ok(about.includes(href));
     assert.deepEqual(capture(about, /href="(\.\/birthdays\/[^"]*)"/g),
       ["./birthdays/", "./birthdays/", "./birthdays/technical.html"]);
@@ -121,8 +123,7 @@ for (const code of Object.keys(ARTICLE_LOCALES).filter((code) => code !== "he"))
     const { dir } = await loadLocale(code);
     const template = story.replace(/<script type="module">[\s\S]*?<\/script>/, "")
       .replace('lang="he" dir="rtl"', 'lang="' + code + '" dir="' + dir + '"')
-      .replace('href="../?lang=he"', 'href="../?lang=' + code + '"')
-      .replace('href="../../styles.css"', 'href="../../styles.css?v=17-article-reflow"');
+      .replace('href="../?lang=he"', 'href="../?lang=' + code + '"');
     const guard = '<meta name="google" content="notranslate">';
     assert.ok(monster.includes(guard));
     assert.doesNotMatch(monster, /noindex/i);

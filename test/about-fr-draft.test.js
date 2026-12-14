@@ -264,7 +264,8 @@ test("French release references and Service Worker optional assets are exactly v
     "./about/content/fr.html?v=20261214-reader",
     "./about/monster/fr.html?v=20261214-reader",
   ]) assert.ok(worker.includes('"' + asset + '"'), "missing PWA asset " + asset);
-  assert.match(registry, /fr:\s*Object\.freeze\(\{/);
+  assert.match(registry, /import \{ LOCALES \}/);
+  assert.equal(ARTICLE_LOCALES.fr.monster, "./monster/fr.html?v=20261214-reader");
   assert.match(monsterIndex, /Object\.hasOwn\(ARTICLE_LOCALES, code\)/);
 });
 

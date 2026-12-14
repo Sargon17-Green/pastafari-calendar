@@ -1,0 +1,569 @@
+<div class="about-section about-lead" id="about-calendar">
+  <p><strong>Pastafari taqvimi</strong> ataylab g‘ayrioddiy tuzilgan, uni bir qarashda tushunish qiyin. Biror kunning sanasi ham o‘sha kunning o‘ziga, ham hisob qaysi kundan yuritilayotganiga bog‘liq.</p>
+  <p>Unda yillar, kotletlar va oylar bor. Ammo yillarning uzunligi o‘zgarib turadi, yilning kotletlarga va oylarga bo‘linishi bir-biriga mos kelmaydi, oylar yil davomida yo‘qolib, yana paydo bo‘lishi mumkin. Qoidalarga ko‘ra haftalar yo‘q.</p>
+  <p>Bu sahifada taqvimning o‘zi, sanani qanday o‘qish va taqvim tuzilishi amalda nimani anglatishi tushuntiriladi. Hisoblashning matematik va kriptografik tafsilotlari texnik hujjatlarda berilgan. Taqvimni tushunish uchun ularni bilish shart emas.</p>
+</div>
+
+<section class="about-section" id="date-parts" data-toc-section data-toc-level="2">
+  <h2>Pastafari sanasi qanday ko‘rinadi?</h2>
+  <p>Pastafari sanasi roppa-rosa besh qismdan iborat.</p>
+  <ol>
+    <li><strong>Dunyo yaratilganidan buyon o‘tgan yil raqami</strong></li>
+    <li><strong>Kotlet nomi</strong></li>
+    <li><strong>Kotletdagi kun</strong></li>
+    <li><strong>Oy nomi</strong></li>
+    <li><strong>Oydagi kun</strong></li>
+  </ol>
+  <p>Demak, to‘liq sana kun qaysi yilga, qaysi kotletga va qaysi oyga tegishli ekanini, kotletda nechanchi o‘rinda turishini va shu oy yil davomida nechanchi marta uchraganini bildiradi.</p>
+  <p>Sanani <em>hisoblash</em> uchun amal kuni, kuzatuvchining joylashuvi va boshqa texnik ma’lumotlar muhim bo‘lishi mumkin. Ammo ular sananing oltinchi, yettinchi yoki sakkizinchi qismiga aylanmaydi.</p>
+  <p>Ko‘rsatish shakli ham qismlar sonini o‘zgartirmaydi. Sayt beshta ma’lumotni uch satrda chiqarsa ham, ular beshtaligicha qoladi. Yangi satrga o‘tish matnni tartiblaydi, taqvimga yangi maydon qo‘shmaydi.</p>
+</section>
+
+<section class="about-section" id="working-day" data-toc-section data-toc-level="2">
+  <h2>Nega bitta kunning sanasi o‘zgarishi mumkin?</h2>
+  <p>Har bir hisobda ikkita kun ishtirok etadi.</p>
+  <ul>
+    <li><strong>Amal kuni</strong> — hisob yuritiladigan kun.</li>
+    <li><strong>So‘ralgan kun</strong> — sanasini bilmoqchi bo‘lgan kunimiz.</li>
+  </ul>
+  <p>Amal kunini <code>c</code>, so‘ralgan kunni <code>t</code> deb belgilasak, sana <code>F(c,t)</code> bo‘ladi. Uni <code>F(t)</code> deb yozish to‘g‘ri emas.</p>
+  <p>Shu sababli amal kuni o‘zgarsa, vaqt o‘qidagi ayni kun Pastafari taqvimida boshqacha ifodalanishi mumkin. Kunning o‘zi joyidan siljimaydi, faqat uning taqvimdagi tavsifi o‘zgaradi.</p>
+  <p><code>c=t</code> bo‘lganda kun doimo <strong>5000</strong>-yilga to‘g‘ri keladi. 5000-yil tarixning muayyan davriga mahkamlab qo‘yilmagan. U amal kuniga nisbatan qayta tuziladi, shu bois amal kuni atrofidagi boshqa kunlar ham unga kirishi mumkin.</p>
+  <p>Masalan, biror kun o‘zining amal kuni bo‘lsa, u 5000-yilga kiradi. Ertasi kuni hisobni qayta yuritib, o‘sha yangi kunni amal kuni qilib olsak, u ham 5000-yilga kiradi. Bu yerda bitta “tarixiy yil” haqida bir-biriga zid ikki da’vo yo‘q. Har safar tayanch yil yangidan tanlanadi.</p>
+  <p>Raqami 5000 dan katta yillar amal kuniga nisbatan kelajakda, raqami 5000 dan kichik yillar esa o‘tmishda joylashadi. 0-yil ham bor. O‘tmish tomon yana davom etsak, manfiy raqamli yillarga o‘tamiz.</p>
+</section>
+
+<section class="about-section" id="year-structure" data-toc-section data-toc-level="2">
+  <h2>Yil qanday tuzilgan?</h2>
+  <p>Pastafari yili <strong>252</strong> kundan <strong>5 778</strong> kungacha davom etishi mumkin. Ikkala chegara ham oraliqqa kiradi. 252 kunlik yil ham, 5 778 kunlik yil ham mumkin. Amaldagi asosiy qoidalarga ko‘ra 251 yoki 5 779 kunlik yilga yo‘l qo‘yilmaydi.</p>
+  <p>Bu chegaralar taqvimning o‘ziga xos qoidalaridir. Yil quyosh yoki qamariy yilga, faslga, o‘quv yiliga yoxud navbatdagi yangi yilni kutayotgan kishining sabriga moslashishga urinmaydi.</p>
+  <p>Har bir yil ikki xil tizim bo‘yicha bo‘linadi.</p>
+  <ul>
+    <li><strong>6–17 ta kotlet</strong>. Har bir kotlet kamida 42 kunlik uzluksiz ketma-ketlikdir.</li>
+    <li><strong>3–47 ta tarkibiy oy</strong>. Har bir oyga 4–123 kun kiradi, lekin ular ketma-ket kelishi shart emas.</li>
+  </ul>
+  <p>Taqvimning asosiy qoidalarida hafta tizimi yo‘q. Saytdagi satr va ustunlar ma’lumotni ko‘rsatishga xizmat qiladi. Ikki kunning yonma-yon turishi ularni bitta “Pastafari haftasi”ga kiritib qo‘ymaydi.</p>
+</section>
+
+<section class="about-section" id="woven-months" data-toc-section data-toc-level="2">
+  <h2>“O‘zaro chirmashgan oy” nimani anglatadi?</h2>
+  <p>Kotlet uzluksiz davom etadi. Bugun kotletning 250-kuni bo‘lib, ertaga ham shu kotlet davom etsa, ertaga uning 251-kuni bo‘ladi.</p>
+  <p>Oyda hisob boshqacha. Muayyan oyning 18-kuni degani <strong>shu oyning yil davomida 18-marta uchrashi</strong>dir. U 17-kunning ertasiga kelishi shart emas.</p>
+  <blockquote>
+    <p>A oyining 14-kuni<br> B oyining 9-kuni<br> A oyining 15-kuni</p>
+  </blockquote>
+  <p>Demak, oy yilning katta qismiga yoyilishi, bir nechta kotletdan o‘tishi va boshqa oylar bilan chirmashishi mumkin. Xuddi shunday, bitta kotletda ko‘plab oylarga tegishli kunlar bo‘lishi mumkin.</p>
+  <p>Oy uzunligini unga tegishli kunlarning jami soni belgilaydi. Birinchi va oxirgi marta uchrashi orasida qancha kun o‘tishi boshqa masala. Shu tariqa 104 kunlik oy vaqt o‘qida minglab kunga cho‘zilishi mumkin.</p>
+  <aside class="about-note">
+    <h3>Nega 14-kundan keyin 15-kun keladi?</h3>
+    <p>Chunki 14 dan keyingi butun son 15. Shu oy ikki marta uchraganida oraga boshqa oyning bir kuni kirib qolgani hisobni o‘zgartirmaydi. Birinchi oy allaqachon 14 marta uchragan, navbatdagisi 15-marta bo‘ladi, demak, kunning raqami 15.</p>
+    <p>Xuddi shunday, shu oyning 15-kunidan keyin boshqa oylarga tegishli to‘rt kun kelsa ham, dastlabki oy yana uchraganda uning 16-kuni bo‘ladi. Oradagi to‘rt kun umumiy vaqt hisobiga kiradi, ammo u oyga tegishli bo‘lmagani uchun <em>uning</em> kun sanog‘ini oshirmaydi. “Oyning keyingi kuni” bilan “ertaga” aynan shuning uchun ikki xil tushuncha.</p>
+  </aside>
+  <p>Bundan oy oxiri ham vaqt jihatidan yaqin bo‘lavermasligi kelib chiqadi. 120 kunlik oyning 119-kunida bo‘lsak ham, uning 120-kuni ancha keyin kelishi mumkin.</p>
+</section>
+
+<section class="about-section" id="canonical-names" data-toc-section data-toc-level="2">
+  <h2>Kotlet va oylarning nomlari</h2>
+  <p>Taqvimda <strong>17 ta kotlet nomi</strong> va <strong>47 ta oy nomi</strong> bor. Bir yil ichida bir toifada bitta nom ikki marta qo‘llanmaydi. Har yili barcha nomlar uchrashi shart emas. Yilda ro‘yxatning faqat bir qismi ishlatilishi mumkin.</p>
+  <p>Ro‘yxatlarda faqat nomlar ko‘rsatilgan. Nomni yoki yonidagi ochish belgisini bossangiz, aniq ma’nosi va asosiy qoidalarga oid izohlar ko‘rinadi. Nomda birlikning uzunligi kodlanmagan, u o‘sha paytda nimalar yuz berishini ham bashorat qilmaydi.</p>
+
+  <h3>17 ta kotlet</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Bronza</summary>
+        <p>Asosan mis va qalaydan iborat metall qotishmasi. Bu yerda bronza rangdan tashqari moddaning o‘zini anglatadi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tulki</summary>
+        <p>Itsimonlar oilasiga mansub sutemizuvchi hayvon. Tulkining muayyan turi nazarda tutilmagan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Buyrak</summary>
+        <p>Qonni filtrlaydigan hamda tanadagi suyuqlik va tuzlar muvozanatini boshqarishda qatnashadigan a’zo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lagash</summary>
+        <p>Mesopotamiyaning janubidagi qadimgi shumer shahar-davlati Lagash.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Fikr</summary>
+        <p>Fikrlash mazmuni yoki fikrlash jarayonining o‘zi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>To‘qqizning to‘rt qismi</summary>
+        <p>4/9 kasri, ya’ni to‘qqiz teng bo‘lakdan to‘rttasi. Butun ifoda bitta nomdir. Asosiy son qiymati aniq 4/9 ga teng. Faqat lug‘aviy talqinda <code>|x − 4/9| ≤ e/103</code> shartini qanoatlantiruvchi x soniga ham ruxsat etiladi, chegara ham kiradi. <code>e/103</code> ifodasi aynan saqlanadi va o‘nli taqribiy qiymat bilan almashtirilmaydi. Bu ruxsat sanoqlar, indekslar, birlikning aynanligi yoki taqvim hisoblariga ta’sir qilmaydi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Palgurash</summary>
+        <p>O‘ylab topilgan bo‘g‘inlar ketma-ketligi. Izoh talab qiladigan qo‘shimcha lug‘aviy ma’nosi yo‘q. Nomning o‘zi shu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Papirus qamishi</summary>
+        <p>Qadimda papirus tayyorlangan o‘simlik, papirus qamishi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>To‘da</summary>
+        <p>Bir-biriga zich joylashgan narsalar guruhi yoki bog‘lami. Ibroniy tilida bu so‘z ayniqsa uzum shingilini eslatadi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Chayon</summary>
+        <p>O‘rgimchaksimonlarga mansub, qisqichlari va dumida nishi bor bo‘g‘imoyoqli hayvon.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kul</summary>
+        <p>Yonishdan keyin qoladigan kukunsimon qoldiq.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bug‘doy</summary>
+        <p>Donidan, jumladan, un olinadigan boshoqli ekin.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Daryo</summary>
+        <p>O‘zanda oqadigan nisbatan katta tabiiy suv oqimi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kulgi</summary>
+        <p>Odatda zavq, quvonch yoki hazilga bog‘liq ovozli va jismoniy munosabat.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Akkad</summary>
+        <p>Qadimgi Mesopotamiyadagi Akkad shahri. Imperiya va mintaqa ham uning nomi bilan atalgan. Shaharning aniq o‘rni hanuz ishonchli aniqlanmagan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Shox</summary>
+        <p>Ba’zi hayvonlarning boshidan o‘sib chiqadigan qattiq bo‘rtma. Yorug‘lik nuri nazarda tutilmagan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bo‘sh ko‘za</summary>
+        <p>Ichida hech narsa yo‘q ko‘za. “Bo‘sh” so‘zi ko‘zaning ichidagini, ya’ni hech narsani ifodalaydi. Bu ko‘zaning o‘zi yo‘q degani emas. Bo‘sh ko‘zaning devori, tubi va og‘zi joyida bo‘lishi mumkin. Unga shunchaki suv, sharob, moy yoki boshqa modda solinmagan. Xuddi shunday, bu nom kotletda kun yo‘q degani ham emas. “Bo‘sh ko‘za” kotletida boshqa kotletlardagi kabi kunlar bor, bo‘sh narsa faqat nomdagi ko‘zadir.</p>
+      </details>
+    </li>
+  </ul>
+
+  <h3>47 ta oy</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Loy</summary>
+        <p>Namlanganda shakl berish osonlashadigan, quritilganda yoki pishirilganda qotadigan mayda donali tuproq moddasi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Anor</summary>
+        <p>Qattiq po‘stli, ichi ko‘plab sersuv donalar bilan to‘lgan yumaloq anor mevasi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tirsak</summary>
+        <p>Yelka bilan bilakni tutashtiradigan bo‘g‘im.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Hasad</summary>
+        <p>Birovning ustunligi, yutug‘i yoki yaxshi narsasini ko‘rib ichdan achinish yoki bezovtalik his qilish, ba’zan o‘sha narsaga o‘zi ham ega bo‘lishni istash.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Eridu</summary>
+        <p>Mesopotamiyaning janubidagi qadimgi shumer shahri Eridu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tish pastasi</summary>
+        <p>Tish yuvishda tishni tozalash uchun ishlatiladigan quyuq modda. Nom tish cho‘tkasini yoki yuvish harakatini emas, pastaning o‘zini bildiradi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Beshning uch qismi</summary>
+        <p>3/5 kasri, ya’ni besh teng bo‘lakdan uchtasi. Butun ifoda bitta nomdir. Asosiy son qiymati aniq 3/5 ga teng. Faqat lug‘aviy talqinda <code>|x − 3/5| ≤ 1/367</code> shartini qanoatlantiruvchi x soniga ham ruxsat etiladi, chegara ham kiradi. Chegara aniq qiymatdir, o‘nli yaqinlashuv emas. Bu ruxsat sanoqlar, indekslar, birlikning aynanligi yoki taqvim hisoblariga ta’sir qilmaydi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Karshumav</summary>
+        <p>O‘ylab topilgan bo‘g‘inlar ketma-ketligi. Yashirin lug‘aviy ma’nosi yo‘q. Nomning o‘zi shu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Qoplon</summary>
+        <p>Dog‘li qoplon. Yo‘lbars nazarda tutilmagan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Qalay</summary>
+        <p>Qalay kimyoviy elementi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tuman</summary>
+        <p>Yer sirtiga yaqin havoda to‘plangan juda mayda suv tomchilari. Tutun nazarda tutilmagan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ladan</summary>
+        <p>Ladan daraxtlaridan olinadigan, xushbo‘y moddalar tayyorlashda va tutatqi sifatida ishlatiladigan muattar yelim.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Urchuq</summary>
+        <p>Tolani yigirib ip qilishga mo‘ljallangan asbob.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Qovurg‘a</summary>
+        <p>Ko‘krak qafasidagi suyaklardan biri.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Karob</summary>
+        <p>Karob daraxti yoki uning mevasi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Uruk</summary>
+        <p>Qadimgi Mesopotamiyadagi shumer shahri Uruk.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Uyat</summary>
+        <p>O‘zida kamchilik, muvaffaqiyatsizlik yoki noqulay xatti-harakatni sezishdan tug‘iladigan xijolat yoki iztirob.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tuya</summary>
+        <p>Qurg‘oqchil hududlarda yashashga moslashgan sutemizuvchi hayvon.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Mis</summary>
+        <p>Mis kimyoviy elementi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Quduq</summary>
+        <p>Yerosti suviga yetib borish va undan suv olish uchun qazilgan chuqur yoki tik shaxta.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tuxum sarig‘i</summary>
+        <p>Qush tuxumining sariq qismi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Yulduz</summary>
+        <p>Quyosh kabi, ichida kechayotgan fizik jarayonlar tufayli energiya chiqaradigan osmon jismi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Asal</summary>
+        <p>Asalarilar gul shirasi yoki o‘simlik ajratmalaridan tayyorlaydigan shirin modda.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Taloq</summary>
+        <p>Immun tizimida va qonni filtrlashda ishtirok etadigan taloq a’zosi. Asosiy qoidalarda bu nomning odatdagi ma’nosi ataylab kengaytirilgan. Qo‘shimcha ma’noning taloqqa biologik, etimologik yoki madaniy aloqasi yo‘q, bunday aloqa to‘qib chiqarilmasin. Nom bir o‘rkachli urg‘ochi tuyaning tirik tug‘ilgan birinchi bo‘talog‘i bilan bog‘liq sutni ham qamrab oladi. Sut Quyoshning odatdagi ko‘rinma botishidan keyin, markazi <code>−6°</code> geometrik balandlikka yetmasidan va bo‘taloq o‘z kuchi bilan oyoqqa turmasidan oldin sog‘ilgan bo‘lishi kerak. Oldingi homiladorliklar bola tashlash yoki o‘lik tug‘ilish bilan tugagan bo‘lsa, bu shart buzilmaydi. Bo‘taloq mustaqil turishga ulgurmay nobud bo‘lsa, buning o‘zi shartning amal qilishini to‘xtatmaydi. Idish qizil sirli sopoldan bo‘lib, sig‘imi 180–220 ml bo‘lishi kerak, sig‘imning ikkala chegarasi ham kiradi. Sutni bevosita yelindan shu idishga sog‘ish shart emas. Sonli mezon idishning sig‘imiga tegishli, amalda yig‘ilgan sut miqdoriga emas. Vaqt oralig‘ining aynan boshlanish va tugash onlari unga kirish-kirmasligi asosiy qoidalarda ataylab ochiq qoldirilgan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ohaktosh</summary>
+        <p>Asosan kalsiy karbonatdan iborat cho‘kindi tog‘ jinsi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Quvonch</summary>
+        <p>Baxt, mamnunlik yoki shodlik bilan bog‘liq ijobiy his.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Anjir</summary>
+        <p>Anjir mevasi yoki daraxti.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nineviya</summary>
+        <p>Dajla bo‘yida, hozirgi Mosul ro‘parasida joylashgan qadimgi Ossuriya shahri Nineviya.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Qurbaqa</summary>
+        <p>Baqalar va qurbaqalarni o‘z ichiga olgan guruhga mansub dumsiz amfibiya.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Qatron</summary>
+        <p>Jumladan, suv o‘tkazmaydigan qoplama uchun ishlatiladigan to‘q rangli, yopishqoq modda. Bu yerda quyuq qatron nazarda tutilgan, asfaltning hamma turiga beriladigan umumiy nom emas.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Chiroq</summary>
+        <p>Yoritish vositasi. U albatta pilikli mum sham bo‘lishi shart emas.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Yopiq eshik</summary>
+        <p>Yopiq holatdagi eshik. U yopiqligicha ham eshik bo‘lib qoladi. Devorga aylanmaydi, yo‘qolib qolmaydi va qulflangan bo‘lishi shart emas. “Yopiq” degani eshik ochib berishi kerak bo‘lgan yo‘lni hozir eshikning o‘zi to‘sib turganini bildiradi. “Qulflangan” degan qo‘shimcha ma’no nomga kirmaydi. Shuning uchun kalit buramasdan yopilgan eshik ham “Yopiq eshik” nomiga bemalol mos keladi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kunjut</summary>
+        <p>Kunjut o‘simligi yoki undan, jumladan, kunjut moyi olinadigan urug‘lari.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ensa</summary>
+        <p>Bo‘yinning orqa qismi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kumush</summary>
+        <p>Kumush kimyoviy elementi. To‘lov vositasi sifatidagi pul nazarda tutilmagan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Susa</summary>
+        <p>Elam va Forsdagi qadimgi Susa shahri. Savsan guli nazarda tutilmagan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bo‘ron</summary>
+        <p>Odatda kuchli shamol, ba’zan yog‘in, chaqmoq yoki boshqa hodisalar bilan kechadigan notinch ob-havo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Eshak</summary>
+        <p>Xonakilashtirilgan sutemizuvchi hayvon, eshak.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Un</summary>
+        <p>Don yoki shunga o‘xshash o‘simlik xomashyosini maydalab olingan kukun. Odatda don uni tushuniladi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Afsus</summary>
+        <p>O‘tmishdagi ish, tanlov yoki natijadan pushaymon bo‘lish.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bobil</summary>
+        <p>Furot bo‘yidagi qadimgi Mesopotamiya shahri Bobil. Bu yerda joy nomi sifatida olingan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Til</summary>
+        <p>Og‘izdagi mushakli a’zo. Muloqot vositasi bo‘lgan til nazarda tutilmagan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Zig‘ir</summary>
+        <p>Zig‘ir o‘simligi va uning, jumladan, mato to‘qishda ishlatiladigan tolalari.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tuz</summary>
+        <p>Jumladan, ovqatga qo‘shiladigan sho‘r modda. Kundalik tilda asosan natriy xlorid tushuniladi. Kema ekipaji a’zosi bo‘lgan dengizchi nazarda tutilmagan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nok</summary>
+        <p>Nok mevasi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Yoy</summary>
+        <p>O‘q otish uchun mo‘ljallangan kamon. Osmondagi kamalak nazarda tutilmagan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Qum</summary>
+        <p>Tog‘ jinslari va minerallarning mayda zarralaridan tashkil topgan donador modda. Ibroniy tilidagi “muqaddas” so‘zining ziddi ham, oddiy ish kuni ham nazarda tutilmagan.</p>
+      </details>
+    </li>
+  </ul>
+
+  <p>Boshqa tillarga tarjima qilganda ayni nomning o‘sha tildagi me’yoriy shaklidan foydalanish mumkin. Tarjima yoki boshqa yozuvga ko‘chirish yangi kotlet yoki oy yaratmaydi, u bir xil til birligini boshqacha ifodalaydi. Me’yoriy shakllar asosiy qoidalar va ularda qabul qilingan til me’yorlari bilan belgilanadi.</p>
+</section>
+
+<section class="about-section" id="day-boundary" data-toc-section data-toc-level="2">
+  <h2>Kun qachon almashadi?</h2>
+  <p>Mahalliy Pastafari kuni yarim tunda almashmaydi. Chegarani <strong>Zuhra markazining mahalliy meridiandan quyi kulminatsiyada o‘tishi</strong> belgilaydi. Bu Zuhra markazi kuzatuvchi turgan joy meridianining ufq ostidagi qismidan o‘tgan ondir.</p>
+  <p>Shuning uchun kuzatuvchining joylashuvi muhim. Turli joydagi ikki kishi ayni bir onda ikki xil mahalliy Pastafari kunida bo‘lishi mumkin. Boshqa shaharga o‘tganda avvalgi shahar kun chegarasidan foydalanilmaydi.</p>
+  <p>Chegara Zuhraning harakat yo‘lini hisoblashga bog‘liq. Kuzatuvchi sayyorani amalda ko‘ra olishi shart emas. Bulutlar, devorlar yoki Zuhraning ufq ostida ekanligi uning harakatini to‘xtatmaydi.</p>
+  <p>Taqvimning diskret algoritmi aniq belgilangan. Bir xil kirish ma’lumotlari bir xil qoidalardan o‘tkazilsa, natija ham bir xil chiqadi. Fizik onni Pastafari kuniga aylantirish uchun hozir dasturdagi astronomik model ishlatiladi. Astronomik hisobning sonli parametrlari asosiy qoidalarda hali uzil-kesil belgilanmagan.</p>
+</section>
+
+<section class="about-section" id="advantages" data-toc-section data-toc-level="2">
+  <h2>Taqvimning ko‘zga tashlanadigan afzalliklari</h2>
+  <ul>
+    <li><strong>Qayta-qayta hisoblanadigan sana.</strong> O‘tmishdagi bir kun ertaga boshqa Pastafari sanasini olishi mumkin, chunki amal kuni ham oldinga surildi. Uzoq vaqt asqatadigan eski sana bilan kifoyalanish shart emas.</li>
+    <li><strong>Keng-mo‘l yillar.</strong> Yil 5 778 kungacha cho‘zilishi mumkin. Navbatdagi yilni kutayotgan odamga odatdagidan ancha uzoqroq kutish nasib etishi mumkin.</li>
+    <li><strong>Diqqat talab qiladigan oylar.</strong> Bugun oyning 119-kuni ekanidan uning 120-kuni ertaga, keyingi haftada yoki hatto yaqin orada kelishi kelib chiqmaydi. Navbatdagi kunni hisoblash kerak.</li>
+    <li><strong>Geografik sezgirlik.</strong> Bitta on turli joylarda turli mahalliy Pastafari kunlariga kirishi mumkin. Boshqa shaharga borish uchrashuvni kelishayotganda yodda tutish kerak bo‘lgan yana bir tafsilotni qo‘shadi.</li>
+    <li><strong>Bosma taqvimlar xotirjam bo‘lib ketmaydi.</strong> Amal kuni o‘zgarsa, oldindan tayyorlangan taqvim to‘g‘ri hisobni ko‘rsatmay qolishi mumkin. Demak, kimdir bitta qog‘oz bilan yillar davomida kifoyalanish xavfi yo‘q.</li>
+    <li><strong>Hisoblash quvvatidan unumli foydalanish.</strong> Bir qarashda tushunarli oddiy jadvalga qanoat qilmay, taqvim har bir javob kerak bo‘lganda kompyuterga chinakam hisob-kitob qilish imkonini beradi.</li>
+    <li><strong>Unda kunlar bor.</strong> Taqvim kunlar bilan shug‘ullanadi. Bu jihat hamma taqvimlarga xos bo‘lib, foydalanuvchining kunlari yo‘q taqvim yuritishga majbur bo‘lmasligini kafolatlaydi.</li>
+    <li><strong>Kunlar tartib bilan keladi.</strong> Erta keladigan kun kech keladigan kundan oldin turadi. Bu taqvimlarning asosiy yutuqlaridan biri bo‘lib, bu yerda qo‘shimcha haqsiz taqdim etiladi.</li>
+    <li><strong>U bilan sana ko‘rsatish mumkin.</strong> Taqvim biror kunga taqvimiy tavsif berish imkonini beradi. Darhaqiqat, taqvimlarning vazifasi aynan shu. Lekin foydali xususiyat bor ekan, nega uni aytib o‘tmaslik kerak?</li>
+  </ul>
+  <p>Bularning hammasi bir taqvimda jamlangan. Bir nechta xususiyat bitta taqvimga tegishli bo‘lganda shunday bo‘ladi.</p>
+</section>
+
+<section class="about-section" id="practical-consequences" data-toc-section data-toc-level="2">
+  <h2>Bu amalda nimani anglatadi?</h2>
+  <p><strong>Bosma taqvim tez eskiradi.</strong> Amal kuni o‘zgarishi yillar, kotletlar va oylar chegaralarini o‘zgartirishi mumkin. Bugun hisoblangan yilnoma ertaga ham to‘g‘ri bo‘lavermaydi.</p>
+  <p><strong>Voqea o‘sha voqealigicha qoladi.</strong> Uchrashuv, tug‘ilish yoki tarixiy voqeani vaqt o‘qidagi barqaror kun yoki onga bog‘lash kerak. Keyin unga amal kuni va kuzatuvchi joyiga qarab Pastafari sanasini berish mumkin. Yozuv o‘zgarsa ham, voqea vaqt bo‘ylab siljimaydi.</p>
+  <p><strong>Pastafari tug‘ilgan kuni “yiliga bir marta” qoidasiga bo‘ysunmaydi.</strong> Tekshirilayotgan har bir kun uchun o‘sha kunning ham, dastlabki tug‘ilgan kunning ham sanasi bitta amal kuni asosida qayta hisoblanadi. Kotlet nomi va undagi kun raqami yoki oy nomi va undagi kun raqami mos tushsa, tug‘ilgan kun bo‘ladi. Yil raqami tekshirilmaydi. <a href="./birthdays/">Pastafari tug‘ilgan kunlari haqida tushuntirish va tadqiqot natijalari (ibroniy tilida)</a>.</p>
+  <p><strong>Kun bo‘yi davom etadigan voqea har doim ham yarim tundan yarim tungacha davom etmaydi.</strong> Voqea mahalliy Pastafari kuni bilan belgilansa, uning chegarasini ham Zuhraning mahalliy o‘tishi belgilaydi. Uni oddiy taqvimga o‘ylamasdan yarim tundan yarim tungacha davom etadigan voqea qilib ko‘chirish ma’nosini o‘zgartirishi mumkin.</p>
+</section>
+
+<section class="about-section" id="foundation-and-tablets" data-toc-section data-toc-level="2">
+  <h2>Asos solingan kun va Lavhalar kuni</h2>
+  <p>Taqvimda ikkita muhim, o‘zgarmas tayanch kun bor.</p>
+  <dl>
+    <dt><strong>Asos solingan kun</strong></dt>
+    <dd>O‘tmishga tatbiq etilgan Grigoriy taqvimida miloddan avvalgi 41 222-yil 22-dekabr.</dd>
+    <dt><strong>Lavhalar kuni</strong></dt>
+    <dd>O‘tmishga tatbiq etilgan Yulian taqvimida miloddan avvalgi 763-yil 15-iyun, ya’ni o‘tmishga tatbiq etilgan Grigoriy taqvimida miloddan avvalgi 763-yil 7-iyun.</dd>
+  </dl>
+  <p>Ularning orasida 14 777 149 kun bor. Asos solingan kun hisob uchun tayanchdir. U “vaqtning birinchi kuni” emas, taqvim undan avval ham davom etadi.</p>
+  <p>Rivoyatda Lavhalar kuni lavhalarning topshirilishi bilan bog‘lanadi. Tarixiy hisobda u Bur-Sagale davridagi quyosh tutilgan kunga to‘g‘ri keladi. Amal kuni o‘zgarsa ham, ikkala tayanch kun o‘zgarmaydi.</p>
+</section>
+
+<section class="about-section" id="calendar-math" data-toc-section data-toc-level="2">
+  <h2>Bir nechta oddiy matematik fakt</h2>
+  <p>47 ta oy nomi bor va har bir oy ko‘pi bilan 123-kunga yetishi mumkin. Demak, “oy nomi + oydagi kun” shaklidagi <strong>5 781</strong> ta juftlik bo‘lishi mumkin.</p>
+  <p>Bir yilda ko‘pi bilan 5 778 kun bo‘ladi. Har bir kun ana shunday juftliklardan bittasini yuzaga chiqaradi. Demak, <strong>har yili mumkin bo‘lgan juftliklardan kamida uchtasi uchramaydi</strong>. Hatto eng uzun yilda ham ularning hammasi uchun kun yetmaydi.</p>
+  <p>Amal kuni va yil ma’lum bo‘lganda “kotlet nomi + kotletdagi kun” yoki “oy nomi + oydagi kun” juftligi to‘liq berilsa, u shu yilda ko‘pi bilan bitta kunni ko‘rsatadi. Shuning uchun to‘liq Pastafari sanasi va amal kuni birgalikda so‘ralgan kunni aniq belgilaydi.</p>
+  <p>Amal kunini bilmasak, to‘liq Pastafari sanasining o‘zigina vaqt o‘qida yagona masofani belgilay olmay qolishi mumkin. Bir xil beshlik turli hisob sharoitlarida uchrashi mumkin.</p>
+</section>
+
+<section class="about-section" id="research" data-toc-section data-toc-level="2">
+  <h2>Taqvim bo‘yicha hisoblash tadqiqotlari nimani ko‘rsatdi?</h2>
+  <p>Qoidalarning o‘zini tekshirishdan tashqari, taqvim bo‘yicha keng miqyosli hisoblash tadqiqotlari ham o‘tkazilgan. Quyidagi ma’lumotlar <strong>tanlanmada kuzatilgan empirik natijalardir</strong>. Ular taqvimning asosiy qonunlari hisoblanmaydi.</p>
+  <p>Tug‘ilgan kunlar bo‘yicha H1000 tadqiqotida oldindan rejalashtirilgan tanlanmadagi 365 243 000 ta tug‘ilish va kun juftligi tekshirildi. <a href="./birthdays/">Ommabop izohda</a> natijalar keltirilgan, <a href="./birthdays/technical.html">matematik ilovada</a> esa ta’riflar, usul, ma’lumotlar va tekshiruv chegaralari batafsil yoritilgan. Ikkala matn ham ibroniy tilida.</p>
+  <p>4 096 ta amal kunidan tuzilgan va 86 016 ta yil tuzilishi tekshirilgan atlasda quyidagilar kuzatildi.</p>
+  <ul>
+    <li>Tanlanmada yilning o‘rtacha uzunligi taxminan 4 275 kun, medianasi 4 343 kun bo‘ldi.</li>
+    <li>Bir yildagi kotletlar soni o‘rtacha taxminan 7,27 tani tashkil etdi.</li>
+    <li>Tarkibiy oylar soni o‘rtacha taxminan 41,1 ta bo‘ldi.</li>
+    <li>Oyga o‘rtacha taxminan 104 kun tegishli bo‘lsa-da, u odatda deyarli butun yilga yoyildi.</li>
+    <li>Bitta oyga tegishli uzluksiz bo‘laklarning 97,482 foizi bor-yo‘g‘i bir kun davom etdi.</li>
+    <li>Vaqt bo‘yicha yonma-yon kelgan ikki kunning bir oyga tegishli bo‘lish ehtimoli o‘lchovda atigi 2,998 foiz atrofida chiqdi.</li>
+  </ul>
+  <p>“Yillik sana” takrorlanishini alohida o‘rganish uchun kun o‘ziga amal kuni bo‘lgan 4 096 ta sana har ikki yo‘nalishda tekshirildi.</p>
+  <ul>
+    <li><strong>Oy nomi + oydagi kun</strong> yana mos tushguncha o‘tgan vaqt medianasi bor-yo‘g‘i bir Pastafari yili bo‘ldi. Mosliklarning 77,56 foizi qo‘shni yilda uchradi.</li>
+    <li><strong>Kotlet nomi + kotletdagi kun</strong> qachon yana mos kelishini aytish ancha qiyin edi. Mediana uch Pastafari yilini tashkil etdi, lekin taqsimotning juda uzun dumi o‘rtacha qiymatga ta’sir qildi.</li>
+    <li>Tanlanmadagi favqulodda bir holatda “Akkad 3063” kelajakda ilk bor 51 954 Pastafari yilidan keyin takrorlandi.</li>
+  </ul>
+  <p>Bu topilmalar taqvimda nimalar ko‘proq uchrashini tushunishga yordam beradi. O‘rtacha ko‘rsatkich qonunga aylanib qolmaydi. Tanlanmada yilning o‘rtacha uzunligi ma’lum qiymatga tengligi alohida yil ham unga yaqin bo‘lishini talab qilmaydi. Natija 4 096 holatning barchasida kuzatilgani ham o‘z-o‘zidan barcha mumkin bo‘lgan kirish ma’lumotlari uchun matematik isbot bo‘la olmaydi.</p>
+</section>
+
+<section class="about-section" id="calculation" data-toc-section data-toc-level="2">
+  <h2>Taqvim qanday hisoblanadi?</h2>
+  <p>Sana ortida aniq belgilangan diskret algoritm turadi. U amal kuni va so‘ralgan kundan bir qator sanoqlarni hosil qiladi, ularni <strong>Qayla</strong> deb ataluvchi aralashtirish mexanizmidan o‘tkazadi, darvozalar yaratadi, yil va kotletlar chegaralarini tanlaydi, nomlarni belgilaydi, oylarni shakllantiradi va nihoyat oylarning kunlarini yil bo‘ylab chirmashtiradi.</p>
+  <p>Tafsilotlarda katta sonlar, tomchilar, kosalar, aralashtirishlar, muhrlar va kombinatorik tanlash mexanizmlari bor. Bular dasturni yaratish va formal tekshirish uchun muhim. Sananing ma’nosini tushunish uchun zarur bo‘lmagani sababli bu yerda batafsil berilmagan.</p>
+  <p>Algoritm bilan birga <strong>Pastafarian Calendar Seer</strong> nomli tezkor hisoblash mexanizmi ham bor. Seer tez hisoblash uchun yaratilgan. U qoidalarni belgilaydigan manba emas va algoritmning barcha bosqichlarini me’yor bo‘yicha bajarmaydi. Uning natijasi asosiy qoidalar talab qilgan natijaga zid chiqsa, xato Seer tomonida.</p>
+</section>
+
+<section class="about-section" id="about-the-monster" data-toc-section data-toc-level="2">
+  <h2>Mahluq haqida</h2>
+  <p><strong>Uchar Spagetti Mahluqi</strong> dunyoni va undagi narsalarning aksariyatini yaratgan mavjudotdir. Tanasi ugra va go‘shtli koptokchalardan iborat. U ucha oladi, oddiy moddadan o‘ta oladi va o‘ziga qulay paytda ko‘rinmay yuradi.</p>
+  <p>Mahluq modda, jonli mavjudotlar, osmon jismlari va nihoyatda murakkab mexanizmlarni yarata oladi. Bu qobiliyat uni ish boshlashdan oldin tartibli reja tuzishga majbur qilmaydi. Ko‘pincha bir narsani boshlab, boshqasiga o‘tadi, oldingi ishini tuzatish kerakligini payqaydi va tuzatish-tuzatmaslikka qaror qiladi. Ba’zan chindan ham tuzatadi.</p>
+  <p>Qatlam ustiga qatlam qo‘shilib, tuzatishlar, istisnolar va o‘z joyida qolgan qoidalar bilan qurilgan olam obrazi taqvimning adabiy asosini ham tashkil etadi. Hikoyadan farqli o‘laroq, hisobning o‘zi oldindan aniq belgilangan. Kirish ma’lumotlari berilgach, algoritm bitta tayin javob qaytaradi.</p>
+  <p>Pastafari hikoyasi taqvimdan ancha keng. Unda qaroqchilar, uglevodlar, ibodat, “Qilmasang, juda yaxshi bo‘lardi” va boshqa an’analar ham bor.</p>
+  <p class="about-actions"><a class="guide-link" href="./monster/uz.html?v=20261214-reader" hreflang="uz">Mahluq haqida batafsil</a></p>
+</section>
+
+<section class="about-section" id="authority" data-toc-section data-toc-level="2">
+  <h2>Nimalar asosiy qoida, nimalar shunchaki izoh?</h2>
+  <p>Bu <strong>tushuntirish sahifasi</strong>. Biror jumla shu yerda yozilgani uchungina yangi qoida paydo bo‘lmaydi.</p>
+  <p>Me’yoriy mazmunni asosiy matnlar majmuasi va unda qabul qilingan qoidalar belgilaydi. O‘rama bitikning me’yoriy nashrlaridan birortasi o‘z-o‘zidan boshqasidan ustun turmaydi. Dastur tez yoki keng tarqalgan bo‘lgani uchungina qoidalarni belgilovchi manbaga aylanmaydi.</p>
+  <p>Me’yorga mos dastur asosiy algoritmning barcha bosqichlarini bajaradi. Hisoblash tadqiqoti hodisani tasvirlashi, qonuniyatni topishi yoki algoritm haqidagi teoremani isbotlashi mumkin. Gap isbotlangan qoida haqida emas, tanlanma haqida ketganda bu ochiq aytiladi.</p>
+</section>
+
+<section class="about-section" id="summary" data-toc-section data-toc-level="2">
+  <h2>Qisqacha</h2>
+  <p>Pastafari taqvimi bir qarashda tushunish qiyin bo‘lgan taqvimdir. Sana ham qaysi kun haqida so‘ralganiga, ham qaysi kundan turib so‘ralganiga bog‘liq.</p>
+  <p>5000-yil amal kuni atrofida tuziladi. Kotletlar uzluksiz bo‘laklardir. Oylar bir-biri bilan chirmashishi mumkin bo‘lgan kunlar guruhlaridir. Asosiy qoidalarda haftalar yo‘q. Mahalliy kun yarim tunda emas, Zuhraga qarab almashadi.</p>
+  <p>G‘ayrioddiy tuzilish ortida aniq algoritm bor. Uning atrofida esa spagetti mahluqi, qatlam-qatlam yaratilgan olam va aql bovar qilmas miqdordagi uglevodlar haqida Pastafari hikoyasi bor.</p>
+  <p>Amal kuni, so‘ralgan kun va joy haqidagi ma’lumot berilsa, javob bitta bo‘ladi.</p>
+</section>

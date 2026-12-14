@@ -1,0 +1,569 @@
+<div class="about-section about-lead" id="about-calendar">
+  <p><strong>Kalendari pastafarian</strong> është një kalendar që bie ndesh me intuitën. Struktura e tij është bërë enkas e pazakontë. Data e një dite varet si nga dita që duam të përshkruajmë, ashtu edhe nga dita prej së cilës bëjmë llogaritjen.</p>
+  <p>Ai ka vite, kotleta dhe muaj, por vitet nuk kanë gjatësi fikse, kotletat dhe muajt janë dy ndarje të ndryshme, muajt mund të zhduken e të rishfaqen gjatë vitit dhe javë kanonike nuk ka.</p>
+  <p>Kjo faqe shpjegon ç’është ky kalendar, si lexohet një datë dhe ç’kuptim ka në praktikë struktura e tij. Hollësitë matematikore dhe kriptografike të zbatimit gjenden në dokumentacionin teknik, por kalendari mund të kuptohet edhe pa to.</p>
+</div>
+
+<section class="about-section" id="date-parts" data-toc-section data-toc-level="2">
+  <h2>Si duket një datë pastafariane?</h2>
+  <p>Një datë pastafariane përbëhet nga saktësisht pesë pjesë.</p>
+  <ol>
+    <li><strong>Viti nga Krijimi i Botës</strong></li>
+    <li><strong>Emri i kotletës</strong></li>
+    <li><strong>Dita në kotletë</strong></li>
+    <li><strong>Emri i muajit</strong></li>
+    <li><strong>Dita në muaj</strong></li>
+  </ol>
+  <p>Pra, një datë e plotë tregon se në cilin vit bie dita, në cilën kotletë dhe në ç’vend brenda saj, si edhe cilit muaj i përket dhe e sata herë është që shfaqet ai muaj.</p>
+  <p>Dita e llogaritjes, vendndodhja e vëzhguesit dhe hollësi të tjera teknike mund të jenë të domosdoshme për të <em>llogaritur</em> datën, por nuk përbëjnë një pjesë të gjashtë, të shtatë apo të tetë të vetë datës.</p>
+  <p>As mënyra e paraqitjes nuk e ndryshon numrin e pjesëve. Nëse faqja i shfaq pesë të dhënat në tre rreshta, ato mbeten pesë. Kalimi në rresht të ri është veprim tipografik. Nuk lind prej tij një fushë e re kalendarike.</p>
+</section>
+
+<section class="about-section" id="working-day" data-toc-section data-toc-level="2">
+  <h2>Pse e njëjta ditë mund të marrë një datë tjetër?</h2>
+  <p>Në çdo llogaritje hyjnë dy ditë.</p>
+  <ul>
+    <li><strong>Dita e llogaritjes</strong> – dita prej së cilës bëjmë llogaritjen.</li>
+    <li><strong>Dita e pyetur</strong> – dita, datën e së cilës duam të dimë.</li>
+  </ul>
+  <p>Nëse ditën e llogaritjes e shënojmë me <code>c</code> dhe ditën e pyetur me <code>t</code>, data është <code>F(c,t)</code> dhe jo <code>F(t)</code>.</p>
+  <p>Prandaj e njëjta ditë kronologjike mund të marrë një paraqitje tjetër pastafariane kur ndryshon dita e llogaritjes. Vetë dita nuk lëviz. Ndryshon vetëm përshkrimi i saj pastafarian.</p>
+  <p>Kur <code>c=t</code>, dita bie gjithmonë në vitin <strong>5000</strong>. Viti 5000 nuk është një periudhë historike fikse. Ai ndërtohet nga e para në raport me ditën e llogaritjes, prandaj mund të përfshijë edhe ditë të tjera përreth saj.</p>
+  <p>Për shembull, nëse një ditë është dita e llogaritjes për vetveten, ajo bie në vitin 5000. Nëse të nesërmen e bëjmë sërish llogaritjen duke marrë atë ditë si ditën e re të llogaritjes, edhe e nesërmja bie në vitin 5000. Këtu s’kemi dy pohime kundërthënëse për të njëjtin “vit historik”. Për çdo llogaritje zgjidhet një vit i ri bazë.</p>
+  <p>Vitet me numër më të madh se 5000 shtrihen drejt së ardhmes në raport me ditën e llogaritjes, kurse vitet me numër më të vogël se 5000 shtrihen drejt së shkuarës. Ka edhe një vit 0 e më tej vite me numër negativ.</p>
+</section>
+
+<section class="about-section" id="year-structure" data-toc-section data-toc-level="2">
+  <h2>Si ndërtohet një vit?</h2>
+  <p>Një vit pastafarian mund të ketë nga <strong>252</strong> deri në <strong>5 778</strong> ditë. Të dy kufijtë përfshihen. Vlen si një vit me 252 ditë, ashtu edhe një vit me 5 778 ditë. Një vit me 251 ose 5 779 ditë nuk lejohet sipas rregullave kanonike në fuqi.</p>
+  <p>Këta kufij janë pjesë e kalendarit. Viti nuk përpiqet të përkojë me një vit diellor, me një vit hënor, me një stinë, me vitin shkollor apo me durimin e atij që pret Vitin e Ri të ardhshëm.</p>
+  <p>Çdo vit ndahet sipas dy sistemeve të ndryshme.</p>
+  <ul>
+    <li><strong>6–17 kotleta</strong>. Çdo kotletë është një varg i pandërprerë ditësh dhe zgjat të paktën 42 ditë.</li>
+    <li><strong>3–47 muaj strukturorë</strong>. Secilit muaj i përkasin 4–123 ditë, por këto ditë nuk është e thënë të jenë të njëpasnjëshme.</li>
+  </ul>
+  <p>Kalendari nuk ka një sistem kanonik javësh. Rreshtat dhe kolonat në faqe janë thjesht një mënyrë paraqitjeje. Fakti që dy ditë shfaqen pranë njëra-tjetrës nuk i bën pjesë të së njëjtës “javë pastafariane”.</p>
+</section>
+
+<section class="about-section" id="woven-months" data-toc-section data-toc-level="2">
+  <h2>Ç’do të thotë “muaj i ndërthurur”?</h2>
+  <p>Kotleta është një varg i pandërprerë. Nëse sot është dita e 250-të e kotletës dhe nesër jemi ende në po atë kotletë, nesër është dita e 251-të.</p>
+  <p>Muaji funksionon ndryshe. Dita 18 e një muaji është <strong>hera e 18-të që ai muaj shfaqet gjatë vitit</strong>. Ajo nuk bie medoemos një ditë pas ditës 17.</p>
+  <blockquote>
+    <p>Muaji A – dita 14<br> Muaji B – dita 9<br> Muaji A – dita 15</p>
+  </blockquote>
+  <p>Një muaj, pra, mund të shtrihet në një pjesë të madhe të vitit, të kalojë nëpër disa kotleta dhe të ndërthuret me muaj të tjerë. Po kështu, një kotletë e vetme mund të përmbajë ditë që u përkasin shumë muajve.</p>
+  <p>Gjatësia e një muaji është numri i përgjithshëm i ditëve që i përkasin atij, pavarësisht se sa ditë kalojnë nga shfaqja e parë deri tek e fundit. Një muaj me 104 ditë, pra, mund të shtrihet kronologjikisht në mijëra ditë.</p>
+  <aside class="about-note">
+    <h3>Pse dita 15 vjen pas ditës 14?</h3>
+    <p>Sepse 15 është numri i plotë që vjen menjëherë pas 14. Fakti që mes dy shfaqjeve të muajit ka hyrë një ditë e një muaji tjetër nuk e ndryshon llogarinë. Muaji i parë është shfaqur tashmë 14 herë. Hera e radhës është e 15-ta, prandaj merr numrin 15.</p>
+    <p>Po kështu, nëse pas ditës 15 të atij muaji shfaqen katër ditë të muajve të tjerë, shfaqja e radhës e muajit fillestar do të jetë gjithsesi dita 16 e tij. Katër ditët në mes numërohen sipas rendit kronologjik në kalendar, por nuk i përkasin atij muaji, prandaj nuk e shtojnë numrin e ditëve <em>të tij</em>. Pikërisht për këtë “dita tjetër e muajit” dhe “nesër” janë dy koncepte të ndryshme.</p>
+  </aside>
+  <p>Prej këtej del se as fundi i muajit nuk është medoemos afër në kohë. Një muaj mund të ketë arritur në ditën 119 nga 120 e megjithatë dita e tij e 120-të mund të shfaqet shumë më vonë.</p>
+</section>
+
+<section class="about-section" id="canonical-names" data-toc-section data-toc-level="2">
+  <h2>Emrat e kotletave dhe të muajve</h2>
+  <p>Kalendari ka <strong>17 emra kotletash</strong> dhe <strong>47 emra muajsh</strong>. Brenda një viti asnjë emër nuk përsëritet në të njëjtën kategori. Nuk është e thënë që çdo vit të shfaqen të gjithë emrat. Një vit mund të përdorë vetëm një pjesë të katalogut.</p>
+  <p>Listat tregojnë vetëm emrat. Kur klikoni mbi një emër ose mbi shenjën e hapjes përbri tij, shfaqen kuptimi i saktë dhe shënimet përkatëse të kanonit. Emri nuk kodon gjatësinë e njësisë dhe as parashikon ç’do të ndodhë gjatë saj.</p>
+
+  <h3>17 kotletat</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Bronz</summary>
+        <p>Aliazhi metalik i quajtur bronz, i përbërë kryesisht nga bakri dhe kallaji. Këtu emërton vetë lëndën, jo thjesht një ngjyrë.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Dhelpër</summary>
+        <p>Dhelpra, gjitar i familjes së qenit. Emri nuk përcakton një lloj të veçantë dhelpre.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Veshkë</summary>
+        <p>Veshka, organi që filtron gjakun dhe merr pjesë në rregullimin e ekuilibrit të lëngjeve dhe të kripërave në trup.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lagash</summary>
+        <p>Lagash, qytet-shtet i lashtë sumer në jug të Mesopotamisë.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Mendim</summary>
+        <p>Mendimi si përmbajtje e të menduarit ose si vetë veprimi i të menduarit.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Katër Pjesë nga Nëntë</summary>
+        <p>Thyesa 4/9 – katër pjesë të barabarta nga nëntë. E gjithë shprehja përbën një emër të vetëm. Kuptimi numerik themelor është pikërisht 4/9. Vetëm në rrafshin leksikor lejohet edhe një vlerë numerike x që plotëson kushtin <code>|x − 4/9| ≤ e/103</code>, përfshirë kufirin. Shprehja <code>e/103</code> ruhet e saktë dhe nuk zëvendësohet me një përafrim dhjetor. Kjo leje nuk ndryshon numëruesit, indekset, identitetin apo ndonjë llogaritje të kalendarit.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Palgurash</summary>
+        <p>Një varg rrokjesh të sajuara. Nuk ka ndonjë kuptim tjetër leksikor për t’u interpretuar. Ky është vetë emri.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Shavari i Papirusit</summary>
+        <p>Shavari i papirusit, bima prej së cilës prodhohej papirusi në lashtësi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tufë</summary>
+        <p>Një grup i dendur ose një tufë sendesh. Në hebraisht fjala lidhet sidomos me një vile rrushi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Akrep</summary>
+        <p>Akrepi, një këmbënyjëtuar i klasës së merimangorëve, me darë dhe me thumb në bisht.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Hi</summary>
+        <p>Mbetja në formë pluhuri që lë djegia.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Grurë</summary>
+        <p>Gruri, bimë drithërore nga kokrrat e së cilës prodhohet ndër të tjera mielli.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lumë</summary>
+        <p>Një rrjedhë natyrore uji, relativisht e madhe, që ndjek një shtrat.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>E qeshur</summary>
+        <p>Një reagim me zë e me lëvizje të trupit, që zakonisht lidhet me zbavitjen, gëzimin ose humorin.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Akkad</summary>
+        <p>Akkad, qyteti i lashtë mesopotamian nga i cili morën emrin edhe Perandoria Akadiane dhe rajoni. Vendndodhja e saktë e qytetit ende nuk është përcaktuar me siguri.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bri</summary>
+        <p>Bri në kuptimin e zgjatimit të fortë që del nga koka e disa kafshëve. Në hebraisht e njëjta fjalë do të thotë edhe “rreze drite”, kuptim që nuk vlen këtu.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Shtamba e Zbrazët</summary>
+        <p>Shtambë pa asgjë brenda. “E zbrazët” përshkruan ç’ka brenda shtambës, pra asgjë, dhe nuk e mohon ekzistencën e shtambës. Edhe një shtambë e zbrazët mund të jetë krejt e paprekur, me faqe anësore, fund dhe grykë. Thjesht nuk është e mbushur me ujë, verë, vaj a lëndë tjetër. Po kështu, emri nuk thotë se kotleta është e zbrazët nga ditët. Kotleta me emrin “Shtamba e Zbrazët” ka ditë si çdo kotletë tjetër. Vetëm shtamba që përmendet në emër është e zbrazët.</p>
+      </details>
+    </li>
+  </ul>
+
+  <h3>47 muajt</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Argjilë</summary>
+        <p>Lëndë dheu me kokrriza të imëta, që bëhet e punueshme kur laget dhe ngurtësohet kur thahet ose piqet.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Shegë</summary>
+        <p>Fruti i shegës, i rrumbullakët, me lëvore të fortë dhe me shumë kokrra plot lëng.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bërryl</summary>
+        <p>Nyja që lidh krahun me parakrahun.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Zili</summary>
+        <p>Hidhërim ose pakënaqësi për një epërsi, arritje a të mirë që ka dikush tjetër, shoqëruar nganjëherë me dëshirën për ta pasur edhe vetë.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Eridu</summary>
+        <p>Eridu, qytet i lashtë sumer në jug të Mesopotamisë.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pastë dhëmbësh</summary>
+        <p>Lëndë në formë paste që përdoret për pastrimin e dhëmbëve gjatë larjes me furçë. Emri i referohet vetë pastës, jo furçës së dhëmbëve apo veprimit të larjes.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tre Pjesë nga Pesë</summary>
+        <p>Thyesa 3/5 – tri pjesë të barabarta nga pesë. E gjithë shprehja përbën një emër të vetëm. Kuptimi numerik themelor është pikërisht 3/5. Vetëm në rrafshin leksikor lejohet edhe një vlerë numerike x që plotëson kushtin <code>|x − 3/5| ≤ 1/367</code>, përfshirë kufirin. Kufiri është një vlerë e saktë dhe jo një përafrim dhjetor. Kjo leje nuk ndryshon numëruesit, indekset, identitetin apo ndonjë llogaritje të kalendarit.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Karshumav</summary>
+        <p>Një varg rrokjesh të sajuara. Nuk ka ndonjë kuptim të fshehtë leksikor. Ky është vetë emri.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Leopard</summary>
+        <p>Leopardi me njolla. Nuk bëhet fjalë për tigrin.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kallaj</summary>
+        <p>Elementi kimik kallaj.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Mjegull</summary>
+        <p>Grumbullim pikëzash uji në ajër pranë sipërfaqes së tokës. Nuk bëhet fjalë për tym.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Temjan</summary>
+        <p>Rrëshirë aromatike që nxirret nga drurë të familjes së pemës së temjanit dhe përdoret për të dhënë aromë dhe për t’u djegur si temjan.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bosht</summary>
+        <p>Mjet që shërben për të tjerrë fibra e për t’i kthyer në fill.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Brinjë</summary>
+        <p>Një nga eshtrat e kafazit të kraharorit.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Karob</summary>
+        <p>Pema e karobit ose fruti i saj.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Uruk</summary>
+        <p>Uruk, qytet i lashtë sumer në Mesopotami.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Turp</summary>
+        <p>Ndjesi sikleti ose dhimbjeje që lind kur dikush sheh te vetja një të metë, një dështim ose një sjellje të sikletshme.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Deve</summary>
+        <p>Deveja, gjitar i përshtatur për jetën në zona të thata.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bakër</summary>
+        <p>Elementi kimik bakër.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pus</summary>
+        <p>Gropë ose pus vertikal që gërmohet deri te një burim uji nëntokësor për të nxjerrë ujë prej tij.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>E verdhë veze</summary>
+        <p>Pjesa e verdhë e vezës së një shpendi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Yll</summary>
+        <p>Trup qiellor si Dielli, që lëshon energji të prodhuar nga procese fizike që zhvillohen brenda tij.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Mjaltë</summary>
+        <p>Lënda e ëmbël që prodhojnë bletët nga nektari ose nga sekrecionet bimore.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Shpretkë</summary>
+        <p>Shpretka, organ që lidhet ndër të tjera me sistemin imunitar dhe me filtrimin e gjakut. Përveç kuptimit të zakonshëm, kanoni ia zgjeron qëllimisht kuptimin emrit. Ky zgjerim nuk ka asnjë lidhje biologjike, etimologjike apo kulturore me shpretkën dhe një lidhje e tillë nuk duhet sajuar. Emri përfshin edhe qumështin e një deveje femër me një gungë, që lidhet me të voglin e saj të parë të lindur gjallë. Qumështi duhet të jetë mjelë pas perëndimit të zakonshëm të dukshëm të Diellit dhe para se qendra e Diellit të arrijë lartësinë gjeometrike <code>−6°</code>, si edhe para se i vogli të ketë qëndruar në këmbë me forcat e veta. Shtatzënitë e mëparshme të përfunduara me abort ose me lindjen e një të vogli të vdekur nuk e cenojnë kushtin. Nëse i vogli ngordh para se të qëndrojë vetë në këmbë, kjo nuk i jep fund vlefshmërisë së kushtit. Ena duhet të jetë prej qeramike, me glazurë të kuqe dhe me kapacitet 180–220 ml, duke përfshirë të dy kufijtë e kapacitetit. Nuk kërkohet që qumështi të milet drejtpërdrejt nga gjiri në enë. Kriteri numerik është kapaciteti i enës, jo sasia e qumështit të mbledhur në të vërtetë. Kanoni e ka lënë qëllimisht të pazgjidhur çështjen nëse përfshihen vetë çastet kufitare të intervalit kohor.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Gëlqeror</summary>
+        <p>Shkëmb sedimentar i përbërë kryesisht nga karbonat kalciumi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Gëzim</summary>
+        <p>Ndjenjë pozitive lumturie, kënaqësie ose hareje.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Fik</summary>
+        <p>Fruti i fikut ose pema e fikut.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Nineveh</summary>
+        <p>Nineveh, qyteti i lashtë asirian që ndodhej në breg të Tigrit, përballë Mosulit të sotëm.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Bretkosë</summary>
+        <p>Amfib pa bisht nga grupi ku bëjnë pjesë bretkosat dhe zhabat.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Zift</summary>
+        <p>Lëndë e errët dhe viskoze që përdoret ndër të tjera për izolim nga uji. Këtu nënkuptohet një lëndë e trashë si zifti. Emri nuk përdoret si term i përgjithshëm për çdo lloj asfalti.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Llambë</summary>
+        <p>Mjet ndriçimi. Nuk është e thënë të jetë pikërisht një qiri prej dylli me fitil.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Dera e Mbyllur</summary>
+        <p>Derë që ndodhet në gjendje të mbyllur. Dera e mbyllur mbetet derë. Nuk kthehet në mur, nuk zhduket dhe nuk është e thënë të jetë e kyçur. “E mbyllur” do të thotë se hapësirën që dera ka për detyrë të hapë e zë për momentin vetë dera. “E kyçur” është një pohim shtesë që nuk përfshihet në emër. Prandaj edhe një derë të cilën e kanë mbyllur pa e rrotulluar çelësin i përgjigjet fare mirë emrit “Dera e Mbyllur”.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Susam</summary>
+        <p>Bima e susamit ose farat e saj, prej të cilave nxirret ndër të tjera vaj susami.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Zverk</summary>
+        <p>Pjesa e pasme e qafës.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Argjend</summary>
+        <p>Elementi kimik argjend. Nuk vlen këtu kuptimi tjetër i fjalës hebraike, “para” si mjet pagese.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Susa</summary>
+        <p>Susa, qyteti i lashtë i Elamit dhe i Persisë. Këtu emri hebraik i qytetit nuk nënkupton lulen e zambakut.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Stuhi</summary>
+        <p>Mot i trazuar, zakonisht me erëra të forta dhe nganjëherë me reshje, vetëtima ose dukuri të tjera shoqëruese.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Gomar</summary>
+        <p>Gomari, gjitar i zbutur.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Miell</summary>
+        <p>Pluhur i përftuar nga bluarja e kokrrave ose e një lënde të ngjashme bimore. Në përdorimin e zakonshëm bëhet fjalë për miell drithërash.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Keqardhje</summary>
+        <p>Hidhërim për një veprim, zgjedhje ose pasojë të së kaluarës.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Babylon</summary>
+        <p>Babylon, qyteti i lashtë mesopotamian në brigjet e Eufratit. Këtu kemi të bëjmë me një emër vendi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Gjuhë</summary>
+        <p>Organi muskulor që gjendet në gojë. Nuk bëhet fjalë për gjuhën si mjet komunikimi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Liri</summary>
+        <p>Bima e lirit dhe fibrat e saj, që përdoren ndër të tjera për të prodhuar pëlhurë.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kripë</summary>
+        <p>Lënda e kripur që përdoret ndër të tjera në ushqim, në jetën e përditshme kryesisht kloruri i natriumit. Nuk bëhet fjalë për leximin tjetër të fjalës hebraike, “marinar”, pjesëtar i ekuipazhit të një anijeje.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Dardhë</summary>
+        <p>Fruti i dardhës.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Hark</summary>
+        <p>Harku me kordë që tendoset për të hedhur një shigjetë. Nuk bëhet fjalë për ylberin.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Rërë</summary>
+        <p>Lëndë kokrrizore e përbërë nga grimca të vogla shkëmbinjsh dhe mineralesh. Nuk vlejnë këtu kuptimet e tjera të fjalës hebraike, “profane” në kundërvënie me “të shenjtë” ose “ditë e zakonshme” në dallim nga një ditë feste.</p>
+      </details>
+    </li>
+  </ul>
+
+  <p>Në përkthimet në gjuhë të tjera mund të përdoret një formë tjetër standarde e të njëjtit emër. Përkthimi ose transliterimi nuk krijon një kotletë a muaj të ri. Ai paraqet të njëjtën njësi gjuhësore në një formë tjetër. Format standarde përcaktohen sipas kanonit dhe rregullave gjuhësore të miratuara në të.</p>
+</section>
+
+<section class="about-section" id="day-boundary" data-toc-section data-toc-level="2">
+  <h2>Kur ndërrohet dita?</h2>
+  <p>Dita pastafariane vendore nuk ndërrohet në mesnatë. Kufirin e saj e përcakton <strong>kalimi i poshtëm i qendrës së Afërditës nëpër meridianin vendor</strong>, çasti kur qendra e Afërditës kalon nëpër meridianin e vendit ku ndodhet vëzhguesi, në pjesën e tij nën horizont.</p>
+  <p>Ja pse ka rëndësi vendndodhja e vëzhguesit. Dy njerëz në vende të ndryshme mund të ndodhen në të njëjtin çast fizik në dy ditë të ndryshme pastafariane vendore. Kur kalojmë në një qytet tjetër, nuk vazhdojmë të përdorim kufirin e ditës së qytetit të mëparshëm.</p>
+  <p>Kufiri varet nga llogaritja e trajektores së Afërditës, pavarësisht nëse vëzhguesi e sheh apo jo planetin. Retë, muret apo fakti që Afërdita është nën horizont nuk e ndalin lëvizjen e saj.</p>
+  <p>Algoritmi diskret i kalendarit është përcaktuar me saktësi. Të njëjtat të dhëna hyrëse, kur përpunohen sipas të njëjtave rregulla, japin të njëjtin rezultat. Për shndërrimin e një çasti fizik në një ditë pastafariane, ndërkaq, përdoret aktualisht modeli astronomik i zbatimit në program. Vetë profili numerik astronomik nuk është ende një pjesë e përcaktuar përfundimisht e kanonit.</p>
+</section>
+
+<section class="about-section" id="advantages" data-toc-section data-toc-level="2">
+  <h2>Vlerat e spikatura të kalendarit</h2>
+  <ul>
+    <li><strong>Datë që mund ta llogaritësh pa pushim.</strong> E njëjta ditë e së shkuarës mund të marrë nesër një datë tjetër pastafariane, sepse edhe dita e llogaritjes ka ecur përpara. Nuk ka pse të mjaftohesh me një datë të vjetër që mbetet e dobishme për një kohë të gjatë.</li>
+    <li><strong>Vite të bollshme.</strong> Një vit mund të arrijë deri në 5 778 ditë, ndaj atij që pret vitin tjetër mund t’i jepet mundësia të presë shumë më gjatë se zakonisht.</li>
+    <li><strong>Muaj që kërkojnë vëmendje.</strong> Fakti që sot është dita 119 e muajit nuk do të thotë se dita e tij e 120-të do të bjerë nesër, javën që vjen apo qoftë edhe së shpejti. Herën tjetër kur të shfaqet muaji duhet ta gjejmë me llogaritje.</li>
+    <li><strong>Ndjeshmëri gjeografike.</strong> I njëjti çast mund t’u përkasë ditëve të ndryshme pastafariane vendore në vende të ndryshme. Një udhëtim në një qytet tjetër shton, pra, edhe një hollësi për t’u mbajtur parasysh kur lëmë një takim.</li>
+    <li><strong>Kalendarët e shtypur nuk flenë mbi dafina.</strong> Një kalendar i përgatitur paraprakisht mund të mos e pasqyrojë më llogaritjen e saktë pasi të ndryshojë dita e llogaritjes. Kështu nuk ka rrezik që dikush të mjaftohet me të njëjtën fletë letre për vite të tëra.</li>
+    <li><strong>Përdorim i dobishëm i fuqisë përllogaritëse.</strong> Në vend që të mjaftohet me një tabelë të thjeshtë që kuptohet me një të hedhur të syrit, kalendari i jep kompjuterit mundësinë të bëjë një llogaritje të mirëfilltë sa herë që duam një përgjigje.</li>
+    <li><strong>Ka ditë.</strong> Kalendari merret me ditët. Këtë veti e ka të përbashkët me çdo kalendar që ekziston dhe ajo garanton se përdoruesi nuk do të detyrohet të administrojë një kalendar pa ditë.</li>
+    <li><strong>Ditët shfaqen me radhë.</strong> Një ditë më e hershme vjen para një dite më të vonshme. Kjo është një arritje themelore e kalendarëve dhe në këtë rast ofrohet pa pagesë shtesë.</li>
+    <li><strong>Me të mund të shënosh data.</strong> Kalendari lejon që një dite t’i jepet një përshkrim kalendarik. Pikërisht për këtë janë krijuar kalendarët, por s’ka arsye të lihet pa përmendur një veti e dobishme kur ajo ekziston.</li>
+  </ul>
+  <p>Gjithë sa u tha më lart vjen në një kalendar të vetëm, siç ndodh kur disa veti i përkasin të njëjtit kalendar.</p>
+</section>
+
+<section class="about-section" id="practical-consequences" data-toc-section data-toc-level="2">
+  <h2>Ç’do të thotë kjo në praktikë?</h2>
+  <p><strong>Kalendari i shtypur nuk plaket mirë.</strong> Ndryshimi i ditës së llogaritjes mund të ndryshojë kufijtë e viteve, të kotletave dhe të muajve. Almanaku i llogaritur sot nuk është medoemos almanaku i saktë për nesër.</p>
+  <p><strong>Ngjarja mbetet po ajo ngjarje.</strong> Një takim, një lindje ose një ngjarje historike duhet lidhur me një ditë ose çast të qëndrueshëm në boshtin e kohës. Më pas mund të shfaqet data e saj pastafariane sipas ditës së llogaritjes dhe vendndodhjes së vëzhguesit. Ndryshimi i etiketës nuk e zhvendos ngjarjen në kohë.</p>
+  <p><strong>Ditëlindja pastafariane nuk ndjek rregullin “një herë në vit”.</strong> Për çdo ditë që merret në shqyrtim rillogariten si data e asaj dite, ashtu edhe data e ditës kur ka ndodhur lindja, duke përdorur të njëjtën ditë llogaritjeje për të dyja. Ditëlindja bie kur përputhen emri i kotletës dhe numri i ditës në të, ose emri i muajit dhe numri i ditës në të. Numri i vitit nuk kontrollohet. <a href="./birthdays/">Shpjegimi dhe rezultatet e studimit për ditëlindjet pastafariane</a>.</p>
+  <p><strong>Një ngjarje që zgjat gjithë ditën nuk shtrihet medoemos nga mesnata në mesnatë.</strong> Nëse ngjarja përcaktohet sipas një dite pastafariane vendore, kufirin ia cakton kalimi vendor i Afërditës. Nëse e eksportojmë pa e menduar gjatë në një kalendar civil si ngjarje nga mesnata në mesnatë, mund t’ia ndryshojmë kuptimin.</p>
+</section>
+
+<section class="about-section" id="foundation-and-tablets" data-toc-section data-toc-level="2">
+  <h2>Dita e Themelimit dhe Dita e Pllakave</h2>
+  <p>Kalendari ka dy pika të rëndësishme të palëvizshme referimi.</p>
+  <dl>
+    <dt><strong>Dita e Themelimit</strong></dt>
+    <dd>22 dhjetor 41 222 p.e.s. sipas kalendarit gregorian të shtrirë prapa në kohë.</dd>
+    <dt><strong>Dita e Pllakave</strong></dt>
+    <dd>15 qershor 763 p.e.s. sipas kalendarit julian të shtrirë prapa në kohë, që i përgjigjet datës 7 qershor 763 p.e.s. sipas kalendarit gregorian të shtrirë prapa në kohë.</dd>
+  </dl>
+  <p>Largësia midis tyre është 14 777 149 ditë. Dita e Themelimit është një pikë referimi aritmetike. Nuk është “dita e parë e kohës” dhe kalendari vazhdon edhe përpara saj.</p>
+  <p>Tradita e lidh Ditën e Pllakave me dorëzimin e pllakave. Në llogaritjen historike ajo identifikohet me ditën e eklipsit të Diellit në kohën e Bur-Sagales. Të dyja pikat e referimit mbeten të pandryshuara edhe kur ndryshon dita e llogaritjes.</p>
+</section>
+
+<section class="about-section" id="calendar-math" data-toc-section data-toc-level="2">
+  <h2>Disa fakte të thjeshta matematikore</h2>
+  <p>Ka 47 emra muajsh dhe çdo muaj mund të arrijë më së shumti deri në ditën 123. Prandaj ka <strong>5 781</strong> kombinime të mundshme të formës “emri i muajit + dita në muaj”.</p>
+  <p>Një vit mund të ketë më së shumti 5 778 ditë dhe çdo ditë realizon një kombinim të tillë. Pra, <strong>çdo vit mungojnë të paktën tri nga kombinimet e mundshme</strong>. As në vitin më të gjatë nuk ka aq ditë sa të realizohen të gjitha.</p>
+  <p>Kur njihen dita e llogaritjes dhe viti, një çift i plotë “emri i kotletës + dita në kotletë” ose “emri i muajit + dita në muaj” tregon më së shumti një ditë brenda atij viti. Prandaj një datë e plotë pastafariane, së bashku me ditën e llogaritjes, e identifikon pa mëdyshje ditën e pyetur.</p>
+  <p>Nga ana tjetër, nëse nuk e dimë ditën e llogaritjes, vetëm data e plotë pastafariane nuk mjafton gjithmonë për të përcaktuar një largësi të vetme në boshtin e kohës. E njëjta pesëshe mund të shfaqet në rrethana të ndryshme llogaritjeje.</p>
+</section>
+
+<section class="about-section" id="research" data-toc-section data-toc-level="2">
+  <h2>Çfarë kanë zbuluar studimet me kompjuter për kalendarin?</h2>
+  <p>Përveç verifikimit të vetë rregullave, janë kryer edhe studime të mëdha me kompjuter për kalendarin. Të dhënat në vijim janë <strong>gjetje empirike nga një kampion</strong>. Ato nuk janë rregulla kanonike.</p>
+  <p>Studimi i ditëlindjeve H1000 shqyrtoi 365 243 000 çifte lindje–ditë në një kampion të planifikuar paraprakisht. <a href="./birthdays/">Shpjegimi për publikun</a> paraqet rezultatet dhe <a href="./birthdays/technical.html">shtojca matematikore</a> jep hollësi për përkufizimet, metodën, të dhënat dhe kufizimet e verifikimit.</p>
+  <p>Në një atlas strukturor të ndërtuar nga 4 096 ditë llogaritjeje u shqyrtuan 86 016 struktura vitesh.</p>
+  <ul>
+    <li>Gjatësia mesatare e vitit në kampion ishte rreth 4 275 ditë dhe mediana 4 343 ditë.</li>
+    <li>Numri mesatar i kotletave në vit ishte rreth 7,27.</li>
+    <li>Numri mesatar i muajve strukturorë ishte rreth 41,1.</li>
+    <li>Një muaji i përkisnin mesatarisht rreth 104 ditë, por zakonisht ai shtrihej pothuajse gjatë gjithë vitit.</li>
+    <li>97,482% e segmenteve të vazhdueshme të një muaji zgjatnin vetëm një ditë.</li>
+    <li>Probabiliteti i matur që dy ditë të njëpasnjëshme në rendin kronologjik t’i përkisnin të njëjtit muaj ishte vetëm rreth 2,998%.</li>
+  </ul>
+  <p>Në një studim të veçantë për përsëritjen e “përvjetorëve” u shqyrtuan në të gjitha drejtimet 4 096 data. Për secilën prej tyre si ditë llogaritjeje u mor vetë dita e pyetur.</p>
+  <ul>
+    <li>Për një përputhje të re të çiftit <strong>emri i muajit + dita në muaj</strong>, mediana e largësisë në kohë ishte vetëm një vit pastafarian. 77,56% e përputhjeve ndodhën në vitin ngjitur.</li>
+    <li>Përsëritja e çiftit <strong>emri i kotletës + dita në kotletë</strong> ishte shumë më pak e parashikueshme. Mediana ishte tre vjet pastafarianë, por në mesatare ndikonte bishti shumë i gjatë i shpërndarjes.</li>
+    <li>Në kampion pati një rast të skajshëm kur përsëritja e parë në të ardhmen e “Akkad 3063” ishte 51 954 vjet pastafarianë larg.</li>
+  </ul>
+  <p>Këto gjetje ndihmojnë për të kuptuar si priret të sillet kalendari. Ato nuk e kthejnë mesataren në ligj. Fakti që gjatësia mesatare e vitit në kampion kishte një vlerë të caktuar nuk e detyron ndonjë vit të veçantë t’i afrohet mesatares. Një rezultat i gjetur në të 4 096 rastet nuk përbën në vetvete një provë matematikore për të gjitha të dhënat hyrëse të mundshme.</p>
+</section>
+
+<section class="about-section" id="calculation" data-toc-section data-toc-level="2">
+  <h2>Si llogaritet kalendari?</h2>
+  <p>Pas datës qëndron një algoritëm diskret, i përcaktuar me saktësi. Nga dita e llogaritjes dhe dita e pyetur ai nxjerr një varg numrash, i kalon nëpër mekanizmin e përzierjes që quhet <strong>Salca</strong>, krijon porta, zgjedh kufijtë e vitit dhe të kotletave, zgjedh emrat, krijon muajt dhe në fund ndërthur ditët e muajve përgjatë vitit.</p>
+  <p>Në hollësitë e sakta hyjnë numra të mëdhenj, pika, tasa, përzierje, vula dhe mekanizma kombinatorikë përzgjedhjeje. Ato kanë rëndësi për zbatimin dhe verifikimin formal, por nuk nevojiten për të kuptuar domethënien e datës, prandaj nuk shtjellohen këtu.</p>
+  <p>Krahas algoritmit ekziston një motor i shpejtë me emrin <strong>Pastafarian Calendar Seer</strong>. Seer është krijuar për të llogaritur shpejt. Ai nuk është burimi i autoritetit dhe as përbën vetë një zbatim standard të algoritmit me të gjitha fazat e tij. Nëse një rezultat i tij bie ndesh me rezultatin që kërkon kanoni, gabimin e ka Seer.</p>
+</section>
+
+<section class="about-section" id="about-the-monster" data-toc-section data-toc-level="2">
+  <h2>Rreth Përbindëshit</h2>
+  <p><strong>Përbindëshi Fluturues i Spagetit</strong> është qenia që krijoi botën dhe shumicën e gjërave që ndodhen në të. Trupi i tij përbëhet nga fije makaronash dhe qofte mishi. Ai mund të fluturojë, të kalojë përmes materies së zakonshme dhe të mbetet i padukshëm kur i leverdis.</p>
+  <p>Përbindëshi mund të krijojë materie, qenie të gjalla, trupa qiellorë dhe mekanizma shumë të ndërlikuar. Kjo aftësi nuk e detyron të hartojë një plan të rregullt para se të nisë punën. Shpesh fillon një gjë, kalon te një tjetër, zbulon se e para ka nevojë për ndreqje dhe vendos nëse do ta ndreqë. Nganjëherë edhe e ndreq.</p>
+  <p>Kjo pamje e një krijimi të ngritur shtresë pas shtrese, me ndreqje, përjashtime dhe rregulla që mbeten në fuqi, përbën edhe sfondin letrar të kalendarit. Ndryshe nga tregimi, vetë llogaritja nuk improvizohet. Për të dhëna hyrëse të caktuara, algoritmi jep një përgjigje të vetme të përcaktuar.</p>
+  <p>Tregimi pastafarian shkon shumë përtej kalendarit dhe përfshin ndër të tjera piratët, karbohidratet, lutjen, “Do të parapëlqeja vërtet të mos e bëje” dhe tradita të tjera.</p>
+  <p class="about-actions"><a class="guide-link" href="./monster/sq.html?v=20261214-reader" hreflang="sq">Më gjerësisht për Përbindëshin</a></p>
+</section>
+
+<section class="about-section" id="authority" data-toc-section data-toc-level="2">
+  <h2>Çfarë është kanonike dhe çfarë shërben vetëm si shpjegim?</h2>
+  <p>Kjo faqe është një <strong>faqe shpjeguese</strong>. Vetëm fakti që një fjali shfaqet këtu nuk krijon një rregull të ri.</p>
+  <p>Përmbajtja kanonike përcaktohet nga korpusi kanonik dhe rregullat e miratuara në të. Botimet kanonike të Pergamenës nuk kanë ndonjë hierarki automatike mes tyre dhe një zbatim në program nuk bëhet burim autoriteti vetëm pse është i shpejtë apo i përhapur.</p>
+  <p>Një zbatim standard e kryen algoritmin kanonik në të gjitha fazat e tij. Një studim me kompjuter mund të përshkruajë një dukuri, të zbulojë një rregullsi ose të vërtetojë një teoremë për algoritmin. Kur kemi të bëjmë me një kampion dhe jo me një rregull të vërtetuar, kjo thuhet shprehimisht.</p>
+</section>
+
+<section class="about-section" id="summary" data-toc-section data-toc-level="2">
+  <h2>Shkurt</h2>
+  <p>Kalendari pastafarian është një kalendar që bie ndesh me intuitën. Data varet si nga dita për të cilën pyesim, ashtu edhe nga dita prej së cilës pyesim.</p>
+  <p>Viti 5000 ndërtohet rreth ditës së llogaritjes. Kotletat janë segmente të vazhdueshme. Muajt janë grupe ditësh që mund të ndërthuren me njëri-tjetrin. Nuk ka javë kanonike. Ndërrimin e ditës vendore e përcakton Afërdita, jo mesnata.</p>
+  <p>Pas strukturës së pazakontë qëndron një algoritëm i saktë. Përreth tij shpaloset një tregim pastafarian për një përbindësh spageti, një krijim të grumbulluar shtresë pas shtrese dhe një sasi të paarsyeshme karbohidratesh.</p>
+  <p>Kur dihen dita e llogaritjes, dita e pyetur dhe rrethanat e vendndodhjes, ka një përgjigje të vetme.</p>
+</section>

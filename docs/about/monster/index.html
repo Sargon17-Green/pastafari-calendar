@@ -10,7 +10,9 @@
 
     const code = new URLSearchParams(location.search).get("lang");
     if (code && code !== "he" && Object.hasOwn(ARTICLE_LOCALES, code)) {
-      location.replace(`./${code}.html?v=20261214-reader${location.hash}`);
+      const target = new URL(ARTICLE_LOCALES[code].monster, new URL("../", location.href));
+      target.hash = location.hash;
+      location.replace(target.href);
     }
   </script>
   <style>

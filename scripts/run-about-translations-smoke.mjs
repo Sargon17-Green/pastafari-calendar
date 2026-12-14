@@ -115,10 +115,54 @@ async function checkLanguages(browser, baseUrl, codes) {
   }
 }
 
+async function checkNavigation(browser, baseUrl) {
+  const page = await browser.newPage({ serviceWorkers: "block" });
+  try {
+    for (const code of ["ar", "fa", "ur", "ja"]) {
+      const fragment = "#" + encodeURIComponent("תחילת-הבריאה");
+      await page.goto(baseUrl + "about/monster/?lang=" + code + fragment);
+      await page.waitForURL(baseUrl + "about/monster/" + code + ".html?v=20261214-reader" + fragment);
+      assert.equal(await page.locator("section:target").count(), 1);
+    }
+
+    // Navigate back with a translation in flight, then deliver either a stale
+    // success or a stale failure. Neither may replace the restored article.
+    const original = baseUrl + "about/?lang=en#canonical-names";
+    const delayed = "**/about/content/fa.html*";
+    for (const status of [200, 503]) {
+      await page.goto(original);
+      const ready = 'html[lang="en"] #article-content[lang="en"][aria-busy="false"]';
+      await page.waitForSelector(ready);
+      let hold;
+      const pending = new Promise((resolve) => { hold = resolve; });
+      await page.route(delayed, hold, { times: 1 });
+      await page.selectOption("#language-selector", "fa");
+      const route = await pending;
+      const response = await route.fetch();
+      await page.goBack();
+      await page.waitForURL(original);
+      await page.waitForSelector(ready);
+      const received = page.waitForResponse(delayed);
+      await route.fulfill({ response, status });
+      await (await received).finished();
+      await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+      assert.equal(await page.locator(ready).count(), 1);
+      assert.equal(await page.locator("#language-selector").inputValue(), "en");
+      assert.equal(await page.locator("#about-load-error").isVisible(), false);
+      assert.match(await page.locator("#about-the-monster a").getAttribute("href"), /\/monster\/en\.html\?/);
+      assert.equal(await page.locator("#canonical-names summary").count(), 64);
+    }
+    console.log("[PASS] Monster language redirects with fragments and in-flight Back navigation");
+  } finally {
+    await page.close();
+  }
+}
+
 const browser = await chromium.launch();
 try {
   const server = await startServer();
   try {
+    await checkNavigation(browser, server.baseUrl);
     const codes = Object.keys(ARTICLE_LOCALES);
     await Promise.all([0, 1].map((lane) =>
       checkLanguages(browser, server.baseUrl, codes.filter((_, i) => i % 2 === lane))));

@@ -1,0 +1,569 @@
+<div class="about-section about-lead" id="about-calendar">
+  <p><strong>Pastafari kalendorius</strong> tyčia sudarytas neįprastai, tad vien nuojauta čia sunku pasikliauti. Dienos data priklauso ir nuo to, kurią dieną norime apibūdinti, ir nuo to, kurią dieną pasirenkame skaičiavimo atskaitos tašku.</p>
+  <p>Kalendoriuje yra metų, kotletų ir mėnesių. Tačiau metai nevienodo ilgio, kotletai ir mėnesiai metus dalija skirtingai, mėnesiai per metus gali pradingti ir vėl pasirodyti, o kanoninių savaičių apskritai nėra.</p>
+  <p>Šiame puslapyje paaiškinta, kas tai per kalendorius, kaip skaityti datą ir ką tokia kalendoriaus sandara reiškia praktiškai. Matematinės ir kriptografinės įgyvendinimo detalės aprašytos techninėje dokumentacijoje. Norint suprasti kalendorių, jų išmanyti nebūtina.</p>
+</div>
+
+<section class="about-section" id="date-parts" data-toc-section data-toc-level="2">
+  <h2>Kaip atrodo Pastafari data?</h2>
+  <p>Pastafari datą sudaro lygiai penkios dalys.</p>
+  <ol>
+    <li><strong>Metai nuo Pasaulio sukūrimo</strong></li>
+    <li><strong>Kotleto pavadinimas</strong></li>
+    <li><strong>Dienos numeris kotlete</strong></li>
+    <li><strong>Mėnesio pavadinimas</strong></li>
+    <li><strong>Dienos numeris mėnesyje</strong></li>
+  </ol>
+  <p>Taigi iš visos datos sužinome, kuriems metams ir kuriam kotletui priklauso diena, kelinta ji tame kotlete, kuriam mėnesiui priklauso ir kelintą kartą per metus tą dieną pasirodo šis mėnuo.</p>
+  <p>Skaičiavimo diena, stebėtojo vieta ir kiti techniniai duomenys gali būti būtini datai <em>apskaičiuoti</em>, tačiau nuo to jie netampa šeštąja, septintąja ar aštuntąja pačios datos dalimi.</p>
+  <p>Dalių skaičius nepriklauso ir nuo pateikimo būdo. Jei svetainėje penki duomenys išdėstyti trimis eilutėmis, duomenų vis tiek yra penki. Eilutės lūžis yra teksto maketavimo veiksmas. Naujas kalendoriaus laukas dėl jo negimsta.</p>
+</section>
+
+<section class="about-section" id="working-day" data-toc-section data-toc-level="2">
+  <h2>Kodėl ta pati diena gali gauti kitą datą?</h2>
+  <p>Kiekvienam skaičiavimui reikia dviejų dienų.</p>
+  <ul>
+    <li><strong>Skaičiavimo diena</strong> – diena, kurią imame skaičiavimo atskaitos tašku.</li>
+    <li><strong>Klausiama diena</strong> – diena, kurios datą norime sužinoti.</li>
+  </ul>
+  <p>Jei skaičiavimo dieną pažymėsime <code>c</code>, o klausiamą dieną – <code>t</code>, data bus <code>F(c,t)</code>, o ne <code>F(t)</code>.</p>
+  <p>Todėl pakeitus skaičiavimo dieną ta pati diena laiko ašyje gali gauti kitą Pastafari datą. Pati diena niekur nepasislenka. Pasikeičia tik jos aprašymas Pastafari kalendoriuje.</p>
+  <p>Kai <code>c=t</code>, diena visada patenka į <strong>5000</strong>-uosius metus. 5000-ieji nėra nekintamas istorinis laikotarpis. Kaskart jie sudaromi iš naujo pagal skaičiavimo dieną, todėl jiems gali priklausyti ir kitos dienos aplink skaičiavimo dieną.</p>
+  <p>Pavyzdžiui, jei tam tikra diena pati yra savo skaičiavimo diena, ji patenka į 5000-uosius metus. Jei rytoj skaičiuosime iš naujo ir skaičiavimo diena pasirinksime rytojų, rytojus irgi pateks į 5000-uosius. Tai nėra du vienas kitam prieštaraujantys teiginiai apie tuos pačius „istorinius metus“. Kiekvieną kartą skaičiuojant pasirenkami nauji atskaitos metai.</p>
+  <p>Žiūrint nuo skaičiavimo dienos, metai, kurių numeris didesnis už 5000, yra ateityje, o tie, kurių numeris mažesnis už 5000, – praeityje. Yra ir metai, pažymėti skaičiumi 0, o einant dar toliau į praeitį prasideda metai su neigiamais numeriais.</p>
+</section>
+
+<section class="about-section" id="year-structure" data-toc-section data-toc-level="2">
+  <h2>Kaip sudaryti metai?</h2>
+  <p>Pastafari metus gali sudaryti nuo <strong>252</strong> iki <strong>5 778</strong> dienų. Abi ribos įskaitytos. Galimi ir 252, ir 5 778 dienų metai, tačiau pagal dabartines kanonines taisykles metai negali trukti nei 251, nei 5 779 dienų.</p>
+  <p>Šios ribos yra kalendoriaus dalis. Metai nesistengia prisiderinti nei prie Saulės metų, nei prie Mėnulio metų, nei prie metų laiko, nei prie mokslo metų, nei prie kantrybės to, kas laukia kitų Naujųjų metų.</p>
+  <p>Kiekvieni metai dalijami dviem skirtingais būdais.</p>
+  <ul>
+    <li><strong>6–17 kotletų</strong>. Kiekvienas kotletas yra ištisinė bent 42 dienų atkarpa.</li>
+    <li><strong>3–47 struktūriniai mėnesiai</strong>. Kiekvienam mėnesiui priklauso 4–123 dienos, bet jos nebūtinai eina viena po kitos.</li>
+  </ul>
+  <p>Kanoninio skirstymo į savaites nėra. Svetainės eilutės ir stulpeliai tėra duomenų išdėstymo būdas. Vien dėl to, kad dvi dienos rodomos greta, jos netampa tos pačios „Pastafari savaitės“ dienomis.</p>
+</section>
+
+<section class="about-section" id="woven-months" data-toc-section data-toc-level="2">
+  <h2>Ką reiškia „persipynę mėnesiai“?</h2>
+  <p>Kotleto dienos eina be pertraukos. Jei šiandien yra 250-oji kotleto diena, o rytojus dar priklauso tam pačiam kotletui, rytoj bus 251-oji jo diena.</p>
+  <p>Su mėnesiais yra kitaip. Tam tikro mėnesio 18-oji diena yra <strong>18-as kartas, kai tas mėnuo pasirodo per metus</strong>. Ji nebūtinai išaušta kitą dieną po 17-osios.</p>
+  <blockquote>
+    <p>A mėnuo – 14 diena<br> B mėnuo – 9 diena<br> A mėnuo – 15 diena</p>
+  </blockquote>
+  <p>Taigi mėnuo gali nusidriekti per didelę metų dalį, apimti kelių kotletų dienas ir persipinti su kitais mėnesiais. Lygiai taip pat viename kotlete gali būti daugelio skirtingų mėnesių dienų.</p>
+  <p>Mėnesio trukmė lygi bendram jam priklausančių dienų skaičiui. Ji nematuojama dienomis, praėjusiomis nuo pirmo iki paskutinio jo pasirodymo. Todėl 104 dienų mėnuo laiko ašyje gali nusidriekti per tūkstančius dienų.</p>
+  <aside class="about-note">
+    <h3>Kodėl 15-oji diena eina po 14-osios?</h3>
+    <p>Nes 15 yra kitas sveikasis skaičius po 14. Aritmetika nesikeičia dėl to, kad tarp dviejų to paties mėnesio pasirodymų įsiterpė kito mėnesio diena. Pirmasis mėnuo jau pasirodė 14 kartų. Kitas kartas bus 15-as, todėl ir dienos numeris yra 15.</p>
+    <p>Taip pat, jei po to mėnesio 15-osios dienos bus keturios kitų mėnesių dienos, kitą kartą pasirodžius pradiniam mėnesiui vis tiek bus 16-oji jo diena. Įsiterpusios keturios dienos įskaitomos į bendrą kalendoriaus dienų seką, tačiau šiam mėnesiui nepriklauso ir todėl nepadidina <em>jo</em> dienų skaitiklio rodmens. Kaip tik todėl „kita mėnesio diena“ ir „rytojus“ yra dvi skirtingos sąvokos.</p>
+  </aside>
+  <p>Vadinasi, iki mėnesio pabaigos dar gali būti toli. Net jei jau atėjo 119-oji diena iš 120, to mėnesio 120-oji diena gali pasirodyti gerokai vėliau.</p>
+</section>
+
+<section class="about-section" id="canonical-names" data-toc-section data-toc-level="2">
+  <h2>Kotletų ir mėnesių pavadinimai</h2>
+  <p>Kalendoriuje yra <strong>17 kotletų pavadinimų</strong> ir <strong>47 mėnesių pavadinimai</strong>. Per tuos pačius metus toje pačioje grupėje pavadinimas neskiriamas dukart. Nebūtina kasmet panaudoti visų pavadinimų. Gali pakakti ir dalies sąrašo.</p>
+  <p>Sąrašuose iš pradžių matyti tik pavadinimai. Spustelėję pavadinimą arba šalia jo esantį išskleidimo ženklą pamatysite tikslią jo reikšmę ir susijusias kanonines pastabas. Pavadinime neužkoduota laikotarpio trukmė ir jis nepranašauja, kas per tą laiką nutiks.</p>
+
+  <h3>Visi 17 kotletų</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Bronza</summary>
+        <p>Bronza – metalų lydinys, daugiausia sudarytas iš vario ir alavo. Čia kalbama apie pačią medžiagą, ne vien apie spalvą.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lapė</summary>
+        <p>Lapė – šuninių šeimos žinduolis. Pavadinimas nenurodo konkrečios lapių rūšies.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Inkstas</summary>
+        <p>Inkstas – organas, filtruojantis kraują ir padedantis reguliuoti organizmo skysčių bei druskų pusiausvyrą.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lagašas</summary>
+        <p>Lagašas – senovės šumerų miestas-valstybė pietų Mesopotamijoje.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Mintis</summary>
+        <p>Mintis – mąstymo turinys arba pats mąstymo veiksmas.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Keturios devintosios</summary>
+        <p>Trupmena 4/9, tai yra keturios dalys iš devynių lygių dalių. Visas posakis sudaro vieną pavadinimą. Pagrindinė skaitinė reikšmė yra lygiai 4/9. Tik kalbant apie leksinę pavadinimo reikšmę leidžiama ir tokia skaitinė reikšmė x, kuri tenkina sąlygą <code>|x − 4/9| ≤ e/103</code>, įskaitant ribą. Reiškinys <code>e/103</code> paliekamas tikslus, jo negalima keisti apytiksle dešimtaine reikšme. Ši išlyga nekeičia nei skaitiklių, nei indeksų, nei tapatybės, nei jokių kalendoriaus skaičiavimų.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Palgurašas</summary>
+        <p>Išgalvota skiemenų seka. Nėra jokios papildomos žodyninės reikšmės, kurią reikėtų aiškinti. Tai ir yra pats pavadinimas.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Papirusinė viksva</summary>
+        <p>Papirusinė viksva – augalas, iš kurio senovėje buvo gaminamas papirusas.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kekė</summary>
+        <p>Glaudžiai susitelkusių objektų grupė arba ryšulys. Hebrajų kalboje šis žodis ypač siejamas su vynuogių keke.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Skorpionas</summary>
+        <p>Skorpionas – voragyvių klasės nariuotakojis su žnyplėmis ir geluonimi uodegos gale.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pelenai</summary>
+        <p>Birios miltelių pavidalo liekanos, susidarančios sudegus medžiagai.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kviečiai</summary>
+        <p>Kviečiai – javų rūšis. Iš jų grūdų, be kita ko, malami miltai.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Upė</summary>
+        <p>Palyginti didelis natūralus vandens srautas, tekantis vaga.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Juokas</summary>
+        <p>Garsu ir kūno judesiais pasireiškianti reakcija, paprastai siejama su linksmumu, džiaugsmu ar humoru.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Akadas</summary>
+        <p>Akadas – senovės Mesopotamijos miestas, kurio vardu pavadinta ir Akado imperija, ir kraštas. Tiksli miesto vieta iki šiol patikimai nenustatyta.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ragas</summary>
+        <p>Kieta išauga ant kai kurių gyvūnų galvos. Hebrajiškas žodis čia nereiškia šviesos spindulio.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Tuščias ąsotis</summary>
+        <p>Ąsotis, kuriame nieko nėra. Žodis „tuščias“ apibūdina tai, kas yra ąsočio viduje, vadinasi, nieką. Dėl to pats ąsotis nenustoja egzistuoti. Tuščias ąsotis gali būti visiškai sveikas, turėti sieneles, dugną ir angą. Jis tiesiog nepripiltas vandens, vyno, aliejaus ar kitos medžiagos. Lygiai taip pat pavadinimas nereiškia, kad kotlete nėra dienų. Kotletas „Tuščias ąsotis“ turi dienų kaip ir bet kuris kitas kotletas. Tuščias tik pavadinime minimas ąsotis.</p>
+      </details>
+    </li>
+  </ul>
+
+  <h3>Visi 47 mėnesiai</h3>
+  <ul class="about-name-list about-name-disclosure-list">
+    <li>
+      <details class="about-name-details">
+        <summary>Molis</summary>
+        <p>Smulkiagrūdė žemės medžiaga, kuri sudrėkusi tampa plastiška, o džiovinama ar degama sukietėja.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Granatas</summary>
+        <p>Granatmedžio vaisius. Jis apvalus, kieta žievele, su daugybe sultingų sėklų.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Alkūnė</summary>
+        <p>Sąnarys, jungiantis žastą ir dilbį.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pavydas</summary>
+        <p>Liūdesys ar nemalonus jausmas dėl kito žmogaus pranašumo, laimėjimo ar turimos gėrybės, kartais lydimas noro pačiam tai turėti.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Eridu</summary>
+        <p>Eridu – senovės šumerų miestas pietų Mesopotamijoje.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Dantų pasta</summary>
+        <p>Pastos pavidalo priemonė dantims valyti. Pavadinimas reiškia pačią pastą, o ne dantų šepetėlį ar dantų valymą.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Trys penktosios</summary>
+        <p>Trupmena 3/5, tai yra trys dalys iš penkių lygių dalių. Visas posakis sudaro vieną pavadinimą. Pagrindinė skaitinė reikšmė yra lygiai 3/5. Tik kalbant apie leksinę pavadinimo reikšmę leidžiama ir tokia skaitinė reikšmė x, kuri tenkina sąlygą <code>|x − 3/5| ≤ 1/367</code>, įskaitant ribą. Riba yra tiksli reikšmė, o ne dešimtainis artinys. Ši išlyga nekeičia nei skaitiklių, nei indeksų, nei tapatybės, nei jokių kalendoriaus skaičiavimų.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Karšumavas</summary>
+        <p>Išgalvota skiemenų seka. Ji neturi paslėptos žodyninės reikšmės. Tai ir yra pats pavadinimas.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Leopardas</summary>
+        <p>Dėmėtasis leopardas. Tigras čia neturimas omenyje.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Alavas</summary>
+        <p>Cheminis elementas alavas.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Rūkas</summary>
+        <p>Smulkučių vandens lašelių sankaupa ore prie pat žemės paviršiaus. Apie dūmus čia nekalbama.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Smilkalai</summary>
+        <p>Kvapioji derva, gaunama iš medžių, priklausančių tai pačiai šeimai kaip ir bosvelijos. Ji naudojama kvėpinti ir smilkyti.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Verpstė</summary>
+        <p>Įrankis siūlams iš pluošto verpti.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Šonkaulis</summary>
+        <p>Vienas iš krūtinės ląstos kaulų.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Saldžiavaisis pupmedis</summary>
+        <p>Saldžiavaisis pupmedis arba jo vaisius.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Urukas</summary>
+        <p>Urukas – senovės šumerų miestas Mesopotamijoje.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Gėda</summary>
+        <p>Nemalonus ar skausmingas jausmas, kylantis įžvelgus savo trūkumą, patyrus nesėkmę ar suvokus, kad pasielgei gėdingai.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kupranugaris</summary>
+        <p>Kupranugaris – žinduolis, prisitaikęs gyventi sausringuose kraštuose.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Varis</summary>
+        <p>Cheminis elementas varis.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Šulinys</summary>
+        <p>Iki požeminio vandens šaltinio iškasta duobė ar šachta, iš kurios semiamas vanduo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kiaušinio trynys</summary>
+        <p>Geltonoji paukščio kiaušinio dalis.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Žvaigždė</summary>
+        <p>Toks dangaus kūnas kaip Saulė, spinduliuojantis energiją, kuri išsiskiria dėl jo viduje vykstančių fizikinių procesų.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Medus</summary>
+        <p>Saldi medžiaga, kurią bitės gamina iš nektaro arba augalų išskyrų.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Blužnis</summary>
+        <p>Blužnis – organas, be kita ko, dalyvaujantis imuninės sistemos veikloje ir filtruojantis kraują. Be įprastos reikšmės, kanone sąmoningai numatyta ir platesnė. Ji neturi jokio biologinio, etimologinio ar kultūrinio ryšio su blužnimi ir tokio ryšio negalima išgalvoti. Pavadinimas taip pat apima vienkuprės kupranugarės pieną, susijusį su pirmuoju jos jaunikliu, kuris gimė gyvas. Pienas turi būti primelžtas po įprasto regimojo saulėlydžio, kol Saulės centro geometrinis aukštis dar nepasiekė <code>−6°</code> ir kol jauniklis dar neatsistojo savo jėgomis. Ankstesni nėštumai, pasibaigę persileidimu arba negyvo jauniklio gimimu, netrukdo įvykdyti šios sąlygos. Jei jauniklis nugaišta taip ir neatsistojęs savo jėgomis, vien dėl to sąlyga nenustoja galioti. Indas turi būti keraminis, dengtas raudona glazūra, jo talpa – 180–220 ml, įskaitant abi ribas. Melžti tiesiai iš tešmens į indą neprivaloma. Skaitinis kriterijus taikomas indo talpai, nepriklausomai nuo to, kiek pieno iš tikrųjų primelžta. Ar į laiko intervalą įeina pačios jo pradžios ir pabaigos akimirkos, kanone sąmoningai palikta neišspręsta.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Klintis</summary>
+        <p>Nuosėdinė uoliena, daugiausia sudaryta iš kalcio karbonato.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Džiaugsmas</summary>
+        <p>Teigiama laimės, pasitenkinimo ar linksmybės emocija.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Figa</summary>
+        <p>Figmedžio vaisius arba pats figmedis.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Ninevė</summary>
+        <p>Ninevė – senovės asirų miestas ant Tigro kranto, priešais dabartinį Mosulą.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Varlė</summary>
+        <p>Beuodegis varliagyvis iš grupės, kuriai priklauso varlės ir rupūžės.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Pikis</summary>
+        <p>Tamsi klampi medžiaga, be kita ko, naudojama sandarinti. Čia turima omenyje tiršta į degutą panaši medžiaga. Tai nėra bendras bet kokio asfalto pavadinimas.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lempa</summary>
+        <p>Šviestuvas. Tai nebūtinai vaškinė žvakė su dagtimi.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Uždarytos durys</summary>
+        <p>Durys, kurios uždarytos. Uždarytos durys tebėra durys. Jos nevirsta siena, nedingsta ir nebūtinai yra užrakintos. „Uždarytos“ reiškia, kad durys šiuo metu užstoja angą, kurią jomis galima atverti. „Užrakintos“ būtų papildomas teiginys, kurio pavadinime nėra. Todėl net ir nepasukus rakto užvertos durys puikiai atitinka pavadinimą „Uždarytos durys“.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sezamas</summary>
+        <p>Sezamo augalas arba jo sėklos, iš kurių, be kita ko, spaudžiamas sezamų aliejus.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sprandas</summary>
+        <p>Užpakalinė kaklo dalis.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sidabras</summary>
+        <p>Cheminis elementas sidabras. Šiuo atveju hebrajiškas žodis nereiškia pinigų kaip mokėjimo priemonės.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Sūzai</summary>
+        <p>Sūzai – senovės Elamo ir Persijos miestas. Šiuo atveju hebrajiškas pavadinimas nereiškia lelijos žiedo.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Audra</summary>
+        <p>Audringi orai, paprastai lydimi stipraus vėjo, kartais kritulių, žaibų ar kitų reiškinių.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Asilas</summary>
+        <p>Naminis žinduolis asilas.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Miltai</summary>
+        <p>Milteliai, gaunami sumalus grūdus ar panašią augalinę žaliavą. Paprastai kalbama apie javų miltus.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Apgailestavimas</summary>
+        <p>Liūdesys dėl ankstesnio poelgio, pasirinkimo ar rezultato.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Babilonas</summary>
+        <p>Babilonas – senovės Mesopotamijos miestas prie Eufrato. Čia vartojamas vietovardis.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Liežuvis</summary>
+        <p>Raumeningas burnos organas. Hebrajiškas žodis čia nevartojamas reikšme „kalba“.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Linas</summary>
+        <p>Linas ir jo pluoštas, iš kurio, be kita ko, gaminami audiniai.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Druska</summary>
+        <p>Sūri medžiaga, be kita ko, naudojama maistui. Kasdienėje kalboje tai daugiausia natrio chloridas. Čia nekalbama apie jūreivį, laivo įgulos narį, nors hebrajiškai abu žodžius galima užrašyti tomis pačiomis raidėmis.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Kriaušė</summary>
+        <p>Kriaušės vaisius.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Lankas</summary>
+        <p>Šaudymo iš lanko sporte naudojamas lankas. Hebrajiškas žodis čia nereiškia vaivorykštės.</p>
+      </details>
+    </li>
+    <li>
+      <details class="about-name-details">
+        <summary>Smėlis</summary>
+        <p>Biri medžiaga, sudaryta iš smulkių uolienų ir mineralų dalelių. Hebrajiškas žodis čia nereiškia nei šventumo priešybės, nei šiokiadienio.</p>
+      </details>
+    </li>
+  </ul>
+
+  <p>Kitomis kalbomis galima vartoti kitą to paties pavadinimo norminę formą. Vertimas ar perraša nesukuria naujo kotleto ar mėnesio. Tas pats kalbinis vienetas tiesiog pateikiamas kitu pavidalu. Normines formas nustato kanonas ir jame priimtos kalbos taisyklės.</p>
+</section>
+
+<section class="about-section" id="day-boundary" data-toc-section data-toc-level="2">
+  <h2>Kada pasikeičia diena?</h2>
+  <p>Vietinė Pastafari para pasikeičia ne vidurnaktį. Jos ribą nustato <strong>Veneros centro apatinė kulminacija vietiniame dienovidinyje</strong>. Tai akimirka, kai Veneros centras kerta stebėtojo vietos dienovidinį žemiau horizonto.</p>
+  <p>Todėl svarbu, kur yra stebėtojas. Dviem skirtingose vietose esantiems žmonėms tą pačią fizinę akimirką gali būti skirtingos vietinės Pastafari dienos. Nuvykus į kitą miestą ankstesnio miesto paros riba nebesivadovaujama.</p>
+  <p>Paros riba priklauso nuo apskaičiuotos Veneros trajektorijos, nepriklausomai nuo to, ar stebėtojas iš tikrųjų ją mato. Nei debesys, nei sienos, nei tai, kad Venera yra žemiau horizonto, nesustabdo jos judėjimo.</p>
+  <p>Diskretusis kalendoriaus algoritmas apibrėžtas tiksliai. Tiems patiems įvesties duomenims pritaikius tas pačias taisykles gaunamas tas pats rezultatas. Tačiau nustatant, kuriai Pastafari dienai priklauso fizinė akimirka, šiuo metu naudojamas programoje įgyvendintas astronominis modelis. Pačių astronominių skaičiavimų skaitiniai parametrai kanone dar nėra galutinai įtvirtinti.</p>
+</section>
+
+<section class="about-section" id="advantages" data-toc-section data-toc-level="2">
+  <h2>Ryškiausi kalendoriaus privalumai</h2>
+  <ul>
+    <li><strong>Data, kurią galima skaičiuoti vėl ir vėl.</strong> Ta pati praeities diena rytoj gali gauti kitą Pastafari datą, nes pasistūmėjo ir skaičiavimo diena. Nereikia tenkintis sena data, kuri ilgai išlieka tinkama naudoti.</li>
+    <li><strong>Erdvūs metai.</strong> Metai gali trukti iki 5 778 dienų, todėl laukiantiems kitų metų gali tekti laimė palaukti gerokai ilgiau nei įprasta.</li>
+    <li><strong>Mėnesiai, reikalaujantys atidumo.</strong> Jei žinote, kad šiandien yra 119-oji mėnesio diena, tai dar nereiškia, kad 120-oji bus rytoj, kitą savaitę ar apskritai greitai. Kada ji ateis, reikia apskaičiuoti.</li>
+    <li><strong>Geografinis jautrumas.</strong> Ta pati akimirka skirtingose vietose gali priklausyti skirtingoms vietinėms Pastafari dienoms. Taigi išvyka į kitą miestą – dar viena aplinkybė, kurią verta prisiminti derinant laiką.</li>
+    <li><strong>Spausdinti kalendoriai negali užmigti ant laurų.</strong> Pasikeitus skaičiavimo dienai iš anksto parengtas kalendorius gali nebeatitikti teisingo skaičiavimo rezultato. Todėl nėra pavojaus, kad kas nors metų metus išsivers su tuo pačiu popieriaus lapu.</li>
+    <li><strong>Naudingai panaudojami skaičiavimo ištekliai.</strong> Kalendorius nesitenkina paprasta, iš pirmo žvilgsnio suprantama lentele. Kaskart, kai prireikia atsakymo, kompiuteris gauna progą iš tikrųjų paskaičiuoti.</li>
+    <li><strong>Jame yra dienų.</strong> Kalendorius skirtas dienoms. Ši savybė jam bendra su bet kuriuo kitu kalendoriumi ir užtikrina, kad naudotojui neteks tvarkyti kalendoriaus, kuriame nėra dienų.</li>
+    <li><strong>Dienos pateikiamos eilės tvarka.</strong> Ankstesnė diena eina prieš vėlesnę. Tai vienas esminių kalendorių laimėjimų ir šiuo atveju už jį papildomai mokėti nereikia.</li>
+    <li><strong>Juo galima nurodyti datas.</strong> Kalendorius leidžia dienai priskirti kalendorinį aprašą. Tiesa, kalendoriai kaip tik tam ir skirti, bet kodėl nepaminėjus naudingos savybės, jei ji yra?</li>
+  </ul>
+  <p>Visa tai gaunate viename kalendoriuje, kaip ir būna, kai kelios savybės priklauso tam pačiam kalendoriui.</p>
+</section>
+
+<section class="about-section" id="practical-consequences" data-toc-section data-toc-level="2">
+  <h2>Ką tai reiškia praktiškai?</h2>
+  <p><strong>Spausdintas kalendorius prastai sensta.</strong> Pakeitus skaičiavimo dieną gali pasikeisti metų, kotletų ir mėnesių ribos. Šiandien apskaičiuotas almanachas rytoj nebūtinai bus teisingas.</p>
+  <p><strong>Įvykis lieka tas pats.</strong> Susitikimą, gimimą ar istorinį įvykį reikia susieti su nekintama diena arba akimirka laiko ašyje. Tada galima parodyti to įvykio Pastafari datą pagal skaičiavimo dieną ir stebėtojo vietą. Pakeitus žymą įvykis laike nepasislenka.</p>
+  <p><strong>Pastafari gimtadieniui taisyklė „kartą per metus“ negalioja.</strong> Kiekvieną galimą gimtadienio dieną iš naujo apskaičiuojamos ir tos dienos, ir tikrosios gimimo dienos datos. Abiem naudojama ta pati skaičiavimo diena. Gimtadienis būna tada, kai sutampa kotleto pavadinimas ir dienos numeris jame arba mėnesio pavadinimas ir dienos numeris jame. Metų numeris netikrinamas. <a href="./birthdays/">Paaiškinimas ir Pastafari gimtadienių tyrimo rezultatai</a>.</p>
+  <p><strong>Visos dienos įvykis nebūtinai trunka nuo vidurnakčio iki vidurnakčio.</strong> Jei įvykis apibrėžtas pagal vietinę Pastafari parą, jo ribas lemia vietinė Veneros apatinė kulminacija. Jei įvykį nekritiškai perkelsime į civilinį kalendorių kaip trunkantį nuo vidurnakčio iki vidurnakčio, jo prasmė gali pasikeisti.</p>
+</section>
+
+<section class="about-section" id="foundation-and-tablets" data-toc-section data-toc-level="2">
+  <h2>Įkūrimo diena ir lentelių diena</h2>
+  <p>Kalendoriuje yra du svarbūs nekintami atskaitos taškai.</p>
+  <dl>
+    <dt><strong>Įkūrimo diena</strong></dt>
+    <dd>41 222 m. pr. Kr. gruodžio 22 d. pagal į praeitį pratęstą Grigaliaus kalendorių.</dd>
+    <dt><strong>Lentelių diena</strong></dt>
+    <dd>763 m. pr. Kr. birželio 15 d. pagal į praeitį pratęstą Julijaus kalendorių. Pagal taip pat į praeitį pratęstą Grigaliaus kalendorių tai 763 m. pr. Kr. birželio 7 d.</dd>
+  </dl>
+  <p>Šias dienas skiria 14 777 149 dienos. Įkūrimo diena yra skaičiavimų atskaitos taškas. Ji nėra „pirmoji laiko diena“, kalendorius apima ir ankstesnes dienas.</p>
+  <p>Tradicija lentelių dieną sieja su lentelių perdavimu, o istoriniuose skaičiavimuose ji tapatinama su Saulės užtemimo diena Bur Sagalės laikais. Abu atskaitos taškai išlieka pastovūs net ir pakeitus skaičiavimo dieną.</p>
+</section>
+
+<section class="about-section" id="calendar-math" data-toc-section data-toc-level="2">
+  <h2>Keletas paprastų matematikos faktų</h2>
+  <p>Yra 47 mėnesių pavadinimai, o kiekvienas mėnuo gali turėti daugiausia 123 dienas. Taigi galimas <strong>5 781</strong> derinys „mėnesio pavadinimas + dienos numeris mėnesyje“.</p>
+  <p>Metuose gali būti daugiausia 5 778 dienos, o kiekviena diena atitinka vieną tokį derinį. Todėl <strong>kiekvienais metais trūksta bent trijų galimų derinių</strong>. Net ilgiausių metų dienų neužtenka visiems deriniams.</p>
+  <p>Kai žinomi skaičiavimo diena ir metai, visa pora „kotleto pavadinimas + dienos numeris kotlete“ arba „mėnesio pavadinimas + dienos numeris mėnesyje“ nurodo daugiausia vieną tų metų dieną. Taigi visa Pastafari data kartu su skaičiavimo diena vienareikšmiškai nurodo klausiamą dieną.</p>
+  <p>Tačiau nežinant skaičiavimo dienos vien visos Pastafari datos nebūtinai pakanka vieninteliam atstumui laiko ašyje nustatyti. Tas pats penketas gali pasitaikyti skaičiuojant skirtingomis aplinkybėmis.</p>
+</section>
+
+<section class="about-section" id="research" data-toc-section data-toc-level="2">
+  <h2>Ką parodė skaičiuojamieji kalendoriaus tyrimai?</h2>
+  <p>Be pačių taisyklių tikrinimo, atlikti didelės apimties skaičiuojamieji tyrimai. Toliau pateikiami <strong>empiriniai imties tyrimo rezultatai</strong>. Jie nėra kanoninės taisyklės.</p>
+  <p>Atliekant gimtadienių tyrimą H1000 iš anksto suplanuotoje imtyje išnagrinėta 365 243 000 porų, kurias sudarė gimimo diena ir su ja lyginama diena. Rezultatai pristatomi <a href="./birthdays/">plačiajai visuomenei skirtame paaiškinime</a>, o <a href="./birthdays/technical.html">matematiniame priede</a> išsamiai aprašytos apibrėžtys, metodas, duomenys ir patikros ribotumai.</p>
+  <p>Sudarant kalendoriaus sandaros atlasą remtasi 4 096 skaičiavimo dienomis ir ištirta 86 016 metų struktūrų.</p>
+  <ul>
+    <li>Imties metų trukmės vidurkis buvo apie 4 275 dienas, o mediana – 4 343 dienos.</li>
+    <li>Per metus vidutiniškai buvo apie 7,27 kotleto.</li>
+    <li>Vidutinis struktūrinių mėnesių skaičius buvo apie 41,1.</li>
+    <li>Mėnesį vidutiniškai sudarė apie 104 dienos, bet paprastai jos būdavo išsidėsčiusios per beveik visus metus.</li>
+    <li>Iš visų ištisinių to paties mėnesio atkarpų 97,482 % buvo vos vienos dienos ilgio.</li>
+    <li>Išmatuota tikimybė, kad dvi laiko ašyje greta esančios dienos priklausys tam pačiam mėnesiui, tesiekė apie 2,998 %.</li>
+  </ul>
+  <p>Atskirame „sukakčių“ pasikartojimo tyrime abiem laiko kryptimis išnagrinėtos 4 096 datos. Kiekviena jų apskaičiuota skaičiavimo diena pasirinkus pačią klausiamą dieną.</p>
+  <ul>
+    <li>Laiko, po kurio vėl sutapdavo <strong>mėnesio pavadinimas + dienos numeris mėnesyje</strong>, mediana buvo vos vieni Pastafari metai. Gretimais metais užfiksuota 77,56 % sutapimų.</li>
+    <li>Daug sunkiau buvo numatyti, kada pasikartos derinys <strong>kotleto pavadinimas + dienos numeris kotlete</strong>. Mediana buvo treji Pastafari metai, bet vidurkiui įtakos turėjo itin ilga skirstinio uodega.</li>
+    <li>Imtyje pasitaikė kraštutinis atvejis, kai „Akadas 3063“ ateityje pirmą kartą pasikartojo tik po 51 954 Pastafari metų.</li>
+  </ul>
+  <p>Šie rezultatai padeda suprasti, kas kalendoriui būdinga. Tačiau vidurkio jie nepaverčia taisykle. Tai, kad imtyje gauta tam tikra vidutinė metų trukmė, nereiškia, kad kurių nors konkrečių metų trukmė turi būti artima vidurkiui. Net ir visais 4 096 atvejais gautas rezultatas savaime nėra matematinis įrodymas, kad jis galioja visiems įmanomiems įvesties duomenims.</p>
+</section>
+
+<section class="about-section" id="calculation" data-toc-section data-toc-level="2">
+  <h2>Kaip apskaičiuojamas kalendorius?</h2>
+  <p>Data gaunama taikant tiksliai apibrėžtą diskretųjį algoritmą. Iš skaičiavimo dienos ir klausiamos dienos jis išveda skaičių seką ir perduoda ją maišymo mechanizmui, vadinamam <strong>padažu</strong>. Tada sudaro vartus, parenka metų ir kotletų ribas, parenka pavadinimus, sukuria mėnesius ir galiausiai per visus metus supina skirtingų mėnesių dienas.</p>
+  <p>Tarp smulkmenų esama didelių skaičių, lašų, dubenų, maišymų, antspaudų ir kombinatorinių atrankos metodų. Jos svarbios įgyvendinant ir formaliai tikrinant algoritmą. Norint suprasti datos prasmę jų nereikia, todėl čia jų išsamiai neaptariame.</p>
+  <p>Greta algoritmo veikia spartus skaičiavimo modulis <strong>Pastafarian Calendar Seer</strong>. „Seer“ paskirtis – greitai skaičiuoti. Jis nesprendžia, kas teisinga, ir pats neatlieka visų algoritmo žingsnių taip, kaip numato standartas. Jei jo rezultatas prieštarauja kanono reikalaujamam rezultatui, klysta „Seer“.</p>
+</section>
+
+<section class="about-section" id="about-the-monster" data-toc-section data-toc-level="2">
+  <h2>Apie Monstrą</h2>
+  <p><strong>Skrajojantis Spagečių Monstras</strong> – būtybė, sukūrusi pasaulį ir daugumą to, kas jame yra. Jo kūną sudaro makaronai ir mėsos kukuliai. Jis moka skraidyti, pereiti kiaurai per įprastą medžiagą ir likti nematomas, kai jam taip patogu.</p>
+  <p>Monstras gali kurti medžiagą, gyvas būtybes, dangaus kūnus ir labai sudėtingus mechanizmus. Šis gebėjimas jo neįpareigoja prieš pradedant darbą parengti tvarkingą planą. Dažnai jis pradeda vieną darbą, pereina prie kito, pastebi, kad pirmąjį reikia pataisyti, ir sprendžia, ar taisyti. Kartais iš tiesų pataiso.</p>
+  <p>Šis sluoksnis po sluoksnio kuriamo pasaulio su visomis pataisomis, išimtimis ir likusiomis galioti taisyklėmis vaizdinys yra ir literatūrinis kalendoriaus pagrindas. Pačiuose skaičiavimuose neimprovizuojama. Gavęs konkrečius įvesties duomenis algoritmas pateikia vieną apibrėžtą atsakymą.</p>
+  <p>Pastafari pasakojimas gerokai platesnis už kalendorių. Jame, be kita ko, yra piratų, angliavandenių, maldų, priesakų „Man tikrai labiau patiktų, jei tu to nedarytum“ ir kitų tradicijų.</p>
+  <p class="about-actions"><a class="guide-link" href="./monster/lt.html?v=20261214-reader" hreflang="lt">Plačiau apie Monstrą</a></p>
+</section>
+
+<section class="about-section" id="authority" data-toc-section data-toc-level="2">
+  <h2>Kas priklauso kanonui, o kas tėra paaiškinimas?</h2>
+  <p>Šis puslapis skirtas <strong>kalendoriui paaiškinti</strong>. Sakinys netampa nauja taisykle vien dėl to, kad čia parašytas.</p>
+  <p>Kanono turinį apibrėžia kanoninių tekstų visuma ir juose priimtos taisyklės. Nė vienas kanoninis Ritinio leidimas savaime nėra viršesnis už kitą, o programinė įranga netampa autoritetu vien dėl to, kad yra sparti ar plačiai naudojama.</p>
+  <p>Standartą atitinkanti programa atlieka visus kanoninio algoritmo žingsnius. Skaičiuojamasis tyrimas gali aprašyti reiškinį, aptikti dėsningumą arba įrodyti teoremą apie algoritmą. Kai kalbama apie imties rezultatą, o ne apie įrodytą taisyklę, tai aiškiai nurodoma.</p>
+</section>
+
+<section class="about-section" id="summary" data-toc-section data-toc-level="2">
+  <h2>Trumpai</h2>
+  <p>Pastafari kalendorius veikia ne taip, kaip kužda nuojauta. Data priklauso ir nuo dienos, apie kurią klausiame, ir nuo dienos, kurią pasirenkame atskaitos tašku.</p>
+  <p>5000-ieji metai sudaromi aplink skaičiavimo dieną. Kotletai yra ištisinės atkarpos. Mėnesiai yra dienų aibės, kurios gali persipinti. Kanoninių savaičių nėra. Vietinė para pasikeičia pagal Venerą, o ne vidurnaktį.</p>
+  <p>Neįprastos sandaros pagrindas – tikslus algoritmas. Aplink jį pinasi Pastafari pasakojimas apie spagečių monstrą, sluoksniais sukrautą pasaulį ir neprotingai didelį angliavandenių kiekį.</p>
+  <p>Kai žinomos skaičiavimo diena, klausiama diena ir stebėtojo vieta, atsakymas vienas.</p>
+</section>
