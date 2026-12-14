@@ -1011,6 +1011,25 @@ function syncAboutLinks() {
   }
 }
 
+// Long localized settings can run behind the fixed shortcut on narrow screens.
+// Keep the header link available and restore the shortcut past the form.
+function watchFloatingGuideLink() {
+  const shortcut = document.querySelector(".floating-guide-link");
+  const settings = elements["calculation-settings"];
+  const narrow = matchMedia("(max-width: 760px)");
+  let formVisible = false;
+  function update() {
+    shortcut.hidden = narrow.matches && settings.open && formVisible && document.activeElement !== shortcut;
+  }
+  new IntersectionObserver((entries) => {
+    formVisible = entries.at(-1).isIntersecting;
+    update();
+  }).observe(elements["search-panel"]);
+  settings.addEventListener("toggle", update);
+  narrow.addEventListener("change", update);
+  shortcut.addEventListener("blur", update);
+}
+
 function applyActiveLocale({ rerender = true } = {}) {
   const formSnapshots = Object.fromEntries(
     Object.entries(formConfigurations).map(([kind, configuration]) => [kind, {
@@ -1094,6 +1113,7 @@ function initializeReverseSearch() {
 }
 
 applyActiveLocale({ rerender: false });
+watchFloatingGuideLink();
 
 elements["language-selector"].addEventListener("change", (event) => {
   const select = event.currentTarget;

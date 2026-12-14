@@ -714,7 +714,24 @@ async function longLocale(browser, baseURL, state, viewport, suffix) {
     await stabilizePage(page);
     await assertNoPageOverflow(page, `German ${suffix}`);
     await assertControlNotClipped(page, ["#language-selector", "#target-calendar", ".search-submit"]);
+    const shortcut = page.locator(".floating-guide-link");
+    if (suffix === "mobile") {
+      await details.evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
+      await shortcut.waitFor({ state: "hidden", timeout: DEFAULT_TIMEOUT });
+      assert.ok(await page.locator(".masthead [data-about-link]").isVisible());
+    } else {
+      assert.ok(await shortcut.isVisible());
+    }
     await captureAndCompare(page, { name: `long-de-${suffix}`, selectors: [".masthead", "#search-panel"] }, state);
+    if (suffix === "mobile") {
+      await page.locator("#year-overview").evaluate((element) => element.scrollIntoView({ block: "start", behavior: "instant" }));
+      await shortcut.waitFor({ state: "visible", timeout: DEFAULT_TIMEOUT });
+      await details.evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
+      await shortcut.waitFor({ state: "hidden", timeout: DEFAULT_TIMEOUT });
+      await details.evaluate((element) => { element.open = false; });
+      await shortcut.waitFor({ state: "visible", timeout: DEFAULT_TIMEOUT });
+      state.layoutChecks.push({ locale: "de", mode: "mobile guide shortcut and expanded settings", result: "PASS" });
+    }
   }, state);
 }
 
